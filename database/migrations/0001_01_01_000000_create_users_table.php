@@ -12,13 +12,25 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('phone_number')->nullable();
             $table->string('password');
+            $table->string("gender")->nullable();
+            $table->string("NIP", length: 20)->nullable();
+            $table->string('NIM', length: 20)->nullable();
+            $table->string('major')->nullable();
+            $table->string('faculty')->nullable();
+            $table->string('university')->nullable();
+            $table->string('occupation')->nullable();
             $table->rememberToken();
             $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
