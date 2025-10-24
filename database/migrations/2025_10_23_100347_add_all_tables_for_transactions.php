@@ -40,6 +40,7 @@ return new class extends Migration
             $table->unsignedBigInteger('proposal_submission_id')->nullable();
             $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
             $table->string('approver_division');
+            $table->string('approver_email');
             $table->string('status');
             $table->text('notes');
             $table->timestamps();
@@ -77,6 +78,7 @@ return new class extends Migration
             $table->unsignedBigInteger('cooperative_contract_id')->nullable();
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('approver_division');
+            $table->string('approver_email');
             $table->string('status');
             $table->text('notes');
             $table->timestamps();
@@ -113,11 +115,13 @@ return new class extends Migration
             $table->softDeletes('deleted_at');
         });
 
-        Schema::create('projects', function (Blueprint $table) {
+        Schema::create('activities', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('cooperative_contract_id')->nullable();
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
+            $table->unsignedBigInteger('partner_id')->nullable();
+            $table->foreign('partner_id')->references('id')->on('partners');
             $table->string('name');
             $table->timestamp('start_date');
             $table->timestamp('end_date');
@@ -129,11 +133,11 @@ return new class extends Migration
             $table->softDeletes('deleted_at');
         });
 
-        Schema::create('project_work_lists', function (Blueprint $table) {
+        Schema::create('activity_work_lists', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
-            $table->unsignedBigInteger('project_id')->nullable();
-            $table->foreign('project_id')->references('id')->on('projects');
+            $table->unsignedBigInteger('activity_id')->nullable();
+            $table->foreign('activity_id')->references('id')->on('activities');
             $table->string('name');
             $table->string('status');
             $table->timestamps();
@@ -142,11 +146,11 @@ return new class extends Migration
             $table->softDeletes('deleted_at');
         });
 
-        Schema::create('project_work_attachments', function (Blueprint $table) {
+        Schema::create('activity_work_attachments', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
-            $table->unsignedBigInteger('project_work_list_id')->nullable();
-            $table->foreign('project_work_list_id')->references('id')->on('project_work_lists');
+            $table->unsignedBigInteger('activity_work_list_id')->nullable();
+            $table->foreign('activity_work_list_id')->references('id')->on('activity_work_lists');
             $table->string('file_name');
             $table->string('mime_type');
             $table->bigInteger('size');
@@ -156,11 +160,11 @@ return new class extends Migration
             $table->softDeletes('deleted_at');
         });
 
-        Schema::create('project_documentations', function (Blueprint $table) {
+        Schema::create('activity_documentations', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
-            $table->unsignedBigInteger('project_id')->nullable();
-            $table->foreign('project_id')->references('id')->on('projects');
+            $table->unsignedBigInteger('activity_id')->nullable();
+            $table->foreign('activity_id')->references('id')->on('activities');
             $table->string('file_name');
             $table->string('mime_type');
             $table->bigInteger('size');
@@ -170,11 +174,11 @@ return new class extends Migration
             $table->softDeletes('deleted_at');
         });
 
-        Schema::create('project_evaluations', function (Blueprint $table) {
+        Schema::create('activity_evaluations', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
-            $table->unsignedBigInteger('project_id')->nullable();
-            $table->foreign('project_id')->references('id')->on('projects');
+            $table->unsignedBigInteger('activity_id')->nullable();
+            $table->foreign('activity_id')->references('id')->on('activities');
             $table->jsonb('evaluator');
             $table->text('implementation_results');
             $table->text('suggestions');
@@ -197,10 +201,10 @@ return new class extends Migration
         Schema::dropIfExists('cooperative_contract_approvals');
         Schema::dropIfExists('cooperation_contract_documents');
         Schema::dropIfExists('contract_payment_terms');
-        Schema::dropIfExists('projects');
-        Schema::dropIfExists('project_work_lists');
-        Schema::dropIfExists('project_work_attachments');
-        Schema::dropIfExists('project_documentations');
-        Schema::dropIfExists('project_evaluations');
+        Schema::dropIfExists('activities');
+        Schema::dropIfExists('activity_work_lists');
+        Schema::dropIfExists('activity_work_attachments');
+        Schema::dropIfExists('activity_documentations');
+        Schema::dropIfExists('activity_evaluations');
     }
 };

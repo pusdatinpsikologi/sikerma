@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Parables\Cuid\GeneratesCuid;
 
-class ProjectEvaluation extends Model
+class ActivityEvaluation extends Model
 {
     use HasFactory, GeneratesCuid, SoftDeletes;
 
@@ -26,8 +26,8 @@ class ProjectEvaluation extends Model
         'updated_by',
     ];
 
-    public function project(): BelongsTo
+    public function activity(): BelongsTo
     {
-        return $this->belongsTo(Project::class, 'project_id');
+        return $this->belongsTo(Activity::class, 'activity_id');
     }
 }

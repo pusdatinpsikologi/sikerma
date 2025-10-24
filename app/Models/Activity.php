@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Parables\Cuid\GeneratesCuid;
 
-class Project extends Model
+class Activity extends Model
 {
     use HasFactory, GeneratesCuid, SoftDeletes;
 
@@ -36,16 +36,21 @@ class Project extends Model
 
     public function lists(): HasMany
     {
-        return $this->hasMany(ProjectWorkList::class);
+        return $this->hasMany(ActivityWorkList::class);
     }
 
     public function documentations(): HasMany
     {
-        return $this->hasMany(ProjectDocumentation::class);
+        return $this->hasMany(ActivityDocumentation::class);
     }
 
     public function evaluation(): HasOne
     {
-        return $this->hasOne(ProjectEvaluation::class);
+        return $this->hasOne(ActivityEvaluation::class);
+    }
+
+    public function partner(): BelongsTo
+    {
+        return $this->belongsTo(Partner::class, 'partner_id');
     }
 }

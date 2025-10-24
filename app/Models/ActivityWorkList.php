@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Parables\Cuid\GeneratesCuid;
 
-class ProjectWorkList extends Model
+class ActivityWorkList extends Model
 {
     use HasFactory, GeneratesCuid, SoftDeletes;
 
@@ -25,13 +25,13 @@ class ProjectWorkList extends Model
         'updated_by',
     ];
 
-    public function project(): BelongsTo
+    public function activity(): BelongsTo
     {
-        return $this->belongsTo(Project::class, 'project_id');
+        return $this->belongsTo(Activity::class, 'activity_id');
     }
 
     public function attachments(): HasMany
     {
-        return $this->hasMany(ProjectWorkAttachment::class);
+        return $this->hasMany(ActivityWorkAttachment::class);
     }
 }

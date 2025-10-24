@@ -57,8 +57,8 @@ class CooperativeContract extends Model
         return $this->hasMany(ContractPaymentTerm::class);
     }
 
-    public function projects(): HasMany
+    public function activities(): HasMany
     {
-        return $this->hasMany(Project::class);
+        return $this->hasMany(Activity::class);
     }
 }
