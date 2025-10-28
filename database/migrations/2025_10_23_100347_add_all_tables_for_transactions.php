@@ -16,22 +16,26 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
-            $table->string('code', length: 10);
+            $table->string('code', length: 10)->unique();
             $table->string('cooperation_area');
-            $table->string('cooperation_category');
+            $table->string('cooperation_activity');
             $table->timestamp('submission_response_deadline');
             $table->string('cooperation_name');
             $table->text('cooperation_scope');
-            $table->string('cooperation_period');
-            $table->string('funding_sources');
+            $table->string('cooperation_period_in_numeric');
+            $table->string('cooperation_period_in_text');
+            $table->string('funding_type');
             $table->string('cooperation_value');
             $table->text('documents');
+            $table->text('draft_contract');
+            $table->string('contract_type');
             $table->jsonb('attachments');
             $table->string('latest_status');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
+            $table->index(['cooperation_name', 'latest_status'], 'proposal_submission_index');
         });
 
         Schema::create('proposal_submission_approvals', function (Blueprint $table) {
@@ -52,24 +56,33 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('proposal_submission_id')->nullable();
             $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
-            $table->string('code', length: 10);
+            $table->string('code', length: 10)->unique();
             $table->string('reference_number');
             $table->string('cooperation_area');
-            $table->string('cooperation_category');
-            $table->timestamp('submission_response_deadline');
+            $table->string('cooperation_activity');
+            $table->timestamp('finalization_deadline');
             $table->string('cooperation_name');
             $table->text('cooperation_scope');
+            $table->string('cooperation_period_in_numeric');
+            $table->string('cooperation_period_in_text');
             $table->timestamp("start_date");
             $table->string('end_date');
-            $table->jsonb('undersigned_parties');
-            $table->string('cooperation_period');
-            $table->string('funding_sources');
+            $table->string('undersigned_parties_from_university');
+            $table->string('university_position');
+            $table->string('undersigned_parties_from_partner');
+            $table->string('partner_position');
+            $table->text('draft_contract');
+            $table->string('contract_type');
+            $table->string('funding_type');
             $table->string('cooperation_value');
+            $table->string('implementer');
+            $table->string('pic_implementer');
             $table->string('latest_status');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
+            $table->index(['reference_number', 'cooperation_name', 'latest_status'], 'cooperative_contract_index');
         });
 
         Schema::create('cooperative_contract_approvals', function (Blueprint $table) {
@@ -107,7 +120,9 @@ return new class extends Migration
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('name');
             $table->decimal('amount', 30, 20);
+            $table->decimal('paid_amount', 30, 20);
             $table->timestamp('due_date');
+            $table->text('proof_of_payment');
             $table->string('status');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
@@ -122,6 +137,7 @@ return new class extends Migration
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->unsignedBigInteger('partner_id')->nullable();
             $table->foreign('partner_id')->references('id')->on('partners');
+            $table->string('code', length: 10)->unique();
             $table->string('name');
             $table->timestamp('start_date');
             $table->timestamp('end_date');
