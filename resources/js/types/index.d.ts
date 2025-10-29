@@ -17,11 +17,6 @@ export interface BreadcrumbItem {
     href: string;
 }
 
-export interface NavGroup {
-    title: string;
-    items: NavItem[];
-}
-
 export interface NavItem {
     title: string;
     href: NonNullable<InertiaLinkProps['href']>;
@@ -47,4 +42,40 @@ export interface User {
     created_at: string;
     updated_at: string;
     [key: string]: unknown; // This allows for additional properties...
+}
+
+export interface PartnerList {
+    app_id: string;
+    name: string;
+    pic_name: string;
+    pic_occupation: string;
+    pic_email: string;
+    pic_phone_number: string;
+}
+
+export interface ProposalSubmission {
+    cooperation_area: string;
+    cooperation_activity: string;
+    submission_response_deadline: Date | undefined;
+    cooperation_name: string;
+    partner_type: string;
+    partner_name: string;
+    partner_pic_name: string;
+    partner_pic_occupation: string;
+    partner_pic_email: string;
+    partner_pic_phone_number: string;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    funding_type: string;
+    cooperation_value: string;
+    documents: string;
+    draft_contract: string;
+    contract_type: string;
+    attachments: string;
+}
+
+export interface SharedInterface {
+    partner_list: PartnerList[];
+    [key: string]: unknown;
 }

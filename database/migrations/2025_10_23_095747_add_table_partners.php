@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('partners', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
+            $table->string('code', length: 10)->unique();
             $table->string('category');
             $table->string('name');
             $table->text('address');

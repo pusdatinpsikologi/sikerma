@@ -30,7 +30,16 @@ class User extends Authenticatable
         'name',
         'code',
         'email',
+        'phone_number',
         'password',
+        'gender',
+        'NIP',
+        'NIM',
+        'major',
+        'faculty',
+        'university',
+        'occupation',
+        'created_by'
     ];
 
     /**

@@ -25,12 +25,12 @@ return new class extends Migration
             $table->string('cooperation_period_in_numeric');
             $table->string('cooperation_period_in_text');
             $table->string('funding_type');
-            $table->string('cooperation_value');
+            $table->string('cooperation_value')->nullable();
             $table->text('documents');
-            $table->text('draft_contract');
-            $table->string('contract_type');
-            $table->jsonb('attachments');
-            $table->string('latest_status');
+            $table->text('draft_contract')->nullable();
+            $table->string('contract_type')->nullable();
+            $table->jsonb('attachments')->nullable();
+            $table->string('latest_status')->default('Menunggu Persetujuan');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

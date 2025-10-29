@@ -3,7 +3,6 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityEvaluationController;
 use App\Http\Controllers\CooperativeContractController;
-use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -25,8 +24,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
-        Route::get('/add', 'showProposalSubmissionForm');
-        Route::post('/add', 'addProposalSubmission');
+        Route::get('/add', 'showProposalSubmissionForm')->name('proposal-submissions');
+        Route::post('/add', 'addPartner');
+        Route::post('/submit', 'submitProposal');
         Route::get('/{id}', 'getProposalSubmissionByID');
         Route::get('/', 'getAllProposalSubmissions');
         Route::get('/{id}', 'showProposalSubmissionForm');

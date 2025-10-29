@@ -2,26 +2,26 @@
 
 namespace App\Services;
 
-use App\Models\Partner;
-use Illuminate\Http\Request;
+use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Response\ListPartnerDTO;
+use App\Repository\PartnerRepository;
 
 class PartnerService
 {
     /**
      * Create a new class instance.
      */
-    public function __construct() {}
+    public function __construct(private readonly PartnerRepository $partnerRepository) {}
 
-    public function createPartner(Request $request)
+    public function addPartner(AddPartnerDTO $dto): ?ListPartnerDTO
     {
-        $requestPayload = $request->all();
-        $newPartner = Partner::create([
-            "category" => $requestPayload['category'],
-            "name" => $requestPayload['name'],
-            "address" => $requestPayload['address'],
-            "created_by" => auth()->guard('web')->user()->email,
-        ]);
-        $newPartner->save();
-        return $newPartner;
+        $newPartner = $this->partnerRepository->insertPartner($dto);
+        return ListPartnerDTO::fromModel($newPartner);
+    }
+
+    public function getAllPartner(): array
+    {
+        $partners = $this->partnerRepository->getListofPartner();
+        return ListPartnerDTO::fromCollection($partners);
     }
 }

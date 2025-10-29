@@ -2,15 +2,48 @@
 
 namespace App\Http\Controllers;
 
+use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\SubmitProposalDTO;
+use App\Services\PartnerService;
+use App\Services\ProposalSubmissionService;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ProposalSubmissionController extends Controller
 {
 
+    public function __construct(
+        private UtilService $utilService,
+        private PartnerService $partnerService,
+        private ProposalSubmissionService $proposalSubmissionService
+    ) {}
+
     public function showProposalSubmissionForm()
     {
-        return Inertia::render('proposal-submission/upsert', []);
+        $partner_list = $this->partnerService->getAllPartner();
+        return Inertia::render('proposal-submission/upsert', [
+            'partner_list' => $partner_list ?? [],
+        ]);
+    }
+
+    public function addPartner(Request $request)
+    {
+        $validRequest = $request->validate([
+            'category' => 'required',
+            'name' => 'required',
+            'address' => 'required',
+            'pic_name' => 'required',
+            'pic_occupation' => 'required',
+            'pic_email' => 'required|email',
+            'pic_phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+        ]);
+
+        $requestPayloadDTO = AddPartnerDTO::fromRequest($validRequest);
+        $newPartner =  $this->partnerService->addPartner($requestPayloadDTO);
+        return Inertia::render('proposal-submission/upsert', [
+            'partner_list' => $newPartner ?? [],
+        ]);
     }
 
     public function addProposalSubmission(Request $request) {}
@@ -25,5 +58,30 @@ class ProposalSubmissionController extends Controller
         return Inertia::render('proposal-submission/index', []);
     }
 
-    public function editProposalSubmission(Request $request) {}
+    public function submitProposal(Request $request)
+    {
+        $validRequest = $request->validate([
+            'cooperation_area' => 'required',
+            'cooperation_activity' => 'required',
+            'submission_response_deadline' => 'required',
+            'cooperation_name' => 'required',
+            'cooperation_scope' => 'required',
+            'cooperation_period_in_numeric' => 'required',
+            'cooperation_period_in_text' => 'required',
+            'funding_type' => 'required',
+            'cooperation_value' => 'nullable',
+            'documents' => 'required',
+            'draft_contract' => 'nullable',
+            'contract_type' => 'nullable',
+            'attachments' => 'nullable',
+        ]);
+
+        $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
+
+        dd($validRequest);
+
+        $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
+        $this->proposalSubmissionService->submit($requestPayloadDTO);
+        return to_route('proposal-submissions');
+    }
 }

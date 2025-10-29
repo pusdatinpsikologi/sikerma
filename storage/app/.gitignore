@@ -1,4 +1,12 @@
+# Ignore everything
 *
-!private/
+
+# Whitelist the public and private directories
 !public/
+!private/
 !.gitignore
+.DS_Store
+
+# Whitelist everything inside those directories
+!private/**
+.DS_Store

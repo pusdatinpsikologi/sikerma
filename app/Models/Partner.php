@@ -18,6 +18,7 @@ class Partner extends Model
     }
 
     protected $fillable = [
+        'code',
         'category',
         'name',
         'address',

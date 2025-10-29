@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Repository;
+
+use App\DTO\Request\AddPartnerDTO;
+use App\Models\Partner;
+use App\Models\User;
+use App\Services\UtilService;
+
+class PartnerRepository
+{
+    public function __construct(private readonly UtilService $util) {}
+
+    public function insertPartner(AddPartnerDTO $dto): Partner
+    {
+        $creator = auth()->guard('web')->user();
+        $newPartner = Partner::create([
+            'code' => $this->util->generateUniqueCode(),
+            'category' => $dto->category,
+            'name' => $dto->name,
+            'address' => $dto->address,
+            'created_by' => $creator->email,
+        ]);
+
+        $partnerAccount = User::create([
+            'code' => $this->util->generateUniqueCode(),
+            'name' => $dto->pic_name,
+            'occupation' => $dto->pic_occupation,
+            'email' => $dto->pic_email,
+            'password' => bcrypt('12345678'),
+            'phone_number' => $dto->pic_phone_number,
+            'created_by' => $creator->email,
+        ]);
+
+        $partnerAccount->partner()->associate($newPartner->id);
+        $partnerAccount->save();
+        return $newPartner;
+    }
+
+    public function getListofPartner(): array
+    {
+        return Partner::with(['users' => function ($query) {
+            $query->select('id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
+        }])
+            ->select('id', 'app_id', 'name')
+            ->get()
+            ->all();
+    }
+}

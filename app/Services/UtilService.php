@@ -20,11 +20,10 @@ class UtilService
         return $result;
     }
 
-    public function saveDocument($request, $folder)
+    public function saveDocument($file, $folder)
     {
-        $document = $request->file('document');
-        $fileName = $document->getClientOriginalName();
-        Storage::disk('local')->putFileAs($folder, $document, $fileName);
+        $fileName = $file->getClientOriginalName();
+        Storage::disk('local')->putFileAs($folder, $file, $fileName);
         return  "/private/{$folder}/" . $fileName;
     }
 }
