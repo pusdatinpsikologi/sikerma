@@ -57,7 +57,7 @@ class ProposalSubmissionController extends Controller
     public function getAllProposalFromInitiator()
     {
         $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
-        return Inertia::render('proposal-submission/index', [
+        return Inertia::render('proposal-submission/for-initiator', [
             'proposal_submissions' => $allProposalSubmissions ?? [],
         ]);
     }

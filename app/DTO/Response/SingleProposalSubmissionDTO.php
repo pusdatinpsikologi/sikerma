@@ -2,7 +2,7 @@
 
 namespace App\DTO\Response;
 
-class SingleProposalSubmission
+class SingleProposalSubmissionDTO
 {
 
     public function __construct(

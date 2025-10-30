@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\DTO\Request\SubmitProposalDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
-use App\DTO\Response\SingleProposalSubmission;
+use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Repository\ProposalSubmissionRepository;
 
 class ProposalSubmissionService
@@ -15,10 +15,10 @@ class ProposalSubmissionService
         private readonly UtilService $util
     ) {}
 
-    public function submit(SubmitProposalDTO $dto): SingleProposalSubmission
+    public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
     {
         $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
-        return SingleProposalSubmission::fromModel($newProposal);
+        return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
     public function getAllProposalFromInitiator(): array
