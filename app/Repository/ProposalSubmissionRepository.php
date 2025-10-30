@@ -44,8 +44,8 @@ class ProposalSubmissionRepository
         return $newProposal;
     }
 
-    // for iniator only
-    public function getAllProposal(): array
+    // from iniator only
+    public function getAllProposalFromInitiator(): array
     {
         return ProposalSubmission::with(['user' => function ($query) {
             $query->select('id', 'app_id', 'partner_id');

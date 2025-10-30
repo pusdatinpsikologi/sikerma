@@ -54,9 +54,9 @@ class ProposalSubmissionController extends Controller
     }
 
     // for iniator only
-    public function getAllProposalSubmissions()
+    public function getAllProposalFromInitiator()
     {
-        $allProposalSubmissions = $this->proposalSubmissionService->getAll();
+        $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
         return Inertia::render('proposal-submission/index', [
             'proposal_submissions' => $allProposalSubmissions ?? [],
         ]);
@@ -84,6 +84,6 @@ class ProposalSubmissionController extends Controller
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
-        return to_route('proposal-submissions');
+        return to_route('proposal-submissions-from-initiator');
     }
 }

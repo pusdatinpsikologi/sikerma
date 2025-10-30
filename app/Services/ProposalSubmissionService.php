@@ -21,9 +21,9 @@ class ProposalSubmissionService
         return SingleProposalSubmission::fromModel($newProposal);
     }
 
-    public function getAll(): array
+    public function getAllProposalFromInitiator(): array
     {
-        $allProposal = $this->proposalSubmissionRepository->getAllProposal();
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator();
         return ListProposalSubmissionDTO::fromCollection($allProposal);
     }
 }
