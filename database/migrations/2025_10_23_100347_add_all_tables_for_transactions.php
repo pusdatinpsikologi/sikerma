@@ -43,10 +43,10 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('proposal_submission_id')->nullable();
             $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
-            $table->string('approver_division');
+            $table->string('approver_division')->default('ventura');
             $table->string('approver_email');
-            $table->string('status');
-            $table->text('notes');
+            $table->string('status')->default('Menunggu Persetujuan');
+            $table->text('notes')->nullable();
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
         });
@@ -92,8 +92,8 @@ return new class extends Migration
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('approver_division');
             $table->string('approver_email');
-            $table->string('status');
-            $table->text('notes');
+            $table->string('status')->default('Review');
+            $table->text('notes')->nullable();
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
         });
@@ -105,7 +105,7 @@ return new class extends Migration
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('version_name');
             $table->text('file');
-            $table->text('notes');
+            $table->text('notes')->nullable();
             $table->string('status')->default('draft');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();

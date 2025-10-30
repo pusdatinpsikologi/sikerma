@@ -20,7 +20,6 @@ import { Textarea } from './ui/textarea';
 
 export default function ProposalSubmissionForm() {
     const [open, setOpen] = useState(false);
-    const [date, setDate] = useState<Date | undefined>(undefined);
     const { partner_list } = usePage<SharedInterface>().props;
 
     const { data, setData, errors, post } = useForm<ProposalSubmission>({
@@ -39,10 +38,10 @@ export default function ProposalSubmissionForm() {
         cooperation_period_in_text: '',
         funding_type: '',
         cooperation_value: '',
-        documents: '',
-        draft_contract: '',
+        documents: undefined,
+        draft_contract: undefined,
         contract_type: '',
-        attachments: '',
+        attachments: undefined,
     });
 
     const academicActivity = [
@@ -66,13 +65,13 @@ export default function ProposalSubmissionForm() {
         router.post(
             '/proposal-submission/add',
             {
-                category: 'test',
-                name: 'test',
-                address: 'test',
-                pic_name: 'test',
-                pic_occupation: 'test',
-                pic_email: 'roossselelee@gmail.com',
-                pic_phone_number: '0812345678',
+                category: 'test2',
+                name: 'test2',
+                address: 'test2',
+                pic_name: 'test2',
+                pic_occupation: 'test2',
+                email: 'yuhsjefhksjhfsjkhfksjfhks@gmail.com',
+                pic_phone_number: '08123456789',
             },
             {
                 onSuccess: () => {
@@ -82,9 +81,16 @@ export default function ProposalSubmissionForm() {
         );
     };
 
+    function submit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        post('/proposal-submission/submit', {
+            preserveScroll: false,
+        });
+    }
+
     return (
         <div>
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={submit}>
                 <div className="flex gap-4">
                     <div>
                         <Label htmlFor="cooperation-area">
@@ -249,10 +255,7 @@ export default function ProposalSubmissionForm() {
                                 'partner_pic_occupation',
                                 firstPIC?.pic_occupation ?? '',
                             );
-                            setData(
-                                'partner_pic_email',
-                                firstPIC?.pic_email ?? '',
-                            );
+                            setData('partner_pic_email', firstPIC?.email ?? '');
                             setData(
                                 'partner_pic_phone_number',
                                 firstPIC?.pic_phone_number ?? '',
@@ -336,6 +339,179 @@ export default function ProposalSubmissionForm() {
                         />
                     </div>
                 </section>
+
+                <section className="flex-col space-y-4">
+                    <div className="flex gap-4">
+                        <div className="w-full">
+                            <Label htmlFor="cooperation-period-numeric">
+                                Periode Kerja Sama
+                            </Label>
+                            <Input
+                                type="text"
+                                id="cooperation-period-numeric"
+                                onChange={(e) =>
+                                    setData(
+                                        'cooperation_period_in_numeric',
+                                        e.target.value,
+                                    )
+                                }
+                            />
+                        </div>
+                        <div className="w-full pt-6">
+                            <Label htmlFor="cooperation-period-text" hidden>
+                                Periode Kerja Sama
+                            </Label>
+                            <Select
+                                onValueChange={(e) => {
+                                    setData('cooperation_period_in_text', e);
+                                }}
+                                defaultValue={data.cooperation_period_in_text}
+                            >
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Pilih" />
+                                </SelectTrigger>
+                                <SelectContent id="cooperation-period-text">
+                                    <SelectGroup>
+                                        <SelectItem value="Bulan">
+                                            Bulan
+                                        </SelectItem>
+                                        <SelectItem value="Tahun">
+                                            Tahun
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                        <div className="w-full">
+                            <Label htmlFor="funding-type">
+                                Jenis Pendanaan
+                            </Label>
+                            <Select
+                                onValueChange={(e) => {
+                                    setData('funding_type', e);
+                                }}
+                                defaultValue={data.funding_type}
+                            >
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Pilih" />
+                                </SelectTrigger>
+                                <SelectContent id="cooperation-period-text">
+                                    <SelectGroup>
+                                        <SelectItem value="Non Nominal">
+                                            Non Nominal
+                                        </SelectItem>
+                                        <SelectItem value="Nominal">
+                                            Nominal
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        {data.funding_type === 'Nominal' && (
+                            <div className="w-full">
+                                <Label htmlFor="cooperation-value">
+                                    Nilai Kerja Sama
+                                </Label>
+                                <Input
+                                    type="text"
+                                    id="cooperation-value"
+                                    onChange={(e) =>
+                                        setData(
+                                            'cooperation_value',
+                                            e.target.value,
+                                        )
+                                    }
+                                />
+                            </div>
+                        )}
+                    </div>
+                </section>
+                <section className="space-y-4">
+                    <p>Rencana Pelaksanaan Kerja Sama</p>
+                    <div>
+                        <Label htmlFor="documents">
+                            Dokumen Pengajuan Kerja Sama (PDF/DOCX)
+                        </Label>
+                        <Input
+                            type="file"
+                            id="documents"
+                            onChange={(e) => {
+                                const file = e.target?.files?.[0];
+                                const maximumSize = 5242880; // 5MB
+                                if (file && file.size > maximumSize) {
+                                    e.target.value = '';
+                                    return;
+                                }
+                                setData('documents', file);
+                            }}
+                            accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        />
+                    </div>
+
+                    <div className="flex gap-4">
+                        <div className="w-full">
+                            <Label htmlFor="draft-contract">
+                                Draft Kontrak (MoU/PKS)
+                            </Label>
+                            <Input
+                                type="file"
+                                id="draft-contract"
+                                onChange={(e) => {
+                                    const file = e.target?.files?.[0];
+                                    const maximumSize = 5242880; // 5MB
+                                    if (file && file.size > maximumSize) {
+                                        e.target.value = '';
+                                        return;
+                                    }
+                                    setData('draft_contract', file);
+                                }}
+                                accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            />
+                        </div>
+                        <div className="w-full">
+                            <Label htmlFor="contract-type">Jenis Kontrak</Label>
+                            <Select
+                                onValueChange={(e) => {
+                                    setData('contract_type', e);
+                                }}
+                                defaultValue={data.funding_type}
+                            >
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Pilih" />
+                                </SelectTrigger>
+                                <SelectContent id="contract-type">
+                                    <SelectGroup>
+                                        <SelectItem value="MoU">MoU</SelectItem>
+                                        <SelectItem value="PKS">PKS</SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <div className="w-full">
+                        <Label htmlFor="attachments">Lampiran</Label>
+                        <Input
+                            type="file"
+                            id="attachments"
+                            onChange={(e) => {
+                                const file = e.target?.files?.[0];
+                                const maximumSize = 5242880; // 5MB
+                                if (file && file.size > maximumSize) {
+                                    e.target.value = '';
+                                    return;
+                                }
+                                setData('attachments', file);
+                            }}
+                            accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        />
+                    </div>
+                </section>
+                <Button type="submit" variant="default" className="w-full">
+                    Submit
+                </Button>
             </form>
         </div>
     );

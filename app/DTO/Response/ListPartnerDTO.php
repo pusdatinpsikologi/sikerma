@@ -8,10 +8,10 @@ class ListPartnerDTO
     public function __construct(
         public readonly string $app_id,
         public readonly string $name,
-        public readonly string $pic_name,
-        public readonly string $pic_occupation,
-        public readonly string $pic_email,
-        public readonly string $pic_phone_number,
+        public readonly ?string $pic_name,
+        public readonly ?string $pic_occupation,
+        public readonly ?string $email,
+        public readonly ?string $pic_phone_number,
     ) {}
 
     /**
@@ -24,7 +24,7 @@ class ListPartnerDTO
             $partner->name,
             $partner->pic_name,
             $partner->pic_occupation,
-            $partner->pic_email,
+            $partner->email,
             $partner->pic_phone_number,
         );
     }
@@ -41,7 +41,7 @@ class ListPartnerDTO
             $firstPIC = $partner->users[0];
             $partner->pic_name = $firstPIC->name;
             $partner->pic_occupation = $firstPIC->occupation;
-            $partner->pic_email = $firstPIC->email;
+            $partner->email = $firstPIC->email;
             $partner->pic_phone_number = $firstPIC->phone_number;
             return self::fromModel($partner);
         }, $partners);

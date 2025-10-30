@@ -19,6 +19,7 @@ class ProposalSubmissionApproval extends Model
 
     protected $fillable = [
         'approver_division',
+        'approver_email',
         'status',
         'notes',
         'created_by',

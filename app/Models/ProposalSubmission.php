@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,17 +21,38 @@ class ProposalSubmission extends Model
         return 'app_id';
     }
 
+    protected function createdAt(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value) => Carbon::parse($value)
+                ->setTimezone('Asia/Jakarta')
+                ->format('d/m/Y H:i:s'),
+        );
+    }
+
+    protected function submissionResponseDeadline(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value) => Carbon::parse($value)
+                ->setTimezone('Asia/Jakarta')
+                ->format('d/m/Y'),
+        );
+    }
+
     protected $fillable = [
         'code',
         'cooperation_area',
-        'cooperation_category',
+        'cooperation_activity',
         'submission_response_deadline',
         'cooperation_name',
         'cooperation_scope',
-        'cooperation_period',
-        'funding_sources',
+        'cooperation_period_in_numeric',
+        'cooperation_period_in_text',
+        'funding_type',
         'cooperation_value',
         'documents',
+        'draft_contract',
+        'contract_type',
         'attachments',
         'latest_status',
         'created_by',

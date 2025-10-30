@@ -35,7 +35,7 @@ class ProposalSubmissionController extends Controller
             'address' => 'required',
             'pic_name' => 'required',
             'pic_occupation' => 'required',
-            'pic_email' => 'required|email',
+            'email' => 'required|email|unique:users',
             'pic_phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
         ]);
 
@@ -53,9 +53,13 @@ class ProposalSubmissionController extends Controller
         return Inertia::render('proposal-submission/detail', []);
     }
 
+    // for iniator only
     public function getAllProposalSubmissions()
     {
-        return Inertia::render('proposal-submission/index', []);
+        $allProposalSubmissions = $this->proposalSubmissionService->getAll();
+        return Inertia::render('proposal-submission/index', [
+            'proposal_submissions' => $allProposalSubmissions ?? [],
+        ]);
     }
 
     public function submitProposal(Request $request)
@@ -77,8 +81,6 @@ class ProposalSubmissionController extends Controller
         ]);
 
         $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
-
-        dd($validRequest);
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);

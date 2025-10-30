@@ -2,7 +2,7 @@
 
 namespace App\DTO\Response;
 
-class ListProposalSubmission
+class SingleProposalSubmission
 {
 
     public function __construct(
@@ -15,12 +15,12 @@ class ListProposalSubmission
         public readonly string $cooperation_period_in_numeric,
         public readonly string $cooperation_period_in_text,
         public readonly string $funding_type,
-        public readonly string $cooperation_value,
+        public readonly ?string $cooperation_value,
         public readonly string $documents,
-        public readonly string $draft_contract,
-        public readonly string $contract_type,
-        public readonly string $attachments,
-        public readonly string $latest_status,
+        public readonly ?string $draft_contract,
+        public readonly ?string $contract_type,
+        public readonly ?string $attachments,
+        public readonly ?string $latest_status,
         public readonly string $created_by,
     ) {}
 

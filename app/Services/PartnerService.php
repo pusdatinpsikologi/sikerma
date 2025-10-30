@@ -13,7 +13,7 @@ class PartnerService
      */
     public function __construct(private readonly PartnerRepository $partnerRepository) {}
 
-    public function addPartner(AddPartnerDTO $dto): ?ListPartnerDTO
+    public function addPartner(AddPartnerDTO $dto): ListPartnerDTO
     {
         $newPartner = $this->partnerRepository->insertPartner($dto);
         return ListPartnerDTO::fromModel($newPartner);

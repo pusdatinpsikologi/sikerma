@@ -49,7 +49,7 @@ export interface PartnerList {
     name: string;
     pic_name: string;
     pic_occupation: string;
-    pic_email: string;
+    email: string;
     pic_phone_number: string;
 }
 
@@ -69,13 +69,26 @@ export interface ProposalSubmission {
     cooperation_period_in_text: string;
     funding_type: string;
     cooperation_value: string;
-    documents: string;
-    draft_contract: string;
+    documents: File | undefined;
+    draft_contract: File | undefined;
     contract_type: string;
-    attachments: string;
+    attachments: File | undefined;
+}
+
+export interface ProposalSubmissionList {
+    app_id: string;
+    code: string;
+    created_at: Date | undefined;
+    cooperation_name: string;
+    partner_name: string;
+    cooperation_area: string;
+    cooperation_activity: string;
+    submission_response_deadline: Date | undefined;
+    latest_status: string;
 }
 
 export interface SharedInterface {
     partner_list: PartnerList[];
+    proposal_submissions: ProposalSubmissionList[];
     [key: string]: unknown;
 }

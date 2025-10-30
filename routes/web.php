@@ -24,11 +24,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
-        Route::get('/add', 'showProposalSubmissionForm')->name('proposal-submissions');
+        Route::get('/add', 'showProposalSubmissionForm');
         Route::post('/add', 'addPartner');
         Route::post('/submit', 'submitProposal');
         Route::get('/{id}', 'getProposalSubmissionByID');
-        Route::get('/', 'getAllProposalSubmissions');
+        Route::get('/', 'getAllProposalSubmissions')->name('proposal-submissions');
         Route::get('/{id}', 'showProposalSubmissionForm');
         Route::patch('/{id}/edit', 'editProposalSubmission');
     });

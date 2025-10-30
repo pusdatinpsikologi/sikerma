@@ -26,7 +26,7 @@ class PartnerRepository
             'code' => $this->util->generateUniqueCode(),
             'name' => $dto->pic_name,
             'occupation' => $dto->pic_occupation,
-            'email' => $dto->pic_email,
+            'email' => $dto->email,
             'password' => bcrypt('12345678'),
             'phone_number' => $dto->pic_phone_number,
             'created_by' => $creator->email,

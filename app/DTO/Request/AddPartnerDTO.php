@@ -10,7 +10,7 @@ class AddPartnerDTO
         public readonly string $address,
         public readonly string $pic_name,
         public readonly string $pic_occupation,
-        public readonly string $pic_email,
+        public readonly string $email,
         public readonly string $pic_phone_number,
     ) {}
 
@@ -22,7 +22,7 @@ class AddPartnerDTO
             $request['address'],
             $request['pic_name'],
             $request['pic_occupation'],
-            $request['pic_email'],
+            $request['email'],
             $request['pic_phone_number'],
         );
     }
