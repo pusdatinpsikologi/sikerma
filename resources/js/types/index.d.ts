@@ -73,6 +73,7 @@ export interface ProposalSubmission {
     draft_contract: File | undefined;
     contract_type: string;
     attachments: File | undefined;
+    partner_id: string | undefined;
 }
 
 export interface ProposalSubmissionList {

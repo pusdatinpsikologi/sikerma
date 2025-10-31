@@ -14,8 +14,6 @@ return new class extends Migration
         Schema::create('proposal_submissions', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->foreign('user_id')->references('id')->on('users');
             $table->string('code', length: 10)->unique();
             $table->string('cooperation_area');
             $table->string('cooperation_activity');
@@ -36,6 +34,33 @@ return new class extends Migration
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
             $table->index(['cooperation_name', 'latest_status'], 'proposal_submission_index');
+        });
+
+        Schema::create('proposal_submission_accounts', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('proposal_submission_id')->nullable();
+            $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->string('status');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
+        });
+
+        Schema::create('proposal_submission_person_in_charges', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('proposal_submission_id')->nullable();
+            $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
         });
 
         Schema::create('proposal_submission_approvals', function (Blueprint $table) {
@@ -83,6 +108,20 @@ return new class extends Migration
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
             $table->index(['reference_number', 'cooperation_name', 'latest_status'], 'cooperative_contract_index');
+        });
+
+        Schema::create('cooperative_contract_accounts', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('cooperative_contract_id')->nullable();
+            $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->string('status');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
         });
 
         Schema::create('cooperative_contract_approvals', function (Blueprint $table) {
@@ -143,6 +182,20 @@ return new class extends Migration
             $table->timestamp('end_date');
             $table->string('status');
             $table->jsonb('documentations');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
+        });
+
+        Schema::create('activity_accounts', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('activity_id')->nullable();
+            $table->foreign('activity_id')->references('id')->on('activities');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->string('status');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

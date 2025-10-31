@@ -5,7 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Parables\Cuid\GeneratesCuid;
@@ -70,8 +70,18 @@ class User extends Authenticatable
         return $this->belongsTo(Partner::class, 'partner_id');
     }
 
-    public function proposalSubmissions(): HasMany
+    public function proposalSubmissions(): BelongsToMany
     {
-        return $this->hasMany(ProposalSubmission::class);
+        return $this->belongsToMany(ProposalSubmission::class, 'proposal_submission_accounts')
+            ->using(ProposalSubmissionAccount::class)
+            ->withPivot('status')
+            ->withTimestamps();
+    }
+
+    public function proposalSubmissionPersonInCharges(): BelongsToMany
+    {
+        return $this->belongsToMany(ProposalSubmission::class, 'proposal_submission_person_in_charges')
+            ->using(ProposalSubmissionPersonInCharge::class)
+            ->withTimestamps();
     }
 }

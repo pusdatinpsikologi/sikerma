@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('phone_number')->nullable();
+            $table->timestamp('birthdate')->nullable();
             $table->string('password');
             $table->string("gender")->nullable();
             $table->string("NIP", length: 20)->nullable();

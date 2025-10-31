@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\DTO\Request\SubmitProposalDTO;
+use App\DTO\Response\DetailProposalSubmissionDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Repository\ProposalSubmissionRepository;
@@ -25,5 +26,11 @@ class ProposalSubmissionService
     {
         $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator();
         return ListProposalSubmissionDTO::fromCollection($allProposal);
+    }
+
+    public function getProposalSubmissionByID(string $app_id): DetailProposalSubmissionDTO
+    {
+        $proposal = $this->proposalSubmissionRepository->getProposalSubmissionByID($app_id);
+        return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 }

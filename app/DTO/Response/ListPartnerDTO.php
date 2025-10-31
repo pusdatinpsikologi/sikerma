@@ -39,6 +39,7 @@ class ListPartnerDTO
     {
         return array_map(function ($partner) {
             $firstPIC = $partner->users[0];
+            $partner->app_id = $firstPIC->app_id;
             $partner->pic_name = $firstPIC->name;
             $partner->pic_occupation = $firstPIC->occupation;
             $partner->email = $firstPIC->email;

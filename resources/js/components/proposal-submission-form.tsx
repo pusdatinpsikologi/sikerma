@@ -42,6 +42,7 @@ export default function ProposalSubmissionForm() {
         draft_contract: undefined,
         contract_type: '',
         attachments: undefined,
+        partner_id: undefined,
     });
 
     const academicActivity = [
@@ -246,7 +247,7 @@ export default function ProposalSubmissionForm() {
                             const firstPIC = partner_list.find(
                                 (partner) => partner.app_id === e,
                             );
-
+                            setData('partner_id', firstPIC?.app_id ?? '');
                             setData(
                                 'partner_pic_name',
                                 firstPIC?.pic_name ?? '',

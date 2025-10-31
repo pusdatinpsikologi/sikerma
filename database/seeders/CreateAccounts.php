@@ -1,0 +1,84 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use App\Services\UtilService;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class CreateAccounts extends Seeder
+{
+    public function __construct(private readonly UtilService $utilService) {}
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $this->createCivitasInisiator();
+        $this->createApprover();
+    }
+
+    public function createCivitasInisiator()
+    {
+        $user = User::create([
+            'code' => $this->utilService->generateUniqueCode(),
+            'name' => "Civitas Inisiator",
+            'email' => "tegarjagatgeni@gmail.com",
+            'password' => bcrypt('12345678'),
+            'email_verified_at' => now(),
+            'gender' => "Laki-laki",
+            'occupation' => "Sistem Informasi",
+            'birthdate' => Carbon::parse('1995-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
+            'created_by' => 'System',
+        ]);
+
+        $role = Role::findByName('inisiator_eksekutor');
+        $permissions = [
+            Permission::findByName('edit-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('view-pembayaran')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $user->assignRole($role);
+    }
+
+    public function createApprover()
+    {
+        $user = User::create([
+            'code' => $this->utilService->generateUniqueCode(),
+            'name' => "Approver",
+            'email' => "venturralevel@gmail.com ",
+            'password' => bcrypt('12345678'),
+            'email_verified_at' => now(),
+            'gender' => "Laki-laki",
+            'occupation' => "Approver",
+            'birthdate' => Carbon::parse('1980-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
+            'created_by' => 'System',
+        ]);
+
+        $role = Role::findByName('approver');
+        $permissions = [
+            Permission::findByName('edit-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('edit-pembayaran'),
+            Permission::findByName('view-evaluasi'),
+            Permission::findByName('edit-evaluasi'),
+            Permission::findByName('view-hasil-evaluasi'),
+            Permission::findByName('edit-hasil-evaluasi'),
+            Permission::findByName('edit-mitra')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $user->assignRole($role);
+    }
+}

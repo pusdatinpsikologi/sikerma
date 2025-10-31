@@ -40,7 +40,7 @@ class PartnerRepository
     public function getListofPartner(): array
     {
         return Partner::with(['users' => function ($query) {
-            $query->select('id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
+            $query->select('id', 'app_id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
         }])
             ->select('id', 'app_id', 'name')
             ->get()

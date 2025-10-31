@@ -9,7 +9,7 @@ class ListProposalSubmissionDTO
         public readonly string $code,
         public readonly string $created_at,
         public readonly string $cooperation_name,
-        public readonly string $partner_name,
+        public readonly ?array $partner,
         public readonly string $cooperation_area,
         public readonly string $cooperation_activity,
         public readonly string $submission_response_deadline,
@@ -27,7 +27,7 @@ class ListProposalSubmissionDTO
             $proposal->code,
             $proposal->created_at,
             $proposal->cooperation_name,
-            $proposal->partner_name,
+            $proposal->partners,
             $proposal->cooperation_area,
             $proposal->cooperation_activity,
             $proposal->submission_response_deadline,
@@ -44,7 +44,17 @@ class ListProposalSubmissionDTO
     public static function fromCollection(array $proposals): ?array
     {
         return array_map(function ($proposal) {
-            $proposal->partner_name = $proposal->user->partner->name;
+            $partners = $proposal->personInCharges->transform(function ($pic) {
+                return (object)[
+                    'app_id' => $pic->app_id,
+                    'name' => $pic->name,
+                    'email' => $pic->email,
+                    'occupation' => $pic->occupation,
+                    'phone_number' => $pic->phone_number,
+                ];
+            })->all();
+
+            $proposal->partners = $partners;
             return self::fromModel($proposal);
         }, $proposals);
     }

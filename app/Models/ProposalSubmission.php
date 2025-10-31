@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -59,9 +59,12 @@ class ProposalSubmission extends Model
         'updated_by',
     ];
 
-    public function user(): BelongsTo
+    public function users(): BelongsToMany
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsToMany(User::class, 'proposal_submission_accounts')
+            ->using(ProposalSubmissionAccount::class)
+            ->withPivot('status')
+            ->withTimestamps();
     }
 
     public function approvals(): HasMany
@@ -72,5 +75,12 @@ class ProposalSubmission extends Model
     public function cooperativeContract(): HasOne
     {
         return $this->hasOne(CooperativeContract::class);
+    }
+
+    public function personInCharges(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'proposal_submission_person_in_charges')
+            ->using(ProposalSubmissionPersonInCharge::class)
+            ->withTimestamps();
     }
 }

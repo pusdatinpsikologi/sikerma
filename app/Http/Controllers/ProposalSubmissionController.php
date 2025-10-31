@@ -46,18 +46,11 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
-    public function addProposalSubmission(Request $request) {}
-
-    public function getProposalSubmissionByID(Request $request)
-    {
-        return Inertia::render('proposal-submission/detail', []);
-    }
-
     // for iniator only
     public function getAllProposalFromInitiator()
     {
         $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
-        return Inertia::render('proposal-submission/for-initiator', [
+        return Inertia::render('proposal-submission/index', [
             'proposal_submissions' => $allProposalSubmissions ?? [],
         ]);
     }
@@ -78,12 +71,21 @@ class ProposalSubmissionController extends Controller
             'draft_contract' => 'nullable',
             'contract_type' => 'nullable',
             'attachments' => 'nullable',
+            'partner_id' => 'nullable'
         ]);
 
         $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
-        return to_route('proposal-submissions-from-initiator');
+        return to_route('proposal-submissions');
+    }
+
+    public function getProposalSubmissionByID(Request $request)
+    {
+        $app_id = $request->id;
+        return Inertia::render('proposal-submission/detail', [
+            'proposal_submission' => $this->proposalSubmissionService->getProposalSubmissionByID($app_id),
+        ]);
     }
 }
