@@ -21,12 +21,8 @@ class DetailProposalSubmissionDTO
         public readonly string $documents,
         public readonly ?string $draft_contract,
         public readonly ?array $attachment,
-        public readonly string $partner_type,
-        public readonly string $partner_name,
-        public readonly string $pic_name,
-        public readonly string $pic_occupation,
-        public readonly string $pic_phone_number,
-        public readonly string $email,
+        public readonly ?string $contract_type,
+        public readonly ?array $partners,
         public readonly array $approval_logs
     ) {}
 
@@ -36,17 +32,27 @@ class DetailProposalSubmissionDTO
 
     public static function fromModel(object $proposal): ?self
     {
-        $partner = $proposal->user->partner;
-        $pic = $proposal->user;
-        $approval = $proposal->approvals;
+        $proposal->partners = $proposal->personInCharges->transform(function ($pic) {
+            return (object)[
+                'app_id' => $pic->app_id,
+                'name' => $pic->name,
+                'email' => $pic->email,
+                'occupation' => $pic->occupation,
+                'phone_number' => $pic->phone_number,
+                'partner_type' => $pic->partner->category,
+                'partner_name' => $pic->partner->name,
+            ];
+        })->all();
 
-        $proposal->partner_type = $partner->category;
-        $proposal->partner_name = $partner->name;
-        $proposal->pic_name = $pic->name;
-        $proposal->pic_occupation = $pic->occupation;
-        $proposal->email = $pic->email;
-        $proposal->pic_phone_number = $pic->phone_number;
-        $proposal->approvals = $approval;
+
+        $proposal->approval_logs = $proposal->approvals->transform(function ($approval) {
+            return (object)[
+                'app_id' => $approval->app_id,
+                'status' => $approval->status,
+                'notes' => $approval->notes,
+                'created_at' => $approval->created_at,
+            ];
+        })->all();
 
         return new self(
             $proposal->app_id,
@@ -64,14 +70,9 @@ class DetailProposalSubmissionDTO
             $proposal->cooperation_value,
             $proposal->documents,
             $proposal->draft_contract,
-            $proposal->contract_type,
             $proposal->attachments,
-            $proposal->partner_type,
-            $proposal->partner_name,
-            $proposal->pic_name,
-            $proposal->pic_occupation,
-            $proposal->pic_phone_number,
-            $proposal->email,
+            $proposal->contract_type,
+            $proposal->partners,
             $proposal->approval_logs
         );
     }
