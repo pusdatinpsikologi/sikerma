@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\Models\ProposalSubmission;
 use App\Models\ProposalSubmissionApproval;
@@ -175,5 +176,29 @@ class ProposalSubmissionRepository
                 'attachments',
             )
             ->first();
+    }
+
+    public function reviewProposal(ReviewProposalDTO $dto): ProposalSubmission
+    {
+
+        $proposal_submission_id = ProposalSubmission::whereCuid($dto->proposal_submission_id)->first();
+        $proposal = ProposalSubmission::with('users.partner')->find($proposal_submission_id->id);
+        $approver = auth()->guard('web')->user();
+
+        // create approval log
+        $approval = ProposalSubmissionApproval::create([
+            'approver_email' => $approver->email,
+            'status' => $dto->status,
+            'notes' => $dto->notes,
+            'created_by' => $approver->email,
+        ]);
+        $approval->proposalSubmission()->associate($proposal->id);
+        $approval->save();
+
+        // always sync status with proposal
+        $proposal->latest_status = $approval->status;
+        $proposal->updated_by = $approver->email;
+        $proposal->save();
+        return $proposal;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\Services\PartnerService;
 use App\Services\ProposalSubmissionService;
@@ -102,5 +103,16 @@ class ProposalSubmissionController extends Controller
         return Inertia::render('proposal-submission/detail', [
             'proposal_submission' => $proposalSubmission,
         ]);
+    }
+
+    public function reviewProposal(Request $request)
+    {
+        $validRequest = $request->validate([
+            'proposal_submission_id' => 'required|string',
+            'status' => 'required|string',
+            'notes' => 'nullable',
+        ]);
+        $requestPayloadDTO = ReviewProposalDTO::fromRequest($validRequest);
+        $this->proposalSubmissionService->review($requestPayloadDTO);
     }
 }

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('cooperation_period_in_numeric');
             $table->string('cooperation_period_in_text');
             $table->string('funding_type');
-            $table->decimal('cooperation_value', 30, 20)->nullable();
+            $table->decimal('cooperation_value', 30, 2)->nullable();
             $table->text('documents');
             $table->text('draft_contract')->nullable();
             $table->string('contract_type')->nullable();
@@ -158,8 +158,8 @@ return new class extends Migration
             $table->unsignedBigInteger('cooperative_contract_id')->nullable();
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('name');
-            $table->decimal('amount', 30, 20);
-            $table->decimal('paid_amount', 30, 20);
+            $table->decimal('amount', 30, 2);
+            $table->decimal('paid_amount', 30, 2);
             $table->timestamp('due_date');
             $table->text('proof_of_payment');
             $table->string('status');

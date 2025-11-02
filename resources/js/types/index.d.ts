@@ -127,6 +127,12 @@ export interface ProposalSubmissionDetail {
     approval_logs: ApprovalLogs[] | undefined;
 }
 
+export interface ProposalReview {
+    proposal_submission_id: string;
+    status: string;
+    notes: string;
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];

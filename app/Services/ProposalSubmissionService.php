@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\DTO\Response\DetailProposalSubmissionDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
@@ -43,6 +44,12 @@ class ProposalSubmissionService
     public function getProposalSubmissionByIdForApprover(string $app_id): DetailProposalSubmissionDTO
     {
         $proposal = $this->proposalSubmissionRepository->getProposalSubmissionByIdForApprover($app_id);
+        return DetailProposalSubmissionDTO::fromModel($proposal);
+    }
+
+    public function review(ReviewProposalDTO $dto): DetailProposalSubmissionDTO
+    {
+        $proposal = $this->proposalSubmissionRepository->reviewProposal($dto);
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 }
