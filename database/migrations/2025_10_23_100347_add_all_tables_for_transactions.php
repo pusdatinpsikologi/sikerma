@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('cooperation_period_in_numeric');
             $table->string('cooperation_period_in_text');
             $table->string('funding_type');
-            $table->string('cooperation_value')->nullable();
+            $table->decimal('cooperation_value', 30, 20)->nullable();
             $table->text('documents');
             $table->text('draft_contract')->nullable();
             $table->string('contract_type')->nullable();

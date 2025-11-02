@@ -23,7 +23,8 @@ class DetailProposalSubmissionDTO
         public readonly ?array $attachment,
         public readonly ?string $contract_type,
         public readonly ?array $partners,
-        public readonly array $approval_logs
+        public readonly array $approval_logs,
+        public readonly ?object $initiator
     ) {}
 
     /**
@@ -54,6 +55,16 @@ class DetailProposalSubmissionDTO
             ];
         })->all();
 
+        $initiator = $proposal->users[0];
+        $proposal->initiator = (object)[
+            'app_id' => $initiator->app_id,
+            'name' => $initiator->name,
+            'type' => $initiator->partner?->category ?? 'Civitas',
+            'occupation' => $initiator->occupation,
+            'phone_number' => $initiator->phone_number,
+            'email' => $initiator->email,
+        ];
+
         return new self(
             $proposal->app_id,
             $proposal->code,
@@ -73,7 +84,8 @@ class DetailProposalSubmissionDTO
             $proposal->attachments,
             $proposal->contract_type,
             $proposal->partners,
-            $proposal->approval_logs
+            $proposal->approval_logs,
+            $proposal->initiator
         );
     }
 }

@@ -25,12 +25,12 @@ class CreateAccounts extends Seeder
     {
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
-            'name' => "Civitas Inisiator",
-            'email' => "tegarjagatgeni@gmail.com",
+            'name' => "Mitra Inisiator",
+            'email' => "tegarjgap99@gmail.com",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",
-            'occupation' => "Sistem Informasi",
+            'occupation' => "Mitra",
             'birthdate' => Carbon::parse('1995-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
             'created_by' => 'System',
         ]);
@@ -54,7 +54,7 @@ class CreateAccounts extends Seeder
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
             'name' => "Approver",
-            'email' => "venturralevel@gmail.com ",
+            'email' => "venturralevel@gmail.com",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",

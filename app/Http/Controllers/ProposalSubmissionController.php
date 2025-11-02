@@ -47,9 +47,16 @@ class ProposalSubmissionController extends Controller
     }
 
     // for iniator only
-    public function getAllProposalFromInitiator()
+    public function getAllProposalSubmission()
     {
-        $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
+        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
+        $allProposalSubmissions = [];
+
+        if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {
+            $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalExceptInitiator();
+        } else {
+            $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
+        }
         return Inertia::render('proposal-submission/index', [
             'proposal_submissions' => $allProposalSubmissions ?? [],
         ]);
@@ -84,8 +91,16 @@ class ProposalSubmissionController extends Controller
     public function getProposalSubmissionByID(Request $request)
     {
         $app_id = $request->id;
+        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
+        $proposalSubmission = [];
+
+        if ($userRole == 'approver') {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($app_id);
+        } else {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);
+        }
         return Inertia::render('proposal-submission/detail', [
-            'proposal_submission' => $this->proposalSubmissionService->getProposalSubmissionByID($app_id),
+            'proposal_submission' => $proposalSubmission,
         ]);
     }
 }

@@ -28,9 +28,21 @@ class ProposalSubmissionService
         return ListProposalSubmissionDTO::fromCollection($allProposal);
     }
 
+    public function getAllProposalExceptInitiator(): array
+    {
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiator();
+        return ListProposalSubmissionDTO::fromCollection($allProposal);
+    }
+
     public function getProposalSubmissionByID(string $app_id): DetailProposalSubmissionDTO
     {
         $proposal = $this->proposalSubmissionRepository->getProposalSubmissionByID($app_id);
+        return DetailProposalSubmissionDTO::fromModel($proposal);
+    }
+
+    public function getProposalSubmissionByIdForApprover(string $app_id): DetailProposalSubmissionDTO
+    {
+        $proposal = $this->proposalSubmissionRepository->getProposalSubmissionByIdForApprover($app_id);
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 }

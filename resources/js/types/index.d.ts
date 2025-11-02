@@ -88,8 +88,48 @@ export interface ProposalSubmissionList {
     latest_status: string;
 }
 
+export interface PartnerDetail {
+    app_id: string;
+    name: string;
+    email: string;
+    occupation: string;
+    phone_number: string;
+    partner_type: string;
+    partner_name: string;
+}
+
+export interface ApprovalLogs {
+    app_id: string;
+    status: string;
+    notes: string;
+    created_at: Date;
+}
+
+export interface ProposalSubmissionDetail {
+    app_id: string;
+    code: string;
+    created_at: Date | undefined;
+    latest_status: string;
+    cooperation_area: string;
+    cooperation_activity: string;
+    submission_response_deadline: Date | undefined;
+    cooperation_name: string;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    funding_type: string;
+    cooperation_value: string;
+    documents: File | undefined;
+    draft_contract: File | undefined;
+    attachments: File | undefined;
+    contract_type: string;
+    partners: PartnerDetail[] | undefined;
+    approval_logs: ApprovalLogs[] | undefined;
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
+    proposal_submission: ProposalSubmissionDetail
     [key: string]: unknown;
 }
