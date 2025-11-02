@@ -111,7 +111,7 @@ export default function ProposalSubmissionForm() {
                                     <SelectItem value="Non Akademik">
                                         Non Akademik
                                     </SelectItem>
-                                    <SelectItem value=" Akademik">
+                                    <SelectItem value="Akademik">
                                         Akademik
                                     </SelectItem>
                                 </SelectGroup>
@@ -293,6 +293,7 @@ export default function ProposalSubmissionForm() {
                         Daftarkan Mitra
                     </Button>
                 </div>
+
                 <section className="space-y-2">
                     <p>PIC</p>
                     <div className="flex gap-4">
@@ -399,7 +400,7 @@ export default function ProposalSubmissionForm() {
                                 <SelectTrigger className="w-full">
                                     <SelectValue placeholder="Pilih" />
                                 </SelectTrigger>
-                                <SelectContent id="cooperation-period-text">
+                                <SelectContent id="funding-type">
                                     <SelectGroup>
                                         <SelectItem value="Non Nominal">
                                             Non Nominal

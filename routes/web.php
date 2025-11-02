@@ -6,6 +6,7 @@ use App\Http\Controllers\CooperativeContractController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 Route::get('/', function () {
@@ -13,6 +14,11 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/private/{folder}/{filename}', function ($folder, $filename) {
+        $file_path = Storage::disk('local')->path($folder . '/' . $filename);
+        return response()->file($file_path);
+    });
+
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
@@ -34,8 +40,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {
-        Route::get('/add', 'showCooperativeContractForm');
-        Route::post('add', 'addCooperativeContract');
+        Route::get('/{id}/add', 'showCooperativeContractForm');
+        Route::post('/add', 'addCooperativeContract');
         Route::get('/', 'getAllCooperativeContracts');
         Route::get('/{id}/in-review/edit', 'showCooperativeContractInReviewForm');
         Route::put('/{id}/in-review/edit', 'editCooperativeContractInReview');

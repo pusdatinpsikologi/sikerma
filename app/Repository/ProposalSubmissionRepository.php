@@ -201,4 +201,30 @@ class ProposalSubmissionRepository
         $proposal->save();
         return $proposal;
     }
+
+    public function getApprovedProposal(string $app_id): ProposalSubmission
+    {
+        return ProposalSubmission::with([
+            'users:id,app_id,partner_id,name',
+            'users.partner:id,name',
+        ])
+            ->where('app_id', $app_id)
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'cooperation_name',
+                'cooperation_area',
+                'cooperation_activity',
+                'submission_response_deadline',
+                'cooperation_scope',
+                'cooperation_period_in_numeric',
+                'cooperation_period_in_text',
+                'draft_contract',
+                'contract_type',
+                'funding_type',
+                'cooperation_value',
+            )
+            ->first();
+    }
 }

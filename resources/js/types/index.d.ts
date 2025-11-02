@@ -133,9 +133,45 @@ export interface ProposalReview {
     notes: string;
 }
 
+export interface ApprovedProposal {
+    app_id: string;
+    code: string;
+    initiator_name: string;
+    cooperation_name: string;
+    partner_name: string;
+    cooperation_area: string;
+    cooperation_activity: string;
+    finalization_deadline: Date | undefined;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    start_contract: Date | undefined;
+    end_contract: Date | undefined;
+    undersigned_parties_from_university: string;
+    university_position: string;
+    undersigned_parties_from_partner: string;
+    partner_position: string;
+    draft_contract: File | undefined;
+    contract_type: string;
+    funding_type: string;
+    cooperation_value: string;
+}
+
+export interface PaymentTerms {
+    id: string;
+    amount: string;
+    due_date: Date | undefined;
+}
+
+export interface CooperativeContractForm {
+    approved_proposal: ApprovedProposal;
+    payment_terms: PaymentTerms[];
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
-    proposal_submission: ProposalSubmissionDetail
+    proposal_submission: ProposalSubmissionDetail;
+    approved_proposal: ApprovedProposal;
     [key: string]: unknown;
 }
