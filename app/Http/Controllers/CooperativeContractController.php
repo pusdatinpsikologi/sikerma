@@ -124,4 +124,15 @@ class CooperativeContractController extends Controller
         $this->cooperativeContractService->reviewCooperativeContract($requestPayloadDTO);
         return to_route('cooperative-contracts');
     }
+
+    public function showCooperativeContractInFinalizationForm(Request $request)
+    {
+        $cooperativeContractFinal = $this->cooperativeContractService->getCooperativeContractForFinalization($request->id);
+        return Inertia::render(
+            'cooperative-contract/detail-in-finalization',
+            [
+                'cooperative_contract_final' => $cooperativeContractFinal,
+            ]
+        );
+    }
 }

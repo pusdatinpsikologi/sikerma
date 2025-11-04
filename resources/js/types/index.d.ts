@@ -200,11 +200,35 @@ export interface CooperativeContractReview {
     finalization_deadline: Date | undefined;
     documents: DocumentDetail[];
 }
+
+export interface FinalizedContract {
+    app_id: string;
+    code: string;
+    initiator_name: string;
+    cooperation_name: string;
+    partner_name: string;
+    final_document: string;
+    reference_number: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    start_contract: Date | undefined;
+    end_contract: Date | undefined;
+    undersigned_parties_from_university: string;
+    university_position: string;
+    undersigned_parties_from_partner: string;
+    partner_position: string;
+    partners: PartnerDetail[];
+    fund_type: string;
+    cooperation_value: string;
+    payment_terms: PaymentTerms[];
+    latest_status: string;
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
     proposal_submission: ProposalSubmissionDetail;
     approved_proposal: ApprovedProposal;
     cooperative_contract_review: CooperativeContractReview;
+    cooperative_contract_final: FinalizedContract;
     [key: string]: unknown;
 }

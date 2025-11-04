@@ -9,6 +9,7 @@ use App\DTO\Response\DetailApprovedProposalDTO;
 use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
+use App\DTO\Response\SingleFinalContractDTO;
 use App\Repository\CooperativeContractRepository;
 use App\Repository\ProposalSubmissionRepository;
 
@@ -50,5 +51,11 @@ class CooperativeContractService
     {
         $cooperativeContract = $this->cooperativeContractRepository->reviewCooperativeContract($request);
         return FinalizedContractDTO::fromModel($cooperativeContract);
+    }
+
+    public function getCooperativeContractForFinalization(string $app_id): SingleFinalContractDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->getCooperativeContractForFinalization($app_id);
+        return SingleFinalContractDTO::fromModel($cooperativeContract);
     }
 }

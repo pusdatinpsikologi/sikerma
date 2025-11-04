@@ -147,4 +147,30 @@ class CooperativeContractRepository
         $updatedCooperativeContract->save();
         return $updatedCooperativeContract;
     }
+
+    public function getCooperativeContractForFinalization(string $app_id): CooperativeContract
+    {
+        return CooperativeContract::with(['users', 'documents'])
+            ->whereCuid($app_id)
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'cooperation_name',
+                'latest_draft_contract',
+                'reference_number',
+                'cooperation_period_in_numeric',
+                'cooperation_period_in_text',
+                'start_date',
+                'end_date',
+                'undersigned_parties_from_university',
+                'university_position',
+                'undersigned_parties_from_partner',
+                'partner_position',
+                'funding_type',
+                'cooperation_value',
+                'latest_status'
+            )
+            ->first();
+    }
 }

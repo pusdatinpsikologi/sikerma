@@ -45,6 +45,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/', 'getAllCooperativeContracts')->name('cooperative-contracts');
         Route::get('/{id}/in-review/edit', 'showCooperativeContractInReviewForm');
         Route::post('/{id}/review', 'reviewCooperativeContract');
+        Route::get('/{id}/in-finalization/edit', 'showCooperativeContractInFinalizationForm');
     });
 
     Route::controller(ActivityController::class)->prefix('activity')->group(function () {
