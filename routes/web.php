@@ -42,7 +42,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {
         Route::get('/{id}/add', 'showCooperativeContractForm');
         Route::post('/add', 'addCooperativeContract');
-        Route::get('/', 'getAllCooperativeContracts');
+        Route::get('/', 'getAllCooperativeContracts')->name('cooperative-contracts');
         Route::get('/{id}/in-review/edit', 'showCooperativeContractInReviewForm');
         Route::put('/{id}/in-review/edit', 'editCooperativeContractInReview');
         Route::get('/{id}/in-finalization/edit', 'showCooperativeContractInFinalizationForm');

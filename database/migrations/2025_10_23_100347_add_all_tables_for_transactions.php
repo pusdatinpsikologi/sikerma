@@ -82,7 +82,7 @@ return new class extends Migration
             $table->unsignedBigInteger('proposal_submission_id')->nullable();
             $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
             $table->string('code', length: 10)->unique();
-            $table->string('reference_number');
+            $table->string('reference_number')->nullable();
             $table->string('cooperation_area');
             $table->string('cooperation_activity');
             $table->timestamp('finalization_deadline');
@@ -96,13 +96,13 @@ return new class extends Migration
             $table->string('university_position');
             $table->string('undersigned_parties_from_partner');
             $table->string('partner_position');
-            $table->text('draft_contract');
+            $table->text('latest_draft_contract');
             $table->string('contract_type');
             $table->string('funding_type');
             $table->string('cooperation_value');
-            $table->string('implementer');
-            $table->string('pic_implementer');
-            $table->string('latest_status');
+            $table->string('implementer')->nullable();
+            $table->string('pic_implementer')->nullable();
+            $table->string('latest_status')->default('Review');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
@@ -129,7 +129,7 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('cooperative_contract_id')->nullable();
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
-            $table->string('approver_division');
+            $table->string('approver_division')->default('ventura');
             $table->string('approver_email');
             $table->string('status')->default('Review');
             $table->text('notes')->nullable();
@@ -137,15 +137,18 @@ return new class extends Migration
             $table->string('created_by', length: 255)->nullable();
         });
 
-        Schema::create('cooperation_contract_documents', function (Blueprint $table) {
+        Schema::create('cooperative_contract_documents', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('cooperative_contract_id')->nullable();
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('version_name');
-            $table->text('file');
             $table->text('notes')->nullable();
             $table->string('status')->default('draft');
+            $table->string('file_name');
+            $table->string('mime_type');
+            $table->bigInteger('size');
+            $table->text('url');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
@@ -159,10 +162,10 @@ return new class extends Migration
             $table->foreign('cooperative_contract_id')->references('id')->on('cooperative_contracts');
             $table->string('name');
             $table->decimal('amount', 30, 2);
-            $table->decimal('paid_amount', 30, 2);
+            $table->decimal('paid_amount', 30, 2)->nullable();
             $table->timestamp('due_date');
-            $table->text('proof_of_payment');
-            $table->string('status');
+            $table->text('proof_of_payment')->nullable();
+            $table->string('status')->default('not paid');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

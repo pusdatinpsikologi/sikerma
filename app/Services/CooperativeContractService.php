@@ -2,7 +2,11 @@
 
 namespace App\Services;
 
+use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Response\DetailApprovedProposalDTO;
+use App\DTO\Response\ListCooperativeContractDTO;
+use App\DTO\Response\SingleCooperativeContractDTO;
+use App\Repository\CooperativeContractRepository;
 use App\Repository\ProposalSubmissionRepository;
 
 class CooperativeContractService
@@ -10,11 +14,26 @@ class CooperativeContractService
     /**
      * Create a new class instance.
      */
-    public function __construct(private readonly ProposalSubmissionRepository $proposalSubmissionRepository) {}
+    public function __construct(
+        private readonly ProposalSubmissionRepository $proposalSubmissionRepository,
+        private readonly CooperativeContractRepository $cooperativeContractRepository
+    ) {}
 
     public function getApprovedProposal(string $app_id): DetailApprovedProposalDTO
     {
         $approvedProposal = $this->proposalSubmissionRepository->getApprovedProposal($app_id);
         return DetailApprovedProposalDTO::fromModel($approvedProposal);
+    }
+
+    public function createCooperativeContract(CreateCooperativeContractDTO $dto): SingleCooperativeContractDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->insertCooperativeContract($dto);
+        return SingleCooperativeContractDTO::fromModel($cooperativeContract);
+    }
+
+    public function getAllCooperativeContract(): array
+    {
+        $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
+        return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
     }
 }

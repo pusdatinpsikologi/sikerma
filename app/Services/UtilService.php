@@ -8,7 +8,7 @@ class UtilService
 {
     public function generateUniqueCode($length = 10)
     {
-        $charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        $charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         $charsetLength = strlen($charset);
         $bytes = random_bytes($length);
         $result = '';

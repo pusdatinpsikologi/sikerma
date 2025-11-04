@@ -155,6 +155,7 @@ export interface ApprovedProposal {
     contract_type: string;
     funding_type: string;
     cooperation_value: string;
+    partners: array | undefined;
 }
 
 export interface PaymentTerms {
@@ -166,6 +167,18 @@ export interface PaymentTerms {
 export interface CooperativeContractForm {
     approved_proposal: ApprovedProposal;
     payment_terms: PaymentTerms[];
+}
+
+export interface CooperativeContractList {
+    app_id: string;
+    code: string;
+    reference_number: string;
+    cooperation_name: string;
+    cooperation_area: string;
+    cooperation_value: string;
+    finalization_deadline: Date | undefined;
+    updated_by: string;
+    latest_status: string;
 }
 
 export interface SharedInterface {

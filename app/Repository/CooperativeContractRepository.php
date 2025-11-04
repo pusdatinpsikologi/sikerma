@@ -1,0 +1,123 @@
+<?php
+
+namespace App\Repository;
+
+use App\DTO\Request\CreateCooperativeContractDTO;
+use App\Models\ContractPaymentTerm;
+use App\Models\CooperativeContract;
+use App\Models\CooperativeContractApproval;
+use App\Models\CooperativeContractDocument;
+use App\Models\ProposalSubmission;
+use App\Models\User;
+use App\Services\UtilService;
+
+class CooperativeContractRepository
+{
+    public function __construct(private readonly UtilService $utils) {}
+
+    public function insertCooperativeContract(CreateCooperativeContractDTO $dto): CooperativeContract
+    {
+        $initiator = auth()->guard('web')->user();
+        $newCooperativeContract = CooperativeContract::create([
+            'code'  => $this->utils->generateUniqueCode(),
+            'cooperation_area' => $dto->cooperation_area,
+            'cooperation_activity' => $dto->cooperation_activity,
+            'finalization_deadline' => $dto->finalization_deadline,
+            'cooperation_name' => $dto->cooperation_name,
+            'cooperation_scope' => $dto->cooperation_scope,
+            'cooperation_period_in_numeric' => $dto->cooperation_period_in_numeric,
+            'cooperation_period_in_text' => $dto->cooperation_period_in_text,
+            'start_date' => $dto->start_contract,
+            'end_date' => $dto->end_contract,
+            'undersigned_parties_from_university' => $dto->undersigned_parties_from_university,
+            'university_position' => $dto->university_position,
+            'undersigned_parties_from_partner' => $dto->undersigned_parties_from_partner,
+            'partner_position' => $dto->partner_position,
+            'latest_draft_contract' => $dto->draft_contract['url'],
+            'contract_type' => $dto->contract_type,
+            'funding_type' => $dto->funding_type,
+            'cooperation_value' => $dto->cooperation_value,
+            'created_by' => $initiator->email,
+        ]);
+
+        // linked to proposal submission
+        $approvedProposal = ProposalSubmission::whereCuid($dto->approved_proposal_id)->first();
+        $newCooperativeContract->proposalSubmission()->associate($approvedProposal->id);
+        $newCooperativeContract->save();
+
+        // first store for the initiator,
+        $newCooperativeContract->users()->attach(
+            auth()->guard('web')->user()->id,
+            [
+                'status' => 'original initiator'
+            ]
+        );
+
+        // if the partners is another person with initiator
+        if (!empty($dto->partners)) {
+            foreach ($dto->partners as $partner) {
+                $partnerAccount = User::whereCuid($partner['app_id'])->first();
+                $newCooperativeContract->users()->attach(
+                    $partnerAccount->id,
+                    [
+                        'status' => 'executor from original initiator',
+                        'created_by' => $initiator->email,
+                    ]
+                );
+            }
+        }
+
+        // then create approval log
+        $firstApproval = CooperativeContractApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'created_by' => $initiator->email,
+        ]);
+        $firstApproval->cooperativeContract()->associate($newCooperativeContract->id);
+        $firstApproval->save();
+
+        // added draft contract
+        $firstDraftContract = CooperativeContractDocument::create([
+            'version_name' => $dto->draft_contract['version_name'],
+            'file_name' => $dto->draft_contract['file_name'],
+            'mime_type' => $dto->draft_contract['mime_type'],
+            'size' => $dto->draft_contract['size'],
+            'url' => $dto->draft_contract['url'],
+        ]);
+        $firstDraftContract->cooperativeContract()->associate($newCooperativeContract->id);
+        $firstDraftContract->save();
+
+        // then store the payment terms
+        foreach ($dto->payment_terms as $index => $paymentTerm) {
+            $newPaymentTerm = ContractPaymentTerm::create([
+                'name' => 'Termin ' . ($index + 1),
+                'amount' => $paymentTerm['amount'],
+                'due_date' => $paymentTerm['due_date'],
+                'created_by' => $initiator->email,
+            ]);
+            $newPaymentTerm->cooperativeContract()->associate($newCooperativeContract->id);
+            $newPaymentTerm->save();
+        }
+
+        // finally, return the new cooperative contract
+        return $newCooperativeContract;
+    }
+
+    public function getAllCooperativeContract(): array
+    {
+        return CooperativeContract::with(['users'])
+            ->select([
+                'id',
+                'app_id',
+                'code',
+                'reference_number',
+                'cooperation_name',
+                'cooperation_area',
+                'cooperation_value',
+                'finalization_deadline',
+                'updated_by',
+                'latest_status'
+            ])
+            ->get()
+            ->all();
+    }
+}

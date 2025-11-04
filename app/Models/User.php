@@ -84,4 +84,12 @@ class User extends Authenticatable
             ->using(ProposalSubmissionPersonInCharge::class)
             ->withTimestamps();
     }
+
+    public function cooperativeContracts(): BelongsToMany
+    {
+        return $this->belongsToMany(CooperativeContract::class, 'cooperative_contract_accounts')
+            ->using(CooperativeContractAccount::class)
+            ->withPivot('status')
+            ->withTimestamps();
+    }
 }

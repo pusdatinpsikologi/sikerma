@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\DTO\Request\CreateCooperativeContractDTO;
 use App\Services\CooperativeContractService;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class CooperativeContractController extends Controller
 {
 
-    public function __construct(private readonly CooperativeContractService $cooperativeContractService) {}
+    public function __construct(
+        private readonly CooperativeContractService $cooperativeContractService,
+        private readonly UtilService $utilService
+    ) {}
 
     public function showCooperativeContractForm(Request $request)
     {
@@ -41,18 +46,61 @@ class CooperativeContractController extends Controller
             'approved_proposal.contract_type' => 'required|string',
             'approved_proposal.funding_type' => 'required|string',
             'approved_proposal.cooperation_value' => 'required|string',
+            'approved_proposal.partners' => 'nullable|array',
 
             'payment_terms' => 'required|array',
             'payment_terms.*.id' => 'required|string',
             'payment_terms.*.amount' => 'required|string',
             'payment_terms.*.due_date' => 'required|date',
         ]);
-        dd($validRequest);
+
+        $draftContract = $validRequest['approved_proposal']['draft_contract'];
+        $file_name = $draftContract->getClientOriginalName();
+        $mime_type = $draftContract->getClientMimeType();
+        $size = $draftContract->getSize();
+        $firstDraftContract = [
+            'version_name' => 'Versi 1',
+            'file_name' => $file_name,
+            'mime_type' => $mime_type,
+            'size' => $size,
+        ];
+        $draftContractURL = $this->utilService->saveDocument($validRequest['approved_proposal']['draft_contract'], 'cooperative-contract');
+        $firstDraftContract['url'] = $draftContractURL;
+
+        $mappedValidRequest = [
+            'approved_proposal_id' => $validRequest['approved_proposal']['app_id'],
+            'cooperation_area' => $validRequest['approved_proposal']['cooperation_area'],
+            'cooperation_activity' => $validRequest['approved_proposal']['cooperation_activity'],
+            'finalization_deadline' => $validRequest['approved_proposal']['finalization_deadline'],
+            'cooperation_name' => $validRequest['approved_proposal']['cooperation_name'],
+            'cooperation_scope' => $validRequest['approved_proposal']['cooperation_scope'],
+            'cooperation_period_in_numeric' => $validRequest['approved_proposal']['cooperation_period_in_numeric'],
+            'cooperation_period_in_text' => $validRequest['approved_proposal']['cooperation_period_in_text'],
+            'start_contract' => $validRequest['approved_proposal']['start_contract'],
+            'end_contract' => $validRequest['approved_proposal']['end_contract'],
+            'undersigned_parties_from_university' => $validRequest['approved_proposal']['undersigned_parties_from_university'],
+            'university_position' => $validRequest['approved_proposal']['university_position'],
+            'undersigned_parties_from_partner' => $validRequest['approved_proposal']['undersigned_parties_from_partner'],
+            'partner_position' => $validRequest['approved_proposal']['partner_position'],
+            'partners' => $validRequest['approved_proposal']['partners'],
+            'draft_contract' => $firstDraftContract,
+            'contract_type' => $validRequest['approved_proposal']['contract_type'],
+            'funding_type' => $validRequest['approved_proposal']['funding_type'],
+            'cooperation_value' => $validRequest['approved_proposal']['cooperation_value'],
+            'payment_terms' => $validRequest['payment_terms'],
+        ];
+
+        $requestPayloadDTO = CreateCooperativeContractDTO::fromRequest($mappedValidRequest);
+        $this->cooperativeContractService->createCooperativeContract($requestPayloadDTO);
+        return to_route('cooperative-contracts');
     }
 
     public function getAllCooperativeContracts()
     {
-        return Inertia::render('cooperative-contract/index', []);
+        $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract();
+        return Inertia::render('cooperative-contract/index', [
+            'cooperative_contracts' => $cooperativeContracts ?? [],
+        ]);
     }
 
     public function showCooperativeContractInReviewForm()

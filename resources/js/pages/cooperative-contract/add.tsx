@@ -30,7 +30,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 export default function AddCooperativeContract() {
     const { approved_proposal } = usePage<SharedInterface>().props;
-    // console.log(approved_proposal);
+    console.log(approved_proposal);
     const [open, setOpen] = useState(false);
     const [openStartContract, setOpenStartContract] = useState(false);
     const [openEndContract, setOpenEndContract] = useState(false);
@@ -77,6 +77,7 @@ export default function AddCooperativeContract() {
             contract_type: approved_proposal.contract_type,
             funding_type: approved_proposal.funding_type,
             cooperation_value: approved_proposal.cooperation_value,
+            partners: approved_proposal.partners,
         },
         payment_terms: [
             {
@@ -132,6 +133,7 @@ export default function AddCooperativeContract() {
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        console.log(data);
         post('/cooperative-contract/add', {
             preserveScroll: true,
             onSuccess: () => {},
@@ -675,11 +677,11 @@ export default function AddCooperativeContract() {
                                             locale: 'id-ID',
                                             currency: 'IDR',
                                         }}
-                                        onChange={(e) => {
+                                        onValueChange={(e) => {
                                             handlePaymentTermChange(
                                                 paymentTerm.id,
                                                 'amount',
-                                                e.target.value,
+                                                e as string,
                                             );
                                         }} // val is unformatted string number
                                     />
