@@ -181,10 +181,30 @@ export interface CooperativeContractList {
     latest_status: string;
 }
 
+export interface DocumentDetail {
+    app_id: string;
+    status: string;
+    version_name: string;
+    url: string;
+    notes: string;
+    created_at: string
+}
+
+export interface CooperativeContractReview {
+    app_id: string;
+    code: string;
+    initiator_name: string;
+    initiator_email: string;
+    cooperation_name: string;
+    partner_name: string;
+    finalization_deadline: Date | undefined;
+    documents: DocumentDetail[];
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
     proposal_submission: ProposalSubmissionDetail;
     approved_proposal: ApprovedProposal;
+    cooperative_contract_review: CooperativeContractReview;
     [key: string]: unknown;
 }

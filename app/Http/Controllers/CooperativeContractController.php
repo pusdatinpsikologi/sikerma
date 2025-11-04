@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\ReviewContractDocumentDTO;
 use App\Services\CooperativeContractService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
@@ -103,24 +104,24 @@ class CooperativeContractController extends Controller
         ]);
     }
 
-    public function showCooperativeContractInReviewForm()
+    public function showCooperativeContractInReviewForm(Request $request)
     {
-        return Inertia::render('cooperative-contract/detail-in-review', []);
+        $cooperativeContractReview = $this->cooperativeContractService->getCooperativeContractForReview($request->id);
+        return Inertia::render('cooperative-contract/detail-in-review', [
+            'cooperative_contract_review' => $cooperativeContractReview,
+        ]);
     }
 
-    public function showCooperativeContractInFinalizationForm()
+    public function reviewCooperativeContract(Request $request)
     {
-        return Inertia::render('cooperative-contract/detail-in-finalization', []);
+        $validatedRequest = $request->validate([
+            'cooperative_contract_id' => 'required|string',
+            'document_id' => 'required|string',
+            'notes' => 'required|string',
+        ]);
+
+        $requestPayloadDTO = ReviewContractDocumentDTO::fromRequest($validatedRequest);
+        $this->cooperativeContractService->reviewCooperativeContract($requestPayloadDTO);
+        return to_route('cooperative-contracts');
     }
-
-    public function showCooperativeContractInActiveForm()
-    {
-        return Inertia::render('cooperative-contract/detail-in-active', []);
-    }
-
-    public function editCooperativeContractInReview(Request $request) {}
-
-    public function editCooperativeContractInFinalization(Request $request) {}
-
-    public function editCooperativeContractInActive(Request $request) {}
 }

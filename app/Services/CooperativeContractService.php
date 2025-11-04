@@ -3,7 +3,10 @@
 namespace App\Services;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\ReviewContractDocumentDTO;
+use App\DTO\Response\CooperativeContractReviewDTO;
 use App\DTO\Response\DetailApprovedProposalDTO;
+use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
 use App\Repository\CooperativeContractRepository;
@@ -35,5 +38,17 @@ class CooperativeContractService
     {
         $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
         return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
+    }
+
+    public function getCooperativeContractForReview(string $app_id): CooperativeContractReviewDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->getCooperativeContractForReview($app_id);
+        return CooperativeContractReviewDTO::fromModel($cooperativeContract);
+    }
+
+    public function reviewCooperativeContract(ReviewContractDocumentDTO $request): FinalizedContractDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->reviewCooperativeContract($request);
+        return FinalizedContractDTO::fromModel($cooperativeContract);
     }
 }

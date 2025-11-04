@@ -30,7 +30,6 @@ class CooperativeContract extends Model
         );
     }
 
-
     protected $fillable = [
         'code',
         'reference_number',

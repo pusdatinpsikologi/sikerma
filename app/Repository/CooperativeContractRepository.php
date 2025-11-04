@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\ReviewContractDocumentDTO;
 use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
 use App\Models\CooperativeContractApproval;
@@ -119,5 +120,31 @@ class CooperativeContractRepository
             ])
             ->get()
             ->all();
+    }
+
+    public function getCooperativeContractForReview(string $app_id): CooperativeContract
+    {
+        return CooperativeContract::with(['users', 'documents'])
+            ->whereCuid($app_id)
+            ->select('id', 'app_id', 'code', 'cooperation_name', 'finalization_deadline')
+            ->first();
+    }
+
+    public function reviewCooperativeContract(ReviewContractDocumentDTO $request): CooperativeContract
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $cooperativeContract = CooperativeContract::whereCuid($request->cooperative_contract_id)->first();
+        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('app_id', $request->document_id)->first();
+        $updatedContractDocument->status = 'Final';
+        $updatedContractDocument->notes = $request->notes;
+        $updatedContractDocument->updated_by = $loggedInUser->email;
+        $updatedContractDocument->save();
+
+        $updatedCooperativeContract = CooperativeContract::whereId($cooperativeContract->id)->first();
+        $updatedCooperativeContract->latest_status = $updatedContractDocument->status;
+        $updatedCooperativeContract->latest_draft_contract = $updatedContractDocument->url;
+        $updatedCooperativeContract->updated_by = $loggedInUser->email;
+        $updatedCooperativeContract->save();
+        return $updatedCooperativeContract;
     }
 }
