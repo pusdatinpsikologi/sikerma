@@ -223,6 +223,30 @@ export interface FinalizedContract {
     payment_terms: PaymentTerms[];
     latest_status: string;
 }
+
+export interface FinalContract {
+    app_id: string;
+    code: string;
+    created_at: string;
+    latest_status: string;
+    cooperation_area: string;
+    cooperation_activity: string;
+    cooperation_name: string;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    start_date: string;
+    end_date: string;
+    cooperation_value: string;
+    funding_type: string;
+    undersigned_parties_from_university: string;
+    university_position: string;
+    undersigned_parties_from_partner: string;
+    partner_position: string;
+    partners: PartnerDetail[];
+    documents: DocumentDetail[];
+    payment_terms: PaymentTerms[];
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -230,5 +254,6 @@ export interface SharedInterface {
     approved_proposal: ApprovedProposal;
     cooperative_contract_review: CooperativeContractReview;
     cooperative_contract_final: FinalizedContract;
+    cooperative_contract_final: FinalContract;
     [key: string]: unknown;
 }

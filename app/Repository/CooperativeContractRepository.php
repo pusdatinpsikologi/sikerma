@@ -248,4 +248,38 @@ class CooperativeContractRepository
 
         return $cooperativeContract;
     }
+
+    public function getFinalContractByID(string $app_id): CooperativeContract
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        return CooperativeContract::with(['users', 'documents', 'paymentTerms'])
+            ->whereCuid($app_id)
+            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+                $query->whereHas('users', function ($query) use ($loggedInUser) {
+                    $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
+                });
+            })
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'created_at',
+                'latest_status',
+                'cooperation_area',
+                'cooperation_activity',
+                'cooperation_name',
+                'cooperation_scope',
+                'cooperation_period_in_numeric',
+                'cooperation_period_in_text',
+                'start_date',
+                'end_date',
+                'cooperation_value',
+                'funding_type',
+                'undersigned_parties_from_university',
+                'university_position',
+                'undersigned_parties_from_partner',
+                'partner_position',
+            )
+            ->first();
+    }
 }
