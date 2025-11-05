@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
 use App\DTO\Response\CooperativeContractReviewDTO;
 use App\DTO\Response\DetailApprovedProposalDTO;
@@ -57,5 +58,11 @@ class CooperativeContractService
     {
         $cooperativeContract = $this->cooperativeContractRepository->getCooperativeContractForFinalization($app_id);
         return SingleFinalContractDTO::fromModel($cooperativeContract);
+    }
+
+    public function finalizeCooperativeContract(FinalizeContractDocumentDTO $dto): FinalizedContractDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->finalizeCooperativeContract($dto);
+        return FinalizedContractDTO::fromModel($cooperativeContract);
     }
 }

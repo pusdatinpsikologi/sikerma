@@ -3,7 +3,9 @@
 namespace App\Repository;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
+use App\DTO\Response\FinalizedContractDTO;
 use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
 use App\Models\CooperativeContractApproval;
@@ -133,6 +135,8 @@ class CooperativeContractRepository
     public function reviewCooperativeContract(ReviewContractDocumentDTO $request): CooperativeContract
     {
         $loggedInUser = auth()->guard('web')->user();
+
+        // set final document
         $cooperativeContract = CooperativeContract::whereCuid($request->cooperative_contract_id)->first();
         $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('app_id', $request->document_id)->first();
         $updatedContractDocument->status = 'Final';
@@ -140,18 +144,36 @@ class CooperativeContractRepository
         $updatedContractDocument->updated_by = $loggedInUser->email;
         $updatedContractDocument->save();
 
+        // update cooperative contract status
         $updatedCooperativeContract = CooperativeContract::whereId($cooperativeContract->id)->first();
         $updatedCooperativeContract->latest_status = $updatedContractDocument->status;
         $updatedCooperativeContract->latest_draft_contract = $updatedContractDocument->url;
         $updatedCooperativeContract->updated_by = $loggedInUser->email;
         $updatedCooperativeContract->save();
+
+
+        // then create approval log
+        $approval = CooperativeContractApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'status' => 'Proses Finalisasi',
+            'created_by' => $loggedInUser->email,
+        ]);
+        $approval->cooperativeContract()->associate($updatedCooperativeContract->id);
+        $approval->save();
+
         return $updatedCooperativeContract;
     }
 
     public function getCooperativeContractForFinalization(string $app_id): CooperativeContract
     {
+        $loggedInUser = auth()->guard('web')->user();
         return CooperativeContract::with(['users', 'documents'])
             ->whereCuid($app_id)
+            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+                $query->whereHas('users', function ($query) use ($loggedInUser) {
+                    $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
+                });
+            })
             ->select(
                 'id',
                 'app_id',
@@ -172,5 +194,58 @@ class CooperativeContractRepository
                 'latest_status'
             )
             ->first();
+    }
+
+    public function finalizeCooperativeContract(FinalizeContractDocumentDTO $dto): CooperativeContract
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $cooperativeContract = CooperativeContract::where('app_id', $dto->app_id)->first();
+
+        // make another final document
+        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('version_name', $dto->final_document_version)->first();
+        $updatedContractDocument->status = 'Final';
+        $updatedContractDocument->updated_by = $loggedInUser->email;
+        $updatedContractDocument->save();
+
+        // update the cooperative contract
+        $cooperativeContract->cooperation_name = $dto->cooperation_name;
+        $cooperativeContract->reference_number = $dto->reference_number;
+        $cooperativeContract->cooperation_period_in_numeric = $dto->cooperation_period_in_numeric;
+        $cooperativeContract->cooperation_period_in_text = $dto->cooperation_period_in_text;
+        $cooperativeContract->start_date = $dto->start_contract;
+        $cooperativeContract->end_date = $dto->end_contract;
+        $cooperativeContract->undersigned_parties_from_university = $dto->undersigned_parties_from_university;
+        $cooperativeContract->university_position = $dto->university_position;
+        $cooperativeContract->undersigned_parties_from_partner = $dto->undersigned_parties_from_partner;
+        $cooperativeContract->partner_position = $dto->partner_position;
+        $cooperativeContract->funding_type = $dto->fund_type;
+        $cooperativeContract->cooperation_value = $dto->cooperation_value;
+        $cooperativeContract->latest_status = 'Aktif';
+        $cooperativeContract->updated_by = $loggedInUser->email;
+        $cooperativeContract->save();
+
+        // re-store the payment terms
+        $cooperativeContract->paymentTerms()->delete();
+        foreach ($dto->payment_terms as $index => $paymentTerm) {
+            $newPaymentTerm = ContractPaymentTerm::create([
+                'name' => 'Termin ' . ($index + 1),
+                'amount' => $paymentTerm['amount'],
+                'due_date' => $paymentTerm['due_date'],
+                'created_by' => $loggedInUser->email,
+            ]);
+            $newPaymentTerm->cooperativeContract()->associate($cooperativeContract->id);
+            $newPaymentTerm->save();
+        }
+
+        // then create approval log
+        $firstApproval = CooperativeContractApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'status' => 'Active',
+            'created_by' => $loggedInUser->email,
+        ]);
+        $firstApproval->cooperativeContract()->associate($cooperativeContract->id);
+        $firstApproval->save();
+
+        return $cooperativeContract;
     }
 }

@@ -21,24 +21,6 @@ class ProposalSubmission extends Model
         return 'app_id';
     }
 
-    protected function createdAt(): Attribute
-    {
-        return Attribute::make(
-            get: fn($value) => Carbon::parse($value)
-                ->setTimezone('Asia/Jakarta')
-                ->format('d/m/Y H:i:s'),
-        );
-    }
-
-    protected function submissionResponseDeadline(): Attribute
-    {
-        return Attribute::make(
-            get: fn($value) => Carbon::parse($value)
-                ->setTimezone('Asia/Jakarta')
-                ->format('d/m/Y'),
-        );
-    }
-
     protected $fillable = [
         'code',
         'cooperation_area',

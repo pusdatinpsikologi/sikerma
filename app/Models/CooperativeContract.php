@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,15 +17,6 @@ class CooperativeContract extends Model
     public static function cuidColumn(): string
     {
         return 'app_id';
-    }
-
-    protected function finalizationDeadline(): Attribute
-    {
-        return Attribute::make(
-            get: fn($value) => Carbon::parse($value)
-                ->setTimezone('Asia/Jakarta')
-                ->format('d/m/Y'),
-        );
     }
 
     protected $fillable = [
@@ -66,7 +55,7 @@ class CooperativeContract extends Model
     {
         return $this->belongsToMany(User::class, 'cooperative_contract_accounts')
             ->using(CooperativeContractAccount::class)
-            ->withPivot('status')
+            ->withPivot('status', 'user_id', 'id')
             ->withTimestamps();
     }
 

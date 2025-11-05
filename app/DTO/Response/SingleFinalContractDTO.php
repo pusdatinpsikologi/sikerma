@@ -10,7 +10,7 @@ class SingleFinalContractDTO
         public readonly string $code,
         public readonly string $initiator_name,
         public readonly string $cooperation_name,
-        public readonly string $final_document,
+        public readonly string $final_document_version,
         public readonly ?string $reference_number,
         public readonly string $cooperation_period_in_numeric,
         public readonly string $cooperation_period_in_text,
@@ -54,6 +54,10 @@ class SingleFinalContractDTO
             ];
         })->all();
 
+        $cooperativeContract->final_document_version = array_find($cooperativeContract->documents, function ($document) {
+            return $document->status === 'Final';
+        })->version_name;
+
         $cooperativeContract->payment_terms = $cooperativeContract->paymentTerms()->get()->transform(function ($payment) {
             return (object)[
                 'app_id' => $payment->app_id,
@@ -68,7 +72,7 @@ class SingleFinalContractDTO
             $cooperativeContract->code,
             $cooperativeContract->initiator_name,
             $cooperativeContract->cooperation_name,
-            $cooperativeContract->latest_draft_contract,
+            $cooperativeContract->final_document_version,
             $cooperativeContract->reference_number,
             $cooperativeContract->cooperation_period_in_numeric,
             $cooperativeContract->cooperation_period_in_text,

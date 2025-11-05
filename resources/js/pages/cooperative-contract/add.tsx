@@ -81,7 +81,7 @@ export default function AddCooperativeContract() {
         },
         payment_terms: [
             {
-                id: uuidv4(),
+                app_id: uuidv4(),
                 amount: '',
                 due_date: undefined,
             },
@@ -90,7 +90,7 @@ export default function AddCooperativeContract() {
 
     const [openStates, setOpenStates] = useState<Record<string, boolean>>(() =>
         data.payment_terms.reduce<Record<string, boolean>>((acc, d) => {
-            acc[d.id] = false;
+            acc[d.app_id] = false;
             return acc;
         }, {}),
     );
@@ -104,25 +104,25 @@ export default function AddCooperativeContract() {
         value: PaymentTerms[K],
     ) {
         const updated = data.payment_terms.map((payment) =>
-            payment.id === id ? { ...payment, [field]: value } : payment,
+            payment.app_id === id ? { ...payment, [field]: value } : payment,
         );
         setData('payment_terms', updated);
     }
 
     const addTermPayment = () => {
         const newPaymentTerm: PaymentTerms = {
-            id: uuidv4(),
+            app_id: uuidv4(),
             amount: '',
             due_date: undefined,
         };
         setData('payment_terms', [...data.payment_terms, newPaymentTerm]);
-        setOpenStates((prev) => ({ ...prev, [newPaymentTerm.id]: false }));
+        setOpenStates((prev) => ({ ...prev, [newPaymentTerm.app_id]: false }));
     };
 
     const removeDocument = (id: string) => {
         setData(
             'payment_terms',
-            data.payment_terms.filter((d) => d.id !== id),
+            data.payment_terms.filter((d) => d.app_id !== id),
         );
         setOpenStates((prev) => {
             const copy = { ...prev };
@@ -663,7 +663,7 @@ export default function AddCooperativeContract() {
                 <section className="space-y-4">
                     <p className="font-bold">Termin Pembayaran</p>
                     {data.payment_terms.map((paymentTerm, index) => (
-                        <div key={paymentTerm.id}>
+                        <div key={paymentTerm.app_id}>
                             <p>Pembayaran {index + 1}</p>
                             <div className="flex gap-4">
                                 <div>
@@ -679,7 +679,7 @@ export default function AddCooperativeContract() {
                                         }}
                                         onValueChange={(e) => {
                                             handlePaymentTermChange(
-                                                paymentTerm.id,
+                                                paymentTerm.app_id,
                                                 'amount',
                                                 e as string,
                                             );
@@ -691,9 +691,12 @@ export default function AddCooperativeContract() {
                                         Tanggal
                                     </Label>
                                     <Popover
-                                        open={!!openStates[paymentTerm.id]}
+                                        open={!!openStates[paymentTerm.app_id]}
                                         onOpenChange={(isOpen) =>
-                                            setOpenById(paymentTerm.id, isOpen)
+                                            setOpenById(
+                                                paymentTerm.app_id,
+                                                isOpen,
+                                            )
                                         }
                                     >
                                         <PopoverTrigger asChild>
@@ -723,12 +726,12 @@ export default function AddCooperativeContract() {
                                                 }
                                                 onSelect={(value) => {
                                                     handlePaymentTermChange(
-                                                        paymentTerm.id,
+                                                        paymentTerm.app_id,
                                                         'due_date',
                                                         value ?? undefined,
                                                     );
                                                     setOpenById(
-                                                        paymentTerm.id,
+                                                        paymentTerm.app_id,
                                                         false,
                                                     );
                                                 }}
@@ -740,7 +743,7 @@ export default function AddCooperativeContract() {
                                 <button
                                     type="button"
                                     onClick={() =>
-                                        removeDocument(paymentTerm.id)
+                                        removeDocument(paymentTerm.app_id)
                                     }
                                 >
                                     Remove

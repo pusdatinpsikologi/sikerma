@@ -159,7 +159,7 @@ export interface ApprovedProposal {
 }
 
 export interface PaymentTerms {
-    id: string;
+    app_id: string;
     amount: string;
     due_date: Date | undefined;
 }
@@ -207,7 +207,7 @@ export interface FinalizedContract {
     initiator_name: string;
     cooperation_name: string;
     partner_name: string;
-    final_document: string;
+    final_document_version: string;
     reference_number: string;
     cooperation_period_in_numeric: string;
     cooperation_period_in_text: string;

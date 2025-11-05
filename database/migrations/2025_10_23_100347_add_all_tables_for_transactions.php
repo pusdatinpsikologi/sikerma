@@ -91,7 +91,7 @@ return new class extends Migration
             $table->string('cooperation_period_in_numeric');
             $table->string('cooperation_period_in_text');
             $table->timestamp("start_date");
-            $table->string('end_date');
+            $table->timestamp('end_date');
             $table->string('undersigned_parties_from_university');
             $table->string('university_position');
             $table->string('undersigned_parties_from_partner');

@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\CreateCooperativeContractDTO;
+use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
 use App\Services\CooperativeContractService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+
 
 class CooperativeContractController extends Controller
 {
@@ -50,7 +52,7 @@ class CooperativeContractController extends Controller
             'approved_proposal.partners' => 'nullable|array',
 
             'payment_terms' => 'required|array',
-            'payment_terms.*.id' => 'required|string',
+            'payment_terms.*.app_id' => 'required|string',
             'payment_terms.*.amount' => 'required|string',
             'payment_terms.*.due_date' => 'required|date',
         ]);
@@ -134,5 +136,34 @@ class CooperativeContractController extends Controller
                 'cooperative_contract_final' => $cooperativeContractFinal,
             ]
         );
+    }
+
+    public function finalizeCooperativeContract(Request $request)
+    {
+        $validRequest = $request->validate([
+            'app_id' => 'required|string',
+            'code' => 'required|string',
+            'initiator_name' => 'required|string',
+            'cooperation_name' => 'required|string',
+            'final_document_version' => 'required|string',
+            'reference_number' => 'required|string',
+            'cooperation_period_in_numeric' => 'required|string',
+            'cooperation_period_in_text' => 'required|string',
+            'start_contract' => 'required|date',
+            'end_contract' => 'required|date',
+            'undersigned_parties_from_university' => 'nullable|string',
+            'university_position' => 'nullable|string',
+            'undersigned_parties_from_partner' => 'nullable|string',
+            'partner_position' => 'nullable|string',
+            'partners' => 'nullable|array',
+            'fund_type' => 'required|string',
+            'cooperation_value' => 'required|string',
+            'payment_terms' => 'required|array',
+            'latest_status' => 'nullable|string',
+        ]);
+
+        $requestPayloadDTO = FinalizeContractDocumentDTO::fromRequest($validRequest);
+        $this->cooperativeContractService->finalizeCooperativeContract($requestPayloadDTO);
+        return to_route('cooperative-contracts');
     }
 }

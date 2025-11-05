@@ -89,7 +89,7 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(CooperativeContract::class, 'cooperative_contract_accounts')
             ->using(CooperativeContractAccount::class)
-            ->withPivot('status')
+            ->withPivot('status', 'user_id', 'id')
             ->withTimestamps();
     }
 }
