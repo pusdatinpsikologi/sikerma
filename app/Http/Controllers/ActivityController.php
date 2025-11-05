@@ -18,7 +18,8 @@ class ActivityController extends Controller
 
     public function getActivityByID(Request $request)
     {
-        return Inertia::render('activity/detail', []);
+        $activity = $this->activityService->getActivityByID($request->id);
+        return Inertia::render('activity/detail', ['activity' => $activity]);
     }
 
     public function payActivity(Request $request) {}

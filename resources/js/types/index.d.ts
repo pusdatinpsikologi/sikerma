@@ -273,6 +273,40 @@ export interface ActivityList {
     activities: Activity;
     payments: Payment;
 }
+
+export interface File {
+    app_id: string;
+    file_name: string;
+    mime_type: string;
+    size: number;
+    url: string;
+}
+
+export interface Activity {
+    app_id: string;
+    code: string;
+    name: string;
+    start_date: string;
+    end_date: string;
+    status: string;
+    paymentTerms: {
+        app_id: string;
+        name: string;
+        amount: string;
+        due_date: string;
+        status: string;
+        proof_of_payment: string;
+    }[];
+    documents: File[];
+    work_lists: {
+        app_id: string;
+        name: string;
+        status: string;
+        updated_at: string;
+        attachment: File[];
+    }[];
+
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -282,5 +316,6 @@ export interface SharedInterface {
     cooperative_contract_final: FinalizedContract;
     cooperative_contract_final: FinalContract;
     activities: ActivityList[];
+    activity: Activity;
     [key: string]: unknown;
 }

@@ -33,4 +33,21 @@ class ActivityRepository
             ])->get()
             ->all();
     }
+
+    public function getActivityByID(string $app_id): Activity
+    {
+        return Activity::with(['cooperativeContract', 'users', 'lists', 'documentations'])
+            ->where('app_id', $app_id)
+            ->select(
+                'id',
+                'app_id',
+                'cooperative_contract_id',
+                'code',
+                'name',
+                'start_date',
+                'end_date',
+                'status'
+            )
+            ->first();
+    }
 }
