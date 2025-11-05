@@ -645,10 +645,10 @@ export default function AddCooperativeContract() {
                                         locale: 'id-ID',
                                         currency: 'IDR',
                                     }}
-                                    onChange={(e) =>
+                                    onValueChange={(e) =>
                                         setData(
                                             'approved_proposal.cooperation_value',
-                                            e.target.value,
+                                            e as string,
                                         )
                                     }
                                     defaultValue={

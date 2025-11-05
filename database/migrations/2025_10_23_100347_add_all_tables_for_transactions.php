@@ -183,8 +183,7 @@ return new class extends Migration
             $table->string('name');
             $table->timestamp('start_date');
             $table->timestamp('end_date');
-            $table->string('status');
-            $table->jsonb('documentations');
+            $table->string('status')->default('Belum Dimulai');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

@@ -5,7 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
-use App\DTO\Response\FinalizedContractDTO;
+use App\Models\Activity;
 use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
 use App\Models\CooperativeContractApproval;
@@ -200,6 +200,9 @@ class CooperativeContractRepository
     {
         $loggedInUser = auth()->guard('web')->user();
         $cooperativeContract = CooperativeContract::where('app_id', $dto->app_id)->first();
+        $initiator = $cooperativeContract->users()->wherePivot('status', 'original initiator')->first();
+        $partners = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator');
+        $firstPartners = $partners->first();
 
         // make another final document
         $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('version_name', $dto->final_document_version)->first();
@@ -246,6 +249,36 @@ class CooperativeContractRepository
         $firstApproval->cooperativeContract()->associate($cooperativeContract->id);
         $firstApproval->save();
 
+
+        // then create the activity for the cooperative contract
+        $activity = Activity::create([
+            'code' => $this->utils->generateUniqueCode(),
+            'name' => 'Kegiatan ' . $cooperativeContract->cooperation_name,
+            'start_date' => $cooperativeContract->start_date,
+            'end_date' => $cooperativeContract->end_date,
+            'created_by' => $loggedInUser->email,
+        ]);
+        $activity->cooperativeContract()->associate($cooperativeContract->id);
+        if ($firstPartners->partner != null) {
+            $activity->partner()->associate($firstPartners->partner->id);
+        }
+
+        // store the initiator first
+        $activity->users()->attach(
+            $initiator->id,
+            ['status' => 'original initiator']
+        );
+
+        // then store the partners
+        if (!empty($partners)) {
+            foreach ($partners->get()->all() as $partner) {
+                $activity->users()->attach(
+                    $partner->id,
+                    ['status' => 'executor from original initiator']
+                );
+            }
+        }
+        $activity->save();
         return $cooperativeContract;
     }
 

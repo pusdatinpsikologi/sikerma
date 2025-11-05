@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -20,11 +21,11 @@ class Activity extends Model
     }
 
     protected $fillable = [
+        'code',
         'name',
         'start_date',
         'end_date',
         'status',
-        'documentations',
         'created_by',
         'updated_by',
     ];
@@ -32,6 +33,14 @@ class Activity extends Model
     public function cooperativeContract(): BelongsTo
     {
         return $this->belongsTo(CooperativeContract::class, 'cooperative_contract_id');
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'activity_accounts')
+            ->using(ActivityAccount::class)
+            ->withPivot('status')
+            ->withTimestamps();
     }
 
     public function lists(): HasMany

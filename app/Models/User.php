@@ -92,4 +92,11 @@ class User extends Authenticatable
             ->withPivot('status', 'user_id', 'id')
             ->withTimestamps();
     }
+
+    public function activityAccounts(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class, 'activity_accounts')
+            ->using(ActivityAccount::class)
+            ->withTimestamps();
+    }
 }
