@@ -247,6 +247,32 @@ export interface FinalContract {
     documents: DocumentDetail[];
     payment_terms: PaymentTerms[];
 }
+
+export interface Activity {
+    app_id: string;
+    code: string;
+    name: string;
+    start_date: string;
+    end_date: string;
+    partner_name: string;
+    pic_name: string;
+    status: string;
+}
+
+export interface Payment {
+    app_id: string;
+    code: string;
+    name: string;
+    number_of_terms: number;
+    next_term: string;
+    due_date: string
+    status: string;
+}
+
+export interface ActivityList {
+    activities: Activity;
+    payments: Payment;
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -255,5 +281,6 @@ export interface SharedInterface {
     cooperative_contract_review: CooperativeContractReview;
     cooperative_contract_final: FinalizedContract;
     cooperative_contract_final: FinalContract;
+    activities: ActivityList[];
     [key: string]: unknown;
 }
