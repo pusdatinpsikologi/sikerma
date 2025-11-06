@@ -2,7 +2,10 @@
 
 namespace App\Services;
 
+use App\DTO\Request\SubmitActivityEvaluationDTO;
 use App\DTO\Response\ListActivityEvaluationDTO;
+use App\DTO\Response\SingleActivityEvaluationDTO;
+use App\Models\ActivityEvaluation;
 use App\Repository\ActivityEvaluationRepository;
 
 class ActivityEvaluationService
@@ -16,5 +19,16 @@ class ActivityEvaluationService
     {
         $activityEvaluations = $this->activityEvaluationRepository->getAllActivityEvaluation();
         return ListActivityEvaluationDTO::fromCollection($activityEvaluations);
+    }
+
+    public function getActivityEvaluationByID(string $app_id): SingleActivityEvaluationDTO
+    {
+        $activityEvaluation = $this->activityEvaluationRepository->getActivityEvaluationByID($app_id);
+        return SingleActivityEvaluationDTO::fromModel($activityEvaluation);
+    }
+
+    public function saveActivityEvaluation(SubmitActivityEvaluationDTO $dto): ActivityEvaluation
+    {
+        return $this->activityEvaluationRepository->saveActivityEvaluation($dto);
     }
 }

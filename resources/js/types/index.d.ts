@@ -323,6 +323,20 @@ export interface ActivityEvaluation {
     result: string;
 }
 
+export interface ActivityEvaluationDetail {
+    app_id: string;
+    evaluation_id: string;
+    code: string;
+    name: string;
+    partner_name: string;
+    cooperative_area: string;
+    cooperative_activity: string;
+    cooperative_value: number;
+    start_date: string;
+    end_date: string;
+    documents: FileInterface[];
+}
+
 export interface DocumentInterface {
     app_id: string;
     file: File | undefined;
@@ -332,6 +346,27 @@ export interface ActivityForm {
     app_id: string;
     documents: DocumentInterface[];
     work_lists: WorkList[];
+}
+
+
+export interface Evaluator {
+    app_id: string;
+    name: string;
+    occupation: string;
+    nup: string;
+}
+
+export interface ActivityEvaluationForm {
+    app_id: string;
+    implementation_result: string;
+    evaluator_approver: Evaluator[];
+    evaluator_reviewer: Evaluator[];
+    commpletion_accuracy: number;
+    payment_accuracy: number;
+    coordination_communication: number;
+    deliverable_quality: number;
+    notes: string;
+    suggestion: string;
 }
 
 export interface SinglePaymenTerm {
@@ -351,5 +386,6 @@ export interface SharedInterface {
     activities: ActivityList[];
     activity: ActivityDetail;
     activity_evaluations: ActivityEvaluation[];
+    activity_evaluation: ActivityEvaluationDetail;
     [key: string]: unknown;
 }

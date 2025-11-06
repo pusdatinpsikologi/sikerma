@@ -18,12 +18,14 @@ class ActivityEvaluation extends Model
     }
 
     protected $fillable = [
-        'evaluator',
         'implementation_results',
+        'evaluator',
+        'reviews',
+        'notes',
         'suggestions',
         'final_result',
         'created_by',
-        'updated_by',
+        'updated_by'
     ];
 
     public function activity(): BelongsTo

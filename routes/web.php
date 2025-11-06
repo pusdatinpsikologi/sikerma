@@ -61,6 +61,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(ActivityEvaluationController::class)->prefix('activity-evaluation')->group(function () {
         Route::get('/', 'getAllActivityEvaluation')->name('activity-evaluations');
         Route::get('/{id}', 'getActivityEvaluationByID');
+        Route::post('/{id}', 'saveActivityEvaluation');
     });
 });
 
