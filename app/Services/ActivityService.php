@@ -37,4 +37,9 @@ class ActivityService
     {
         return $this->activityRepository->updatePaymentTerm($dto);
     }
+
+    public function finishActivity(string $app_id)
+    {
+        return $this->activityRepository->finishActivity($app_id);
+    }
 }

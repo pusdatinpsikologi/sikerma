@@ -6,6 +6,7 @@ use App\DTO\Request\SaveActivityDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
 use App\Models\Activity;
 use App\Models\ActivityDocumentation;
+use App\Models\ActivityEvaluation;
 use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
 use App\Services\UtilService;
@@ -103,5 +104,25 @@ class ActivityRepository
             'updated_by' => auth()->guard('web')->user()->email,
         ]);
         return $paymentTerm;
+    }
+
+    public function finishActivity(string $app_id): Activity
+    {
+        $loggedInUser = auth()->guard('web')->user();
+
+        // update activity status first,
+        $activity = Activity::whereCuid($app_id)->first();
+        $activity->update([
+            'status' => 'Selesai',
+            'updated_by' => $loggedInUser->email,
+        ]);
+
+        // then, create activity evaluation
+        $evaluation = ActivityEvaluation::create([
+            'created_by' => $loggedInUser->email,
+        ]);
+        $evaluation->activity()->associate($activity->id);
+        $evaluation->save();
+        return $activity;
     }
 }

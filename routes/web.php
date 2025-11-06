@@ -55,10 +55,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/{id}', 'getActivityByID');
         Route::post('/{id}', 'saveActivity');
         Route::post('/{id}/pay', 'updatePaymentTerm');
+        Route::post('/{id}/finish', 'finishActivity');
     });
 
     Route::controller(ActivityEvaluationController::class)->prefix('activity-evaluation')->group(function () {
-        Route::get('/', 'getAllActivityEvaluations');
+        Route::get('/', 'getAllActivityEvaluations')->name('activity-evaluations');
         Route::get('/{id}', 'getActivityEvaluationByID');
     });
 });

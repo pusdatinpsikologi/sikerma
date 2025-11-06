@@ -250,10 +250,12 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('activity_id')->nullable();
             $table->foreign('activity_id')->references('id')->on('activities');
-            $table->jsonb('evaluator');
-            $table->text('implementation_results');
-            $table->text('suggestions');
-            $table->string('final_result');
+            $table->text('implementation_results')->nullable();
+            $table->jsonb('evaluator')->nullable();
+            $table->jsonb('reviews')->nullable();
+            $table->text('notes')->nullable();
+            $table->text('suggestions')->nullable();
+            $table->string('final_result')->nullable();
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

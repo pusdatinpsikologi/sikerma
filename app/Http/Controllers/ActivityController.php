@@ -81,4 +81,13 @@ class ActivityController extends Controller
         $requestPayloadDTO = UpdatePaymentTermDTO::fromRequest($validatedRequest);
         $this->activityService->updatePaymentTerm($requestPayloadDTO);
     }
+
+    public function finishActivity(Request $request)
+    {
+        $validatedRequest = $request->validate([
+            'app_id' => 'required|string',
+        ]);
+        $this->activityService->finishActivity($validatedRequest['app_id']);
+        return to_route('activity-evaluations');
+    }
 }

@@ -89,6 +89,18 @@ export default function ActivityDetail() {
         });
     }
 
+    function finishActivity() {
+        router.post(
+            '/activity/{id}/finish',
+            {
+                app_id: activity.app_id,
+            },
+            {
+                preserveScroll: true,
+            },
+        );
+    }
+
     return (
         <div className="flex flex-col items-center justify-center space-y-6">
             <h1 className="text-3xl font-bold">Activity Detail</h1>
@@ -208,7 +220,7 @@ export default function ActivityDetail() {
                             : data.paid_amount,
                 })}
             >
-                <input type="hidden" name="app_id" value={'k1301tafp9cu61g'} />
+                <input type="hidden" name="app_id" value={'owygprl2w6o9jr7'} />
                 <div>
                     <Label htmlFor="paid-amount">Nominal</Label>
                     <CurrencyInput
@@ -243,6 +255,10 @@ export default function ActivityDetail() {
 
                 <Button>Simpan Pembayaran</Button>
             </Form>
+
+            <Button type="button" onClick={finishActivity}>
+                Selesaikan Kegiatan
+            </Button>
         </div>
     );
 }
