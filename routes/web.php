@@ -53,7 +53,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(ActivityController::class)->prefix('activity')->group(function () {
         Route::get('/', 'getAllActivities');
         Route::get('/{id}', 'getActivityByID');
-        Route::patch('/{id}/pay', 'payActivity');
+        Route::post('/{id}', 'saveActivity');
+        Route::post('/{id}/pay', 'updatePaymentTerm');
     });
 
     Route::controller(ActivityEvaluationController::class)->prefix('activity-evaluation')->group(function () {

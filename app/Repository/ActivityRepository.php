@@ -2,7 +2,12 @@
 
 namespace App\Repository;
 
+use App\DTO\Request\SaveActivityDTO;
+use App\DTO\Request\UpdatePaymentTermDTO;
 use App\Models\Activity;
+use App\Models\ActivityDocumentation;
+use App\Models\ActivityWorkList;
+use App\Models\ContractPaymentTerm;
 use App\Services\UtilService;
 
 class ActivityRepository
@@ -49,5 +54,54 @@ class ActivityRepository
                 'status'
             )
             ->first();
+    }
+
+
+    public function saveActivity(SaveActivityDTO $dto): Activity
+    {
+        // TODO: update after UI is ready
+        $loggedInUser = auth()->guard('web')->user();
+        $activity = Activity::where('app_id', $dto->app_id)->first();
+
+        // store the documents
+        foreach ($dto->documents as $document) {
+            $newDocument = ActivityDocumentation::create([
+                'file_name' => $document['file_name'],
+                'mime_type' => $document['mime_type'],
+                'size' => $document['size'],
+                'url' => $document['url'],
+                'created_by' => $loggedInUser->email,
+            ]);
+            $newDocument->activity()->associate($activity->id);
+            $newDocument->save();
+        }
+
+        // store the work lists
+
+        if (!empty($dto->work_lists)) {
+            foreach ($dto->work_lists as $workList) {
+                $newWorkList = ActivityWorkList::create([
+                    'name' => $workList['name'],
+                    'status' => $workList['status'],
+                    'created_by' => $loggedInUser->email,
+                ]);
+                $newWorkList->activity()->associate($activity->id);
+                $newWorkList->save();
+            }
+        }
+
+        return $activity;
+    }
+
+    public function updatePaymentTerm(UpdatePaymentTermDTO $dto): ContractPaymentTerm
+    {
+        $paymentTerm = ContractPaymentTerm::whereCuid($dto->app_id)->first();
+        $paymentTerm->update([
+            'paid_amount' => $dto->paid_amount,
+            'proof_of_payment' => $dto->document,
+            'status' => 'paid',
+            'updated_by' => auth()->guard('web')->user()->email,
+        ]);
+        return $paymentTerm;
     }
 }

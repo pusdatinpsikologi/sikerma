@@ -274,12 +274,29 @@ export interface ActivityList {
     payments: Payment;
 }
 
-export interface File {
+export interface FileInterface {
     app_id: string;
     file_name: string;
     mime_type: string;
     size: number;
     url: string;
+}
+
+export interface WorkList {
+    app_id: string;
+    name: string;
+    status: string;
+    updated_at: Date | undefined;
+    attachment: FileInterface[] | undefined;
+}
+
+export interface PaymentTerm {
+    app_id: string;
+    name: string;
+    amount: string;
+    due_date: string;
+    status: string;
+    proof_of_payment: string;
 }
 
 export interface Activity {
@@ -289,24 +306,28 @@ export interface Activity {
     start_date: string;
     end_date: string;
     status: string;
-    paymentTerms: {
-        app_id: string;
-        name: string;
-        amount: string;
-        due_date: string;
-        status: string;
-        proof_of_payment: string;
-    }[];
-    documents: File[];
-    work_lists: {
-        app_id: string;
-        name: string;
-        status: string;
-        updated_at: string;
-        attachment: File[];
-    }[];
-
+    paymentTerms: PaymentTerm[];
+    documents: FileInterface[];
+    work_lists: WorkList[];
 }
+
+export interface DocumentInterface {
+    app_id: string;
+    file: File | undefined;
+}
+
+export interface ActivityForm {
+    app_id: string;
+    documents: DocumentInterface[];
+    work_lists: WorkList[];
+}
+
+export interface SinglePaymenTerm {
+    app_id: string
+    paid_amount: string;
+    document: File | undefined;
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];

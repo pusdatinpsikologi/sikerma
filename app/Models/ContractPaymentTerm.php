@@ -20,6 +20,8 @@ class ContractPaymentTerm extends Model
     protected $fillable = [
         'name',
         'amount',
+        'paid_amount',
+        'proof_of_payment',
         'due_date',
         'status',
         'created_by',

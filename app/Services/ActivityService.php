@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\DTO\Request\SaveActivityDTO;
+use App\DTO\Request\UpdatePaymentTermDTO;
 use App\DTO\Response\ListActivityDTO;
 use App\DTO\Response\SingleActivityDTO;
 use App\Repository\ActivityRepository;
@@ -23,5 +25,16 @@ class ActivityService
     {
         $activity = $this->activityRepository->getActivityByID($app_id);
         return SingleActivityDTO::fromModel($activity);
+    }
+
+    public function saveActivity(SaveActivityDTO $dto): SingleActivityDTO
+    {
+        $activity = $this->activityRepository->saveActivity($dto);
+        return SingleActivityDTO::fromModel($activity);
+    }
+
+    public function updatePaymentTerm(UpdatePaymentTermDTO $dto)
+    {
+        return $this->activityRepository->updatePaymentTerm($dto);
     }
 }

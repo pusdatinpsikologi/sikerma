@@ -38,10 +38,10 @@ class SingleActivityDTO
         $activity->documents = $activity->documentations?->transform(function ($document) {
             return (object)[
                 'app_id' => $document->app_id,
-                'status' => $document->status,
-                'version_name' => $document->version_name,
+                'file_name' => $document->file_name,
+                'mime_type' => $document->mime_type,
+                'size' => $document->size,
                 'url' => $document->url,
-                'notes' => $document->notes,
                 'created_at' => $document->created_at,
             ];
         })->all();
@@ -52,6 +52,7 @@ class SingleActivityDTO
                 'app_id' => $list->app_id,
                 'name' => $list->name,
                 'status' => $list->status,
+                'updated_at' => $list->updated_at,
             ];
         })->all();
 
