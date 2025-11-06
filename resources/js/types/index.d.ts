@@ -299,7 +299,7 @@ export interface PaymentTerm {
     proof_of_payment: string;
 }
 
-export interface Activity {
+export interface ActivityDetail {
     app_id: string;
     code: string;
     name: string;
@@ -309,6 +309,18 @@ export interface Activity {
     paymentTerms: PaymentTerm[];
     documents: FileInterface[];
     work_lists: WorkList[];
+}
+
+export interface ActivityEvaluation {
+    app_id: string;
+    code: string;
+    name: string;
+    start_date: string;
+    end_date: string;
+    partner_name: string;
+    pic_name: string;
+    status: string;
+    result: string;
 }
 
 export interface DocumentInterface {
@@ -337,6 +349,7 @@ export interface SharedInterface {
     cooperative_contract_final: FinalizedContract;
     cooperative_contract_final: FinalContract;
     activities: ActivityList[];
-    activity: Activity;
+    activity: ActivityDetail;
+    activity_evaluations: ActivityEvaluation[];
     [key: string]: unknown;
 }
