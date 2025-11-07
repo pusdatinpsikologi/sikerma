@@ -46,6 +46,7 @@ class ActivityEvaluationRepository
             )
             ->first();
     }
+
     public function saveActivityEvaluation(SubmitActivityEvaluationDTO $dto): ActivityEvaluation
     {
         $activity_evaluation = ActivityEvaluation::whereCuid($dto->app_id)->first();

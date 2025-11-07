@@ -375,6 +375,38 @@ export interface SinglePaymenTerm {
     document: File | undefined;
 }
 
+export interface SingleActivityAfterEvaluation {
+    app_id: string;
+    code: string;
+    name: string;
+    partner_name: string;
+    cooperative_area: string;
+    cooperative_activity: string;
+    cooperative_value: string;
+    start_date: string;
+    end_date: string;
+    documents: FileInterface[];
+    final_result: string;
+    refence_number: string;
+    cooperation_name: string;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    start_date: string;
+    end_date: string;
+    cooperative_value: string;
+    partner_pic: string;
+    implementation_result: string;
+    partner_category: string;
+    pic_occupation: string;
+    pic_phone_number: string;
+    pic_email: string;
+    evaluator: Evaluator[];
+    reviews: Review[];
+    notes: string;
+    suggestions: string;
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -387,5 +419,6 @@ export interface SharedInterface {
     activity: ActivityDetail;
     activity_evaluations: ActivityEvaluation[];
     activity_evaluation: ActivityEvaluationDetail;
+    activity_evaluation_result: SingleActivityAfterEvaluation;
     [key: string]: unknown;
 }

@@ -66,4 +66,10 @@ class ActivityEvaluationController extends Controller
         $this->activityEvaluationService->saveActivityEvaluation($requestPayloadDTO);
         return to_route('activity-evaluations');
     }
+
+    public function getEvaluationByID(Request $request)
+    {
+        $activityEvaluationResult = $this->activityEvaluationService->getActivityAfterEvaluation($request->id);
+        return Inertia::render('activity-evaluation/result', ['activity_evaluation_result' => $activityEvaluationResult]);
+    }
 }

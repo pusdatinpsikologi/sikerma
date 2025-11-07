@@ -17,6 +17,14 @@ class ActivityEvaluation extends Model
         return 'app_id';
     }
 
+    protected function casts(): array
+    {
+        return [
+            'evaluator' => 'array',
+            'reviews' => 'array',
+        ];
+    }
+
     protected $fillable = [
         'implementation_results',
         'evaluator',
