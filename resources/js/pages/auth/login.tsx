@@ -1,15 +1,4 @@
-import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
-import InputError from '@/components/input-error';
-import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/auth-layout';
-import { register } from '@/routes';
-import { request } from '@/routes/password';
-import { Form, Head } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
 
 interface LoginProps {
     status?: string;
@@ -20,7 +9,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     return (
         <div>
             <div className="relative">
-                <div className="absolute top-0 left-10">
+                <div className="absolute top-0 left-10 z-20">
                     <img src="fpsi-logo.svg" alt="Fpsi Logo" width="140px" />
                 </div>
 
@@ -32,7 +21,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                {/* <div className="absolute inset-x-0 top-40 flex items-center justify-center">
+                <div className="absolute inset-x-0 top-40 flex items-center justify-center">
                     <div className="z-10 w-[478px] rounded-[40px] bg-white shadow-login-card">
                         <div className="space-y-7 px-[70px] pt-[70px]">
                             <p className="font-quicksand text-xl font-bold">
@@ -73,9 +62,9 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             </div>
                         </div>
                     </div>
-                </div> */}
+                </div>
 
-                <AuthLayout
+                {/* <AuthLayout
                     title="Log in to your account"
                     description="Enter your email and password below to log in"
                 >
@@ -173,7 +162,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             {status}
                         </div>
                     )}
-                </AuthLayout>
+                </AuthLayout> */}
 
                 <div className="absolute top-[30%] left-0">
                     <img
@@ -182,12 +171,12 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         className="w-[85%]"
                     />
                 </div>
+
                 <div className="absolute right-0">
                     <img
                         src="people.png"
                         alt="crowds"
-                        width="100%"
-                        className="h-[500px] mask-b-from-72 mask-l-from-70% opacity-65 mix-blend-luminosity"
+                        className="h-[500px] w-full mask-b-from-72 mask-l-from-70% object-cover object-right mix-blend-luminosity"
                     />
                 </div>
 
