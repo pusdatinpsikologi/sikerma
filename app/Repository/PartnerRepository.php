@@ -37,7 +37,7 @@ class PartnerRepository
         return $newPartner;
     }
 
-    public function getListofPartner(): array
+    public function getListofPartnerForDropdown(): array
     {
         return Partner::with(['users' => function ($query) {
             $query->select('id', 'app_id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
@@ -45,5 +45,35 @@ class PartnerRepository
             ->select('id', 'app_id', 'name')
             ->get()
             ->all();
+    }
+
+    public function getAllPartner(): array
+    {
+        return Partner::with('activities')
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'name',
+                'category',
+                'address',
+            )
+            ->get()
+            ->all();
+    }
+
+    public function getPartnerByID(string $app_id): Partner
+    {
+        return Partner::with('activities')
+            ->where('app_id', $app_id)
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'name',
+                'category',
+                'address',
+            )
+            ->first();
     }
 }

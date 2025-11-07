@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\DTO\Request\UpdateUserDTO;
+use App\DTO\Response\AllPatnerDTO;
 use App\DTO\Response\ListUserDTO;
 use App\DTO\Response\SingleUserDTO;
+use App\Repository\PartnerRepository;
 use App\Repository\UserRepository;
 
 class UserService
@@ -12,10 +14,17 @@ class UserService
     /**
      * Create a new class instance.
      */
-    public function __construct(private readonly UserRepository $userRepository) {}
+    public function __construct(
+        private readonly UserRepository $userRepository,
+        private readonly PartnerRepository $partnerRepository
+    ) {}
 
-    public function getStaffAndCivitas(?string $tab): array
+    public function getUsers(?string $tab): array
     {
+        if ($tab == 'partner') {
+            $partners = $this->partnerRepository->getAllPartner();
+            return AllPatnerDTO::fromCollection($partners);
+        }
         $users = $this->userRepository->getStaffAndCivitas($tab);
         return ListUserDTO::fromCollection($users);
     }

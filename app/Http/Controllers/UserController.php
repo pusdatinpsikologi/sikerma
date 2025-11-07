@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\UpdateUserDTO;
+use App\Services\PartnerService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -10,18 +11,27 @@ use Inertia\Inertia;
 class UserController extends Controller
 {
 
-    public function __construct(private readonly UserService $userService) {}
+    public function __construct(
+        private readonly UserService $userService,
+        private readonly PartnerService $partnerService
+    ) {}
 
-    public function getStaffAndCivitas(Request $request)
+    public function getUsers(Request $request)
     {
-        $staff_and_civitas = $this->userService->getStaffAndCivitas($request->tab);
-        return Inertia::render('actor/index', ['staff_and_civitas' => $staff_and_civitas]);
+        $users = $this->userService->getUsers($request->tab);
+        return Inertia::render('actor/index', ['users' => $users]);
     }
 
     public function getUserByID(Request $request)
     {
         $user_detail = $this->userService->getUserByID($request->id);
         return Inertia::render('actor/detail', ['user_detail' => $user_detail]);
+    }
+
+    public function getPartnerByID(Request $request)
+    {
+        $partner = $this->partnerService->getPartnerByID($request->id);
+        return Inertia::render('actor/partner-detail', ['partner' => $partner]);
     }
 
     public function updateUser(Request $request)

@@ -409,11 +409,17 @@ export interface SingleActivityAfterEvaluation {
 
 export interface StaffAndCivitas {
     app_id: string;
+    code: string;
     name: string;
     email: string;
     phone_number: string;
     occupation: string;
     role: string;
+    name: string;
+    category: string;
+    address: string;
+    activity_amount: string;
+    rating: array | null;
 }
 
 export interface UserDetail {
@@ -430,6 +436,32 @@ export interface UserDetail {
     birthdate: string;
 }
 
+export interface PartnerPic {
+    app_id: string;
+    name: string;
+    email: string;
+    occupation: string;
+    phone_number: string;
+}
+
+export interface PartnerActivity {
+    app_id: string;
+    contract_type: string;
+    reference_number: string;
+    cooperation_name: string;
+    final_result: string;
+    status: string;
+}
+
+export interface PartnerDetail {
+    app_id: string;
+    code: string;
+    name: string;
+    category: string;
+    address: string;
+    pic: PartnerPic[];
+    activity: PartnerActivity[];
+}
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -443,7 +475,8 @@ export interface SharedInterface {
     activity_evaluations: ActivityEvaluation[];
     activity_evaluation: ActivityEvaluationDetail;
     activity_evaluation_result: SingleActivityAfterEvaluation;
-    staff_and_civitas: StaffAndCivitas[];
+    users: StaffAndCivitas[];
     user: UserDetail;
+    partner: PartnerDetail;
     [key: string]: unknown;
 }

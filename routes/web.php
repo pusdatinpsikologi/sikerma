@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityEvaluationController;
 use App\Http\Controllers\CooperativeContractController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -22,12 +23,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
-
-    Route::controller(UserController::class)->prefix('actor')->group(function () {
-        Route::get('/', 'getAllActor');
-        Route::get('/{id}/admin', 'getAdministratorByID');
-        Route::get('/{id}/partner', 'getPartnerByID');
-    });
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
@@ -65,8 +60,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(UserController::class)->prefix('user')->group(function () {
-        Route::get('/', 'getStaffAndCivitas');
+        Route::get('/', 'getUsers');
         Route::get('/{id}', 'getUserByID');
+        Route::get('/partner/{id}', 'getPartnerByID');
     });
 });
 

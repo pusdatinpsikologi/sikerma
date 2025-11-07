@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\DTO\Request\AddPartnerDTO;
 use App\DTO\Response\ListPartnerDTO;
+use App\DTO\Response\SinglePartnerDTO;
 use App\Repository\PartnerRepository;
 
 class PartnerService
@@ -19,9 +20,15 @@ class PartnerService
         return ListPartnerDTO::fromModel($newPartner);
     }
 
-    public function getAllPartner(): array
+    public function getAllPartnerForDropdoown(): array
     {
-        $partners = $this->partnerRepository->getListofPartner();
+        $partners = $this->partnerRepository->getListofPartnerForDropdown();
         return ListPartnerDTO::fromCollection($partners);
+    }
+
+    public function getPartnerByID(string $app_id): SinglePartnerDTO
+    {
+        $partner = $this->partnerRepository->getPartnerByID($app_id);
+        return SinglePartnerDTO::fromModel($partner);
     }
 }
