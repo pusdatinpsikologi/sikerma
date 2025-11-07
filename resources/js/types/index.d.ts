@@ -407,6 +407,29 @@ export interface SingleActivityAfterEvaluation {
     suggestions: string;
 }
 
+export interface StaffAndCivitas {
+    app_id: string;
+    name: string;
+    email: string;
+    phone_number: string;
+    occupation: string;
+    role: string;
+}
+
+export interface UserDetail {
+    app_id: string;
+    code: string;
+    nip: string;
+    nim: string;
+    name: string;
+    email: string;
+    phone_number: string;
+    occupation: string;
+    role: string;
+    gender: string;
+    birthdate: string;
+}
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -420,5 +443,7 @@ export interface SharedInterface {
     activity_evaluations: ActivityEvaluation[];
     activity_evaluation: ActivityEvaluationDetail;
     activity_evaluation_result: SingleActivityAfterEvaluation;
+    staff_and_civitas: StaffAndCivitas[];
+    user: UserDetail;
     [key: string]: unknown;
 }

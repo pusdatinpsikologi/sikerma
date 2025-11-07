@@ -39,7 +39,8 @@ class User extends Authenticatable
         'faculty',
         'university',
         'occupation',
-        'created_by'
+        'created_by',
+        'updated_by'
     ];
 
     /**

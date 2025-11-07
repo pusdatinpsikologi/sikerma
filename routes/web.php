@@ -36,7 +36,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/{id}', 'getProposalSubmissionByID')->name('proposal-detail');
         Route::post('/{id}/review', 'reviewProposal');
         Route::get('/', 'getAllProposalSubmission')->name('proposal-submissions');
-        Route::patch('/{id}/edit', 'editProposalSubmission');
     });
 
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {
@@ -63,6 +62,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/{id}', 'getActivityEvaluationByID');
         Route::post('/{id}', 'saveActivityEvaluation');
         Route::get('/{id}/eval', 'getEvaluationByID');
+    });
+
+    Route::controller(UserController::class)->prefix('user')->group(function () {
+        Route::get('/', 'getStaffAndCivitas');
+        Route::get('/{id}', 'getUserByID');
     });
 });
 

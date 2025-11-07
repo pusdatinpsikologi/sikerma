@@ -2,23 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\Generator;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class RedirectController extends Controller
 {
-    private $generator;
 
-    public function __construct()
-    {
-        $this->generator = new Generator();
-    }
+    public function __construct(private readonly UtilService $util) {}
 
     public function redirect(Request $request)
     {
-        [$verifier, $challenge] = $this->generator->generatePKCECodes();
+        [$verifier, $challenge] = $this->util->generatePKCECodes();
 
         $socialiteRedirect = Socialite::driver('keycloak')->redirect(); // RedirectResponse
         $targetUrl = $socialiteRedirect->getTargetUrl();
