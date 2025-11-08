@@ -10,12 +10,12 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         <div>
             <div className="relative">
                 <div className="absolute top-0 left-10 z-20">
-                    <img src="fpsi-logo.svg" alt="Fpsi Logo" width="140px" />
+                    <img src="/fpsi-logo.svg" alt="Fpsi Logo" width="140px" />
                 </div>
 
                 <div className="absolute top-10 right-16 z-20">
                     <img
-                        src="sikerma-logo.svg"
+                        src="/sikerma-logo.svg"
                         alt="Sikerma Logo"
                         className="w-28"
                     />
@@ -55,7 +55,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             </div>
                             <div className="pt-10">
                                 <img
-                                    src="avatar-login.svg"
+                                    src="/avatar-login.svg"
                                     alt="Avatar Login"
                                     className="opacity-[80%]"
                                 />
@@ -166,7 +166,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
                 <div className="absolute top-[30%] left-0">
                     <img
-                        src="hand-white.svg"
+                        src="/hand-white.svg"
                         alt="white hand"
                         className="w-[85%]"
                     />
@@ -174,14 +174,14 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
                 <div className="absolute right-0">
                     <img
-                        src="people.png"
+                        src="/people.png"
                         alt="crowds"
                         className="h-[500px] w-full mask-b-from-72 mask-l-from-70% object-cover object-right mix-blend-luminosity"
                     />
                 </div>
 
                 <img
-                    src="rectangle-login.png"
+                    src="/rectangle-login.png"
                     alt="rectangle login"
                     width="100%"
                     className="h-[500px]"
