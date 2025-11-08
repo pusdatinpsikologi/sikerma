@@ -1,6 +1,6 @@
 export default function BottomNav() {
     return (
-        <div className="fixed bottom-0 z-20 w-full">
+        <div className="fixed bottom-0 z-20 w-full lg:hidden">
             <div className="flex justify-between">
                 <img
                     src="/left-subtract.png"
