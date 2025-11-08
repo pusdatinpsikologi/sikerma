@@ -56,7 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(UserController::class)->prefix('user')->group(function () {
         Route::get('/', 'getUsers');
-        Route::get('/{id}', 'getUserByID');
+        Route::get('/{id}', 'getUserByID')->name('detail');
         Route::get('/partner/{id}', 'getPartnerByID');
     });
 });

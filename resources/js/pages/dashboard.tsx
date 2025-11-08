@@ -6,11 +6,16 @@ export default function Dashboard() {
         <div>
             <MobileLayout>
                 <div className="absolute inset-x-0 top-20 z-20 flex items-center justify-center lg:hidden">
-                    <img
-                        src="/sikerma-logo-colorful.svg"
-                        alt="Sikerma Logo"
-                        className="w-32"
-                    />
+                    <div className="flex flex-col gap-10">
+                        <div>
+                            <img
+                                src="/sikerma-logo-colorful.svg"
+                                alt="Sikerma Logo"
+                                className="w-32"
+                            />
+                        </div>
+                        <div>yohohohohoh</div>
+                    </div>
                 </div>
             </MobileLayout>
             <DesktopLayout>

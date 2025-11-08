@@ -1,4 +1,5 @@
 import HeaderDesktop from '@/components/header-desktop';
+import { Link } from '@inertiajs/react';
 
 export default function DesktopLayout({
     children,
@@ -21,9 +22,13 @@ export default function DesktopLayout({
             <div className="min-h-screen">
                 {children}
 
-                <div className="fixed bottom-10 z-20 w-full">
+                <div className="fixed bottom-10 z-20 w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%]">
                     <div className="flex w-full items-center justify-center gap-6 px-[220px]">
-                        <div className="space-y-1 rounded-[60px] bg-[#1982D221] px-7 py-5">
+                        <Link
+                            className="space-y-1 rounded-[60px] bg-[#1982D221] px-7 py-5"
+                            href="/"
+                            prefetch="click"
+                        >
                             <div>
                                 <img
                                     src="/dashboard-blue.svg"
@@ -34,9 +39,13 @@ export default function DesktopLayout({
                             <span className="font-semibold text-blue-ui">
                                 Dashboard
                             </span>
-                        </div>
-                        <div className="flex w-[60%] justify-evenly rounded-[70px] bg-blue-ui p-[19px] font-be-vietnam-pro text-white">
-                            <div className="space-y-1">
+                        </Link>
+                        <div className="flex w-[60%] gap-[25px] rounded-[70px] bg-blue-ui px-10 py-2.5 font-be-vietnam-pro text-white">
+                            <Link
+                                className="flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover"
+                                href="/activity"
+                                prefetch="click"
+                            >
                                 <div>
                                     <img
                                         src="/baggage.svg"
@@ -44,9 +53,15 @@ export default function DesktopLayout({
                                         className="m-auto w-6"
                                     />
                                 </div>
-                                <span className="font-semibold">Project</span>
-                            </div>
-                            <div className="space-y-1">
+                                <p className="text-center font-semibold">
+                                    Kegiatan
+                                </p>
+                            </Link>
+                            <Link
+                                className="flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover"
+                                href="/cooperative-contract"
+                                prefetch="click"
+                            >
                                 <div>
                                     <img
                                         src="/quill.svg"
@@ -54,9 +69,15 @@ export default function DesktopLayout({
                                         className="m-auto w-6"
                                     />
                                 </div>
-                                <span className="font-semibold">Kerjasama</span>
-                            </div>
-                            <div className="space-y-1">
+                                <p className="text-center font-semibold">
+                                    Kerjasama
+                                </p>
+                            </Link>
+                            <Link
+                                className="flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover"
+                                href="/activity-evaluation"
+                                prefetch="click"
+                            >
                                 <div>
                                     <img
                                         src="/evaluation.svg"
@@ -64,9 +85,15 @@ export default function DesktopLayout({
                                         className="m-auto w-6"
                                     />
                                 </div>
-                                <span className="font-semibold">Evaluasi</span>
-                            </div>
-                            <div className="space-y-1">
+                                <p className="text-center font-semibold">
+                                    Evaluasi
+                                </p>
+                            </Link>
+                            <Link
+                                className="flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover"
+                                href="/user"
+                                prefetch="click"
+                            >
                                 <div>
                                     <img
                                         src="/users.svg"
@@ -74,9 +101,11 @@ export default function DesktopLayout({
                                         className="m-auto w-6"
                                     />
                                 </div>
-                                <span className="font-semibold">Pengguna</span>
-                            </div>
-                            <div className="space-y-1">
+                                <p className="text-center font-semibold">
+                                    Pengguna
+                                </p>
+                            </Link>
+                            <Link className="flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover">
                                 <div>
                                     <img
                                         src="/help.svg"
@@ -84,8 +113,10 @@ export default function DesktopLayout({
                                         className="m-auto w-6"
                                     />
                                 </div>
-                                <span className="font-semibold">Bantuan</span>
-                            </div>
+                                <p className="text-center font-semibold">
+                                    Bantuan
+                                </p>
+                            </Link>
                         </div>
                         <div className="space-y-1 rounded-[60px] bg-[#1982D221] px-10 py-5">
                             <div>
