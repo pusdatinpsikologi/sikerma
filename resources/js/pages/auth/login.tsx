@@ -9,11 +9,15 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     return (
         <div>
             <div className="relative">
-                <div className="absolute top-0 left-10 z-20">
-                    <img src="/fpsi-logo.svg" alt="Fpsi Logo" width="140px" />
+                <div className="absolute top-0 z-20 lg:left-10">
+                    <img
+                        src="/fpsi-logo.svg"
+                        alt="Fpsi Logo"
+                        className="w-20 lg:w-36"
+                    />
                 </div>
 
-                <div className="absolute top-10 right-16 z-20">
+                <div className="absolute top-10 right-16 z-20 hidden lg:block">
                     <img
                         src="/sikerma-logo.svg"
                         alt="Sikerma Logo"
@@ -21,8 +25,17 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                <div className="absolute inset-x-0 top-40 flex items-center justify-center">
-                    <div className="z-10 w-[478px] rounded-[40px] bg-white shadow-login-card">
+                {/* mobile view */}
+                <div className="absolute inset-x-0 top-20 z-20 flex items-center justify-center lg:hidden">
+                    <img
+                        src="/sikerma-logo.svg"
+                        alt="Sikerma Logo"
+                        className="w-32"
+                    />
+                </div>
+
+                {/* <div className="absolute inset-x-0 top-40 flex items-center justify-center">
+                    <div className="z-10 w-[478px] rounded-[40px] lg:bg-white lg:shadow-login-card">
                         <div className="space-y-7 px-[70px] pt-[70px]">
                             <p className="font-quicksand text-xl font-bold">
                                 Login
@@ -62,7 +75,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
 
                 {/* <AuthLayout
                     title="Log in to your account"
@@ -164,7 +177,8 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     )}
                 </AuthLayout> */}
 
-                <div className="absolute top-[30%] left-0">
+                {/*  ============== DEKSTOP VIEW ============== */}
+                <div className="absolute top-[30%] left-0 z-20 hidden lg:block">
                     <img
                         src="/hand-white.svg"
                         alt="white hand"
@@ -172,7 +186,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                <div className="absolute right-0">
+                <div className="absolute right-0 hidden lg:block">
                     <img
                         src="/people.png"
                         alt="crowds"
@@ -181,11 +195,77 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 </div>
 
                 <img
-                    src="/rectangle-login.png"
+                    src="/rectangle-login.png "
                     alt="rectangle login"
                     width="100%"
-                    className="h-[500px]"
+                    className="hidden h-[500px] lg:block"
                 />
+
+                {/*  ============== MOBILE VIEW ============== */}
+
+                <div>
+                    <div className="absolute top-[60%] -left-10 z-20 lg:hidden">
+                        <img
+                            src="/small-hand.svg"
+                            alt="white hand"
+                            className="w-[80%]"
+                        />
+                    </div>
+
+                    <div className="absolute inset-x-0 lg:hidden">
+                        <img
+                            src="/small-people.png"
+                            alt="crowds"
+                            className="h-[300px] w-full mask-b-from-80% object-cover object-center mix-blend-luminosity"
+                        />
+                    </div>
+
+                    <img
+                        src="/blue-ellipse.png "
+                        alt="blue ellipse "
+                        width="100%"
+                        className="h-[300px] lg:hidden"
+                    />
+                </div>
+
+                <div className="absolute z-20 w-full space-y-7 px-[30px] pt-[20px] lg:hidden">
+                    <p className="m-2 font-quicksand text-xl font-bold">
+                        Login
+                    </p>
+                    <div className="space-y-4">
+                        <Button
+                            type="button"
+                            className="text-meteorite pointer-events-auto mt-4 w-full bg-yellow-ui font-semibold hover:bg-yellow-400"
+                            // onClick={loginWithSSO}
+                        >
+                            Login dengan SSO
+                        </Button>
+                        <div className="space-y-1">
+                            <div className="pb-2 text-center font-inter text-sm">
+                                atau Login dengan
+                            </div>
+                            <Button
+                                type="button"
+                                className="pointer-events-auto w-full border bg-white text-black hover:bg-[#E5E7EB]/30 active:bg-[#E5E7EB]"
+                                // onClick={loginWithGoogle}
+                            >
+                                <img
+                                    src="/google-icon.svg"
+                                    alt="google"
+                                    className="h-6 w-6"
+                                />
+                                Google
+                            </Button>
+                        </div>
+                    </div>
+                    <div className="flex w-full items-center justify-center pt-5">
+                        <img
+                            src="/avatar-login.svg"
+                            alt="Avatar Login"
+                            className="w-[364px]] opacity-[80%]"
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     );
