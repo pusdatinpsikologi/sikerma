@@ -1,6 +1,6 @@
 import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
-import BottomNav from '@/components/bottom-nav';
-import InputError from '@/components/input-error';
+import HeaderDesktop from '@/components/header-desktop';
+import MobileNavigation from '@/components/mobile-navigation';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -16,23 +16,9 @@ interface LoginProps {
 
 export default function Login({ status, canResetPassword }: LoginProps) {
     return (
-        <div>
-            <div className="relative">
-                <div className="absolute top-0 z-20 lg:left-10">
-                    <img
-                        src="/fpsi-logo.svg"
-                        alt="Fpsi Logo"
-                        className="w-20 lg:w-36"
-                    />
-                </div>
-
-                <div className="absolute top-10 right-16 z-20 hidden lg:block">
-                    <img
-                        src="/sikerma-logo.svg"
-                        alt="Sikerma Logo"
-                        className="w-28"
-                    />
-                </div>
+        <>
+            <div>
+                <HeaderDesktop isAuthenticated={false} />
 
                 {/* mobile view */}
                 <div className="absolute inset-x-0 top-20 z-20 flex items-center justify-center lg:hidden">
@@ -114,7 +100,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                             autoComplete="email"
                                             placeholder="email@example.com"
                                         />
-                                        <InputError message={errors.email} />
                                     </div>
 
                                     <div className="grid gap-2">
@@ -132,7 +117,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                             autoComplete="current-password"
                                             placeholder="Password"
                                         />
-                                        <InputError message={errors.password} />
                                     </div>
 
                                     <div className="flex items-center space-x-3">
@@ -261,7 +245,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 </div>
             </div>
 
-            <BottomNav />
-        </div>
+            <MobileNavigation />
+        </>
     );
 }

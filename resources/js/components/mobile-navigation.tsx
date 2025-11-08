@@ -1,4 +1,4 @@
-export default function BottomNav() {
+export default function MobileNavigation() {
     return (
         <div className="fixed bottom-0 z-20 w-full lg:hidden">
             <div className="flex justify-between">

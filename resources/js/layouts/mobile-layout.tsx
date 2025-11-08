@@ -1,4 +1,5 @@
-import BottomNav from '@/components/bottom-nav';
+import HeaderDesktop from '@/components/header-desktop';
+import MobileNavigation from '@/components/mobile-navigation';
 
 export default function MobileLayout({
     children,
@@ -7,6 +8,8 @@ export default function MobileLayout({
 }) {
     return (
         <div className="relative lg:hidden">
+            <HeaderDesktop isAuthenticated={true} />
+
             <div className="absolute">
                 <img
                     src="/sikerma-bg-top.png"
@@ -15,7 +18,7 @@ export default function MobileLayout({
                     className="h-auto lg:hidden"
                 />
             </div>
-            <div className="absolute top-24 right-0">
+            <div className="absolute top-[85px] right-0">
                 <img
                     src="/sikerma-bg-bottom.png"
                     alt="Sikerma Background Top"
@@ -24,7 +27,7 @@ export default function MobileLayout({
                 />
             </div>
             {children}
-            <BottomNav />
+            <MobileNavigation />
         </div>
     );
 }
