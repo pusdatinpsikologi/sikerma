@@ -15,6 +15,7 @@
 	--font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
 	--font-lato: "Lato", ui-sans-serif, system-ui, sans-serif;
 	--font-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
+	--font-be-vietnam-pro: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
 
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
@@ -64,6 +65,7 @@
 	--color-sidebar-ring: var(--sidebar-ring);
 
 	--color-yellow-ui: #ffd503;
+	--color-blue-ui: #1982d2;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
 }
 

@@ -3,16 +3,11 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityEvaluationController;
 use App\Http\Controllers\CooperativeContractController;
-use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/private/{folder}/{filename}', function ($folder, $filename) {
@@ -20,7 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return response()->file($file_path);
     });
 
-    Route::get('dashboard', function () {
+    Route::get('/', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 

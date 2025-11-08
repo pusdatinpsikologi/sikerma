@@ -1,3 +1,4 @@
+import BottomNav from '@/components/bottom-nav';
 import { Button } from '@/components/ui/button';
 
 interface LoginProps {
@@ -228,7 +229,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                <div className="absolute z-20 w-full space-y-7 px-[30px] pt-[20px] lg:hidden">
+                <div className="absolute z-20 w-full space-y-7 px-[30px] pb-14 lg:hidden">
                     <p className="m-2 font-quicksand text-xl font-bold">
                         Login
                     </p>
@@ -262,11 +263,13 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         <img
                             src="/avatar-login.svg"
                             alt="Avatar Login"
-                            className="w-[364px]] opacity-[80%]"
+                            className="w-[364px] opacity-[80%]"
                         />
                     </div>
                 </div>
             </div>
+
+            <BottomNav />
         </div>
     );
 }
