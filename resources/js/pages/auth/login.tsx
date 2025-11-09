@@ -29,44 +29,46 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                {/* <div className="absolute inset-x-0 top-40 flex items-center justify-center">
-                    <div className="z-10 w-[478px] rounded-[40px] lg:bg-white lg:shadow-login-card">
-                        <div className="space-y-7 px-[70px] pt-[70px]">
-                            <p className="font-quicksand text-xl font-bold">
-                                Login
-                            </p>
-                            <div className="space-y-8">
-                                <Button
-                                    type="button"
-                                    className="text-meteorite pointer-events-auto mt-4 w-full bg-yellow-ui font-semibold hover:bg-yellow-400"
-                                    // onClick={loginWithSSO}
-                                >
-                                    Login dengan SSO
-                                </Button>
-                                <div className="space-y-1">
-                                    <div className="pb-2 text-center font-inter text-sm">
-                                        atau Login dengan
-                                    </div>
+                {/* <div className="hidden lg:block">
+                    <div className="absolute inset-x-0 top-40 z-30 flex items-center justify-center">
+                        <div className="z-10 w-[478px] rounded-[40px] lg:bg-white lg:shadow-login-card">
+                            <div className="space-y-7 px-[70px] pt-[70px]">
+                                <p className="font-quicksand text-xl font-bold">
+                                    Login
+                                </p>
+                                <div className="space-y-8">
                                     <Button
                                         type="button"
-                                        className="pointer-events-auto w-full border bg-white text-black hover:bg-[#E5E7EB]/30 active:bg-[#E5E7EB]"
-                                        // onClick={loginWithGoogle}
+                                        className="text-meteorite pointer-events-auto mt-4 w-full bg-yellow-ui font-semibold hover:bg-yellow-400"
+                                        // onClick={loginWithSSO}
                                     >
-                                        <img
-                                            src="/google-icon.svg"
-                                            alt="google"
-                                            className="h-6 w-6"
-                                        />
-                                        Google
+                                        Login dengan SSO
                                     </Button>
+                                    <div className="space-y-1">
+                                        <div className="pb-2 text-center font-inter text-sm">
+                                            atau Login dengan
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            className="pointer-events-auto w-full border bg-white text-black hover:bg-[#E5E7EB]/30 active:bg-[#E5E7EB]"
+                                            // onClick={loginWithGoogle}
+                                        >
+                                            <img
+                                                src="/google-icon.svg"
+                                                alt="google"
+                                                className="h-6 w-6"
+                                            />
+                                            Google
+                                        </Button>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="pt-10">
-                                <img
-                                    src="/avatar-login.svg"
-                                    alt="Avatar Login"
-                                    className="opacity-[80%]"
-                                />
+                                <div className="pt-10">
+                                    <img
+                                        src="/avatar-login.svg"
+                                        alt="Avatar Login"
+                                        className="opacity-[80%]"
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -155,7 +157,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 </AuthLayout>
 
                 {/*  ============== DEKSTOP VIEW ============== */}
-                <div className="absolute top-[30%] left-0 z-20 hidden lg:block">
+                <div className="absolute top-40 left-0 z-20 hidden lg:block">
                     <img
                         src="/hand-white.svg"
                         alt="white hand"
@@ -181,7 +183,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 {/*  ============== MOBILE VIEW ============== */}
 
                 <div>
-                    <div className="absolute top-[60%] -left-10 z-20 lg:hidden">
+                    <div className="absolute top-44 -left-9 z-20 lg:hidden">
                         <img
                             src="/small-hand.svg"
                             alt="white hand"
@@ -205,7 +207,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     />
                 </div>
 
-                <div className="absolute z-20 w-full space-y-7 px-[30px] pb-14 lg:hidden">
+                <div className="fixed bottom-4 z-20 w-full space-y-7 px-[30px] pb-14 lg:hidden">
                     <p className="m-2 font-quicksand text-xl font-bold">
                         Login
                     </p>

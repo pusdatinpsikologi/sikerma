@@ -9,7 +9,7 @@ export default function HeaderDesktop({
                 <img
                     src="/fpsi-logo.svg"
                     alt="Fpsi Logo"
-                    className="w-20 lg:w-36"
+                    className="w-20 lg:w-28"
                 />
             </div>
 
