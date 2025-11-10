@@ -467,6 +467,7 @@ export interface SharedInterface {
     proposal_submissions: ProposalSubmissionList[];
     proposal_submission: ProposalSubmissionDetail;
     approved_proposal: ApprovedProposal;
+    cooperative_contracts: CooperativeContractList[];
     cooperative_contract_review: CooperativeContractReview;
     cooperative_contract_final: FinalizedContract;
     cooperative_contract_final: FinalContract;

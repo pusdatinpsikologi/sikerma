@@ -67,8 +67,14 @@
 	--color-yellow-ui: #ffd503;
 	--color-blue-ui: #1982d2;
 	--color-blue-ui-dark: #105990;
+	--color-blue-ui-lite: #d7efff;
 	--color-white-hover: #ffffff1c;
+	--color-soft-gray: #707070;
+	--color-meteorite: #2a2a2a;
+	--color-slight-slate: #94a3b8;
+	--color-slate-divide-700: #334155;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
+	--shadow-search-input: 0px 5px 10px 0px #0000000f;
 }
 
 :root {

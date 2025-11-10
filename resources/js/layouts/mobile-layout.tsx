@@ -1,14 +1,17 @@
 import HeaderDesktop from '@/components/header-desktop';
 import MobileNavigation from '@/components/mobile-navigation';
+import type { SharedData } from '@/types';
+import { usePage } from '@inertiajs/react';
 
 export default function MobileLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
+    const { auth } = usePage<SharedData>().props;
     return (
         <div className="relative lg:hidden">
-            <HeaderDesktop isAuthenticated={true} />
+            <HeaderDesktop isAuthenticated={auth.user !== null} />
 
             <div className="absolute">
                 <img

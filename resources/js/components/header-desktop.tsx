@@ -5,7 +5,7 @@ export default function HeaderDesktop({
 }) {
     return (
         <div className="relative">
-            <div className="absolute top-0 z-20 lg:left-5">
+            <div className="absolute top-0 z-20 hidden lg:left-5 lg:block">
                 <img
                     src="/fpsi-logo.svg"
                     alt="Fpsi Logo"
