@@ -20,9 +20,9 @@ class PartnerService
         return ListPartnerDTO::fromModel($newPartner);
     }
 
-    public function getAllPartnerForDropdoown(): array
+    public function getAllPartnerForDropdoown(?string $search): array
     {
-        $partners = $this->partnerRepository->getListofPartnerForDropdown();
+        $partners = $this->partnerRepository->getListofPartnerForDropdown($search);
         return ListPartnerDTO::fromCollection($partners);
     }
 

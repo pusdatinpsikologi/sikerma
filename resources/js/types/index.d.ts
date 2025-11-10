@@ -44,6 +44,12 @@ export interface User {
     [key: string]: unknown; // This allows for additional properties...
 }
 
+export interface CustomSelectboxInterface {
+    app_id: string;
+    name: string;
+    type: string;
+}
+
 export interface PartnerList {
     app_id: string;
     name: string;

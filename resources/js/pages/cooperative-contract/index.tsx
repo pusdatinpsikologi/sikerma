@@ -4,11 +4,16 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { SharedInterface } from '@/types';
-import { usePage } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 
 export default function CooperativeContract() {
     const { cooperative_contracts } = usePage<SharedInterface>().props;
     console.log('hehe', cooperative_contracts);
+
+    const createProposal = () => {
+        router.visit('/proposal-submission/add');
+    };
+
     return (
         <div>
             <MobileLayout>
@@ -32,22 +37,29 @@ export default function CooperativeContract() {
                                 <p className="text-center text-soft-gray">
                                     Belum ada pengajuan <br /> kerja sama
                                 </p>
-                                <Button className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui">
+                                <Button
+                                    className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+                                    onClick={createProposal}
+                                >
                                     Buat Pengajuan Baru
                                 </Button>
                             </div>
                         )}
                         <div className="fixed bottom-[100px] w-[80%]">
-                            <Tabs defaultValue="account" className="w-full">
+                            <Tabs
+                                defaultValue="proposal"
+                                className="w-full"
+                                onValueChange={(e) => console.log(e)}
+                            >
                                 <TabsList className="h-[42px] w-full rounded-[136px] bg-blue-ui-lite">
                                     <TabsTrigger
-                                        value="account"
+                                        value="proposal"
                                         className="rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white"
                                     >
                                         Pengajuan
                                     </TabsTrigger>
                                     <TabsTrigger
-                                        value="password"
+                                        value="contract"
                                         className="rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white"
                                     >
                                         Kontrak

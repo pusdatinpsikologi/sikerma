@@ -37,11 +37,14 @@ class PartnerRepository
         return $newPartner;
     }
 
-    public function getListofPartnerForDropdown(): array
+    public function getListofPartnerForDropdown(?string $search): array
     {
         return Partner::with(['users' => function ($query) {
             $query->select('id', 'app_id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
         }])
+            ->when($search, function ($query) use ($search) {
+                $query->whereLike('name', '%' . $search . '%');
+            })
             ->select('id', 'app_id', 'name')
             ->get()
             ->all();

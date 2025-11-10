@@ -98,9 +98,9 @@ class CooperativeContractController extends Controller
         return to_route('cooperative-contracts');
     }
 
-    public function getAllCooperativeContracts()
+    public function getAllCooperativeContracts(Request $request)
     {
-        $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract();
+        $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request->tab);
         return Inertia::render('cooperative-contract/index', [
             'cooperative_contracts' => $cooperativeContracts ?? [],
         ]);

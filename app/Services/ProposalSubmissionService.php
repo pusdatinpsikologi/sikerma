@@ -23,6 +23,19 @@ class ProposalSubmissionService
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
+    public function getAllProposal(): array
+    {
+        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
+        $allProposalSubmissions = [];
+
+        if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {
+            $allProposalSubmissions = $this->getAllProposalExceptInitiator();
+        } else {
+            $allProposalSubmissions = $this->getAllProposalFromInitiator();
+        }
+        return $allProposalSubmissions;
+    }
+
     public function getAllProposalFromInitiator(): array
     {
         $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator();
@@ -33,6 +46,12 @@ class ProposalSubmissionService
     {
         $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiator();
         return ListProposalSubmissionDTO::fromCollection($allProposal);
+    }
+
+    public function getApprovedProposal(string $app_id): DetailProposalSubmissionDTO
+    {
+        $proposal = $this->proposalSubmissionRepository->getApprovedProposal($app_id);
+        return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 
     public function getProposalSubmissionByID(string $app_id): DetailProposalSubmissionDTO

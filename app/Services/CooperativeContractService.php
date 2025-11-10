@@ -10,6 +10,7 @@ use App\DTO\Response\DetailApprovedProposalDTO;
 use App\DTO\Response\FinalContractDTO;
 use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
+use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
 use App\DTO\Response\SingleFinalContractDTO;
 use App\Repository\CooperativeContractRepository;
@@ -21,13 +22,13 @@ class CooperativeContractService
      * Create a new class instance.
      */
     public function __construct(
-        private readonly ProposalSubmissionRepository $proposalSubmissionRepository,
+        private readonly ProposalSubmissionService $proposalSubmissionService,
         private readonly CooperativeContractRepository $cooperativeContractRepository
     ) {}
 
     public function getApprovedProposal(string $app_id): DetailApprovedProposalDTO
     {
-        $approvedProposal = $this->proposalSubmissionRepository->getApprovedProposal($app_id);
+        $approvedProposal = $this->proposalSubmissionService->getApprovedProposal($app_id);
         return DetailApprovedProposalDTO::fromModel($approvedProposal);
     }
 
@@ -37,10 +38,14 @@ class CooperativeContractService
         return SingleCooperativeContractDTO::fromModel($cooperativeContract);
     }
 
-    public function getAllCooperativeContract(): array
+    public function getAllCooperativeContract(?string $tab): array
     {
-        $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
-        return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
+        if ($tab == 'contract') {
+            $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
+            return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
+        }
+        $proposal = $this->proposalSubmissionService->getAllProposal();
+        return ListProposalSubmissionDTO::fromCollection($proposal);;
     }
 
     public function getCooperativeContractForReview(string $app_id): CooperativeContractReviewDTO

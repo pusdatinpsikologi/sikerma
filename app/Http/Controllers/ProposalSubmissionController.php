@@ -20,9 +20,9 @@ class ProposalSubmissionController extends Controller
         private ProposalSubmissionService $proposalSubmissionService
     ) {}
 
-    public function showProposalSubmissionForm()
+    public function showProposalSubmissionForm(Request $request)
     {
-        $partner_list = $this->partnerService->getAllPartnerForDropdoown();
+        $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
         return Inertia::render('proposal-submission/upsert', [
             'partner_list' => $partner_list ?? [],
         ]);

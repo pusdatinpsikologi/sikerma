@@ -68,13 +68,22 @@
 	--color-blue-ui: #1982d2;
 	--color-blue-ui-dark: #105990;
 	--color-blue-ui-lite: #d7efff;
+	--color-blue-pale: #f4f8ff;
+	--color-blue-sky: #00bfff;
+	--color-blue-process: #007dc3;
+	--color-blue-light: #e8f6ff;
 	--color-white-hover: #ffffff1c;
 	--color-soft-gray: #707070;
+	--color-gray-lite: #8e8e8e;
+	--color-grey-ui: #f2f2f2;
+	--color-grey-lite: #f5f5f5;
 	--color-meteorite: #2a2a2a;
 	--color-slight-slate: #94a3b8;
 	--color-slate-divide-700: #334155;
+	--color-slate-divide-100: #f1f5f9;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
 	--shadow-search-input: 0px 5px 10px 0px #0000000f;
+	--shadow-section: 0px 4px 16px 0px #0e62cf66;
 }
 
 :root {

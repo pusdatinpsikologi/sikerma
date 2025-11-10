@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
@@ -38,7 +38,8 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="size-4 opacity-50" />
+        {/* <ChevronDownIcon className="size-4 opacity-50" /> */}
+        <img src="/chevron-down.svg" alt="Chevron Down" className="w-3 h-3" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
