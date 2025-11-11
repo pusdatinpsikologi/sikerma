@@ -3,8 +3,11 @@
 namespace App\Services;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\AddPICDTO;
+use App\DTO\Response\AllPICDTO;
 use App\DTO\Response\ListPartnerDTO;
 use App\DTO\Response\SinglePartnerDTO;
+use App\DTO\Response\SinglePICDTO;
 use App\Repository\PartnerRepository;
 
 class PartnerService
@@ -30,5 +33,17 @@ class PartnerService
     {
         $partner = $this->partnerRepository->getPartnerByID($app_id);
         return SinglePartnerDTO::fromModel($partner);
+    }
+
+    public function getAllPIC(?string $id): ?array
+    {
+        $pic = $this->partnerRepository->getAllPIC($id);
+        return AllPICDTO::fromCollection($pic);
+    }
+
+    public function addPIC(AddPICDTO $dto): SinglePICDTO
+    {
+        $newPIC = $this->partnerRepository->insertPIC($dto);
+        return SinglePICDTO::fromModel($newPIC);
     }
 }

@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
-        Route::post('/add', 'addPartner');
+        Route::post('/add', 'addPartnerOrPIC');
         Route::post('/submit', 'submitProposal');
         Route::get('/{id}', 'getProposalSubmissionByID')->name('proposal-detail');
         Route::post('/{id}/review', 'reviewProposal');

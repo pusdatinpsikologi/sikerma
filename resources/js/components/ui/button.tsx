@@ -21,7 +21,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         outline_ui:"border border-blue-ui bg-blue-light text-blue-process hover:bg-blue-light hover:text-blue-process",
         primary_ui:"w-full rounded-[8px] bg-blue-ui px-4 py-3.5 text-white hover:bg-blue-ui font-semibold",
-        secondary_ui: "w-full rounded-[8px] bg-grey-lite px-4 py-3.5 font-semibold text-soft-gray hover:bg-grey-lite"
+        secondary_ui: "w-full rounded-[8px] bg-grey-lite px-4 py-3.5 font-semibold text-soft-gray hover:bg-grey-lite",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

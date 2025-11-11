@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\AddPICDTO;
 use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\Services\PartnerService;
@@ -23,13 +24,19 @@ class ProposalSubmissionController extends Controller
     public function showProposalSubmissionForm(Request $request)
     {
         $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
+        $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
         return Inertia::render('proposal-submission/upsert', [
             'partner_list' => $partner_list ?? [],
+            'partner_pic' => $partner_pic ?? [],
         ]);
     }
 
-    public function addPartner(Request $request)
+    public function addPartnerOrPIC(Request $request)
     {
+        if ($request->is_pic) {
+            $this->addPartnerPIC($request);
+            return;
+        }
         $validRequest = $request->validate([
             'category' => 'required',
             'name' => 'required',
@@ -44,6 +51,24 @@ class ProposalSubmissionController extends Controller
         $newPartner =  $this->partnerService->addPartner($requestPayloadDTO);
         return Inertia::render('proposal-submission/upsert', [
             'partner_list' => $newPartner ?? [],
+        ]);
+    }
+
+
+    public function addPartnerPIC(Request $request)
+    {
+        $validRequest = $request->validate([
+            'partner_id' => 'required',
+            'name' => 'required',
+            'email' => 'required|email|unique:users',
+            'occupation' => 'required',
+            'phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+        ]);
+
+        $requestPayloadDTO = AddPICDTO::fromRequest($validRequest);
+        $newPIC =  $this->partnerService->addPIC($requestPayloadDTO);
+        return Inertia::render('proposal-submission/upsert', [
+            'partner_pic' => $newPIC ?? [],
         ]);
     }
 
@@ -82,7 +107,15 @@ class ProposalSubmissionController extends Controller
             'partner_id' => 'nullable'
         ]);
 
+
         $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
+
+        if ($validRequest['draft_contract']) {
+            $validRequest['draft_contract'] = $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract');
+        }
+        if ($validRequest['attachments']) {
+            $validRequest['attachments'] = [$this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')];
+        }
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);

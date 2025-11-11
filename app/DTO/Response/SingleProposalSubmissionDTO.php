@@ -19,7 +19,7 @@ class SingleProposalSubmissionDTO
         public readonly string $documents,
         public readonly ?string $draft_contract,
         public readonly ?string $contract_type,
-        public readonly ?string $attachments,
+        public readonly ?array $attachments,
         public readonly ?string $latest_status,
         public readonly string $created_by,
     ) {}

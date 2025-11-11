@@ -3,9 +3,12 @@
 namespace App\Repository;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\AddPICDTO;
 use App\Models\Partner;
 use App\Models\User;
 use App\Services\UtilService;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class PartnerRepository
 {
@@ -78,5 +81,59 @@ class PartnerRepository
                 'address',
             )
             ->first();
+    }
+
+    public function getAllPIC(?string $partner_id): ?array
+    {
+        if (!$partner_id) {
+            return null;
+        }
+
+        $partnerID = Partner::whereCuid($partner_id)->first()->id;
+        return User::with('partner')
+            ->where('partner_id', $partnerID)
+            ->select(
+                'id',
+                'app_id',
+                'name',
+                'email',
+                'phone_number',
+                'occupation',
+                'partner_id'
+            )
+            ->get()
+            ->all();
+    }
+
+    public function insertPIC(AddPICDTO $dto): User
+    {
+        $creator = auth()->guard('web')->user();
+        $partner = Partner::whereCuid($dto->partner_id)->first();
+        $newPIC = User::create([
+            'code' => $this->util->generateUniqueCode(),
+            'name' => $dto->name,
+            'email' => $dto->email,
+            'password' => bcrypt('12345678'),
+            'occupation' => $dto->occupation,
+            'phone_number' => $dto->phone_number,
+            'created_by' => $creator->email,
+        ]);
+
+        $newPIC->partner()->associate($partner->id);
+
+        $role = Role::findByName('eksekutor');
+        $permissions = [
+            Permission::findByName('view-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('view-pembayaran')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $newPIC->assignRole($role);
+        $newPIC->save();
+        return $newPIC;
     }
 }

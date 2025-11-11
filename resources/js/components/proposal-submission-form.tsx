@@ -4,12 +4,14 @@ import type { ProposalSubmission, SharedInterface } from '@/types';
 import { Form, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import CustomButton from './custom-button';
+import CustomCurrencyInput from './custom-currency-input';
 import CustomDatepicker from './custom-datepicker';
 import CustomLabelInput from './custom-label-input';
 import CustomSelectbox from './custom-selectbox';
 import CustomTextarea from './custom-textarea';
 import CustomUploader from './custom-uploader';
 import FormSection from './form-section';
+import { Checkbox } from './ui/checkbox';
 import {
     Dialog,
     DialogContent,
@@ -24,7 +26,11 @@ export default function ProposalSubmissionForm() {
     const [open, setOpen] = useState(false);
     const [openPartnerDialog, setOpenPartnerDialog] = useState(false);
     const [openPartnerForm, setOpenPartnerForm] = useState(false);
-    const { partner_list } = usePage<SharedInterface>().props;
+    const [openPICList, setOpenPICList] = useState(false);
+    const [openPICForm, setOpenPICForm] = useState(false);
+    const [partnerID, setPartnerID] = useState('');
+    const { partner_list, partner_pic } = usePage<SharedInterface>().props;
+
     const debounceSeach = useDebounce((query: string) => {
         router.get(
             '/proposal-submission/add',
@@ -54,9 +60,9 @@ export default function ProposalSubmissionForm() {
         contract_type: '',
         attachments: undefined,
         partner_id: undefined,
+        partners: [],
     });
 
-    console.log(data);
     const activity_lists = [
         {
             app_id: '1',
@@ -151,7 +157,7 @@ export default function ProposalSubmissionForm() {
         <div>
             <MobileLayout>
                 <div className="absolute inset-x-0 top-10 z-20 flex items-center justify-center lg:hidden">
-                    <div className="flex w-full flex-col items-center justify-center gap-5 overflow-y-auto pb-44">
+                    <div className="flex w-full flex-col items-center justify-center gap-5 overflow-y-auto pb-24">
                         <div className="flex flex-col items-center justify-center gap-4">
                             <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
                                 Pengajuan
@@ -165,7 +171,12 @@ export default function ProposalSubmissionForm() {
                                     labelID="cooperation-name"
                                     labelName="Perihal Kerja Sama"
                                     inputID="cooperation-name"
-                                    onChangeInput={(e) => console.log(e)}
+                                    onChangeInput={(e) =>
+                                        setData(
+                                            'cooperation_name',
+                                            e.target.value,
+                                        )
+                                    }
                                 />
 
                                 <div className="flex w-full gap-8">
@@ -216,7 +227,7 @@ export default function ProposalSubmissionForm() {
                                         labelName="Aktifitas"
                                         selectID="cooperation-area"
                                         onValueChange={(e) => {
-                                            setData('cooperation_area', e);
+                                            setData('cooperation_activity', e);
                                         }}
                                         defaultValue={data.cooperation_area}
                                         items={activities}
@@ -300,9 +311,15 @@ export default function ProposalSubmissionForm() {
                                         className="flex justify-between border-b-2 p-2 text-left text-sm"
                                     >
                                         <p>
-                                            {data.partner_name === ''
+                                            {data.partners &&
+                                            data.partners.length === 0
                                                 ? 'Pilih Mitra'
-                                                : data.partner_name}
+                                                : partner_list.find(
+                                                      (partner) =>
+                                                          partner.partner_id ===
+                                                          data.partners[0]
+                                                              .partner_id,
+                                                  )?.name}
                                         </p>
                                         <img
                                             src="/chevron-down.svg"
@@ -311,13 +328,257 @@ export default function ProposalSubmissionForm() {
                                         />
                                     </button>
                                 </div>
+                                {data.partners &&
+                                    data?.partners?.length > 0 && (
+                                        <div className="flex flex-col gap-3">
+                                            {data.partners.map((partner) => (
+                                                <div
+                                                    key={partner.pic_id}
+                                                    className="rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card-pic"
+                                                >
+                                                    <div className="flex flex-col gap-2">
+                                                        <div>
+                                                            <Label className="text-xs text-soft-gray">
+                                                                Mitra PIC
+                                                            </Label>
+                                                            <p className="text-sm">
+                                                                {
+                                                                    partner.pic_name
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                        <div>
+                                                            <Label className="text-xs text-soft-gray">
+                                                                Email
+                                                            </Label>
+                                                            <p className="text-sm">
+                                                                {partner.email}
+                                                            </p>
+                                                        </div>
+                                                        <div className="flex w-full flex-wrap gap-16">
+                                                            <div>
+                                                                <Label className="text-xs text-soft-gray">
+                                                                    Kontak PIC
+                                                                </Label>
+                                                                <p className="text-sm">
+                                                                    {
+                                                                        partner.pic_phone_number
+                                                                    }
+                                                                </p>
+                                                            </div>
+                                                            <div>
+                                                                <Label className="text-xs text-soft-gray">
+                                                                    Jabatan
+                                                                </Label>
+                                                                <p className="text-sm">
+                                                                    {
+                                                                        partner.pic_occupation
+                                                                    }
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 <CustomButton
                                     text="+ Tambah/Ganti PIC"
-                                    onClick={() => console.log('hehe')}
+                                    onClick={() => {
+                                        router.get(
+                                            '/proposal-submission/add',
+                                            {
+                                                partner_id: partnerID,
+                                            },
+                                            {
+                                                preserveScroll: true,
+                                                preserveState: true,
+                                                onSuccess: () => {
+                                                    router.reload({
+                                                        only: ['partner_pic'],
+                                                    });
+                                                },
+                                            },
+                                        );
+                                        setOpenPICList(true);
+                                    }}
                                     variant="outline_ui"
+                                    disabled={
+                                        data.partners === undefined ||
+                                        data.partners.length === 0
+                                    }
                                 />
                             </div>
+
+                            <FormSection name="Rencana Pelaksanaan" />
+                            <div className="space-y-6 px-8">
+                                <div className="flex max-w-96 gap-4">
+                                    <CustomLabelInput
+                                        labelID="cooperation-period-numeric"
+                                        labelName="Periode"
+                                        inputID="cooperation-period-numeric"
+                                        onChangeInput={(e) =>
+                                            setData(
+                                                'cooperation_period_in_numeric',
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+
+                                    <CustomSelectbox
+                                        labelID="cooperation-period-text"
+                                        labelName="Periode"
+                                        selectID="cooperation-period-text"
+                                        items={[
+                                            {
+                                                app_id: '1',
+                                                name: 'Bulan',
+                                                type: 'cooperation-period-text',
+                                            },
+                                            {
+                                                app_id: '2',
+                                                name: 'Tahun',
+                                                type: 'cooperation-period-text',
+                                            },
+                                        ]}
+                                        onValueChange={(e) => {
+                                            setData(
+                                                'cooperation_period_in_text',
+                                                e,
+                                            );
+                                        }}
+                                        hidden
+                                        className="mt-[13px]"
+                                    />
+                                </div>
+                                <CustomSelectbox
+                                    labelID="fund-type"
+                                    labelName="Jenis Pendanaan"
+                                    selectID="fund-type"
+                                    items={[
+                                        {
+                                            app_id: '1',
+                                            name: 'Nominal',
+                                            type: 'fund-type',
+                                        },
+                                        {
+                                            app_id: '2',
+                                            name: 'Non Nominal',
+                                            type: 'fund-type',
+                                        },
+                                    ]}
+                                    onValueChange={(e) => {
+                                        setData('funding_type', e);
+                                    }}
+                                />
+
+                                {data.funding_type === 'Nominal' && (
+                                    <CustomCurrencyInput
+                                        labelID="cooperation-value"
+                                        labelName="Nilai Kerja Sama"
+                                        inputID="cooperation-value"
+                                        onValueChange={(e) =>
+                                            setData(
+                                                'cooperation_value',
+                                                e as string,
+                                            )
+                                        }
+                                        defaultValue={data.cooperation_value}
+                                    />
+                                )}
+                            </div>
+
+                            <FormSection name="Dokumen Pendukung" />
+                            <div className="space-y-6 px-8">
+                                <CustomUploader
+                                    text="Dokumen pengajuan Kerja Sama"
+                                    info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                    accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                    onChange={(e) => {
+                                        const file = e.target?.files?.[0];
+                                        const maximumSize = 10485760; // 10MB
+                                        if (file && file.size > maximumSize) {
+                                            e.target.value = '';
+                                            return;
+                                        }
+                                        setData('documents', file);
+                                    }}
+                                    data={data.documents}
+                                />
+                                <CustomUploader
+                                    text="Draft Kontrak"
+                                    info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                    accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                    onChange={(e) => {
+                                        const file = e.target?.files?.[0];
+                                        const maximumSize = 10485760; // 10MB
+                                        if (file && file.size > maximumSize) {
+                                            e.target.value = '';
+                                            return;
+                                        }
+                                        setData('draft_contract', file);
+                                    }}
+                                    data={data.draft_contract}
+                                />
+                                <CustomSelectbox
+                                    labelID="contract-type"
+                                    labelName="Jenis kontrak"
+                                    selectID="contract-type"
+                                    onValueChange={(e) => {
+                                        setData('contract_type', e);
+                                    }}
+                                    defaultValue={data.contract_type}
+                                    items={[
+                                        {
+                                            app_id: '1',
+                                            name: 'MoU',
+                                            type: 'contract-type',
+                                        },
+                                        {
+                                            app_id: '2',
+                                            name: 'PKS',
+                                            type: 'contract-type',
+                                        },
+                                    ]}
+                                />
+                                <CustomUploader
+                                    text="Lampiran"
+                                    info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                    accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                    onChange={(e) => {
+                                        const file = e.target?.files?.[0];
+                                        const maximumSize = 10485760; // 10MB
+                                        if (file && file.size > maximumSize) {
+                                            e.target.value = '';
+                                            return;
+                                        }
+                                        setData('attachments', file);
+                                    }}
+                                    data={data.attachments}
+                                />
+                                <div className="flex flex-col items-center justify-center gap-4 pt-4">
+                                    <CustomButton
+                                        text="Simpan Pengajuan"
+                                        variant="primary_ui"
+                                        type="submit"
+                                        onClick={() =>
+                                            console.log(data.documents)
+                                        }
+                                        className="w-[230px] bg-dallas-green hover:bg-dallas-green"
+                                    />
+                                    <CustomButton
+                                        text="Batalkan"
+                                        variant="primary_ui"
+                                        type="button"
+                                        onClick={() =>
+                                            console.log(data.documents)
+                                        }
+                                        className="w-[230px] bg-white text-warm-red hover:bg-white"
+                                    />
+                                </div>
+                            </div>
                         </form>
+
                         {/* ============================= LIST OF PARTNERS DIALOG ============================= */}
                         <Dialog
                             open={openPartnerDialog}
@@ -350,34 +611,49 @@ export default function ProposalSubmissionForm() {
                                         {partner_list.length > 0 ? (
                                             partner_list.map((partner) => (
                                                 <div
-                                                    key={partner.app_id}
+                                                    key={partner.partner_id}
                                                     className="flex rounded-[6px] hover:bg-slate-divide-100"
                                                 >
-                                                    {partner.app_id ===
-                                                        data.partner_id && (
-                                                        <div className="my-auto pl-2">
-                                                            <img
-                                                                src="/check.svg"
-                                                                alt="Check Icon"
-                                                                className="my-auto h-4 w-4"
-                                                            />
-                                                        </div>
-                                                    )}
+                                                    {data.partners.length > 0 &&
+                                                        partner.partner_id ===
+                                                            data?.partners?.[0]
+                                                                .partner_id && (
+                                                            <div className="my-auto pl-2">
+                                                                <img
+                                                                    src="/check.svg"
+                                                                    alt="Check Icon"
+                                                                    className="my-auto h-4 w-4"
+                                                                />
+                                                            </div>
+                                                        )}
                                                     <button
                                                         type="button"
-                                                        className={`w-full cursor-pointer ${partner.app_id === data.partner_id ? 'px-2' : 'px-8'} py-1 text-left`}
+                                                        className={`w-full cursor-pointer ${data.partners.length > 0 && partner.partner_id === data?.partners?.[0]?.partner_id ? 'px-2' : 'px-8'} py-1 text-left`}
                                                         onClick={() => {
                                                             setData(
+                                                                'partners',
+                                                                [
+                                                                    {
+                                                                        partner_id:
+                                                                            partner.partner_id,
+                                                                        name: partner.name,
+                                                                        pic_id: partner.pic_id,
+                                                                        email: partner.email,
+                                                                        pic_occupation:
+                                                                            partner.pic_occupation,
+                                                                        pic_phone_number:
+                                                                            partner.pic_phone_number,
+                                                                        pic_name:
+                                                                            partner.pic_name,
+                                                                    },
+                                                                ],
+                                                            );
+                                                            setPartnerID(
+                                                                partner.partner_id,
+                                                            );
+                                                            setData(
                                                                 'partner_id',
-                                                                partner.app_id,
-                                                            );
-                                                            setData(
-                                                                'partner_name',
-                                                                partner.name,
-                                                            );
-                                                            setData(
-                                                                'partner_name',
-                                                                partner.name,
+                                                                partner.pic_id,
                                                             );
                                                             setOpenPartnerDialog(
                                                                 false,
@@ -410,7 +686,7 @@ export default function ProposalSubmissionForm() {
                             open={openPartnerForm}
                             onOpenChange={setOpenPartnerForm}
                         >
-                            <DialogContent className="w-[400px] rounded-2xl border-none sm:max-w-[400px] [&>button]:hidden">
+                            <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
                                 <DialogHeader>
                                     <DialogTitle className="font-inter font-medium">
                                         Mitra Baru
@@ -418,9 +694,14 @@ export default function ProposalSubmissionForm() {
                                     <DialogDescription hidden />
                                 </DialogHeader>
                                 <Form
-                                    className="space-y-4"
+                                    className="space-y-4 px-6"
                                     action="/proposal-submission/add"
                                     method="post"
+                                    transform={(data) => ({
+                                        ...data,
+                                        partner_id: partnerID,
+                                        is_pic: false,
+                                    })}
                                     onSuccess={() => {
                                         router.reload({
                                             only: ['partner_list'],
@@ -466,25 +747,26 @@ export default function ProposalSubmissionForm() {
                                         name="email"
                                         type="email"
                                     />
-                                    <div className="flex gap-4">
+                                    <div className="flex max-w-80 gap-4">
                                         <CustomLabelInput
                                             labelID="partner-pic-occupation"
                                             labelName="Jabatan"
                                             inputID="partner-pic-occupation"
                                             name="pic_occupation"
-                                            className="w-36"
+                                            className="w-full"
                                         />
                                         <CustomLabelInput
                                             labelID="partner-pic-phone-number"
                                             labelName="No Kontak"
                                             inputID="partner-pic-phone-number"
                                             name="pic_phone_number"
-                                            className="w-36"
+                                            className="w-full"
                                         />
                                     </div>
                                     <CustomUploader
                                         text="Logo Mitra"
                                         info="Ukuran file maksimal 1MB, file yang dapat diupload PNG/JPG"
+                                        accept="image/jpg, image/jpeg, image/png"
                                     />
                                     <div className="flex gap-4 pt-4">
                                         <CustomButton
@@ -493,6 +775,194 @@ export default function ProposalSubmissionForm() {
                                             onClick={() => {
                                                 setOpenPartnerForm(false);
                                                 setOpenPartnerDialog(true);
+                                            }}
+                                        />
+                                        <CustomButton
+                                            text="Simpan"
+                                            variant="primary_ui"
+                                            type="submit"
+                                        />
+                                    </div>
+                                </Form>
+                            </DialogContent>
+                        </Dialog>
+
+                        {/* ============================= LIST OF PARTNER PIC DIALOG ============================= */}
+                        <Dialog
+                            open={openPICList}
+                            onOpenChange={setOpenPICList}
+                        >
+                            <DialogContent className="max-h-[550px] w-[400px] overflow-y-auto rounded-2xl border-none sm:max-w-[400px] [&>button]:hidden">
+                                <DialogHeader>
+                                    <DialogTitle className="font-inter font-medium">
+                                        Daftar PIC
+                                    </DialogTitle>
+                                    <DialogDescription hidden />
+                                </DialogHeader>
+
+                                {partner_pic && partner_pic?.length > 0 && (
+                                    <div className="space-y-4">
+                                        {partner_pic.map((partner) => (
+                                            <Label
+                                                className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card-pic hover:bg-accent/50 has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
+                                                key={partner.pic_id}
+                                            >
+                                                <div className="flex w-full flex-col gap-2">
+                                                    <div>
+                                                        <Label className="text-xs text-soft-gray">
+                                                            Mitra PIC
+                                                        </Label>
+                                                        <p className="text-sm">
+                                                            {partner.pic_name}
+                                                        </p>
+                                                    </div>
+                                                    <div>
+                                                        <Label className="text-xs text-soft-gray">
+                                                            Email
+                                                        </Label>
+                                                        <p className="text-sm">
+                                                            {partner.email}
+                                                        </p>
+                                                    </div>
+                                                    <div className="flex w-full flex-wrap gap-16">
+                                                        <div>
+                                                            <Label className="text-xs text-soft-gray">
+                                                                Kontak PIC
+                                                            </Label>
+                                                            <p className="text-sm">
+                                                                {
+                                                                    partner.pic_phone_number
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                        <div>
+                                                            <Label className="text-xs text-soft-gray">
+                                                                Jabatan
+                                                            </Label>
+                                                            <p className="text-sm">
+                                                                {
+                                                                    partner.pic_occupation
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <Checkbox
+                                                    id={partner.partner_id}
+                                                    defaultChecked={
+                                                        data.partners.filter(
+                                                            (p) =>
+                                                                p.pic_id ===
+                                                                partner.pic_id,
+                                                        ).length > 0
+                                                    }
+                                                    onCheckedChange={(e) => {
+                                                        const currentPartner =
+                                                            data.partners ?? [];
+                                                        if (e) {
+                                                            setData(
+                                                                'partners',
+                                                                [
+                                                                    ...currentPartner,
+                                                                    partner,
+                                                                ],
+                                                            );
+                                                        } else {
+                                                            setData(
+                                                                'partners',
+                                                                currentPartner.filter(
+                                                                    (p) =>
+                                                                        p.pic_id !==
+                                                                        partner.pic_id,
+                                                                ),
+                                                            );
+                                                        }
+                                                    }}
+                                                    className="h-[32px] w-[32px] rounded-full data-[state=checked]:border-blue-ui data-[state=checked]:bg-blue-ui data-[state=checked]:text-white"
+                                                />
+                                            </Label>
+                                        ))}
+                                    </div>
+                                )}
+                                <div className="space-y-4">
+                                    <CustomButton
+                                        text="+ Tambah PIC Baru"
+                                        onClick={() => {
+                                            setOpenPICList(false);
+                                            setOpenPICForm(true);
+                                        }}
+                                        variant="primary_ui"
+                                    />
+                                </div>
+                            </DialogContent>
+                        </Dialog>
+
+                        {/* ============================= CREATE PIC DIALOG ============================= */}
+                        <Dialog
+                            open={openPICForm}
+                            onOpenChange={setOpenPICForm}
+                        >
+                            <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                                <DialogHeader>
+                                    <DialogTitle className="font-inter font-medium">
+                                        Tambah PIC Baru
+                                    </DialogTitle>
+                                    <DialogDescription hidden />
+                                </DialogHeader>
+                                <Form
+                                    className="space-y-4 px-6"
+                                    action="/proposal-submission/add"
+                                    method="post"
+                                    transform={(data) => ({
+                                        ...data,
+                                        partner_id: partnerID,
+                                        is_pic: true,
+                                    })}
+                                    onSuccess={() => {
+                                        router.reload({
+                                            only: ['partner_pic'],
+                                        });
+                                        setOpenPICForm(false);
+                                        setOpenPICList(true);
+                                    }}
+                                    options={{
+                                        preserveScroll: true,
+                                        preserveState: true,
+                                    }}
+                                    resetOnSuccess
+                                >
+                                    <CustomLabelInput
+                                        labelID="pic-name"
+                                        labelName="Nama Mitra PIC"
+                                        inputID="pic-name"
+                                        name="name"
+                                    />
+                                    <CustomLabelInput
+                                        labelID="pic-email"
+                                        labelName="Email"
+                                        inputID="pic-email"
+                                        name="email"
+                                        type="email"
+                                    />
+                                    <CustomLabelInput
+                                        labelID="pic-occupation"
+                                        labelName="Jabatan"
+                                        inputID="pic-occupation"
+                                        name="occupation"
+                                    />
+                                    <CustomLabelInput
+                                        labelID="pic-phone-number"
+                                        labelName="No Kontak"
+                                        inputID="pic-phone-number"
+                                        name="phone_number"
+                                    />
+                                    <div className="flex gap-4 pt-4">
+                                        <CustomButton
+                                            text="Batal"
+                                            variant="secondary_ui"
+                                            onClick={() => {
+                                                setOpenPICForm(false);
+                                                setOpenPICList(true);
                                             }}
                                         />
                                         <CustomButton

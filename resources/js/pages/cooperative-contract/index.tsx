@@ -8,7 +8,6 @@ import { router, usePage } from '@inertiajs/react';
 
 export default function CooperativeContract() {
     const { cooperative_contracts } = usePage<SharedInterface>().props;
-    console.log('hehe', cooperative_contracts);
 
     const createProposal = () => {
         router.visit('/proposal-submission/add');

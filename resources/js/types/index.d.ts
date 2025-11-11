@@ -51,8 +51,9 @@ export interface CustomSelectboxInterface {
 }
 
 export interface PartnerList {
-    app_id: string;
+    partner_id: string;
     name: string;
+    pic_id?: string;
     pic_name: string;
     pic_occupation: string;
     email: string;
@@ -80,6 +81,7 @@ export interface ProposalSubmission {
     contract_type: string;
     attachments: File | undefined;
     partner_id: string | undefined;
+    partners: PartnerList[];
 }
 
 export interface ProposalSubmissionList {
@@ -468,6 +470,16 @@ export interface PartnerDetail {
     pic: PartnerPic[];
     activity: PartnerActivity[];
 }
+
+export interface PartnerPic {
+    app_id: string;
+    name: string;
+    email: string;
+    occupation: string;
+    phone_number: string;
+}
+
+
 export interface SharedInterface {
     partner_list: PartnerList[];
     proposal_submissions: ProposalSubmissionList[];
@@ -485,5 +497,6 @@ export interface SharedInterface {
     users: StaffAndCivitas[];
     user: UserDetail;
     partner: PartnerDetail;
+    partner_pic: PartnerList[];
     [key: string]: unknown;
 }

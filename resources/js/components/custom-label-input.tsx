@@ -9,6 +9,7 @@ export default function CustomLabelInput({
     name,
     type = 'text',
     className,
+    hideLabel = false,
 }: {
     labelID: string;
     labelName: string;
@@ -17,10 +18,14 @@ export default function CustomLabelInput({
     name?: string;
     type?: string;
     className?: string;
+    hideLabel?: boolean;
 }) {
     return (
         <div className="flex flex-col gap-2">
-            <Label htmlFor={labelID} className="text-xs text-soft-gray">
+            <Label
+                htmlFor={labelID}
+                className={`text-xs text-soft-gray ${hideLabel && 'hidden'}`}
+            >
                 {labelName}
             </Label>
             <input

@@ -21,6 +21,13 @@ class ProposalSubmission extends Model
         return 'app_id';
     }
 
+    protected function casts(): array
+    {
+        return [
+            'attachments' => 'array'
+        ];
+    }
+
     protected $fillable = [
         'code',
         'cooperation_area',

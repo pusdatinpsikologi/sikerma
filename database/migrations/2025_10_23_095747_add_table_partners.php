@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('address')->nullable();
             $table->jsonb('rating')->nullable();
+            $table->text('logo')->nullable();
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
