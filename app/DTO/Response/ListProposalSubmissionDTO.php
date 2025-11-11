@@ -2,6 +2,8 @@
 
 namespace App\DTO\Response;
 
+use Illuminate\Database\Eloquent\Collection;
+
 class ListProposalSubmissionDTO
 {
     public function __construct(
@@ -9,11 +11,12 @@ class ListProposalSubmissionDTO
         public readonly string $code,
         public readonly string $created_at,
         public readonly string $cooperation_name,
-        public readonly ?array $partner,
+        public ?array $partners,
         public readonly string $cooperation_area,
         public readonly string $cooperation_activity,
         public readonly string $submission_response_deadline,
         public readonly string $latest_status,
+        public readonly ?Collection $personInCharges,
     ) {}
 
     /**
@@ -32,6 +35,7 @@ class ListProposalSubmissionDTO
             $proposal->cooperation_activity,
             $proposal->submission_response_deadline,
             $proposal->latest_status,
+            $proposal->personInCharges,
         );
     }
 
@@ -52,9 +56,9 @@ class ListProposalSubmissionDTO
                     'occupation' => $pic->occupation,
                     'phone_number' => $pic->phone_number,
                 ];
-            })->all();
+            });
 
-            $proposal->partners = $partners;
+            $proposal->partners = $partners->all();
             return self::fromModel($proposal);
         }, $proposals);
     }
