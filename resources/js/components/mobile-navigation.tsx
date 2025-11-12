@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 
 export default function MobileNavigation() {
     const { url } = usePage();
+    console.log(url.includes('/cooperative-contract'));
     return (
         <div className="fixed bottom-0 z-20 w-full lg:hidden">
             <div className="flex justify-between">
@@ -52,7 +53,7 @@ export default function MobileNavigation() {
                 <Link
                     href="/cooperative-contract"
                     prefetch="click"
-                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url.includes('cooperative-contract') || (url.includes('proposal-submission') && 'bg-white-hover')}`}
+                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${(url.includes('cooperative-contract') || url.includes('/proposal-submission')) && 'bg-white-hover'}`}
                 >
                     <div>
                         <img

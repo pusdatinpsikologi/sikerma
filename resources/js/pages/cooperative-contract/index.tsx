@@ -48,21 +48,43 @@ export default function CooperativeContract() {
                         </div>
 
                         {cooperative_contracts?.length === 0 && (
-                            <div className="flex flex-col items-center justify-center gap-4 font-inter">
-                                <img
-                                    src="/empty-proposal.svg"
-                                    alt="Empty Proposal"
-                                    className="w-[243px]"
-                                />
-                                <p className="text-center text-soft-gray">
-                                    Belum ada pengajuan <br /> kerja sama
-                                </p>
-                                <Button
-                                    className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
-                                    onClick={createProposal}
-                                >
-                                    Buat Pengajuan Baru
-                                </Button>
+                            <div>
+                                {tab === 'proposal' && (
+                                    <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                        <div>
+                                            <img
+                                                src="/empty-proposal.svg"
+                                                alt="Empty Proposal"
+                                                className="w-[243px]"
+                                            />
+                                            <p className="text-center text-soft-gray">
+                                                Belum ada pengajuan <br /> Kerja
+                                                Sama
+                                            </p>
+                                        </div>
+                                        <Button
+                                            className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+                                            onClick={createProposal}
+                                        >
+                                            Buat Pengajuan Baru
+                                        </Button>
+                                    </div>
+                                )}
+                                {tab === 'contract' && (
+                                    <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                        <div>
+                                            <img
+                                                src="/empty-contract.svg"
+                                                alt="Empty Contract"
+                                                className="w-[220px]"
+                                            />
+                                            <p className="text-center text-soft-gray">
+                                                Belum ada kontrak <br /> Kerja
+                                                Sama
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         )}
 
