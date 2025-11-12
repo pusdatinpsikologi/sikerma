@@ -187,6 +187,10 @@ export interface CooperativeContractList {
     finalization_deadline: Date | undefined;
     updated_by: string;
     latest_status: string;
+    created_at: Date | undefined;
+    partner_name: string;
+    cooperation_activity: string;
+    submission_response_deadline: Date | undefined;
 }
 
 export interface DocumentDetail {

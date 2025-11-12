@@ -51,7 +51,7 @@ export default function CustomSelectbox({
             >
                 <SelectTrigger
                     className={cn(
-                        'rounded-none border-t-0 border-r-0 border-b-2 border-l-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0',
+                        'rounded-none border-t-0 border-r-0 border-b-2 border-l-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0 data-[placeholder]:text-muted-foreground',
                         className,
                     )}
                 >

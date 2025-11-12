@@ -335,7 +335,7 @@ export default function ProposalSubmissionForm() {
                                             {data.partners.map((partner) => (
                                                 <div
                                                     key={partner.pic_id}
-                                                    className="rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card-pic"
+                                                    className="rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card"
                                                 >
                                                     <div className="flex flex-col gap-2">
                                                         <div>
@@ -804,7 +804,7 @@ export default function ProposalSubmissionForm() {
                                     <div className="space-y-4">
                                         {partner_pic.map((partner) => (
                                             <Label
-                                                className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card-pic hover:bg-accent/50 has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
+                                                className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card hover:bg-accent/50 has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
                                                 key={partner.pic_id}
                                             >
                                                 <div className="flex w-full flex-col gap-2">

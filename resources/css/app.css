@@ -71,8 +71,11 @@
 	--color-blue-pale: #f4f8ff;
 	--color-blue-sky: #00bfff;
 	--color-blue-process: #007dc3;
+	--color-tight-blue: #0ea2cf;
 	--color-blue-light: #e8f6ff;
 	--color-white-hover: #ffffff1c;
+	--color-smoke-gray: #d9d9d9;
+	--color-lime-green: #1bb100;
 	--color-dallas-green: #169859;
 	--color-warm-red: #eb5757;
 	--color-soft-gray: #707070;
@@ -83,10 +86,11 @@
 	--color-slight-slate: #94a3b8;
 	--color-slate-divide-700: #334155;
 	--color-slate-divide-100: #f1f5f9;
+	--color-slate-divide-900: #0f172a;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
 	--shadow-search-input: 0px 5px 10px 0px #0000000f;
 	--shadow-section: 0px 4px 16px 0px #0e62cf66;
-	--shadow-card-pic: 0px 0px 4px 0px #00000026;
+	--shadow-card: 0px 0px 4px 0px #00000026;
 }
 
 :root {
