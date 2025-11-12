@@ -13,6 +13,7 @@ export default function CustomDatepicker({
     dateName,
     selected,
     onSelect,
+    useDefaultIcon = true,
 }: {
     labelID: string;
     labelName: string;
@@ -22,6 +23,7 @@ export default function CustomDatepicker({
     dateName: string;
     selected: Date | undefined;
     onSelect: (date: Date | undefined) => void;
+    useDefaultIcon?: boolean;
 }) {
     return (
         <div className="flex w-full flex-col gap-2">
@@ -39,7 +41,16 @@ export default function CustomDatepicker({
                         className="justify-between font-normal"
                     >
                         {dateName}
-                        <ChevronDownIcon />
+
+                        {!useDefaultIcon ? (
+                            <img
+                                src="/chevron-down.svg"
+                                alt="Chevron Down"
+                                className="h-3 w-3"
+                            />
+                        ) : (
+                            <ChevronDownIcon />
+                        )}
                     </Button>
                 </PopoverTrigger>
                 <PopoverContent

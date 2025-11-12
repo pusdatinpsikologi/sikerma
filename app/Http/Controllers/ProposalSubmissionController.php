@@ -72,22 +72,6 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
-    // for iniator only
-    public function getAllProposalSubmission()
-    {
-        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
-        $allProposalSubmissions = [];
-
-        if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {
-            $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalExceptInitiator();
-        } else {
-            $allProposalSubmissions = $this->proposalSubmissionService->getAllProposalFromInitiator();
-        }
-        return Inertia::render('proposal-submission/index', [
-            'proposal_submissions' => $allProposalSubmissions ?? [],
-        ]);
-    }
-
     public function submitProposal(Request $request)
     {
         $validRequest = $request->validate([

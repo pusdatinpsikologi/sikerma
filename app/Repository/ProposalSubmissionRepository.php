@@ -123,6 +123,7 @@ class ProposalSubmissionRepository
         $initiatorId = auth()->guard('web')->user()->id;
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
+            'users.partner:id,name',
             'approvals:id,app_id,approver_email,status,notes,created_at,proposal_submission_id'
         ])
             ->whereHas('users', function ($query) use ($initiatorId) {

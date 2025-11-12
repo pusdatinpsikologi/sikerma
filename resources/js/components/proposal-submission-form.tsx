@@ -6,6 +6,7 @@ import { useState } from 'react';
 import CustomButton from './custom-button';
 import CustomCurrencyInput from './custom-currency-input';
 import CustomDatepicker from './custom-datepicker';
+import CustomHeader from './custom-header';
 import CustomLabelInput from './custom-label-input';
 import CustomSelectbox from './custom-selectbox';
 import CustomTextarea from './custom-textarea';
@@ -157,13 +158,12 @@ export default function ProposalSubmissionForm() {
     return (
         <div>
             <MobileLayout>
-                <div className="absolute inset-x-0 top-10 z-20 flex items-center justify-center lg:hidden">
-                    <div className="flex w-full flex-col items-center justify-center gap-5 overflow-y-auto pb-24">
-                        <div className="flex flex-col items-center justify-center gap-4">
-                            <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                                Pengajuan
-                            </p>
-                        </div>
+                <div className="relative top-10 z-20 flex items-center justify-center lg:hidden">
+                    <div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-24">
+                        <CustomHeader
+                            name="Pengajuan"
+                            path="/cooperative-contract"
+                        />
                         <form className="w-full space-y-6" onSubmit={submit}>
                             {/* COOPERATION INFORMATION ========================================================================== */}
                             <FormSection name="Informasi Kerja Sama" />
@@ -242,6 +242,7 @@ export default function ProposalSubmissionForm() {
                                     open={open}
                                     setOpen={setOpen}
                                     dateID="submission-response-deadline"
+                                    useDefaultIcon={false}
                                     dateName={
                                         data.submission_response_deadline
                                             ? typeof data.submission_response_deadline ===

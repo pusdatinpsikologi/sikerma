@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import CustomFilePreview from './custom-file-preview';
 
 export default function CustomUploader({
     text,
@@ -38,17 +39,12 @@ export default function CustomUploader({
                     </p>
                 </div>
             ) : (
-                <div className="flex gap-2 rounded-xl bg-blue-light p-2.5 font-inter">
-                    <img
-                        src="/doc.svg"
-                        alt="Doc Icon"
-                        className="my-auto h-[19px] w-[19px]"
-                    />
+                <CustomFilePreview>
                     <div>
                         <p className="text-sm text-soft-gray">{text}</p>
                         <p className="text-meteorite">{data.name}</p>
                     </div>
-                </div>
+                </CustomFilePreview>
             )}
         </div>
     );

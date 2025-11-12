@@ -2,6 +2,8 @@
 
 namespace App\DTO\Response;
 
+use Illuminate\Database\Eloquent\Collection;
+
 class DetailProposalSubmissionDTO
 {
     public function __construct(
@@ -22,9 +24,11 @@ class DetailProposalSubmissionDTO
         public readonly ?string $draft_contract,
         public readonly ?array $attachment,
         public readonly ?string $contract_type,
-        public readonly ?array $partners,
+        public  ?array $partners,
         public readonly array $approval_logs,
-        public readonly ?object $initiator
+        public readonly ?object $initiator,
+        public readonly ?Collection $personInCharges,
+        public readonly ?Collection $approvals,
     ) {}
 
     /**
@@ -34,14 +38,15 @@ class DetailProposalSubmissionDTO
     public static function fromModel(object $proposal): ?self
     {
         $proposal->partners = $proposal->personInCharges->transform(function ($pic) {
+            $pic_user = $pic->loadMissing('partner');
             return (object)[
-                'app_id' => $pic->app_id,
-                'name' => $pic->name,
-                'email' => $pic->email,
-                'occupation' => $pic->occupation,
-                'phone_number' => $pic->phone_number,
-                'partner_type' => $pic->partner->category,
-                'partner_name' => $pic->partner->name,
+                'app_id' => $pic_user->app_id,
+                'name' => $pic_user->name,
+                'email' => $pic_user->email,
+                'occupation' => $pic_user->occupation,
+                'phone_number' => $pic_user->phone_number,
+                'partner_type' => $pic_user->partner?->category,
+                'partner_name' => $pic_user->partner?->name,
             ];
         })->all();
 
@@ -85,7 +90,9 @@ class DetailProposalSubmissionDTO
             $proposal->contract_type,
             $proposal->partners,
             $proposal->approval_logs,
-            $proposal->initiator
+            $proposal->initiator,
+            $proposal->personInCharges,
+            $proposal->approvals,
         );
     }
 }

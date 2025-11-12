@@ -25,7 +25,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/submit', 'submitProposal');
         Route::get('/{id}', 'getProposalSubmissionByID')->name('proposal-detail');
         Route::post('/{id}/review', 'reviewProposal');
-        Route::get('/', 'getAllProposalSubmission')->name('proposal-submissions');
     });
 
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {

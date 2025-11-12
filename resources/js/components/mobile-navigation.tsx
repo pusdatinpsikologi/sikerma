@@ -52,7 +52,7 @@ export default function MobileNavigation() {
                 <Link
                     href="/cooperative-contract"
                     prefetch="click"
-                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url === '/cooperative-contract' && 'bg-white-hover'}`}
+                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url.includes('cooperative-contract') || (url.includes('proposal-submission') && 'bg-white-hover')}`}
                 >
                     <div>
                         <img

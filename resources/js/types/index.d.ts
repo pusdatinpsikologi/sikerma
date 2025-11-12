@@ -126,10 +126,10 @@ export interface ProposalSubmissionDetail {
     cooperation_period_in_numeric: string;
     cooperation_period_in_text: string;
     funding_type: string;
-    cooperation_value: string;
-    documents: File | undefined;
-    draft_contract: File | undefined;
-    attachments: File | undefined;
+    cooperation_value: string | number;
+    documents: File | string | undefined;
+    draft_contract: File | string | undefined;
+    attachment: File | array | undefined;
     contract_type: string;
     partners: PartnerDetail[] | undefined;
     approval_logs: ApprovalLogs[] | undefined;

@@ -1,3 +1,4 @@
+import CustomButton from '@/components/custom-button';
 import CustomStatusTag from '@/components/custom-status-tag';
 import Search from '@/components/search';
 import { Button } from '@/components/ui/button';
@@ -13,7 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { SharedInterface } from '@/types';
-import { router, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function CooperativeContract() {
@@ -68,7 +69,7 @@ export default function CooperativeContract() {
                         {cooperative_contracts.length > 0 &&
                             tab === 'proposal' && (
                                 <div className="flex flex-col items-start gap-4 px-5">
-                                    <div className="flex w-full justify-between">
+                                    <div className="flex w-full flex-wrap justify-between">
                                         <div className="my-auto">
                                             <p className="text-left font-quicksand font-bold">
                                                 Pengajuan
@@ -100,62 +101,76 @@ export default function CooperativeContract() {
                                         </Select>
                                     </div>
                                     {cooperative_contracts.map((proposal) => (
-                                        <div
+                                        <Link
+                                            href={`/proposal-submission/${proposal.app_id}`}
                                             key={proposal.app_id}
-                                            className="flex w-full flex-col gap-2.5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card"
+                                            className="w-full"
                                         >
-                                            <div className="flex justify-between">
-                                                <p className="text-[11px] opacity-50">
-                                                    Submit:
-                                                    {formatDate(
-                                                        proposal.created_at,
-                                                    )}
+                                            <div className="flex w-full flex-col gap-2.5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                                <div className="flex justify-between">
+                                                    <p className="text-[11px] opacity-50">
+                                                        Submit:
+                                                        {formatDate(
+                                                            proposal.created_at,
+                                                        )}
+                                                    </p>
+                                                    <p className="text-[11px] opacity-50">
+                                                        Tenggat:
+                                                        {formatDate(
+                                                            proposal.finalization_deadline,
+                                                        )}
+                                                    </p>
+                                                </div>
+                                                <p className="text-lg font-medium">
+                                                    {proposal.cooperation_name}
                                                 </p>
-                                                <p className="text-[11px] opacity-50">
-                                                    Tenggat:
-                                                    {formatDate(
-                                                        proposal.finalization_deadline,
-                                                    )}
-                                                </p>
-                                            </div>
-                                            <p className="text-lg font-medium">
-                                                {proposal.cooperation_name}
-                                            </p>
 
-                                            <div className="flex gap-2">
-                                                <CustomStatusTag
-                                                    status="MENUNGGU"
-                                                    classNames={
-                                                        proposal.latest_status.includes(
-                                                            'Menunggu',
-                                                        )
-                                                            ? 'bg-tight-blue'
-                                                            : 'bg-smoke-gray'
-                                                    }
-                                                />
-                                                <CustomStatusTag
-                                                    status="REVISI"
-                                                    classNames={
-                                                        proposal.latest_status.includes(
-                                                            'Revisi',
-                                                        )
-                                                            ? 'bg-tight-blue'
-                                                            : 'bg-smoke-gray text-black opacity-50'
-                                                    }
-                                                />
-                                                <CustomStatusTag
-                                                    status="DISETUJUI"
-                                                    classNames={
-                                                        proposal.latest_status.includes(
-                                                            'Disetujui',
-                                                        )
-                                                            ? 'bg-lime-green'
-                                                            : 'bg-smoke-gray text-black opacity-50'
-                                                    }
-                                                />
+                                                <div className="flex flex-wrap gap-2">
+                                                    <CustomStatusTag
+                                                        status="MENUNGGU"
+                                                        classNames={`pr-8 ${
+                                                            proposal.latest_status.includes(
+                                                                'Menunggu',
+                                                            )
+                                                                ? 'bg-tight-blue'
+                                                                : 'bg-smoke-gray'
+                                                        }`}
+                                                    />
+                                                    <CustomStatusTag
+                                                        status="REVISI"
+                                                        classNames={`pr-8 ${
+                                                            proposal.latest_status.includes(
+                                                                'Revisi',
+                                                            )
+                                                                ? 'bg-tight-blue'
+                                                                : 'bg-smoke-gray text-black opacity-50'
+                                                        }`}
+                                                    />
+                                                    <CustomStatusTag
+                                                        status="DISETUJUI"
+                                                        classNames={`pr-8 ${
+                                                            proposal.latest_status.includes(
+                                                                'Revisi',
+                                                            )
+                                                                ? 'bg-tight-blue'
+                                                                : 'bg-smoke-gray text-black opacity-50'
+                                                        }`}
+                                                    />
+                                                </div>
                                             </div>
-                                        </div>
+                                        </Link>
                                     ))}
+
+                                    <div className="flex w-full items-center justify-center">
+                                        <Link href="/proposal-submission/add">
+                                            <CustomButton
+                                                text="Buat Pengajuan Baru"
+                                                variant={'primary_ui'}
+                                                type="button"
+                                                className="w-fit bg-yellow-ui font-inter text-[15px] font-semibold text-meteorite hover:bg-yellow-ui"
+                                            />
+                                        </Link>
+                                    </div>
                                 </div>
                             )}
 
