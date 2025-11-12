@@ -6,6 +6,7 @@ use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
 use App\Services\CooperativeContractService;
+use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -15,6 +16,7 @@ class CooperativeContractController extends Controller
 {
 
     public function __construct(
+        private readonly ProposalSubmissionService $proposalSubmissionService,
         private readonly CooperativeContractService $cooperativeContractService,
         private readonly UtilService $utilService
     ) {}
@@ -23,7 +25,7 @@ class CooperativeContractController extends Controller
     {
         $approvedProposal = $this->cooperativeContractService->getApprovedProposal($request->id);
         return Inertia::render('cooperative-contract/add', [
-            'approved_proposal' => $approvedProposal,
+            'approved_proposal' => fn() => $approvedProposal,
         ]);
     }
 
@@ -100,9 +102,11 @@ class CooperativeContractController extends Controller
 
     public function getAllCooperativeContracts(Request $request)
     {
+        $proposal_submission = $this->proposalSubmissionService->getAllProposal();
         $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request->tab);
         return Inertia::render('cooperative-contract/index', [
-            'cooperative_contracts' => $cooperativeContracts ?? [],
+            'proposal_submissions' => fn() => $proposal_submission ?? [],
+            'cooperative_contracts' => fn() => $cooperativeContracts ?? [],
         ]);
     }
 
@@ -110,7 +114,7 @@ class CooperativeContractController extends Controller
     {
         $cooperativeContractReview = $this->cooperativeContractService->getCooperativeContractForReview($request->id);
         return Inertia::render('cooperative-contract/detail-in-review', [
-            'cooperative_contract_review' => $cooperativeContractReview,
+            'cooperative_contract_review' => fn() => $cooperativeContractReview,
         ]);
     }
 
@@ -133,7 +137,7 @@ class CooperativeContractController extends Controller
         return Inertia::render(
             'cooperative-contract/detail-in-finalization',
             [
-                'cooperative_contract_final' => $cooperativeContractFinal,
+                'cooperative_contract_final' => fn() => $cooperativeContractFinal,
             ]
         );
     }
@@ -172,7 +176,7 @@ class CooperativeContractController extends Controller
         $app_id = $request->id;
         $cooperativeContract = $this->cooperativeContractService->getFinalContractByID($app_id);
         return Inertia::render('cooperative-contract/final', [
-            'cooperative_contract_final' => $cooperativeContract,
+            'cooperative_contract_final' => fn() => $cooperativeContract,
         ]);
     }
 }

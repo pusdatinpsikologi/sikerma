@@ -38,14 +38,10 @@ class CooperativeContractService
         return SingleCooperativeContractDTO::fromModel($cooperativeContract);
     }
 
-    public function getAllCooperativeContract(?string $tab): array
+    public function getAllCooperativeContract(): array
     {
-        if ($tab == 'contract') {
-            $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
-            return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
-        }
-        $proposal = $this->proposalSubmissionService->getAllProposal();
-        return ListProposalSubmissionDTO::fromCollection($proposal);;
+        $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
+        return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
     }
 
     public function getCooperativeContractForReview(string $app_id): CooperativeContractReviewDTO

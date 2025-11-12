@@ -41,6 +41,7 @@ export interface User {
     two_factor_enabled?: boolean;
     created_at: string;
     updated_at: string;
+    roles: array;
     [key: string]: unknown; // This allows for additional properties...
 }
 
@@ -502,5 +503,6 @@ export interface SharedInterface {
     user: UserDetail;
     partner: PartnerDetail;
     partner_pic: PartnerList[];
+    auth: Auth;
     [key: string]: unknown;
 }

@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 
 export default function DesktopNavigation() {
     const { url } = usePage();
@@ -99,7 +99,13 @@ export default function DesktopNavigation() {
                             className="m-auto w-6"
                         />
                     </div>
-                    <span className="font-semibold text-blue-ui">Profile</span>
+                    <button
+                        type="button"
+                        className="font-semibold text-blue-ui"
+                        onClick={() => router.post('/logout')}
+                    >
+                        Profile
+                    </button>
                 </div>
             </div>
         </div>

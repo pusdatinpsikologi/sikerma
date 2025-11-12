@@ -8,14 +8,13 @@ import type { ProposalReview, SharedInterface } from '@/types';
 import { router, useForm, usePage } from '@inertiajs/react';
 
 export default function ProposalSubmissionDetail() {
-    const { proposal_submission } = usePage<SharedInterface>().props;
-    console.log(proposal_submission);
-
+    const { proposal_submission, auth } = usePage<SharedInterface>().props;
     const { data, setData, errors, post } = useForm<ProposalReview>({
         proposal_submission_id: proposal_submission.app_id,
         status: 'Disetujui',
         notes: 'OK',
     });
+    const user_role = auth.user.roles[0].name;
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -28,7 +27,7 @@ export default function ProposalSubmissionDetail() {
     }
 
     const formatDate = (date: Date | undefined) => {
-        return new Date(date ?? new Date()).toLocaleDateString('id-ID', {
+        return new Date(`${date}Z`).toLocaleDateString('id-ID', {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -50,7 +49,7 @@ export default function ProposalSubmissionDetail() {
     };
 
     const getFileName = (path: string) => {
-        return path.substring(path.lastIndexOf('/') + 1);
+        return path?.substring(path?.lastIndexOf('/') + 1);
     };
 
     return (
@@ -81,7 +80,7 @@ export default function ProposalSubmissionDetail() {
                                     </p>
                                     <p className="text-sm font-semibold">
                                         {formatDate(
-                                            proposal_submission.created_at,
+                                            proposal_submission.submission_response_deadline,
                                         )}
                                     </p>
                                 </div>
@@ -353,16 +352,17 @@ export default function ProposalSubmissionDetail() {
                                         },
                                     )}
 
-                                    {proposal_submission.latest_status ===
-                                        'Menunggu Persetujuan' && (
-                                        <div className="flex items-center justify-center">
-                                            <CustomButton
-                                                text="Batalkan Pengajuan"
-                                                variant="primary_ui"
-                                                className="w-fit bg-warm-red hover:bg-warm-red"
-                                            />
-                                        </div>
-                                    )}
+                                    {user_role === 'inisiator_eksekutor' &&
+                                        proposal_submission.latest_status ===
+                                            'Menunggu Persetujuan' && (
+                                            <div className="flex items-center justify-center">
+                                                <CustomButton
+                                                    text="Batalkan Pengajuan"
+                                                    variant="primary_ui"
+                                                    className="w-fit bg-warm-red hover:bg-warm-red"
+                                                />
+                                            </div>
+                                        )}
                                 </div>
                             </div>
                         </div>

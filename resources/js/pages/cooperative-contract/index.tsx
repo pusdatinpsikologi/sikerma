@@ -1,7 +1,6 @@
 import CustomButton from '@/components/custom-button';
 import CustomStatusTag from '@/components/custom-status-tag';
 import Search from '@/components/search';
-import { Button } from '@/components/ui/button';
 import {
     Select,
     SelectContent,
@@ -18,16 +17,17 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function CooperativeContract() {
-    const { cooperative_contracts } = usePage<SharedInterface>().props;
+    const { proposal_submissions, cooperative_contracts, auth } =
+        usePage<SharedInterface>().props;
     const [tab, setTab] = useState('proposal');
-    console.log(cooperative_contracts);
+    const user_role = auth.user.roles[0].name;
 
     const createProposal = () => {
         router.visit('/proposal-submission/add');
     };
 
     const formatDate = (date: Date | undefined) => {
-        return new Date(date ?? new Date()).toLocaleDateString('id-ID', {
+        return new Date(`${date}Z`).toLocaleDateString('id-ID', {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -47,48 +47,50 @@ export default function CooperativeContract() {
                             <Search placeholder="Cari Kerja Sama" />
                         </div>
 
-                        {cooperative_contracts?.length === 0 && (
-                            <div>
-                                {tab === 'proposal' && (
-                                    <div className="flex flex-col items-center justify-center gap-6 font-inter">
-                                        <div>
-                                            <img
-                                                src="/empty-proposal.svg"
-                                                alt="Empty Proposal"
-                                                className="w-[243px]"
-                                            />
-                                            <p className="text-center text-soft-gray">
-                                                Belum ada pengajuan <br /> Kerja
-                                                Sama
-                                            </p>
-                                        </div>
-                                        <Button
-                                            className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+                        {proposal_submissions?.length === 0 &&
+                            tab === 'proposal' && (
+                                <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                    <div>
+                                        <img
+                                            src="/empty-proposal.svg"
+                                            alt="Empty Proposal"
+                                            className="w-[243px]"
+                                        />
+                                        <p className="text-center text-soft-gray">
+                                            Belum ada pengajuan <br /> Kerja
+                                            Sama
+                                        </p>
+                                    </div>
+                                    {(user_role === 'inisiator_eksekutor' ||
+                                        user_role === 'eksekutor') && (
+                                        <CustomButton
+                                            text="Buat Pengajuan Baru"
+                                            variant={'primary_ui'}
+                                            type="button"
                                             onClick={createProposal}
-                                        >
-                                            Buat Pengajuan Baru
-                                        </Button>
-                                    </div>
-                                )}
-                                {tab === 'contract' && (
-                                    <div className="flex flex-col items-center justify-center gap-6 font-inter">
-                                        <div>
-                                            <img
-                                                src="/empty-contract.svg"
-                                                alt="Empty Contract"
-                                                className="w-[220px]"
-                                            />
-                                            <p className="text-center text-soft-gray">
-                                                Belum ada kontrak <br /> Kerja
-                                                Sama
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                                            className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+                                        />
+                                    )}
+                                </div>
+                            )}
 
-                        {cooperative_contracts.length > 0 &&
+                        {tab === 'contract' &&
+                            cooperative_contracts?.length === 0 && (
+                                <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                    <div>
+                                        <img
+                                            src="/empty-contract.svg"
+                                            alt="Empty Contract"
+                                            className="w-[220px]"
+                                        />
+                                        <p className="text-center text-soft-gray">
+                                            Belum ada kontrak <br /> Kerja Sama
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+
+                        {proposal_submissions.length > 0 &&
                             tab === 'proposal' && (
                                 <div className="flex flex-col items-start gap-4 px-5">
                                     <div className="flex w-full flex-wrap justify-between">
@@ -122,7 +124,7 @@ export default function CooperativeContract() {
                                             </SelectContent>
                                         </Select>
                                     </div>
-                                    {cooperative_contracts.map((proposal) => (
+                                    {proposal_submissions.map((proposal) => (
                                         <Link
                                             href={`/proposal-submission/${proposal.app_id}`}
                                             key={proposal.app_id}
@@ -139,7 +141,7 @@ export default function CooperativeContract() {
                                                     <p className="text-[11px] opacity-50">
                                                         Tenggat:
                                                         {formatDate(
-                                                            proposal.finalization_deadline,
+                                                            proposal.submission_response_deadline,
                                                         )}
                                                     </p>
                                                 </div>
@@ -149,33 +151,15 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomStatusTag
-                                                        status="MENUNGGU"
+                                                        status={
+                                                            proposal.latest_status
+                                                        }
                                                         classNames={`pr-8 ${
                                                             proposal.latest_status.includes(
                                                                 'Menunggu',
                                                             )
                                                                 ? 'bg-tight-blue'
                                                                 : 'bg-smoke-gray'
-                                                        }`}
-                                                    />
-                                                    <CustomStatusTag
-                                                        status="REVISI"
-                                                        classNames={`pr-8 ${
-                                                            proposal.latest_status.includes(
-                                                                'Revisi',
-                                                            )
-                                                                ? 'bg-tight-blue'
-                                                                : 'bg-smoke-gray text-black opacity-50'
-                                                        }`}
-                                                    />
-                                                    <CustomStatusTag
-                                                        status="DISETUJUI"
-                                                        classNames={`pr-8 ${
-                                                            proposal.latest_status.includes(
-                                                                'Revisi',
-                                                            )
-                                                                ? 'bg-tight-blue'
-                                                                : 'bg-smoke-gray text-black opacity-50'
                                                         }`}
                                                     />
                                                 </div>
@@ -185,12 +169,16 @@ export default function CooperativeContract() {
 
                                     <div className="flex w-full items-center justify-center">
                                         <Link href="/proposal-submission/add">
-                                            <CustomButton
-                                                text="Buat Pengajuan Baru"
-                                                variant={'primary_ui'}
-                                                type="button"
-                                                className="w-fit bg-yellow-ui font-inter text-[15px] font-semibold text-meteorite hover:bg-yellow-ui"
-                                            />
+                                            {(user_role ===
+                                                'inisiator_eksekutor' ||
+                                                user_role === 'eksekutor') && (
+                                                <CustomButton
+                                                    text="Buat Pengajuan Baru"
+                                                    variant={'primary_ui'}
+                                                    type="button"
+                                                    className="w-fit bg-yellow-ui font-inter text-[15px] font-semibold text-meteorite hover:bg-yellow-ui"
+                                                />
+                                            )}
                                         </Link>
                                     </div>
                                 </div>

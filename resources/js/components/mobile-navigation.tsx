@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 
 export default function MobileNavigation() {
     const { url } = usePage();
-    console.log(url.includes('/cooperative-contract'));
+
     return (
         <div className="fixed bottom-0 z-20 w-full lg:hidden">
             <div className="flex justify-between">
