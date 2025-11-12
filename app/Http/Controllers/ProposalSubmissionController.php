@@ -104,9 +104,8 @@ class ProposalSubmissionController extends Controller
             'draft_contract' => 'nullable',
             'contract_type' => 'nullable',
             'attachments' => 'nullable',
-            'partner_id' => 'nullable'
+            'partners' => 'nullable'
         ]);
-
 
         $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
 
@@ -119,7 +118,7 @@ class ProposalSubmissionController extends Controller
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
-        return to_route('proposal-submissions');
+        return to_route('cooperative-contracts');
     }
 
     public function getProposalSubmissionByID(Request $request)

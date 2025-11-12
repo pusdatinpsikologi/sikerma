@@ -150,6 +150,7 @@ export default function ProposalSubmissionForm() {
         e.preventDefault();
         post('/proposal-submission/submit', {
             preserveScroll: false,
+            preserveState: false,
         });
     }
 
@@ -636,7 +637,6 @@ export default function ProposalSubmissionForm() {
                                                                     {
                                                                         partner_id:
                                                                             partner.partner_id,
-                                                                        name: partner.name,
                                                                         pic_id: partner.pic_id,
                                                                         email: partner.email,
                                                                         pic_occupation:

@@ -14,7 +14,7 @@ export default function Dashboard() {
                                 className="w-32"
                             />
                         </div>
-                        <div>yohohohohoh</div>
+                        <div>Dashboard</div>
                     </div>
                 </div>
             </MobileLayout>

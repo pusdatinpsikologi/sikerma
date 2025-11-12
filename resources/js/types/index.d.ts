@@ -52,7 +52,7 @@ export interface CustomSelectboxInterface {
 
 export interface PartnerList {
     partner_id: string;
-    name: string;
+    name?: string;
     pic_id?: string;
     pic_name: string;
     pic_occupation: string;

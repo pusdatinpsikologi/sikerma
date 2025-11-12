@@ -9,12 +9,15 @@ use App\Models\ProposalSubmissionApproval;
 use App\Models\User;
 use App\Services\UtilService;
 
+use function PHPUnit\Framework\isEmpty;
+
 class ProposalSubmissionRepository
 {
     public function __construct(private readonly UtilService $util) {}
 
     public function insertProposal(SubmitProposalDTO $dto): ProposalSubmission
     {
+
         // store proposal submission first
         $newProposal =  ProposalSubmission::create([
             "code" => $this->util->generateUniqueCode(),
@@ -41,18 +44,20 @@ class ProposalSubmissionRepository
             ]
         );
 
-        // get person in charge
-        $personInCharge = User::where('app_id', $dto->partner_id)->first();
 
         // store proposal submission person in charge (if any)
-        if ($dto->partner_id) {
-            $newProposal->personInCharges()->attach($personInCharge->id);
-            $newProposal->users()->attach(
-                $personInCharge->id,
-                [
-                    'status' => 'executor from original initiator'
-                ]
-            ); // then share for the person in charge
+        if ($dto->partners) {
+            foreach ($dto->partners as $partner) {
+                // get person in charge
+                $personInCharge = User::where('app_id', $partner['pic_id'])->first();
+                $newProposal->personInCharges()->attach($personInCharge->id);
+                $newProposal->users()->attach(
+                    $personInCharge->id,
+                    [
+                        'status' => 'executor from original initiator'
+                    ]
+                ); // then share for the person in charge
+            }
         }
 
         // then store proposal submission approvals

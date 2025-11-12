@@ -14,7 +14,6 @@ class ProposalSubmissionService
 
     public function __construct(
         private readonly ProposalSubmissionRepository $proposalSubmissionRepository,
-        private readonly UtilService $util
     ) {}
 
     public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
