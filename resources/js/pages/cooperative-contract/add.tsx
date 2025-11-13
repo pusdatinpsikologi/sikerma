@@ -7,6 +7,13 @@ import CustomSelectbox from '@/components/custom-selectbox';
 import CustomTextarea from '@/components/custom-textarea';
 import CustomUploader from '@/components/custom-uploader';
 import FormSection from '@/components/form-section';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import MobileLayout from '@/layouts/mobile-layout';
 import type {
     CooperativeContractForm,
@@ -25,6 +32,7 @@ export default function AddCooperativeContract() {
         useState(false);
     const [openStartContract, setOpenStartContract] = useState(false);
     const [openEndContract, setOpenEndContract] = useState(false);
+    const [openConfirmation, setOpenConfirmation] = useState(false);
 
     const academicActivity = [
         'Penelitian',
@@ -178,10 +186,8 @@ export default function AddCooperativeContract() {
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        console.log(data);
         post('/cooperative-contract/add', {
             preserveScroll: true,
-            onSuccess: () => {},
         });
     }
 
@@ -283,7 +289,11 @@ export default function AddCooperativeContract() {
                             </div>
                         </div>
 
-                        <form onSubmit={submit} className="space-y-10">
+                        <form
+                            onSubmit={submit}
+                            className="space-y-10"
+                            id="contract-form"
+                        >
                             {/* PROPOSAL INFORMATION ========================================================================== */}
                             <div className="space-y-4">
                                 <FormSection name="Kontrak" />
@@ -699,6 +709,13 @@ export default function AddCooperativeContract() {
                                                     'approved_proposal.funding_type',
                                                     e,
                                                 );
+
+                                                if (e === 'Non Nominal') {
+                                                    setData(
+                                                        'approved_proposal.cooperation_value',
+                                                        '',
+                                                    );
+                                                }
                                             }}
                                         />
                                     </div>
@@ -863,12 +880,59 @@ export default function AddCooperativeContract() {
                                     <CustomButton
                                         text="Simpan"
                                         variant="primary_ui"
-                                        type="submit"
-                                        className="bg-dallas-green"
+                                        type="button"
+                                        onClick={() =>
+                                            setOpenConfirmation(true)
+                                        }
+                                        className="bg-dallas-green hover:bg-dallas-green"
                                     />
                                 </div>
                             </div>
                         </form>
+                        <Dialog
+                            open={openConfirmation}
+                            onOpenChange={setOpenConfirmation}
+                        >
+                            <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                                <DialogHeader hidden>
+                                    <DialogTitle hidden />
+                                    <DialogDescription hidden />
+                                </DialogHeader>
+                                <div className="space-y-8">
+                                    <div className="flex flex-col items-center justify-center">
+                                        <img
+                                            src="/green-confirm.svg"
+                                            alt="Green Confirmation Icon"
+                                        />
+                                        <div className="my-auto">
+                                            <p className="font-medium text-meteorite">
+                                                Simpan Data Kontrak Kerja Sama
+                                                ini ?
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="flex w-full gap-2">
+                                        <CustomButton
+                                            text="Tidak"
+                                            variant="primary_ui"
+                                            type="button"
+                                            onClick={() =>
+                                                setOpenConfirmation(false)
+                                            }
+                                            className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                        />
+                                        <CustomButton
+                                            text="Ya, Simpan"
+                                            variant="primary_ui"
+                                            type="submit"
+                                            onClick={() => submit}
+                                            form="contract-form"
+                                            className="bg-green-tortoise hover:bg-green-tortoise"
+                                        />
+                                    </div>
+                                </div>
+                            </DialogContent>
+                        </Dialog>
                     </div>
                 </div>
             </MobileLayout>

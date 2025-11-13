@@ -9,6 +9,7 @@ export default function CustomButton({
     disabled = false,
     className,
     useRightIcon = false,
+    form,
 }: {
     text: string;
     onClick?: () => void;
@@ -28,6 +29,7 @@ export default function CustomButton({
     disabled?: boolean;
     className?: string;
     useRightIcon?: boolean;
+    form?: string | undefined;
 }) {
     return (
         <Button
@@ -35,6 +37,7 @@ export default function CustomButton({
             onClick={onClick}
             variant={variant}
             disabled={disabled}
+            form={form}
             className={cn('w-full rounded-[8px] px-4 py-3.5', className)}
         >
             <p className="flex gap-2 font-inter text-[13px] font-semibold">

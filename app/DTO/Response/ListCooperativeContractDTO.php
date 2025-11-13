@@ -15,6 +15,7 @@ class ListCooperativeContractDTO
         public readonly string $finalization_deadline,
         public readonly ?string $updated_by,
         public readonly string $latest_status,
+        public readonly string $updated_at
     ) {}
 
     /**
@@ -34,6 +35,7 @@ class ListCooperativeContractDTO
             $cooperativeContract->finalization_deadline,
             $cooperativeContract->updated_by,
             $cooperativeContract->latest_status,
+            $cooperativeContract->updated_at
         );
     }
 

@@ -21,6 +21,7 @@ export default function CooperativeContract() {
         usePage<SharedInterface>().props;
     const [tab, setTab] = useState('proposal');
     const user_role = auth.user.roles[0].name;
+    console.log(cooperative_contracts);
 
     const createProposal = () => {
         router.visit('/proposal-submission/add');
@@ -32,6 +33,15 @@ export default function CooperativeContract() {
             month: 'short',
             day: 'numeric',
         });
+    };
+
+    const getTagColor = (status: string) => {
+        if (status === 'Review' || status === 'Proses Finalisasi') {
+            return 'bg-tight-blue';
+        }
+        if (status === 'Aktif') {
+            return 'bg-dallas-green';
+        }
     };
 
     return (
@@ -70,22 +80,6 @@ export default function CooperativeContract() {
                                             className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
                                         />
                                     )}
-                                </div>
-                            )}
-
-                        {tab === 'contract' &&
-                            cooperative_contracts?.length === 0 && (
-                                <div className="flex flex-col items-center justify-center gap-6 font-inter">
-                                    <div>
-                                        <img
-                                            src="/empty-contract.svg"
-                                            alt="Empty Contract"
-                                            className="w-[220px]"
-                                        />
-                                        <p className="text-center text-soft-gray">
-                                            Belum ada kontrak <br /> Kerja Sama
-                                        </p>
-                                    </div>
                                 </div>
                             )}
 
@@ -183,6 +177,120 @@ export default function CooperativeContract() {
                                             )}
                                         </Link>
                                     </div>
+                                </div>
+                            )}
+
+                        {tab === 'contract' &&
+                            cooperative_contracts?.length === 0 && (
+                                <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                    <div>
+                                        <img
+                                            src="/empty-contract.svg"
+                                            alt="Empty Contract"
+                                            className="w-[220px]"
+                                        />
+                                        <p className="text-center text-soft-gray">
+                                            Belum ada kontrak <br /> Kerja Sama
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+
+                        {tab === 'contract' &&
+                            cooperative_contracts?.length > 0 && (
+                                <div className="flex flex-col items-start gap-4 px-5">
+                                    <div className="flex w-full flex-wrap justify-between">
+                                        <div className="my-auto">
+                                            <p className="text-left font-quicksand font-bold">
+                                                Kontrak
+                                            </p>
+                                        </div>
+                                        <Select>
+                                            <SelectTrigger
+                                                className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
+                                                about="use-default-icon"
+                                            >
+                                                <SelectValue
+                                                    placeholder="Semua Status"
+                                                    className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
+                                                />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectItem value="Review">
+                                                        Review
+                                                    </SelectItem>
+                                                    <SelectItem value="Proses Finalisasi">
+                                                        Proses Finalisasi
+                                                    </SelectItem>
+                                                    <SelectItem value="Aktif">
+                                                        Aktif
+                                                    </SelectItem>
+                                                    <SelectItem value="Dibatalkan">
+                                                        Dibatalkan
+                                                    </SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    {cooperative_contracts.map((contract) => (
+                                        <Link
+                                            href={`/cooperative-contract/${contract.app_id}`}
+                                            key={contract.app_id}
+                                            className="w-full"
+                                        >
+                                            <div className="flex w-full flex-col gap-2.5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                                <div className="flex gap-10">
+                                                    <div>
+                                                        <p className="text-[11px] opacity-50">
+                                                            ID Pengajuan:
+                                                        </p>
+                                                        <p className="text-xs">
+                                                            {contract.code}
+                                                        </p>
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-[11px] opacity-50">
+                                                            No Kontrak:
+                                                        </p>
+                                                        <p>
+                                                            {contract.reference_number ??
+                                                                '-'}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <p className="text-lg font-medium">
+                                                    s{contract.cooperation_name}
+                                                </p>
+
+                                                <div className="flex flex-wrap gap-2">
+                                                    <CustomStatusTag
+                                                        status={
+                                                            contract.latest_status
+                                                        }
+                                                        classNames={`pr-8 ${getTagColor(
+                                                            contract.latest_status,
+                                                        )}`}
+                                                    />
+                                                </div>
+
+                                                <div className="flex justify-between border-t border-t-gray-smooth pt-2">
+                                                    <p className="text-[11px] opacity-50">
+                                                        Tenggat:
+                                                        {formatDate(
+                                                            contract.finalization_deadline,
+                                                        )}
+                                                    </p>
+                                                    <p className="text-[11px] opacity-50">
+                                                        Diperbaharui:
+                                                        {formatDate(
+                                                            contract.updated_at,
+                                                        )}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    ))}
                                 </div>
                             )}
 

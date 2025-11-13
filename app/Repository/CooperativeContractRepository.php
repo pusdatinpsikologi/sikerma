@@ -118,7 +118,8 @@ class CooperativeContractRepository
                 'cooperation_value',
                 'finalization_deadline',
                 'updated_by',
-                'latest_status'
+                'latest_status',
+                'updated_at'
             ])
             ->get()
             ->all();
@@ -169,7 +170,7 @@ class CooperativeContractRepository
         $loggedInUser = auth()->guard('web')->user();
         return CooperativeContract::with(['users', 'documents'])
             ->whereCuid($app_id)
-            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+            ->when($loggedInUser->roles->first()?->name != 'approver', function ($query) use ($loggedInUser) {
                 $query->whereHas('users', function ($query) use ($loggedInUser) {
                     $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
                 });
@@ -287,7 +288,7 @@ class CooperativeContractRepository
         $loggedInUser = auth()->guard('web')->user();
         return CooperativeContract::with(['users', 'documents', 'paymentTerms'])
             ->whereCuid($app_id)
-            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+            ->when($loggedInUser->roles->first()?->name != 'approver', function ($query) use ($loggedInUser) {
                 $query->whereHas('users', function ($query) use ($loggedInUser) {
                     $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
                 });
