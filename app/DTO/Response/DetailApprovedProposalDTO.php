@@ -30,6 +30,8 @@ class DetailApprovedProposalDTO
             return (object)[
                 'app_id' => $pic->app_id,
                 'name' => $pic->name,
+                'partner_name' => $pic->partner->name,
+                'email' => $pic->email,
             ];
         })->all();
         $proposal->initiator_name = $initiator->name;

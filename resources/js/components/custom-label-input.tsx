@@ -10,6 +10,7 @@ export default function CustomLabelInput({
     type = 'text',
     className,
     hideLabel = false,
+    defaultValue,
 }: {
     labelID: string;
     labelName: string;
@@ -19,6 +20,7 @@ export default function CustomLabelInput({
     type?: string;
     className?: string;
     hideLabel?: boolean;
+    defaultValue?: string | number | readonly string[] | undefined;
 }) {
     return (
         <div className="flex flex-col gap-2">
@@ -38,6 +40,7 @@ export default function CustomLabelInput({
                 )}
                 onChange={onChangeInput}
                 name={name}
+                defaultValue={defaultValue}
             />
         </div>
     );

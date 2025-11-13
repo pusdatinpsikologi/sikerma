@@ -79,6 +79,9 @@
 	--color-smoke-gray: #d9d9d9;
 	--color-lime-green: #1bb100;
 	--color-dallas-green: #169859;
+	--color-green-tortoise: #008169;
+	--color-purple-lite: #d8e4f9;
+	--color-green-pale: #f5fff4;
 	--color-warm-red: #eb5757;
 	--color-soft-gray: #707070;
 	--color-gray-lite: #8e8e8e;
@@ -94,6 +97,7 @@
 	--shadow-section: 0px 4px 16px 0px #0e62cf66;
 	--shadow-card: 0px 0px 4px 0px #00000026;
 	--shadow-blue-card: 0px 4px 16px 0px #0e62cf66;
+	--shadow-green-card: 0px 4px 10px 0px #207e0f33;
 }
 
 :root {

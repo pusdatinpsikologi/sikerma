@@ -1,40 +1,28 @@
-import Search from '@/components/search';
-import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover';
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import DesktopLayout from '@/layouts/desktop-layout';
+import CustomButton from '@/components/custom-button';
+import CustomCurrencyInput from '@/components/custom-currency-input';
+import CustomDatepicker from '@/components/custom-datepicker';
+import CustomHeader from '@/components/custom-header';
+import CustomLabelInput from '@/components/custom-label-input';
+import CustomSelectbox from '@/components/custom-selectbox';
+import CustomTextarea from '@/components/custom-textarea';
+import CustomUploader from '@/components/custom-uploader';
+import FormSection from '@/components/form-section';
 import MobileLayout from '@/layouts/mobile-layout';
 import type {
     CooperativeContractForm,
     PaymentTerms,
     SharedInterface,
 } from '@/types';
-import { useForm, usePage } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { format } from 'date-fns';
-import { ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
-import CurrencyInput from 'react-currency-input-field';
 import { v4 as uuidv4 } from 'uuid';
 
 export default function AddCooperativeContract() {
     const { approved_proposal } = usePage<SharedInterface>().props;
-    console.log(approved_proposal);
     const [open, setOpen] = useState(false);
+    const [openFinalizationDeadline, setOpenFinalizationDeadline] =
+        useState(false);
     const [openStartContract, setOpenStartContract] = useState(false);
     const [openEndContract, setOpenEndContract] = useState(false);
 
@@ -91,6 +79,60 @@ export default function AddCooperativeContract() {
         ],
     });
 
+    const activity_lists = [
+        {
+            app_id: '1',
+            name: 'Penelitian',
+            type: 'academic',
+        },
+        {
+            app_id: '2',
+            name: 'Praktek Psikolog',
+            type: 'academic',
+        },
+        {
+            app_id: '3',
+            name: 'Magang',
+            type: 'academic',
+        },
+        {
+            app_id: '4',
+            name: 'Dosen Tamu',
+            type: 'academic',
+        },
+        {
+            app_id: '5',
+            name: 'Penelitian Berbayar',
+            type: 'non-academic',
+        },
+        {
+            app_id: '6',
+            name: 'Sponsorship',
+            type: 'non-academic',
+        },
+        {
+            app_id: '7',
+            name: 'Assessment',
+            type: 'non-academic',
+        },
+        {
+            app_id: '8',
+            name: 'Penyewaan',
+            type: 'non-academic',
+        },
+        {
+            app_id: '9',
+            name: 'Renovasi',
+            type: 'non-academic',
+        },
+        {
+            app_id: '10',
+            name: 'Aktivitas Lainnya',
+            type: 'other',
+        },
+    ];
+    const [activities, setActivities] = useState(activity_lists);
+
     const [openStates, setOpenStates] = useState<Record<string, boolean>>(() =>
         data.payment_terms.reduce<Record<string, boolean>>((acc, d) => {
             acc[d.app_id] = false;
@@ -146,20 +188,691 @@ export default function AddCooperativeContract() {
     return (
         <div>
             <MobileLayout>
-                <div className="absolute inset-x-0 top-20 z-20 flex items-center justify-center lg:hidden">
-                    <div className="flex flex-col items-center justify-center gap-10">
-                        <div className="flex flex-col items-center justify-center gap-4">
-                            <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                                Kerja Sama
-                            </p>
+                <div className="relative z-20 flex items-center justify-center lg:hidden">
+                    <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-10 font-inter">
+                        <CustomHeader
+                            name="Kontrak Kerja Sama"
+                            path={`/proposal-submission/${approved_proposal.app_id}`}
+                        />
 
-                            <Search placeholder="Cari Kerja Sama" />
+                        <div className="space-y-[15px] px-5">
+                            <div className="space-y-4 rounded-[15px] bg-green-pale px-[23px] py-[18px] shadow-green-card">
+                                <div className="flex flex-wrap justify-between">
+                                    <div>
+                                        <p className="text-xs text-soft-gray">
+                                            ID Pengajuan
+                                        </p>
+                                        <p className="text-sm">
+                                            {approved_proposal.code}
+                                        </p>
+                                    </div>
+                                    <div className="my-auto">
+                                        <Link
+                                            href={`/proposal-submission/${approved_proposal.app_id}/preview`}
+                                            prefetch="click"
+                                        >
+                                            <CustomButton
+                                                text="Lihat Usulan"
+                                                variant={'outline_ui'}
+                                                useRightIcon
+                                                className="border border-green-tortoise bg-green-pale font-semibold text-green-tortoise hover:bg-green-pale hover:text-green-tortoise"
+                                            />
+                                        </Link>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p className="text-xs text-soft-gray">
+                                        Perihal Kerja Sama
+                                    </p>
+                                    <p className="text-lg font-medium text-dallas-green">
+                                        {approved_proposal.cooperation_name}
+                                    </p>
+                                </div>
+                                <div className="grid grid-cols-2">
+                                    <div>
+                                        <p className="text-xs text-soft-gray">
+                                            Perihal Kerja Sama
+                                        </p>
+                                        <p className="text-sm">
+                                            {approved_proposal.cooperation_area}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs text-soft-gray">
+                                            Aktifitas
+                                        </p>
+                                        <p className="text-sm">
+                                            {
+                                                approved_proposal.cooperation_activity
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-2">
+                                    <div>
+                                        <p className="text-xs text-soft-gray">
+                                            Inisiator
+                                        </p>
+                                        <p className="text-sm">
+                                            {approved_proposal.initiator_name}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs text-soft-gray">
+                                            Email
+                                        </p>
+                                        <p className="w-32 truncate text-sm">
+                                            {
+                                                approved_proposal.partners?.[0]
+                                                    .email
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p className="text-xs text-soft-gray">
+                                        Mitra
+                                    </p>
+                                    <p className="w-32 truncate text-sm">
+                                        {
+                                            approved_proposal.partners?.[0]
+                                                .partner_name
+                                        }
+                                    </p>
+                                </div>
+                            </div>
                         </div>
+
+                        <form onSubmit={submit} className="space-y-10">
+                            {/* PROPOSAL INFORMATION ========================================================================== */}
+                            <div className="space-y-4">
+                                <FormSection name="Kontrak" />
+                                <div className="space-y-6 px-8">
+                                    <CustomLabelInput
+                                        labelID="cooperation-name"
+                                        labelName="Perihal Kerja Sama"
+                                        inputID="cooperation-name"
+                                        onChangeInput={(e) =>
+                                            setData(
+                                                'approved_proposal.cooperation_name',
+                                                e.target.value,
+                                            )
+                                        }
+                                        defaultValue={
+                                            approved_proposal.cooperation_name
+                                        }
+                                    />
+                                    <div className="flex w-full gap-8">
+                                        <CustomSelectbox
+                                            labelID="cooperation-area"
+                                            labelName="Area Kerja Sama"
+                                            selectID="cooperation-area"
+                                            onValueChange={(e) => {
+                                                setData(
+                                                    'approved_proposal.cooperation_area',
+                                                    e,
+                                                );
+                                                if (e === 'Akademik') {
+                                                    setActivities(
+                                                        activity_lists.filter(
+                                                            (activity) =>
+                                                                activity.type ===
+                                                                    'academic' ||
+                                                                activity.type ===
+                                                                    'other',
+                                                        ),
+                                                    );
+                                                } else {
+                                                    setActivities(
+                                                        activity_lists.filter(
+                                                            (activity) =>
+                                                                activity.type ===
+                                                                    'non-academic' ||
+                                                                activity.type ===
+                                                                    'other',
+                                                        ),
+                                                    );
+                                                }
+                                            }}
+                                            defaultValue={
+                                                data.approved_proposal
+                                                    .cooperation_area
+                                            }
+                                            items={[
+                                                {
+                                                    app_id: '1',
+                                                    name: 'Non Akademik',
+                                                    type: 'cooperation-area',
+                                                },
+                                                {
+                                                    app_id: '2',
+                                                    name: 'Akademik',
+                                                    type: 'cooperation-area',
+                                                },
+                                            ]}
+                                        />
+                                        <CustomSelectbox
+                                            labelID="cooperation-activity"
+                                            labelName="Aktifitas"
+                                            selectID="cooperation-activity"
+                                            onValueChange={(e) => {
+                                                setData(
+                                                    'approved_proposal.cooperation_activity',
+                                                    e,
+                                                );
+                                            }}
+                                            defaultValue={
+                                                data.approved_proposal
+                                                    .cooperation_activity
+                                            }
+                                            items={activities}
+                                            disabled={
+                                                data.approved_proposal
+                                                    .cooperation_area === ''
+                                            }
+                                        />
+                                    </div>
+
+                                    <CustomDatepicker
+                                        labelID="finalization-deadline"
+                                        labelName="Batas Finalisasi"
+                                        open={openFinalizationDeadline}
+                                        setOpen={setOpenFinalizationDeadline}
+                                        dateID="finalization-deadline"
+                                        useDefaultIcon={false}
+                                        dateName={
+                                            data.approved_proposal
+                                                .finalization_deadline
+                                                ? typeof data.approved_proposal
+                                                      .finalization_deadline ===
+                                                  'string'
+                                                    ? data.approved_proposal
+                                                          .finalization_deadline
+                                                    : (
+                                                          data.approved_proposal
+                                                              .finalization_deadline as Date
+                                                      ).toLocaleDateString()
+                                                : 'Pilih Tanggal'
+                                        }
+                                        selected={
+                                            typeof data.approved_proposal
+                                                .finalization_deadline ===
+                                            'string'
+                                                ? data.approved_proposal
+                                                      .finalization_deadline
+                                                    ? new Date(
+                                                          data.approved_proposal.finalization_deadline,
+                                                      )
+                                                    : undefined
+                                                : data.approved_proposal
+                                                      .finalization_deadline
+                                        }
+                                        onSelect={(date) => {
+                                            setData(
+                                                'approved_proposal.finalization_deadline',
+                                                date,
+                                            );
+                                            setOpenFinalizationDeadline(false);
+                                        }}
+                                    />
+
+                                    <CustomTextarea
+                                        labelID="cooperation-scope"
+                                        labelName="Ruang Lingkup"
+                                        inputID="cooperation-scope"
+                                        onChangeInput={(e) =>
+                                            setData(
+                                                'approved_proposal.cooperation_scope',
+                                                e.target.value,
+                                            )
+                                        }
+                                        defaultValue={
+                                            approved_proposal.cooperation_scope
+                                        }
+                                    />
+                                </div>
+                            </div>
+
+                            {/* CONTRACT PERIOD INFORMATION ========================================================================== */}
+                            <div className="space-y-4">
+                                <FormSection name="Periode Kerja Sama" />
+                                <div className="space-y-6 px-8">
+                                    <div className="flex max-w-96 gap-4">
+                                        <CustomLabelInput
+                                            labelID="cooperation-period-numeric"
+                                            labelName="Periode"
+                                            inputID="cooperation-period-numeric"
+                                            onChangeInput={(e) =>
+                                                setData(
+                                                    'approved_proposal.cooperation_period_in_numeric',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            defaultValue={
+                                                approved_proposal.cooperation_period_in_numeric
+                                            }
+                                        />
+
+                                        <CustomSelectbox
+                                            labelID="cooperation-period-text"
+                                            labelName="Periode"
+                                            selectID="cooperation-period-text"
+                                            items={[
+                                                {
+                                                    app_id: '1',
+                                                    name: 'Bulan',
+                                                    type: 'cooperation-period-text',
+                                                },
+                                                {
+                                                    app_id: '2',
+                                                    name: 'Tahun',
+                                                    type: 'cooperation-period-text',
+                                                },
+                                            ]}
+                                            onValueChange={(e) => {
+                                                setData(
+                                                    'approved_proposal.cooperation_period_in_text',
+                                                    e,
+                                                );
+                                            }}
+                                            hidden
+                                            className="mt-[13px]"
+                                            defaultValue={
+                                                approved_proposal.cooperation_period_in_text
+                                            }
+                                        />
+                                    </div>
+                                    <CustomDatepicker
+                                        labelID="start-contract"
+                                        labelName="Mulai Kontrak"
+                                        open={openStartContract}
+                                        setOpen={setOpenStartContract}
+                                        dateID="start-contract"
+                                        useDefaultIcon={false}
+                                        dateName={
+                                            data.approved_proposal
+                                                .start_contract
+                                                ? typeof data.approved_proposal
+                                                      .start_contract ===
+                                                  'string'
+                                                    ? data.approved_proposal
+                                                          .start_contract
+                                                    : (
+                                                          data.approved_proposal
+                                                              .start_contract as Date
+                                                      ).toLocaleDateString()
+                                                : 'Pilih Tanggal'
+                                        }
+                                        selected={
+                                            typeof data.approved_proposal
+                                                .start_contract === 'string'
+                                                ? data.approved_proposal
+                                                      .start_contract
+                                                    ? new Date(
+                                                          data.approved_proposal.start_contract,
+                                                      )
+                                                    : undefined
+                                                : data.approved_proposal
+                                                      .start_contract
+                                        }
+                                        onSelect={(date) => {
+                                            setData(
+                                                'approved_proposal.start_contract',
+                                                date,
+                                            );
+                                            setOpenStartContract(false);
+                                        }}
+                                    />
+                                    <CustomDatepicker
+                                        labelID="end-contract"
+                                        labelName="Selesai Kontrak"
+                                        open={openEndContract}
+                                        setOpen={setOpenEndContract}
+                                        dateID="end-contract"
+                                        useDefaultIcon={false}
+                                        dateName={
+                                            data.approved_proposal.end_contract
+                                                ? typeof data.approved_proposal
+                                                      .end_contract === 'string'
+                                                    ? data.approved_proposal
+                                                          .end_contract
+                                                    : (
+                                                          data.approved_proposal
+                                                              .end_contract as Date
+                                                      ).toLocaleDateString()
+                                                : 'Pilih Tanggal'
+                                        }
+                                        selected={
+                                            typeof data.approved_proposal
+                                                .end_contract === 'string'
+                                                ? data.approved_proposal
+                                                      .end_contract
+                                                    ? new Date(
+                                                          data.approved_proposal.end_contract,
+                                                      )
+                                                    : undefined
+                                                : data.approved_proposal
+                                                      .end_contract
+                                        }
+                                        onSelect={(date) => {
+                                            setData(
+                                                'approved_proposal.end_contract',
+                                                date,
+                                            );
+                                            setOpenEndContract(false);
+                                        }}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* PIC INFORMATION ========================================================================== */}
+                            <div className="space-y-4">
+                                <FormSection name="Penanggung Jawab" />
+                                <div className="space-y-6 px-8">
+                                    <p className="font-quicksand font-bold text-blue-process">
+                                        Civitas UI
+                                    </p>
+                                    <div className="flex w-full max-w-96 gap-4">
+                                        <CustomLabelInput
+                                            labelID="civitas-name"
+                                            labelName="Yang bertanda tangan"
+                                            inputID="civitas-name"
+                                            onChangeInput={(e) =>
+                                                setData(
+                                                    'approved_proposal.undersigned_parties_from_university',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            defaultValue={
+                                                approved_proposal.undersigned_parties_from_university
+                                            }
+                                        />
+                                        <CustomLabelInput
+                                            labelID="civitas-occupation-name"
+                                            labelName="Jabatan"
+                                            inputID="civitas-occupation-name"
+                                            onChangeInput={(e) =>
+                                                setData(
+                                                    'approved_proposal.university_position',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            defaultValue={
+                                                approved_proposal.university_position
+                                            }
+                                            className="w-full"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-6 px-8">
+                                    <p className="font-quicksand font-bold text-blue-process">
+                                        Mitra
+                                    </p>
+                                    <div className="flex w-full max-w-96 gap-4">
+                                        <CustomLabelInput
+                                            labelID="partner-name"
+                                            labelName="Yang bertanda tangan"
+                                            inputID="partner-name"
+                                            onChangeInput={(e) =>
+                                                setData(
+                                                    'approved_proposal.undersigned_parties_from_partner',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            defaultValue={
+                                                approved_proposal.undersigned_parties_from_partner
+                                            }
+                                        />
+                                        <CustomLabelInput
+                                            labelID="partner-occupation"
+                                            labelName="Jabatan"
+                                            inputID="partner-occupation"
+                                            onChangeInput={(e) =>
+                                                setData(
+                                                    'approved_proposal.partner_position',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            defaultValue={
+                                                approved_proposal.partner_position
+                                            }
+                                            className="w-full"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* FUND INFORMATION ========================================================================== */}
+                            <div className="space-y-4">
+                                <FormSection name="Pendanaan" />
+                                <div className="space-y-6 px-8">
+                                    <div className="flex w-full gap-8">
+                                        <CustomSelectbox
+                                            labelID="contract-type"
+                                            labelName="Jenis kontrak"
+                                            selectID="contract-type"
+                                            onValueChange={(e) => {
+                                                setData(
+                                                    'approved_proposal.contract_type',
+                                                    e,
+                                                );
+                                            }}
+                                            defaultValue={
+                                                data.approved_proposal
+                                                    .contract_type
+                                            }
+                                            items={[
+                                                {
+                                                    app_id: '1',
+                                                    name: 'MoU',
+                                                    type: 'contract-type',
+                                                },
+                                                {
+                                                    app_id: '2',
+                                                    name: 'PKS',
+                                                    type: 'contract-type',
+                                                },
+                                            ]}
+                                        />
+                                        <CustomSelectbox
+                                            labelID="fund-type"
+                                            labelName="Jenis Pendanaan"
+                                            selectID="fund-type"
+                                            items={[
+                                                {
+                                                    app_id: '1',
+                                                    name: 'Nominal',
+                                                    type: 'fund-type',
+                                                },
+                                                {
+                                                    app_id: '2',
+                                                    name: 'Non Nominal',
+                                                    type: 'fund-type',
+                                                },
+                                            ]}
+                                            defaultValue={
+                                                data.approved_proposal
+                                                    .funding_type
+                                            }
+                                            onValueChange={(e) => {
+                                                setData(
+                                                    'approved_proposal.funding_type',
+                                                    e,
+                                                );
+                                            }}
+                                        />
+                                    </div>
+                                    {data.approved_proposal.funding_type ===
+                                        'Nominal' && (
+                                        <CustomCurrencyInput
+                                            labelID="cooperation-value"
+                                            labelName="Nilai Kerja Sama"
+                                            inputID="cooperation-value"
+                                            onValueChange={(e) =>
+                                                setData(
+                                                    'approved_proposal.cooperation_value',
+                                                    e as string,
+                                                )
+                                            }
+                                            defaultValue={
+                                                data.approved_proposal
+                                                    .cooperation_value as string
+                                            }
+                                        />
+                                    )}
+                                    <CustomUploader
+                                        text="Draft Kontrak"
+                                        info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                        accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                        onChange={(e) => {
+                                            const file = e.target?.files?.[0];
+                                            const maximumSize = 10485760; // 10MB
+                                            if (
+                                                file &&
+                                                file.size > maximumSize
+                                            ) {
+                                                e.target.value = '';
+                                                return;
+                                            }
+                                            setData(
+                                                'approved_proposal.draft_contract',
+                                                file,
+                                            );
+                                        }}
+                                        data={
+                                            data.approved_proposal
+                                                .draft_contract
+                                        }
+                                    />
+                                </div>
+                            </div>
+
+                            {/* PAYMENT TERM INFORMATION ========================================================================== */}
+                            <div className="space-y-4">
+                                <FormSection name="Term Pembayaran" />
+                                <div className="space-y-4 px-4">
+                                    {data.payment_terms.map(
+                                        (paymentTerm, index) => (
+                                            <div
+                                                key={paymentTerm.app_id}
+                                                className="space-y-4 rounded-[15px] bg-blue-pale px-[23px] py-[17px]"
+                                            >
+                                                <div className="flex justify-between rounded-[80px] bg-purple-lite px-5 py-2.5">
+                                                    <p className="font-quicksand text-sm font-bold">
+                                                        Termin {index + 1}
+                                                    </p>
+                                                    <button
+                                                        type="button"
+                                                        className="font-quicksand text-xs font-bold text-warm-red"
+                                                        onClick={() =>
+                                                            removeDocument(
+                                                                paymentTerm.app_id,
+                                                            )
+                                                        }
+                                                    >
+                                                        Hapus
+                                                    </button>
+                                                </div>
+                                                <div className="flex gap-4">
+                                                    <CustomCurrencyInput
+                                                        labelID={`amount ${index + 1}`}
+                                                        labelName="Jumlah"
+                                                        inputID={`amount ${index + 1}`}
+                                                        onValueChange={(e) => {
+                                                            handlePaymentTermChange(
+                                                                paymentTerm.app_id,
+                                                                'amount',
+                                                                e as string,
+                                                            );
+                                                        }} // val is unformatted string number
+                                                        className="w-full pt-2.5"
+                                                    />
+
+                                                    <CustomDatepicker
+                                                        labelID={`due-date ${index + 1}`}
+                                                        labelName="Jatuh Tempo"
+                                                        open={
+                                                            !!openStates[
+                                                                paymentTerm
+                                                                    .app_id
+                                                            ]
+                                                        }
+                                                        setOpen={(isOpen) =>
+                                                            setOpenById(
+                                                                paymentTerm.app_id,
+                                                                isOpen as boolean,
+                                                            )
+                                                        }
+                                                        dateID={`due-date ${index + 1}`}
+                                                        useDefaultIcon={false}
+                                                        dateName={
+                                                            paymentTerm.due_date
+                                                                ? format(
+                                                                      paymentTerm.due_date,
+                                                                      'dd/MM/yyyy',
+                                                                  )
+                                                                : 'Pilih'
+                                                        }
+                                                        selected={
+                                                            paymentTerm.due_date ??
+                                                            undefined
+                                                        }
+                                                        onSelect={(value) => {
+                                                            handlePaymentTermChange(
+                                                                paymentTerm.app_id,
+                                                                'due_date',
+                                                                value ??
+                                                                    undefined,
+                                                            );
+                                                            setOpenById(
+                                                                paymentTerm.app_id,
+                                                                false,
+                                                            );
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        ),
+                                    )}
+
+                                    <CustomButton
+                                        variant="outline_ui"
+                                        text="+ Tambah Termin"
+                                        type="button"
+                                        onClick={addTermPayment}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="px-4 text-center">
+                                <p className="font-inter text-sm text-meteorite">
+                                    Pastikan data yang Anda masukan sudah sesuai
+                                    sebelum menyimpan kontrak Kerja sama.
+                                </p>
+                                <div className="flex gap-4 pt-4">
+                                    <Link
+                                        className="w-full"
+                                        preserveScroll={true}
+                                        href={`/proposal-submission/${approved_proposal.app_id}`}
+                                    >
+                                        <CustomButton
+                                            text="Batal"
+                                            variant="secondary_ui"
+                                        />
+                                    </Link>
+                                    <CustomButton
+                                        text="Simpan"
+                                        variant="primary_ui"
+                                        type="submit"
+                                        className="bg-dallas-green"
+                                    />
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </MobileLayout>
-
-            <DesktopLayout>
+            {/* <DesktopLayout>
                 <div className="flex flex-col items-center justify-center">
                     <h1 className="text-3xl font-bold">
                         Add Cooperative Contract
@@ -836,7 +1549,7 @@ export default function AddCooperativeContract() {
                         <Button type="submit">Submit</Button>
                     </form>
                 </div>
-            </DesktopLayout>
+            </DesktopLayout> */}
         </div>
     );
 }

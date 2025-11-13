@@ -121,6 +121,22 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
+    public function getProposalSubmissionPreviewByID(Request $request)
+    {
+        $app_id = $request->id;
+        $userRole = auth()->guard('web')->user()->roles->first()?->name;
+        $proposalSubmission = [];
+
+        if ($userRole == 'approver') {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($app_id);
+        } else {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);
+        }
+        return Inertia::render('proposal-submission/preview', [
+            'proposal_submission' => $proposalSubmission,
+        ]);
+    }
+
     public function reviewProposal(Request $request)
     {
         $validRequest = $request->validate([

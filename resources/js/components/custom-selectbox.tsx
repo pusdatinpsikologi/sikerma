@@ -61,7 +61,10 @@ export default function CustomSelectbox({
                     <SelectGroup>
                         {items.length > 0 ? (
                             items.map((item) => (
-                                <SelectItem value={item.name} key={uuidv4()}>
+                                <SelectItem
+                                    value={item.name as string}
+                                    key={uuidv4()}
+                                >
                                     {item.name}
                                 </SelectItem>
                             ))

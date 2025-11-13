@@ -32,7 +32,7 @@ export default function CustomCurrencyInput({
     defaultValue?: string;
 }) {
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full flex-col gap-2">
             <Label
                 htmlFor={labelID}
                 className={`text-xs text-soft-gray ${hideLabel && 'hidden'}`}
@@ -52,6 +52,7 @@ export default function CustomCurrencyInput({
                 intlConfig={{
                     locale: 'id-ID',
                     currency: 'IDR',
+                    maximumFractionDigits: 0,
                 }}
                 onValueChange={onValueChange}
                 defaultValue={defaultValue}

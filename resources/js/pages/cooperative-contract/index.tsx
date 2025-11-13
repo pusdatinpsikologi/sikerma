@@ -61,8 +61,7 @@ export default function CooperativeContract() {
                                             Sama
                                         </p>
                                     </div>
-                                    {(user_role === 'inisiator_eksekutor' ||
-                                        user_role === 'eksekutor') && (
+                                    {user_role !== 'supervisor' && (
                                         <CustomButton
                                             text="Buat Pengajuan Baru"
                                             variant={'primary_ui'}
@@ -173,14 +172,13 @@ export default function CooperativeContract() {
 
                                     <div className="flex w-full items-center justify-center">
                                         <Link href="/proposal-submission/add">
-                                            {(user_role ===
-                                                'inisiator_eksekutor' ||
-                                                user_role === 'eksekutor') && (
+                                            {user_role !== 'supervisor' && (
                                                 <CustomButton
                                                     text="Buat Pengajuan Baru"
                                                     variant={'primary_ui'}
                                                     type="button"
-                                                    className="w-fit bg-yellow-ui font-inter text-[15px] font-semibold text-meteorite hover:bg-yellow-ui"
+                                                    onClick={createProposal}
+                                                    className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
                                                 />
                                             )}
                                         </Link>

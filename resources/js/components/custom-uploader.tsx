@@ -17,7 +17,7 @@ export default function CustomUploader({
     const fileInputRef = useRef<HTMLInputElement>(null);
     return (
         <div>
-            {data === undefined ? (
+            {data === undefined || data === null ? (
                 <div className="space-y-2 font-inter">
                     <button
                         type="button"
@@ -42,7 +42,7 @@ export default function CustomUploader({
                 <CustomFilePreview>
                     <div>
                         <p className="text-sm text-soft-gray">{text}</p>
-                        <p className="text-meteorite">{data.name}</p>
+                        <p className="text-meteorite">{data?.name}</p>
                     </div>
                 </CustomFilePreview>
             )}

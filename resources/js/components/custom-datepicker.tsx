@@ -44,9 +44,9 @@ export default function CustomDatepicker({
 
                         {!useDefaultIcon ? (
                             <img
-                                src="/chevron-down.svg"
-                                alt="Chevron Down"
-                                className="h-3 w-3"
+                                src="/calendar.svg"
+                                alt="Calendar Icon"
+                                className="h-3.5 w-3.5"
                             />
                         ) : (
                             <ChevronDownIcon />

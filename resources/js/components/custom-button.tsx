@@ -2,15 +2,14 @@ import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 
 export default function CustomButton({
-    useIcon = false,
     text,
     onClick,
     variant,
     type = 'button',
     disabled = false,
     className,
+    useRightIcon = false,
 }: {
-    useIcon?: boolean;
     text: string;
     onClick?: () => void;
     variant:
@@ -28,6 +27,7 @@ export default function CustomButton({
     type?: 'button' | 'submit' | 'reset' | undefined;
     disabled?: boolean;
     className?: string;
+    useRightIcon?: boolean;
 }) {
     return (
         <Button
@@ -37,7 +37,16 @@ export default function CustomButton({
             disabled={disabled}
             className={cn('w-full rounded-[8px] px-4 py-3.5', className)}
         >
-            <p className="text-[13px] font-semibold">{text}</p>
+            <p className="flex gap-2 font-inter text-[13px] font-semibold">
+                {text}
+                {useRightIcon && (
+                    <img
+                        src="/chevron-right-green.svg"
+                        alt="Chevron Right"
+                        className="my-auto h-2 w-2"
+                    />
+                )}
+            </p>
         </Button>
     );
 }

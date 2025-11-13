@@ -159,7 +159,7 @@ export default function ProposalSubmissionForm() {
         <div>
             <MobileLayout>
                 <div className="relative top-10 z-20 flex items-center justify-center lg:hidden">
-                    <div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-24">
+                    <div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
                         <CustomHeader
                             name="Pengajuan"
                             path="/cooperative-contract"
@@ -224,13 +224,13 @@ export default function ProposalSubmissionForm() {
                                         ]}
                                     />
                                     <CustomSelectbox
-                                        labelID="cooperation-area"
+                                        labelID="cooperation-activity"
                                         labelName="Aktifitas"
-                                        selectID="cooperation-area"
+                                        selectID="cooperation-activity"
                                         onValueChange={(e) => {
                                             setData('cooperation_activity', e);
                                         }}
-                                        defaultValue={data.cooperation_area}
+                                        defaultValue={data.cooperation_activity}
                                         items={activities}
                                         disabled={data.cooperation_area === ''}
                                     />

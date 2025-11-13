@@ -163,8 +163,13 @@ export interface ApprovedProposal {
     draft_contract: File | undefined;
     contract_type: string;
     funding_type: string;
-    cooperation_value: string;
-    partners: array | undefined;
+    cooperation_value: string | number;
+    partners: {
+        app_id: string;
+        name: string;
+        email: string;
+        partner_name: string;
+    }[] | undefined;
 }
 
 export interface PaymentTerms {
