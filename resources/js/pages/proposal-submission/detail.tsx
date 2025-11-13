@@ -56,7 +56,7 @@ export default function ProposalSubmissionDetail() {
         <div>
             <MobileLayout>
                 <div className="relative z-20 flex items-center justify-center lg:hidden">
-                    <div className="absolute inset-x-0 top-16 gap-4 space-y-10 overflow-auto pb-24 font-inter">
+                    <div className="absolute inset-x-0 top-16 gap-4 space-y-10 overflow-auto pb-10 font-inter">
                         <CustomHeader
                             name="Detail Pengajuan"
                             path="/cooperative-contract"
@@ -154,13 +154,13 @@ export default function ProposalSubmissionDetail() {
                             </div>
 
                             <div className="flex gap-2">
-                                <div className="w-1/2 space-y-4 rounded-[15px] bg-white px-5 py-[15px] shadow-card">
-                                    {proposal_submission.approval_logs?.map(
-                                        (approval) => (
-                                            <div
-                                                key={approval.app_id}
-                                                className="space-y-4"
-                                            >
+                                {proposal_submission.approval_logs?.map(
+                                    (approval) => (
+                                        <div
+                                            className="w-1/2 space-y-4 rounded-[15px] bg-white px-5 py-[15px] shadow-card"
+                                            key={approval.app_id}
+                                        >
+                                            <div className="space-y-4">
                                                 <CustomStatusTag
                                                     status={approval.status}
                                                     classNames="bg-tight-blue"
@@ -172,9 +172,9 @@ export default function ProposalSubmissionDetail() {
                                                     )}
                                                 </p>
                                             </div>
-                                        ),
-                                    )}
-                                </div>
+                                        </div>
+                                    ),
+                                )}
                             </div>
 
                             <CustomButton
@@ -351,19 +351,34 @@ export default function ProposalSubmissionDetail() {
                                             );
                                         },
                                     )}
-
-                                    {user_role === 'inisiator_eksekutor' &&
-                                        proposal_submission.latest_status ===
-                                            'Menunggu Persetujuan' && (
-                                            <div className="flex items-center justify-center">
-                                                <CustomButton
-                                                    text="Batalkan Pengajuan"
-                                                    variant="primary_ui"
-                                                    className="w-fit bg-warm-red hover:bg-warm-red"
-                                                />
-                                            </div>
-                                        )}
                                 </div>
+                                {user_role === 'inisiator_eksekutor' &&
+                                    proposal_submission.latest_status ===
+                                        'Menunggu Persetujuan' && (
+                                        <div className="flex items-center justify-center">
+                                            <CustomButton
+                                                text="Batalkan Pengajuan"
+                                                variant="primary_ui"
+                                                className="w-[230px] bg-warm-red hover:bg-warm-red"
+                                            />
+                                        </div>
+                                    )}
+
+                                {proposal_submission.latest_status ===
+                                    'Disetujui' && (
+                                    <div className="z-50 flex items-center justify-center">
+                                        <CustomButton
+                                            text="Proses Kontrak"
+                                            variant="primary_ui"
+                                            className="w-[230px] bg-dallas-green hover:bg-dallas-green"
+                                            onClick={() =>
+                                                router.visit(
+                                                    `/cooperative-contract/${proposal_submission.app_id}/add`,
+                                                )
+                                            }
+                                        />
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

@@ -24,7 +24,8 @@ class DetailApprovedProposalDTO
 
     public static function fromModel(object $proposal): ?self
     {
-        $initiator = $proposal->users[0];
+        $proposal_initiator = $proposal->loadMissing('users');
+        $initiator = $proposal_initiator->users[0];
         $proposal->partners = $proposal->personInCharges->transform(function ($pic) {
             return (object)[
                 'app_id' => $pic->app_id,

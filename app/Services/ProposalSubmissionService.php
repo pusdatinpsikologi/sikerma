@@ -24,7 +24,7 @@ class ProposalSubmissionService
 
     public function getAllProposal(): array
     {
-        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
+        $userRole = auth()->guard('web')->user()->roles->first()?->name;
         $allProposalSubmissions = [];
 
         if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {

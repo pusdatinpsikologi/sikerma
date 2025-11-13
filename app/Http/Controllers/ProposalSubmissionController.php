@@ -108,7 +108,7 @@ class ProposalSubmissionController extends Controller
     public function getProposalSubmissionByID(Request $request)
     {
         $app_id = $request->id;
-        $userRole = auth()->guard('web')->user()->roles()->first()?->name;
+        $userRole = auth()->guard('web')->user()->roles->first()?->name;
         $proposalSubmission = [];
 
         if ($userRole == 'approver') {

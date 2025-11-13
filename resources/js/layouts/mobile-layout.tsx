@@ -9,6 +9,7 @@ export default function MobileLayout({
     children: React.ReactNode;
 }) {
     const { auth } = usePage<SharedData>().props;
+    const { component } = usePage();
     return (
         <div className="relative lg:hidden">
             <HeaderDesktop isAuthenticated={auth.user !== null} />
@@ -30,7 +31,9 @@ export default function MobileLayout({
                 />
             </div>
             {children}
-            <MobileNavigation />
+
+            {/* only show mobile navigation on index page */}
+            {component.includes('index') && <MobileNavigation />}
         </div>
     );
 }

@@ -159,7 +159,11 @@ export default function CooperativeContract() {
                                                                 'Menunggu',
                                                             )
                                                                 ? 'bg-tight-blue'
-                                                                : 'bg-smoke-gray'
+                                                                : proposal.latest_status.includes(
+                                                                        'Disetujui',
+                                                                    )
+                                                                  ? 'bg-dallas-green'
+                                                                  : 'bg-smoke-gray'
                                                         }`}
                                                     />
                                                 </div>

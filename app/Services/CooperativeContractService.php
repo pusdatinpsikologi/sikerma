@@ -10,7 +10,6 @@ use App\DTO\Response\DetailApprovedProposalDTO;
 use App\DTO\Response\FinalContractDTO;
 use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
-use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
 use App\DTO\Response\SingleFinalContractDTO;
 use App\Repository\CooperativeContractRepository;
@@ -22,13 +21,13 @@ class CooperativeContractService
      * Create a new class instance.
      */
     public function __construct(
-        private readonly ProposalSubmissionService $proposalSubmissionService,
+        private readonly ProposalSubmissionRepository $proposalSubmissionRepository,
         private readonly CooperativeContractRepository $cooperativeContractRepository
     ) {}
 
     public function getApprovedProposal(string $app_id): DetailApprovedProposalDTO
     {
-        $approvedProposal = $this->proposalSubmissionService->getApprovedProposal($app_id);
+        $approvedProposal = $this->proposalSubmissionRepository->getApprovedProposal($app_id);
         return DetailApprovedProposalDTO::fromModel($approvedProposal);
     }
 

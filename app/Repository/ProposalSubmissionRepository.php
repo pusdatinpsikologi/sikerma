@@ -211,7 +211,7 @@ class ProposalSubmissionRepository
     public function getApprovedProposal(string $app_id): ProposalSubmission
     {
         return ProposalSubmission::with([
-            'users:id,app_id,partner_id,name',
+            'users:id,app_id,partner_id,name,occupation,phone_number,email',
             'users.partner:id,name',
         ])
             ->where('app_id', $app_id)
@@ -230,6 +230,10 @@ class ProposalSubmissionRepository
                 'contract_type',
                 'funding_type',
                 'cooperation_value',
+                'created_at',
+                'latest_status',
+                'documents',
+                'attachments'
             )
             ->first();
     }

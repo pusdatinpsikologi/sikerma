@@ -4,7 +4,7 @@ export default function MobileNavigation() {
     const { url } = usePage();
 
     return (
-        <div className="fixed bottom-0 z-20 w-full lg:hidden">
+        <div className="pointer-events-auto fixed bottom-0 z-20 w-full lg:hidden">
             <div className="flex justify-between">
                 <img
                     src="/left-subtract.svg"

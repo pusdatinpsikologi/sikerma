@@ -60,7 +60,8 @@ class DetailProposalSubmissionDTO
             ];
         })->all();
 
-        $initiator = $proposal->users[0];
+        $proposal_initiator = $proposal->loadMissing('users');
+        $initiator = $proposal_initiator->users[0];
         $proposal->initiator = (object)[
             'app_id' => $initiator->app_id,
             'name' => $initiator->name,
