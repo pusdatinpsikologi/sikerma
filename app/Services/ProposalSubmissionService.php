@@ -7,6 +7,7 @@ use App\DTO\Request\SubmitProposalDTO;
 use App\DTO\Response\DetailProposalSubmissionDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleProposalSubmissionDTO;
+use App\Events\SubmittedProposalForInitiatorEvent;
 use App\Repository\ProposalSubmissionRepository;
 
 class ProposalSubmissionService
@@ -19,6 +20,8 @@ class ProposalSubmissionService
     public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
     {
         $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
+        //send notification to initiator
+        event(new SubmittedProposalForInitiatorEvent($newProposal));
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 

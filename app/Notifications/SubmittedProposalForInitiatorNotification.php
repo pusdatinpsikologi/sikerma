@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Notifications;
+
+use Carbon\Carbon;
+use Illuminate\Bus\Queueable;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
+
+class SubmittedProposalForInitiatorNotification extends Notification
+{
+    use Queueable;
+
+    /**
+     * Create a new notification instance.
+     */
+    public function __construct(protected $proposal) {}
+
+    /**
+     * Get the notification's delivery channels.
+     *
+     * @return array<int, string>
+     */
+    public function via(object $notifiable): array
+    {
+        return ['mail'];
+    }
+
+    /**
+     * Get the mail representation of the notification.
+     */
+    public function toMail(object $notifiable): MailMessage
+    {
+        $formattedDate = Carbon::parse($this->proposal->submission_response_deadline)
+            ->setTimezone('Asia/Jakarta')
+            ->format('d/m/Y');
+
+        return (new MailMessage)
+            ->subject('Pengajuan Usulan Kerja Sama Berhasil')
+            ->view('mail-template.submitted-proposal-initiator', [
+                'initiator_name' => $notifiable->name,
+                'code' => $this->proposal->code,
+                'cooperation_name' => $this->proposal->cooperation_name,
+                'cooperation_area' => $this->proposal->cooperation_area,
+                'cooperation_activity' => $this->proposal->cooperation_activity,
+                'submission_response_deadline' => $formattedDate
+            ]);
+    }
+
+    /**
+     * Get the array representation of the notification.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            //
+        ];
+    }
+}

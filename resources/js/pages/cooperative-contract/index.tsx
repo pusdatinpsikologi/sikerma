@@ -59,7 +59,7 @@ export default function CooperativeContract() {
 
                         {proposal_submissions?.length === 0 &&
                             tab === 'proposal' && (
-                                <div className="flex flex-col items-center justify-center gap-6 font-inter">
+                                <div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
                                     <div>
                                         <img
                                             src="/empty-proposal.svg"
@@ -77,7 +77,7 @@ export default function CooperativeContract() {
                                             variant={'primary_ui'}
                                             type="button"
                                             onClick={createProposal}
-                                            className="bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+                                            className="w-[80%] bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
                                         />
                                     )}
                                 </div>
