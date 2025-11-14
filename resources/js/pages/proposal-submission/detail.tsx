@@ -1,12 +1,21 @@
 import CustomButton from '@/components/custom-button';
 import ProposalDetail from '@/components/proposal-detail';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { ProposalReview, SharedInterface } from '@/types';
 import { Link, router, useForm, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 
 export default function ProposalSubmissionDetail() {
     const { proposal_submission, auth } = usePage<SharedInterface>().props;
+    const [openConfirmation, setOpenConfirmation] = useState(false);
     const { data, setData, errors, post } = useForm<ProposalReview>({
         proposal_submission_id: proposal_submission.app_id,
         status: 'Disetujui',
@@ -24,6 +33,12 @@ export default function ProposalSubmissionDetail() {
         });
     }
 
+    const cancelProposal = () => {
+        router.post('/proposal-submission/{id}/cancel', {
+            app_id: proposal_submission.app_id,
+        });
+    };
+
     return (
         <div>
             <MobileLayout>
@@ -40,6 +55,9 @@ export default function ProposalSubmissionDetail() {
                                         text="Batalkan Pengajuan"
                                         variant="primary_ui"
                                         className="w-[230px] bg-warm-red hover:bg-warm-red"
+                                        onClick={() =>
+                                            setOpenConfirmation(true)
+                                        }
                                     />
                                 </div>
                             )}
@@ -59,6 +77,48 @@ export default function ProposalSubmissionDetail() {
                             </div>
                         )}
                     </ProposalDetail>
+                    {/* ============================= CANCEL CONFIRMATION DIALOG ============================= */}
+                    <Dialog
+                        open={openConfirmation}
+                        onOpenChange={setOpenConfirmation}
+                    >
+                        <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                            <DialogHeader hidden>
+                                <DialogTitle hidden />
+                                <DialogDescription hidden />
+                            </DialogHeader>
+                            <div className="space-y-8">
+                                <div className="flex flex-col items-center justify-center">
+                                    <img
+                                        src="/warning-dialog.svg"
+                                        alt="Warning Confirmation Icon"
+                                    />
+                                    <p className="text-center font-medium text-meteorite">
+                                        Batalkan Pengajuan Proposal Kerja Sama
+                                        ini?
+                                    </p>
+                                </div>
+                                <div className="flex w-full gap-2">
+                                    <CustomButton
+                                        text="Ya, Batalkan"
+                                        variant="primary_ui"
+                                        type="button"
+                                        className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                        onClick={cancelProposal}
+                                    />
+                                    <CustomButton
+                                        text="Tidak, Lanjutkan"
+                                        variant="primary_ui"
+                                        type="button"
+                                        onClick={() =>
+                                            setOpenConfirmation(false)
+                                        }
+                                        className="bg-yellow-golden text-white-mist hover:bg-yellow-golden"
+                                    />
+                                </div>
+                            </div>
+                        </DialogContent>
+                    </Dialog>
                 </div>
             </MobileLayout>
             <DesktopLayout>

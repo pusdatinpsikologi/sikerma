@@ -904,12 +904,9 @@ export default function AddCooperativeContract() {
                                             src="/green-confirm.svg"
                                             alt="Green Confirmation Icon"
                                         />
-                                        <div className="my-auto">
-                                            <p className="font-medium text-meteorite">
-                                                Simpan Data Kontrak Kerja Sama
-                                                ini ?
-                                            </p>
-                                        </div>
+                                        <p className="text-center font-medium text-meteorite">
+                                            Simpan Data Kontrak Kerja Sama ini ?
+                                        </p>
                                     </div>
                                     <div className="flex w-full gap-2">
                                         <CustomButton

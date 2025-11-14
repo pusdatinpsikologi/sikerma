@@ -63,6 +63,7 @@ class ProposalSubmissionRepository
         // then store proposal submission approvals
         $firstApproval = ProposalSubmissionApproval::create([
             'approver_email' => 'venturralevel@gmail.com',
+            'created_by' => auth()->guard('web')->user()->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
         $firstApproval->save();
@@ -149,6 +150,7 @@ class ProposalSubmissionRepository
                 'draft_contract',
                 'contract_type',
                 'attachments',
+                'deleted_at',
             )
             ->first();
     }
@@ -182,6 +184,28 @@ class ProposalSubmissionRepository
                 'attachments',
             )
             ->first();
+    }
+
+    public function cancelProposal(string $app_id): ProposalSubmission
+    {
+        $proposal_submission_id = ProposalSubmission::whereCuid($app_id)->first();
+        $proposal = ProposalSubmission::with('users.partner')->find($proposal_submission_id->id);
+        $initiator = auth()->guard('web')->user();
+
+        // create approval log
+        $approval = ProposalSubmissionApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'status' => 'Dibatalkan',
+            'notes' => 'Pengajuan dibatalkan oleh ' . $initiator->name,
+            'created_by' => $initiator->email,
+        ]);
+        $approval->proposalSubmission()->associate($proposal->id);
+        $approval->save();
+
+        // always sync status with proposal
+        $proposal->update(['latest_status' => $approval->status, 'updated_by' => $initiator->email]);
+        $proposal->delete();
+        return $proposal;
     }
 
     public function reviewProposal(ReviewProposalDTO $dto): ProposalSubmission

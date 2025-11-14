@@ -7,6 +7,7 @@ use App\DTO\Request\SubmitProposalDTO;
 use App\DTO\Response\DetailProposalSubmissionDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleProposalSubmissionDTO;
+use App\Events\CanceledProposalByInitiatorEvent;
 use App\Events\SubmittedProposalForInitiatorEvent;
 use App\Repository\ProposalSubmissionRepository;
 
@@ -20,8 +21,7 @@ class ProposalSubmissionService
     public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
     {
         $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
-        //send notification to initiator
-        event(new SubmittedProposalForInitiatorEvent($newProposal));
+        event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
@@ -59,6 +59,13 @@ class ProposalSubmissionService
     public function getProposalSubmissionByID(string $app_id): DetailProposalSubmissionDTO
     {
         $proposal = $this->proposalSubmissionRepository->getProposalSubmissionByID($app_id);
+        return DetailProposalSubmissionDTO::fromModel($proposal);
+    }
+
+    public function cancelProposal(string $app_id): DetailProposalSubmissionDTO
+    {
+        $proposal = $this->proposalSubmissionRepository->cancelProposal($app_id);
+        event(new CanceledProposalByInitiatorEvent($proposal)); //send notification to initiator
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 

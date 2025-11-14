@@ -1,7 +1,7 @@
 import { useDebounce } from '@/hooks/use-debounce';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { ProposalSubmission, SharedInterface } from '@/types';
-import { Form, router, useForm, usePage } from '@inertiajs/react';
+import { Form, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import CustomButton from './custom-button';
 import CustomCurrencyInput from './custom-currency-input';
@@ -563,20 +563,16 @@ export default function ProposalSubmissionForm() {
                                         text="Simpan Pengajuan"
                                         variant="primary_ui"
                                         type="submit"
-                                        onClick={() =>
-                                            console.log(data.documents)
-                                        }
                                         className="w-[230px] bg-dallas-green hover:bg-dallas-green"
                                     />
-                                    <CustomButton
-                                        text="Batalkan"
-                                        variant="primary_ui"
-                                        type="button"
-                                        onClick={() =>
-                                            console.log(data.documents)
-                                        }
-                                        className="w-[230px] bg-white text-warm-red hover:bg-white"
-                                    />
+                                    <Link href="/cooperative-contract">
+                                        <CustomButton
+                                            text="Batalkan"
+                                            variant="primary_ui"
+                                            type="button"
+                                            className="w-[230px] bg-white text-warm-red hover:bg-white"
+                                        />
+                                    </Link>
                                 </div>
                             </div>
                         </form>

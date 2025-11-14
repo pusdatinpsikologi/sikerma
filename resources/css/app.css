@@ -65,6 +65,7 @@
 	--color-sidebar-ring: var(--sidebar-ring);
 
 	--color-yellow-ui: #ffd503;
+	--color-yellow-golden: #e18b09;
 	--color-blue-ui: #1982d2;
 	--color-blue-ui-dark: #105990;
 	--color-blue-ui-lite: #d7efff;
@@ -94,6 +95,7 @@
 	--color-slate-divide-700: #334155;
 	--color-slate-divide-100: #f1f5f9;
 	--color-slate-divide-900: #0f172a;
+	--color-white-mist: #d5eee2;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
 	--shadow-search-input: 0px 5px 10px 0px #0000000f;
 	--shadow-section: 0px 4px 16px 0px #0e62cf66;

@@ -137,6 +137,17 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
+    public function cancelProposal(Request $request)
+    {
+        $validRequest = $request->validate([
+            'app_id' => 'required|string',
+        ]);
+
+        if (!$validRequest) return;
+        $this->proposalSubmissionService->cancelProposal($request->app_id);
+        return to_route('cooperative-contracts');
+    }
+
     public function reviewProposal(Request $request)
     {
         $validRequest = $request->validate([

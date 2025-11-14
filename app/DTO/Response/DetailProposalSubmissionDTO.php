@@ -29,6 +29,7 @@ class DetailProposalSubmissionDTO
         public readonly ?object $initiator,
         public readonly ?Collection $personInCharges,
         public readonly ?Collection $approvals,
+        public readonly ?string $deleted_at,
     ) {}
 
     /**
@@ -94,6 +95,7 @@ class DetailProposalSubmissionDTO
             $proposal->initiator,
             $proposal->personInCharges,
             $proposal->approvals,
+            $proposal->deleted_at,
         );
     }
 }
