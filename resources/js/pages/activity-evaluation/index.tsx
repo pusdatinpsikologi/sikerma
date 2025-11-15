@@ -25,7 +25,7 @@ export default function ActivityEvaluation() {
             <DesktopLayout>
                 <div className="flex flex-col gap-6 px-[217px] py-10">
                     <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                        Dashboard
+                        Evaluasi
                     </p>
                 </div>
             </DesktopLayout>

@@ -1,5 +1,7 @@
 import CustomButton from '@/components/custom-button';
+import CustomFilter from '@/components/custom-filter';
 import CustomStatusTag from '@/components/custom-status-tag';
+import CustomTab from '@/components/custom-tab';
 import Search from '@/components/search';
 import {
     Select,
@@ -9,7 +11,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { SharedInterface } from '@/types';
@@ -92,30 +93,26 @@ export default function CooperativeContract() {
                                                 Pengajuan
                                             </p>
                                         </div>
-                                        <Select>
-                                            <SelectTrigger
-                                                className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
-                                                about="use-default-icon"
-                                            >
-                                                <SelectValue
-                                                    placeholder="Semua Status"
-                                                    className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
-                                                />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectGroup>
-                                                    <SelectItem value="Menunggu">
-                                                        Menunggu
-                                                    </SelectItem>
-                                                    <SelectItem value="Revisi">
-                                                        Revisi
-                                                    </SelectItem>
-                                                    <SelectItem value="Disetujui">
-                                                        Disetujui
-                                                    </SelectItem>
-                                                </SelectGroup>
-                                            </SelectContent>
-                                        </Select>
+                                        <CustomFilter
+                                            placeholder="Semua Status"
+                                            items={[
+                                                {
+                                                    id: 'menunggu',
+                                                    value: 'menunggu',
+                                                    name: 'Menunggu',
+                                                },
+                                                {
+                                                    id: 'revisi',
+                                                    value: 'revisi',
+                                                    name: 'Revisi',
+                                                },
+                                                {
+                                                    id: 'Disetujui',
+                                                    value: 'Disetujui',
+                                                    name: 'Disetujui',
+                                                },
+                                            ]}
+                                        />
                                     </div>
                                     {proposal_submissions.map((proposal) => (
                                         <Link
@@ -296,26 +293,22 @@ export default function CooperativeContract() {
 
                         <div className="flex items-center justify-center">
                             <div className="fixed bottom-[100px] w-[80%]">
-                                <Tabs
+                                <CustomTab
+                                    tabs={[
+                                        {
+                                            id: 'proposal',
+                                            value: 'proposal',
+                                            name: 'Pengajuan',
+                                        },
+                                        {
+                                            id: 'contract',
+                                            value: 'contract',
+                                            name: 'Kontrak',
+                                        },
+                                    ]}
                                     defaultValue="proposal"
-                                    className="w-full"
                                     onValueChange={(e) => setTab(e)}
-                                >
-                                    <TabsList className="h-[42px] w-full rounded-[136px] bg-blue-ui-lite">
-                                        <TabsTrigger
-                                            value="proposal"
-                                            className="rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white"
-                                        >
-                                            Pengajuan
-                                        </TabsTrigger>
-                                        <TabsTrigger
-                                            value="contract"
-                                            className="rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white"
-                                        >
-                                            Kontrak
-                                        </TabsTrigger>
-                                    </TabsList>
-                                </Tabs>
+                                />
                             </div>
                         </div>
                     </div>
@@ -324,7 +317,7 @@ export default function CooperativeContract() {
             <DesktopLayout>
                 <div className="flex flex-col gap-6 px-[217px] py-10">
                     <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                        Cooperative Contract
+                        Kerja Sama
                     </p>
                 </div>
             </DesktopLayout>

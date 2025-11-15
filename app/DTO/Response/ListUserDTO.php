@@ -6,6 +6,7 @@ class ListUserDTO
 {
     public function __construct(
         public readonly string $app_id,
+        public readonly string $code,
         public readonly string $name,
         public readonly string $email,
         public readonly string $phone_number,
@@ -21,6 +22,7 @@ class ListUserDTO
     {
         return new self(
             $user->app_id,
+            $user->code,
             $user->name ?? '',
             $user->email ?? '',
             $user->phone_number ?? '',

@@ -18,7 +18,7 @@ class UserController extends Controller
 
     public function getUsers(Request $request)
     {
-        $users = $this->userService->getUsers($request->tab);
+        $users = $this->userService->getUsers($request);
         return Inertia::render('actor/index', ['users' => $users]);
     }
 

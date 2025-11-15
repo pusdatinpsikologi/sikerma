@@ -3,8 +3,8 @@ import { Link, router, usePage } from '@inertiajs/react';
 export default function DesktopNavigation() {
     const { url } = usePage();
     return (
-        <div className="fixed bottom-10 z-20 w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%]">
-            <div className="flex w-full items-center justify-center gap-6 px-[220px]">
+        <div className="fixed bottom-5 z-20 w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%]">
+            <div className="flex w-full items-center justify-center gap-6 px-[150px]">
                 <Link
                     className="space-y-1 rounded-[60px] bg-[#1982D221] px-7 py-5"
                     href="/"

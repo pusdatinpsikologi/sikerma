@@ -8,6 +8,7 @@ use App\DTO\Response\ListUserDTO;
 use App\DTO\Response\SingleUserDTO;
 use App\Repository\PartnerRepository;
 use App\Repository\UserRepository;
+use Illuminate\Http\Request;
 
 class UserService
 {
@@ -19,13 +20,13 @@ class UserService
         private readonly PartnerRepository $partnerRepository
     ) {}
 
-    public function getUsers(?string $tab): array
+    public function getUsers(Request $request): array
     {
-        if ($tab == 'partner') {
+        if ($request->tab == 'partner') {
             $partners = $this->partnerRepository->getAllPartner();
             return AllPatnerDTO::fromCollection($partners);
         }
-        $users = $this->userRepository->getStaffAndCivitas($tab);
+        $users = $this->userRepository->getStaffAndCivitas($request);
         return ListUserDTO::fromCollection($users);
     }
 

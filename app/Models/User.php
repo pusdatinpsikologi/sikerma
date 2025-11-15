@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -19,6 +21,26 @@ class User extends Authenticatable
     public static function cuidColumn(): string
     {
         return 'app_id';
+    }
+
+    protected function role(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value) {
+                switch ($value) {
+                    case 'eksekutor_inisiator':
+                        return 'Inisiator';
+                    case 'eksekutor':
+                        return 'Eksekutor';
+                    case 'supervisor':
+                        return 'Supervisor';
+                    case 'approver':
+                        return 'Approver';
+                    default:
+                        return '';
+                }
+            },
+        );
     }
 
     /**

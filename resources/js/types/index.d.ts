@@ -490,6 +490,18 @@ export interface PartnerPic {
     phone_number: string;
 }
 
+export interface TabInterface {
+    id: string;
+    value: string;
+    name: string
+}
+
+export interface FilterInterface {
+    id: string;
+    value: string;
+    name: string
+}
+
 
 export interface SharedInterface {
     partner_list: PartnerList[];

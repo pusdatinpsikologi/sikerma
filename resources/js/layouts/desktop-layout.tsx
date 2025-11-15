@@ -9,17 +9,7 @@ export default function DesktopLayout({
     return (
         <div className="hidden lg:block">
             <HeaderDesktop isAuthenticated={true} />
-
-            <div className="relative">
-                <div className="absolute w-full">
-                    <img
-                        src="/sikerma-bg-desktop.png"
-                        alt="Sikerma Background Desktop"
-                        className="h-auto w-full"
-                    />
-                </div>
-            </div>
-            <div className="min-h-screen">
+            <div className="min-h-screen w-full bg-[url('/sikerma-bg-desktop.png')] bg-contain bg-no-repeat">
                 {children}
                 <DesktopNavigation />
             </div>

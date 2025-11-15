@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\DTO\Request\UpdateUserDTO;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class UserRepository
 {
@@ -12,17 +13,27 @@ class UserRepository
      */
     public function __construct() {}
 
-    public function getStaffAndCivitas(?string $tab): array
+    public function getStaffAndCivitas(Request $request): array
     {
         return User::with(['partner', 'roles'])
-            ->when($tab, function ($query) use ($tab) {
-                if ($tab === 'staff') {
+            ->when($request, function ($query) use ($request) {
+                if ($request->tab === 'staff') {
                     $query->whereHas('roles', function ($query) {
                         return $query->whereIn('name', ['admin', 'approver', 'supervisor']);
                     });
                 }
-                if ($tab === 'civitas') {
+                if ($request->tab === 'civitas') {
                     return $query->whereNotNull('NIP');
+                }
+
+                if ($request->search) {
+                    $query->whereLike('name', '%' . $request->search . '%');
+                }
+
+                if ($request->filter) {
+                    $query->whereHas('roles', function ($query) use ($request) {
+                        $query->whereLike('name', '%' . $request->filter . '%');
+                    });
                 }
             })
             ->select(
