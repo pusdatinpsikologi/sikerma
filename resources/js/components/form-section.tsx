@@ -16,7 +16,7 @@ export default function FormSection({
             <div
                 className={`rounded-[45px] bg-blue-pale px-5 py-2 font-inter text-[18px] font-medium shadow-section ${useAnotherElement && 'flex justify-between'}`}
             >
-                <p>{name}</p>
+                <p className="my-auto">{name}</p>
                 {useAnotherElement && children}
             </div>
         </div>

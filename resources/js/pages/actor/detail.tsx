@@ -14,7 +14,6 @@ import { useState } from 'react';
 export default function ActorDetail() {
     const { user_detail } = usePage<SharedInterface>().props;
     const [open, setOpen] = useState(false);
-    console.log(user_detail);
     return (
         <div>
             <MobileLayout>
@@ -32,7 +31,7 @@ export default function ActorDetail() {
                 </div>
             </MobileLayout>
             <DesktopLayout>
-                <div className="flex flex-col gap-8 px-[217px] py-10">
+                <div className="flex flex-col gap-8 px-[180px] py-10">
                     <div>
                         <CustomBreadcrumbDesktop
                             text="Daftar Staff"
