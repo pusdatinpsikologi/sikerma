@@ -1,6 +1,7 @@
 import CustomButton from '@/components/custom-button';
 import CustomFilter from '@/components/custom-filter';
 import CustomTab from '@/components/custom-tab';
+import CustomTag from '@/components/custom-tag';
 import Search from '@/components/search';
 import { useDebounce } from '@/hooks/use-debounce';
 import DesktopLayout from '@/layouts/desktop-layout';
@@ -14,11 +15,24 @@ export default function Actor() {
     const [tab, setTab] = useState('staff');
     const debounceSeach = useDebounce((query: string) => {
         router.get(
-            '/user',
+            `/user?tab=${tab}`,
             { search: query || undefined },
             { preserveState: true, preserveScroll: true },
         );
     }, 300);
+
+    const getPlaceholder = (tab: string) => {
+        switch (tab) {
+            case 'staff':
+                return 'Cari Staff';
+            case 'mitra':
+                return 'Cari Mitra';
+            case 'civitas':
+                return 'Cari Civitas';
+            default:
+                return 'Cari Staff';
+        }
+    };
 
     console.log(users);
     return (
@@ -46,7 +60,7 @@ export default function Actor() {
                         <div className="flex justify-between">
                             <div className="flex w-full gap-16">
                                 <Search
-                                    placeholder="Cari Pengguna"
+                                    placeholder={getPlaceholder(tab)}
                                     className="my-auto w-[280px]"
                                     onChange={(e) =>
                                         debounceSeach(e.target.value)
@@ -83,49 +97,52 @@ export default function Actor() {
                                         );
                                     }}
                                     className="w-[40%]"
+                                    classNameTrigger="cursor-pointer"
                                 />
                             </div>
-                            <CustomFilter
-                                placeholder="Semua Peran"
-                                items={[
-                                    {
-                                        id: 'inisiator_eksekutor',
-                                        value: 'inisiator_eksekutor',
-                                        name: 'Inisiator',
-                                    },
-                                    {
-                                        id: 'eksekutor',
-                                        value: 'eksekutor',
-                                        name: 'Eksekutor',
-                                    },
-                                    {
-                                        id: 'approver',
-                                        value: 'approver',
-                                        name: 'Approver',
-                                    },
-                                    {
-                                        id: 'supervisor',
-                                        value: 'supervisor',
-                                        name: 'Supervisor',
-                                    },
-                                    {
-                                        id: 'admin',
-                                        value: 'admin',
-                                        name: 'Admin',
-                                    },
-                                ]}
-                                className="my-auto"
-                                onValueChange={(e) =>
-                                    router.get(
-                                        '/user',
-                                        { filter: e },
+                            {tab !== 'mitra' && (
+                                <CustomFilter
+                                    placeholder="Semua Peran"
+                                    items={[
                                         {
-                                            preserveScroll: true,
-                                            preserveState: true,
+                                            id: 'inisiator_eksekutor',
+                                            value: 'inisiator_eksekutor',
+                                            name: 'Inisiator',
                                         },
-                                    )
-                                }
-                            />
+                                        {
+                                            id: 'eksekutor',
+                                            value: 'eksekutor',
+                                            name: 'Eksekutor',
+                                        },
+                                        {
+                                            id: 'approver',
+                                            value: 'approver',
+                                            name: 'Approver',
+                                        },
+                                        {
+                                            id: 'supervisor',
+                                            value: 'supervisor',
+                                            name: 'Supervisor',
+                                        },
+                                        {
+                                            id: 'admin',
+                                            value: 'admin',
+                                            name: 'Admin',
+                                        },
+                                    ]}
+                                    className="my-auto"
+                                    onValueChange={(e) =>
+                                        router.get(
+                                            '/user',
+                                            { filter: e },
+                                            {
+                                                preserveScroll: true,
+                                                preserveState: true,
+                                            },
+                                        )
+                                    }
+                                />
+                            )}
                         </div>
                     </div>
 
@@ -179,14 +196,13 @@ export default function Actor() {
                                                 <Link
                                                     href={`/user/${user.app_id}`}
                                                     prefetch="click"
-                                                    className="pointer-events-auto my-auto"
                                                 >
                                                     <div className="flex justify-between">
                                                         {user.role}
                                                         <img
                                                             src="/edit-icon.svg"
                                                             alt="Edit Icon"
-                                                            className="h-3.5 w-3.5"
+                                                            className="my-auto h-3.5 w-3.5"
                                                         />
                                                     </div>
                                                 </Link>
@@ -202,6 +218,74 @@ export default function Actor() {
                             text="Tambah Staff"
                             className="w-fit border-blue-ui bg-blue-light text-blue-process"
                         />
+                    </div>
+
+                    {/* ======================================= PARTNER CARD ======================================= */}
+                    <div
+                        className={`${tab === 'mitra' ? 'block space-y-4' : 'hidden'}`}
+                    >
+                        <div className="grid grid-cols-4 gap-10">
+                            {users.map((partner) => (
+                                <div
+                                    key={partner.app_id}
+                                    className="w-[259px] space-y-5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card"
+                                >
+                                    <div className="float-right">
+                                        <CustomTag classNames="bg-gray-dark w-fit py-[4px] px-[10px]">
+                                            <p className="text-center text-xs font-semibold text-black">
+                                                {partner.code}
+                                            </p>
+                                        </CustomTag>
+                                    </div>
+                                    <div>
+                                        <img
+                                            src="/sikerma-head-logo.svg"
+                                            alt="Sikerma Head Logo"
+                                            className="h-[70px] w-[70px]"
+                                        />
+                                    </div>
+                                    <div>
+                                        <p className="font-medium">
+                                            {partner.name}
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
+                                        <CustomTag classNames="bg-lime-green w-full py-2 px-[15px]">
+                                            <p className="text-xs font-semibold text-white">
+                                                BELUM ADA PENILAIAN
+                                            </p>
+                                        </CustomTag>
+                                        <div className="grid grid-cols-2 space-y-2">
+                                            <div className="flex flex-col">
+                                                <p className="text-sm text-soft-gray">
+                                                    Jenis:
+                                                </p>
+                                                <p className="text-sm font-semibold">
+                                                    {partner.category}
+                                                </p>
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <p className="text-sm text-soft-gray">
+                                                    Kegiatan:
+                                                </p>
+                                                <p className="text-sm font-semibold">
+                                                    {partner.activity_amount}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <p className="text-sm text-soft-gray">
+                                                Alamat:
+                                            </p>
+                                            <p className="text-sm text-black">
+                                                {partner.address}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     {/* ======================================= CIVITAS TABLE ======================================= */}

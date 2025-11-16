@@ -7,11 +7,13 @@ export default function CustomTab({
     defaultValue,
     onValueChange,
     className,
+    classNameTrigger,
 }: {
     tabs: TabInterface[];
     defaultValue: string;
     onValueChange: ((value: string) => void) | undefined;
     className?: string;
+    classNameTrigger?: string;
 }) {
     return (
         <Tabs
@@ -24,7 +26,10 @@ export default function CustomTab({
                     <TabsTrigger
                         key={tab.id}
                         value={tab.id}
-                        className="rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white"
+                        className={cn(
+                            'rounded-[123px] dark:text-slate-divide-700 dark:data-[state=active]:bg-blue-ui dark:data-[state=active]:text-white',
+                            classNameTrigger,
+                        )}
                     >
                         {tab.name}
                     </TabsTrigger>

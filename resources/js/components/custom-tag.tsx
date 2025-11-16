@@ -1,13 +1,11 @@
 import { cn } from '@/lib/utils';
 
-export default function CustomStatusTag({
-    status,
+export default function CustomTag({
     classNames,
-    classNameText,
+    children,
 }: {
-    status: string;
     classNames?: string;
-    classNameText?: string;
+    children: React.ReactNode;
 }) {
     return (
         <div
@@ -16,9 +14,7 @@ export default function CustomStatusTag({
                 classNames,
             )}
         >
-            <p className={cn('text-xs font-semibold', classNameText)}>
-                {status}
-            </p>
+            {children}
         </div>
     );
 }

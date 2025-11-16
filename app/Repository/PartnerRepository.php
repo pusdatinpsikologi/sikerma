@@ -7,6 +7,7 @@ use App\DTO\Request\AddPICDTO;
 use App\Models\Partner;
 use App\Models\User;
 use App\Services\UtilService;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -53,9 +54,12 @@ class PartnerRepository
             ->all();
     }
 
-    public function getAllPartner(): array
+    public function getAllPartner(Request $request): array
     {
         return Partner::with('activities')
+            ->when($request->search, function ($query) use ($request) {
+                $query->whereLike('name', '%' . $request->search . '%');
+            })
             ->select(
                 'id',
                 'app_id',

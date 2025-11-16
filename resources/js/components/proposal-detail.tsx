@@ -3,7 +3,7 @@ import type { ProposalSubmissionDetail } from '@/types';
 import CustomButton from './custom-button';
 import CustomFilePreview from './custom-file-preview';
 import CustomHeader from './custom-header';
-import CustomStatusTag from './custom-status-tag';
+import { default as CustomTag } from './custom-tag';
 
 export default function ProposalDetail({
     proposal,
@@ -78,11 +78,13 @@ export default function ProposalDetail({
                     <div
                         className={`space-y-5 rounded-[15px] px-[23px] py-[17px] font-inter ${getBackgroundColorCard()}`}
                     >
-                        <CustomStatusTag
-                            status={proposal.latest_status}
+                        <CustomTag
                             classNames={`uppercase ${getTagColor(proposal.latest_status)}`}
-                            classNameText="text-[13px] font-bold"
-                        />
+                        >
+                            <p className="text-[13px] font-bold text-black">
+                                {proposal.latest_status}
+                            </p>
+                        </CustomTag>
                         <div className="space-y-4">
                             <div>
                                 <p className="text-sm text-soft-gray">
@@ -138,13 +140,15 @@ export default function ProposalDetail({
 
                             <div className="space-y-4 rounded-[15px] bg-white px-5 py-[15px] shadow-card">
                                 <div className="space-y-4">
-                                    <CustomStatusTag
-                                        status={approval.status}
+                                    <CustomTag
                                         classNames={getTagColor(
                                             approval.status,
                                         )}
-                                        classNameText="text-[10px]"
-                                    />
+                                    >
+                                        <p className="text-[10px] font-semibold text-black">
+                                            {approval.status}
+                                        </p>
+                                    </CustomTag>
                                     <p className="text-[10px]">
                                         {formatApprovalDate(
                                             approval.created_at,

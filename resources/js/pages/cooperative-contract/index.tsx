@@ -1,7 +1,7 @@
 import CustomButton from '@/components/custom-button';
 import CustomFilter from '@/components/custom-filter';
-import CustomStatusTag from '@/components/custom-status-tag';
 import CustomTab from '@/components/custom-tab';
+import CustomTag from '@/components/custom-tag';
 import Search from '@/components/search';
 import {
     Select,
@@ -140,7 +140,7 @@ export default function CooperativeContract() {
                                                 </p>
 
                                                 <div className="flex flex-wrap gap-2">
-                                                    <CustomStatusTag
+                                                    <CustomTag
                                                         status={
                                                             proposal.latest_status
                                                         }
@@ -261,7 +261,7 @@ export default function CooperativeContract() {
                                                 </p>
 
                                                 <div className="flex flex-wrap gap-2">
-                                                    <CustomStatusTag
+                                                    <CustomTag
                                                         status={
                                                             contract.latest_status
                                                         }
