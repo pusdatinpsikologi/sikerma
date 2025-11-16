@@ -13,6 +13,7 @@ export default function CustomDatepicker({
     dateName,
     selected,
     onSelect,
+    month,
     useDefaultIcon = true,
 }: {
     labelID: string;
@@ -23,6 +24,7 @@ export default function CustomDatepicker({
     dateName: string;
     selected: Date | undefined;
     onSelect: (date: Date | undefined) => void;
+    month?: Date | undefined;
     useDefaultIcon?: boolean;
 }) {
     return (
@@ -62,6 +64,7 @@ export default function CustomDatepicker({
                         selected={selected}
                         onSelect={onSelect}
                         captionLayout="dropdown"
+                        month={month}
                     />
                 </PopoverContent>
             </Popover>

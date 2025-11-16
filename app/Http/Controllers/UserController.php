@@ -22,9 +22,9 @@ class UserController extends Controller
         return Inertia::render('actor/index', ['users' => $users]);
     }
 
-    public function getUserByID()
+    public function getUserByID(Request $request)
     {
-        $user_detail = $this->userService->getUserByID(auth()->guard('web')->user()->app_id);
+        $user_detail = $this->userService->getUserByID($request->id);
         return Inertia::render('actor/detail', ['user_detail' => $user_detail]);
     }
 

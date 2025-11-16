@@ -226,64 +226,69 @@ export default function Actor() {
                     >
                         <div className="grid grid-cols-4 gap-10">
                             {users.map((partner) => (
-                                <div
+                                <Link
+                                    href={`/user/partner/${partner.app_id}`}
                                     key={partner.app_id}
-                                    className="w-[259px] space-y-5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card"
+                                    prefetch="click"
                                 >
-                                    <div className="float-right">
-                                        <CustomTag classNames="bg-gray-dark w-fit py-[4px] px-[10px]">
-                                            <p className="text-center text-xs font-semibold text-black">
-                                                {partner.code}
+                                    <div className="w-[259px] space-y-5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                        <div className="float-right">
+                                            <CustomTag classNames="bg-gray-dark w-fit py-[4px] px-[10px]">
+                                                <p className="text-center text-xs font-semibold text-black">
+                                                    {partner.code}
+                                                </p>
+                                            </CustomTag>
+                                        </div>
+                                        <div>
+                                            <img
+                                                src="/sikerma-head-logo.svg"
+                                                alt="Sikerma Head Logo"
+                                                className="h-[70px] w-[70px]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <p className="font-medium">
+                                                {partner.name}
                                             </p>
-                                        </CustomTag>
-                                    </div>
-                                    <div>
-                                        <img
-                                            src="/sikerma-head-logo.svg"
-                                            alt="Sikerma Head Logo"
-                                            className="h-[70px] w-[70px]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <p className="font-medium">
-                                            {partner.name}
-                                        </p>
-                                    </div>
+                                        </div>
 
-                                    <div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
-                                        <CustomTag classNames="bg-lime-green w-full py-2 px-[15px]">
-                                            <p className="text-xs font-semibold text-white">
-                                                BELUM ADA PENILAIAN
-                                            </p>
-                                        </CustomTag>
-                                        <div className="grid grid-cols-2 space-y-2">
-                                            <div className="flex flex-col">
-                                                <p className="text-sm text-soft-gray">
-                                                    Jenis:
+                                        <div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
+                                            <CustomTag classNames="bg-lime-green w-full py-2 px-[15px]">
+                                                <p className="text-xs font-semibold text-white">
+                                                    BELUM ADA PENILAIAN
                                                 </p>
-                                                <p className="text-sm font-semibold">
-                                                    {partner.category}
-                                                </p>
+                                            </CustomTag>
+                                            <div className="grid grid-cols-2 space-y-2">
+                                                <div className="flex flex-col">
+                                                    <p className="text-sm text-soft-gray">
+                                                        Jenis:
+                                                    </p>
+                                                    <p className="text-sm font-semibold">
+                                                        {partner.category}
+                                                    </p>
+                                                </div>
+                                                <div className="flex flex-col">
+                                                    <p className="text-sm text-soft-gray">
+                                                        Kegiatan:
+                                                    </p>
+                                                    <p className="text-sm font-semibold">
+                                                        {
+                                                            partner.activity_amount
+                                                        }
+                                                    </p>
+                                                </div>
                                             </div>
                                             <div className="flex flex-col">
                                                 <p className="text-sm text-soft-gray">
-                                                    Kegiatan:
+                                                    Alamat:
                                                 </p>
-                                                <p className="text-sm font-semibold">
-                                                    {partner.activity_amount}
+                                                <p className="text-sm text-black">
+                                                    {partner.address}
                                                 </p>
                                             </div>
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <p className="text-sm text-soft-gray">
-                                                Alamat:
-                                            </p>
-                                            <p className="text-sm text-black">
-                                                {partner.address}
-                                            </p>
                                         </div>
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
                     </div>

@@ -518,7 +518,7 @@ export interface SharedInterface {
     activity_evaluation: ActivityEvaluationDetail;
     activity_evaluation_result: SingleActivityAfterEvaluation;
     users: StaffAndCivitas[];
-    user: UserDetail;
+    user_detail: UserDetail;
     partner: PartnerDetail;
     partner_pic: PartnerList[];
     auth: Auth;

@@ -141,9 +141,6 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        status={
-                                                            proposal.latest_status
-                                                        }
                                                         classNames={`pr-8 ${
                                                             proposal.latest_status.includes(
                                                                 'Menunggu',
@@ -155,7 +152,13 @@ export default function CooperativeContract() {
                                                                   ? 'bg-dallas-green'
                                                                   : 'bg-smoke-gray'
                                                         }`}
-                                                    />
+                                                    >
+                                                        <p className="text-[13px] font-bold text-black">
+                                                            {
+                                                                proposal.latest_status
+                                                            }
+                                                        </p>
+                                                    </CustomTag>
                                                 </div>
                                             </div>
                                         </Link>
@@ -262,13 +265,16 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        status={
-                                                            contract.latest_status
-                                                        }
                                                         classNames={`pr-8 ${getTagColor(
                                                             contract.latest_status,
                                                         )}`}
-                                                    />
+                                                    >
+                                                        <p className="text-[13px] font-bold text-black">
+                                                            {
+                                                                contract.latest_status
+                                                            }
+                                                        </p>
+                                                    </CustomTag>
                                                 </div>
 
                                                 <div className="flex justify-between border-t border-t-gray-smooth pt-2">

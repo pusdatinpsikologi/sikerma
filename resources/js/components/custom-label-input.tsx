@@ -23,7 +23,7 @@ export default function CustomLabelInput({
     defaultValue?: string | number | readonly string[] | undefined;
 }) {
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full flex-col gap-2">
             <Label
                 htmlFor={labelID}
                 className={`text-xs text-soft-gray ${hideLabel && 'hidden'}`}
