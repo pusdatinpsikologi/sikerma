@@ -82,7 +82,7 @@ export default function ProposalDetail({
                         <CustomTag
                             classNames={`uppercase ${getTagColor(proposal.latest_status)}`}
                         >
-                            <p className="text-[13px] font-bold text-black">
+                            <p className="text-[13px] font-bold">
                                 {proposal.latest_status}
                             </p>
                         </CustomTag>
@@ -146,7 +146,7 @@ export default function ProposalDetail({
                                             approval.status,
                                         )}
                                     >
-                                        <p className="text-[10px] font-semibold text-black">
+                                        <p className="text-[10px] font-semibold">
                                             {approval.status}
                                         </p>
                                     </CustomTag>

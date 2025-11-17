@@ -17,7 +17,7 @@ class ProposalSubmissionRepository
 
     public function insertProposal(SubmitProposalDTO $dto): ProposalSubmission
     {
-
+        $initiator = auth()->guard('web')->user();
         // store proposal submission first
         $newProposal =  ProposalSubmission::create([
             "code" => $this->util->generateUniqueCode(),
@@ -34,17 +34,15 @@ class ProposalSubmissionRepository
             "draft_contract" => $dto->draft_contract,
             "contract_type" => $dto->contract_type,
             "attachments" => $dto->attachments,
-            "created_by" => auth()->guard('web')->user()->email,
+            "created_by" => $initiator->email,
         ]);
         // first store for the initiator,
         $newProposal->users()->attach(
-            auth()->guard('web')->user()->id,
+            $initiator->id,
             [
                 'status' => 'original initiator'
             ]
         );
-
-
         // store proposal submission person in charge (if any)
         if ($dto->partners) {
             foreach ($dto->partners as $partner) {
@@ -59,15 +57,70 @@ class ProposalSubmissionRepository
                 ); // then share for the person in charge
             }
         }
-
         // then store proposal submission approvals
         $firstApproval = ProposalSubmissionApproval::create([
             'approver_email' => 'venturralevel@gmail.com',
-            'created_by' => auth()->guard('web')->user()->email,
+            'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
         $firstApproval->save();
+        // finally, return the new proposal
+        return $newProposal;
+    }
 
+    public function insertProposalByApprover(SubmitProposalDTO $dto): ProposalSubmission
+    {
+        $initiator = auth()->guard('web')->user();
+        // store proposal submission first
+        $newProposal =  ProposalSubmission::create([
+            "code" => $this->util->generateUniqueCode(),
+            "cooperation_area" => $dto->cooperation_area,
+            "cooperation_activity" => $dto->cooperation_activity,
+            "submission_response_deadline" => $dto->submission_response_deadline,
+            "cooperation_name" => $dto->cooperation_name,
+            "cooperation_scope" => $dto->cooperation_scope,
+            "cooperation_period_in_numeric" => $dto->cooperation_period_in_numeric,
+            "cooperation_period_in_text" => $dto->cooperation_period_in_text,
+            "funding_type" => $dto->funding_type,
+            "cooperation_value" => $dto->cooperation_value,
+            "documents" => $dto->documents,
+            "draft_contract" => $dto->draft_contract,
+            "contract_type" => $dto->contract_type,
+            "attachments" => $dto->attachments,
+            "created_by" => $initiator->email,
+        ]);
+        // first store for the initiator,
+        $newProposal->users()->attach(
+            $initiator->id,
+            [
+                'status' => 'original initiator'
+            ]
+        );
+        // store proposal submission person in charge (if any)
+        if ($dto->partners) {
+            foreach ($dto->partners as $partner) {
+                // get person in charge
+                $personInCharge = User::where('app_id', $partner['pic_id'])->first();
+                $newProposal->personInCharges()->attach($personInCharge->id);
+                $newProposal->users()->attach(
+                    $personInCharge->id,
+                    [
+                        'status' => 'executor from original initiator'
+                    ]
+                ); // then share for the person in charge
+            }
+        }
+        // then store proposal submission approvals
+        $firstApproval = ProposalSubmissionApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'status' => 'Disetujui',
+            'notes' => 'Disetujui langsung oleh approver',
+            'created_by' => $initiator->email,
+        ]);
+        $firstApproval->proposalSubmission()->associate($newProposal->id);
+        $firstApproval->save();
+        // sync status with proposal
+        $newProposal->update(['latest_status' => $firstApproval->status, 'updated_by' => $initiator->email]);
         // finally, return the new proposal
         return $newProposal;
     }

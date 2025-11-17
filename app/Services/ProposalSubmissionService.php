@@ -20,7 +20,13 @@ class ProposalSubmissionService
 
     public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
     {
-        $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
+        $user_role = auth()->guard('web')->user()->roles->first()?->name;
+        $newProposal = null;
+        if ($user_role === 'approver') {
+            $newProposal = $this->proposalSubmissionRepository->insertProposalByApprover($dto);
+        } else {
+            $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
+        }
         event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }

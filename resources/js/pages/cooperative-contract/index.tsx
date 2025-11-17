@@ -37,7 +37,17 @@ export default function CooperativeContract() {
         });
     };
 
-    const getTagColor = (status: string) => {
+    const getTagColorForProposal = (status: string) => {
+        if (status === 'Disetujui') {
+            return 'bg-dallas-green text-white';
+        }
+        if (status === 'Menunggu Persetujuan') {
+            return 'bg-blue-pale text-white';
+        }
+        return 'bg-smoke-gray';
+    };
+
+    const getTagColorForContract = (status: string) => {
         if (status === 'Review' || status === 'Proses Finalisasi') {
             return 'bg-tight-blue';
         }
@@ -142,19 +152,11 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        classNames={`pr-8 ${
-                                                            proposal.latest_status.includes(
-                                                                'Menunggu',
-                                                            )
-                                                                ? 'bg-tight-blue'
-                                                                : proposal.latest_status.includes(
-                                                                        'Disetujui',
-                                                                    )
-                                                                  ? 'bg-dallas-green'
-                                                                  : 'bg-smoke-gray'
-                                                        }`}
+                                                        classNames={`pr-8 ${getTagColorForProposal(
+                                                            proposal.latest_status,
+                                                        )}`}
                                                     >
-                                                        <p className="text-[13px] font-bold text-black">
+                                                        <p className="text-[13px] font-bold">
                                                             {
                                                                 proposal.latest_status
                                                             }
@@ -266,7 +268,7 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        classNames={`pr-8 ${getTagColor(
+                                                        classNames={`pr-8 ${getTagColorForContract(
                                                             contract.latest_status,
                                                         )}`}
                                                     >
