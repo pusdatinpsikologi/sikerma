@@ -1,4 +1,5 @@
 import CustomButton from '@/components/custom-button';
+import CustomCard from '@/components/custom-card';
 import CustomFilter from '@/components/custom-filter';
 import CustomTab from '@/components/custom-tab';
 import CustomTag from '@/components/custom-tag';
@@ -120,7 +121,7 @@ export default function CooperativeContract() {
                                             key={proposal.app_id}
                                             className="w-full"
                                         >
-                                            <div className="flex w-full flex-col gap-2.5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                            <CustomCard className="flex w-full flex-col gap-2.5 font-inter">
                                                 <div className="flex justify-between">
                                                     <p className="text-[11px] opacity-50">
                                                         Submit:
@@ -160,7 +161,7 @@ export default function CooperativeContract() {
                                                         </p>
                                                     </CustomTag>
                                                 </div>
-                                            </div>
+                                            </CustomCard>
                                         </Link>
                                     ))}
 
@@ -239,7 +240,7 @@ export default function CooperativeContract() {
                                             key={contract.app_id}
                                             className="w-full"
                                         >
-                                            <div className="flex w-full flex-col gap-2.5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                            <CustomCard className="flex w-full flex-col gap-2.5 font-inter">
                                                 <div className="flex gap-10">
                                                     <div>
                                                         <p className="text-[11px] opacity-50">
@@ -269,7 +270,7 @@ export default function CooperativeContract() {
                                                             contract.latest_status,
                                                         )}`}
                                                     >
-                                                        <p className="text-[13px] font-bold text-black">
+                                                        <p className="text-[13px] font-bold text-white">
                                                             {
                                                                 contract.latest_status
                                                             }
@@ -291,7 +292,7 @@ export default function CooperativeContract() {
                                                         )}
                                                     </p>
                                                 </div>
-                                            </div>
+                                            </CustomCard>
                                         </Link>
                                     ))}
                                 </div>

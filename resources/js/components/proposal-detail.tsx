@@ -1,6 +1,7 @@
 import { formatCurrency } from '@/lib/utils';
 import type { ProposalSubmissionDetail } from '@/types';
 import CustomButton from './custom-button';
+import CustomCard from './custom-card';
 import CustomFilePreview from './custom-file-preview';
 import CustomHeader from './custom-header';
 import { default as CustomTag } from './custom-tag';
@@ -138,7 +139,7 @@ export default function ProposalDetail({
                                     </div>
                                 )}
 
-                            <div className="space-y-4 rounded-[15px] bg-white px-5 py-[15px] shadow-card">
+                            <CustomCard className="space-y-4 px-5 py-[15px]">
                                 <div className="space-y-4">
                                     <CustomTag
                                         classNames={getTagColor(
@@ -155,7 +156,7 @@ export default function ProposalDetail({
                                         )}
                                     </p>
                                 </div>
-                            </div>
+                            </CustomCard>
                         </div>
                     ))}
                 </div>
@@ -171,7 +172,7 @@ export default function ProposalDetail({
 
                 <div className="space-y-3">
                     <p className="font-quicksand font-bold">Mitra</p>
-                    <div className="space-y-4 rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                    <CustomCard className="space-y-4">
                         <div className="space-y-2">
                             <p className="text-sm text-soft-gray">Nama Mitra</p>
                             <p className="border-b border-blue-mist pb-2 text-lg font-medium text-blue-process">
@@ -228,7 +229,7 @@ export default function ProposalDetail({
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </CustomCard>
                 </div>
 
                 <div className="space-y-3">
@@ -236,7 +237,7 @@ export default function ProposalDetail({
                         Rencana Pelaksanaan
                     </p>
 
-                    <div className="space-y-4 rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                    <CustomCard className="space-y-4">
                         <div className="space-y-2">
                             <p className="text-sm text-soft-gray">
                                 Nilai Kerja Sama
@@ -315,7 +316,7 @@ export default function ProposalDetail({
                                 </CustomFilePreview>
                             );
                         })}
-                    </div>
+                    </CustomCard>
                 </div>
 
                 {children}

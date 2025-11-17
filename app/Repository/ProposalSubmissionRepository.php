@@ -182,6 +182,7 @@ class ProposalSubmissionRepository
                 'draft_contract',
                 'contract_type',
                 'attachments',
+                'deleted_at'
             )
             ->first();
     }

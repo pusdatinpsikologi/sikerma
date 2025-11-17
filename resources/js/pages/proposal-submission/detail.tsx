@@ -21,7 +21,9 @@ export default function ProposalSubmissionDetail() {
         status: 'Disetujui',
         notes: 'OK',
     });
+
     const user_role = auth.user.roles[0].name as string;
+    console.log(user_role);
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();

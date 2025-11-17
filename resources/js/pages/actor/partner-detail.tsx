@@ -1,5 +1,6 @@
 import CustomBreadcrumbDesktop from '@/components/custom-breadcrumb-desktop';
 import CustomButton from '@/components/custom-button';
+import CustomCard from '@/components/custom-card';
 import CustomTag from '@/components/custom-tag';
 import FormSection from '@/components/form-section';
 import DesktopLayout from '@/layouts/desktop-layout';
@@ -54,7 +55,7 @@ export default function ActorPartnerDetail() {
                         </div>
 
                         <div className="flex gap-4">
-                            <div className="w-[20%] rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                            <CustomCard className="w-[20%]">
                                 <div className="flex items-center justify-center">
                                     <img
                                         src="/sikerma-head-logo.svg"
@@ -62,16 +63,16 @@ export default function ActorPartnerDetail() {
                                         className="h-[70px] w-[70px]"
                                     />
                                 </div>
-                            </div>
-                            <div className="w-[80%] rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                            </CustomCard>
+                            <CustomCard className="w-[80%]">
                                 <div className="rounded-[15px] bg-blue-light px-[15px] py-2.5">
                                     <p className="text-sm text-soft-gray">
                                         Alamat:
                                     </p>
                                     <p>{partner.address}</p>
                                 </div>
-                            </div>
-                            <div className="w-full rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                            </CustomCard>
+                            <CustomCard className="w-full">
                                 <div className="rounded-[15px] bg-blue-light px-[15px] py-2.5">
                                     <div className="flex justify-between">
                                         <div className="flex gap-6">
@@ -103,10 +104,10 @@ export default function ActorPartnerDetail() {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </CustomCard>
                         </div>
 
-                        <div className="space-y-10 rounded-[15px] bg-white px-[23px] py-[17px] shadow-card">
+                        <CustomCard className="space-y-10">
                             <FormSection
                                 name="PIC Mitra"
                                 useAnotherElement
@@ -122,8 +123,8 @@ export default function ActorPartnerDetail() {
                             </FormSection>
                             <div className="grid grid-cols-2 gap-2.5">
                                 {partner.pic?.map((pic) => (
-                                    <div
-                                        className="w-full rounded-[15px] bg-white px-[23px] py-[17px] shadow-card"
+                                    <CustomCard
+                                        className="w-full"
                                         key={pic.app_id}
                                     >
                                         <div className="space-y-4">
@@ -162,10 +163,10 @@ export default function ActorPartnerDetail() {
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </CustomCard>
                                 ))}
                             </div>
-                        </div>
+                        </CustomCard>
                     </div>
                 </div>
             </DesktopLayout>

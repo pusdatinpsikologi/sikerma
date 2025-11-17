@@ -4,6 +4,7 @@ import type { ProposalSubmission, SharedInterface } from '@/types';
 import { Form, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import CustomButton from './custom-button';
+import CustomCard from './custom-card';
 import CustomCurrencyInput from './custom-currency-input';
 import CustomDatepicker from './custom-datepicker';
 import CustomHeader from './custom-header';
@@ -334,9 +335,9 @@ export default function ProposalSubmissionForm() {
                                     data?.partners?.length > 0 && (
                                         <div className="flex flex-col gap-3">
                                             {data.partners.map((partner) => (
-                                                <div
+                                                <CustomCard
                                                     key={partner.pic_id}
-                                                    className="rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card"
+                                                    className="font-inter"
                                                 >
                                                     <div className="flex flex-col gap-2">
                                                         <div>
@@ -380,7 +381,7 @@ export default function ProposalSubmissionForm() {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </CustomCard>
                                             ))}
                                         </div>
                                     )}

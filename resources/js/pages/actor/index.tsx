@@ -1,4 +1,5 @@
 import CustomButton from '@/components/custom-button';
+import CustomCard from '@/components/custom-card';
 import CustomFilter from '@/components/custom-filter';
 import CustomTab from '@/components/custom-tab';
 import CustomTag from '@/components/custom-tag';
@@ -231,7 +232,7 @@ export default function Actor() {
                                     key={partner.app_id}
                                     prefetch="click"
                                 >
-                                    <div className="w-[259px] space-y-5 rounded-[15px] bg-white px-[23px] py-[17px] font-inter shadow-card">
+                                    <CustomCard className="w-[259px] space-y-5 font-inter">
                                         <div className="float-right">
                                             <CustomTag classNames="bg-gray-dark w-fit py-[4px] px-[10px]">
                                                 <p className="text-center text-xs font-semibold text-black">
@@ -287,7 +288,7 @@ export default function Actor() {
                                                 </p>
                                             </div>
                                         </div>
-                                    </div>
+                                    </CustomCard>
                                 </Link>
                             ))}
                         </div>
