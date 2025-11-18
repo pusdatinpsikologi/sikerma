@@ -78,12 +78,17 @@
 	--color-blue-lite: #bedff8;
 	--color-white-hover: #ffffff1c;
 	--color-smoke-gray: #d9d9d9;
+	--color-light-gray: #a4a4a4;
 	--color-lime-green: #1bb100;
 	--color-dallas-green: #169859;
-	--color-green-tortoise: #008169;
+	--color-dallas-green-hover: #008169;
+	--color-green-light: #c5efc4;
+	--color-dallas-green-hover-lite: #94ffe717;
+	--color-dallas-green-hover-border: #84cfc24a;
 	--color-purple-lite: #d8e4f9;
 	--color-green-pale: #f5fff4;
 	--color-warm-red: #eb5757;
+	--color-warm-red-hover: #cc4746;
 	--color-soft-gray: #707070;
 	--color-grey-bone: #cecece;
 	--color-gray-lite: #8e8e8e;
@@ -104,6 +109,7 @@
 	--shadow-card: 0px 0px 4px 0px #00000026;
 	--shadow-blue-card: 0px 4px 16px 0px #0e62cf66;
 	--shadow-green-card: 0px 4px 10px 0px #207e0f33;
+	--shadow-pdf: 0px 0px 14px 0px #00000033 inset;
 }
 
 :root {

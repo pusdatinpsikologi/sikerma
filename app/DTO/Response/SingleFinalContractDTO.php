@@ -9,8 +9,11 @@ class SingleFinalContractDTO
         public readonly string $app_id,
         public readonly string $code,
         public readonly string $initiator_name,
+        public readonly string $initiator_email,
+        public readonly string $implementer,
+        public readonly string $pic_implementer,
         public readonly string $cooperation_name,
-        public readonly string $final_document_version,
+        public readonly object $final_document_version,
         public readonly ?string $reference_number,
         public readonly string $cooperation_period_in_numeric,
         public readonly string $cooperation_period_in_text,
@@ -35,18 +38,24 @@ class SingleFinalContractDTO
     {
         $initiator = $cooperativeContract->users()->wherePivot('status', 'original initiator')->first();
         $partners = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get();
-        $cooperativeContract->partners = $partners->transform(function ($partner) {
+
+        $cooperativeContract->partners = $partners->transform(function ($user) {
             return (object)[
-                'app_id' => $partner->app_id,
-                'name' => $partner->name,
-                'email' => $partner->email,
+                'app_id' => $user->app_id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'partner_name' => $user->partner->name
             ];
         })->all();
+
+        $cooperativeContract->implementer = empty($partners) ? 'Internal' : 'Mitra';
+        $cooperativeContract->pic_implementer = empty($partners) ?  $initiator->name : $cooperativeContract->partners[0]->name;
 
         $cooperativeContract->documents = $cooperativeContract->documents->transform(function ($document) {
             return (object)[
                 'app_id' => $document->app_id,
                 'status' => $document->status,
+                'file_name' => $document->file_name,
                 'version_name' => $document->version_name,
                 'url' => $document->url,
                 'notes' => $document->notes,
@@ -56,7 +65,7 @@ class SingleFinalContractDTO
 
         $cooperativeContract->final_document_version = array_find($cooperativeContract->documents, function ($document) {
             return $document->status === 'Final';
-        })->version_name;
+        });
 
         $cooperativeContract->payment_terms = $cooperativeContract->paymentTerms()->get()->transform(function ($payment) {
             return (object)[
@@ -67,10 +76,14 @@ class SingleFinalContractDTO
         })->all();
 
         $cooperativeContract->initiator_name = $initiator->name;
+        $cooperativeContract->initiator_email = $initiator->email;
         return new self(
             $cooperativeContract->app_id,
             $cooperativeContract->code,
             $cooperativeContract->initiator_name,
+            $cooperativeContract->initiator_email,
+            $cooperativeContract->implementer,
+            $cooperativeContract->pic_implementer,
             $cooperativeContract->cooperation_name,
             $cooperativeContract->final_document_version,
             $cooperativeContract->reference_number,

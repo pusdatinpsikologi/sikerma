@@ -206,7 +206,7 @@ class CooperativeContractRepository
         $firstPartners = $partners->first();
 
         // make another final document
-        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('version_name', $dto->final_document_version)->first();
+        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->whereCuid($dto->final_document_version['app_id'])->first();
         $updatedContractDocument->status = 'Final';
         $updatedContractDocument->updated_by = $loggedInUser->email;
         $updatedContractDocument->save();
@@ -218,6 +218,8 @@ class CooperativeContractRepository
         $cooperativeContract->cooperation_period_in_text = $dto->cooperation_period_in_text;
         $cooperativeContract->start_date = $dto->start_contract;
         $cooperativeContract->end_date = $dto->end_contract;
+        $cooperativeContract->implementer = $dto->implementer;
+        $cooperativeContract->pic_implementer = $dto->pic_implementer;
         $cooperativeContract->undersigned_parties_from_university = $dto->undersigned_parties_from_university;
         $cooperativeContract->university_position = $dto->university_position;
         $cooperativeContract->undersigned_parties_from_partner = $dto->undersigned_parties_from_partner;

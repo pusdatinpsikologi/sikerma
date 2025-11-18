@@ -24,7 +24,7 @@ class CooperativeContractDocument extends Model
         return Attribute::make(
             get: fn($value) => Carbon::parse($value)
                 ->setTimezone('Asia/Jakarta')
-                ->format('d/m/Y'),
+                ->format('d M Y'),
         );
     }
 

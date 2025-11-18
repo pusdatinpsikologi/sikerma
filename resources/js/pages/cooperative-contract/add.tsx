@@ -1,4 +1,5 @@
 import CustomButton from '@/components/custom-button';
+import CustomCard from '@/components/custom-card';
 import CustomCurrencyInput from '@/components/custom-currency-input';
 import CustomDatepicker from '@/components/custom-datepicker';
 import CustomHeader from '@/components/custom-header';
@@ -202,7 +203,7 @@ export default function AddCooperativeContract() {
                         />
 
                         <div className="space-y-[15px] px-5">
-                            <div className="space-y-4 rounded-[15px] bg-green-pale px-[23px] py-[18px] shadow-green-card">
+                            <CustomCard className="space-y-4 bg-green-pale py-[18px] shadow-green-card">
                                 <div className="flex flex-wrap justify-between">
                                     <div>
                                         <p className="text-xs text-soft-gray">
@@ -221,7 +222,7 @@ export default function AddCooperativeContract() {
                                                 text="Lihat Usulan"
                                                 variant={'outline_ui'}
                                                 useRightIcon
-                                                className="border border-green-tortoise bg-green-pale font-semibold text-green-tortoise hover:bg-green-pale hover:text-green-tortoise"
+                                                className="border border-dallas-green-hover bg-green-pale font-semibold text-dallas-green-hover hover:bg-green-pale hover:text-dallas-green-hover"
                                             />
                                         </Link>
                                     </div>
@@ -286,7 +287,7 @@ export default function AddCooperativeContract() {
                                         }
                                     </p>
                                 </div>
-                            </div>
+                            </CustomCard>
                         </div>
 
                         <form
@@ -770,9 +771,9 @@ export default function AddCooperativeContract() {
                                 <div className="space-y-4 px-4">
                                     {data.payment_terms.map(
                                         (paymentTerm, index) => (
-                                            <div
+                                            <CustomCard
                                                 key={paymentTerm.app_id}
-                                                className="space-y-4 rounded-[15px] bg-blue-pale px-[23px] py-[17px]"
+                                                className="space-y-4 bg-blue-pale"
                                             >
                                                 <div className="flex justify-between rounded-[80px] bg-purple-lite px-5 py-2.5">
                                                     <p className="font-quicksand text-sm font-bold">
@@ -848,7 +849,7 @@ export default function AddCooperativeContract() {
                                                         }}
                                                     />
                                                 </div>
-                                            </div>
+                                            </CustomCard>
                                         ),
                                     )}
 
@@ -924,7 +925,7 @@ export default function AddCooperativeContract() {
                                             type="submit"
                                             onClick={() => submit}
                                             form="contract-form"
-                                            className="bg-green-tortoise hover:bg-green-tortoise"
+                                            className="bg-dallas-green-hover hover:bg-dallas-green-hover"
                                         />
                                     </div>
                                 </div>

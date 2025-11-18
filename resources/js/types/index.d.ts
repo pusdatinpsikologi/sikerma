@@ -203,6 +203,7 @@ export interface CooperativeContractList {
 export interface DocumentDetail {
     app_id: string;
     status: string;
+    file_name: string;
     version_name: string;
     url: string;
     notes: string;
@@ -224,9 +225,12 @@ export interface FinalizedContract {
     app_id: string;
     code: string;
     initiator_name: string;
+    initiator_email: string;
+    implementer: string;
+    pic_implementer: string;
     cooperation_name: string;
     partner_name: string;
-    final_document_version: string;
+    final_document_version: DocumentDetail;
     reference_number: string;
     cooperation_period_in_numeric: string;
     cooperation_period_in_text: string;

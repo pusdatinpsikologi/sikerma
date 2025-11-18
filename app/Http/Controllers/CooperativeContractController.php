@@ -149,7 +149,9 @@ class CooperativeContractController extends Controller
             'code' => 'required|string',
             'initiator_name' => 'required|string',
             'cooperation_name' => 'required|string',
-            'final_document_version' => 'required|string',
+            'implementer' => 'required|string',
+            'pic_implementer' => 'required|string',
+            'final_document_version' => 'required|array',
             'reference_number' => 'required|string',
             'cooperation_period_in_numeric' => 'required|string',
             'cooperation_period_in_text' => 'required|string',
@@ -178,5 +180,10 @@ class CooperativeContractController extends Controller
         return Inertia::render('cooperative-contract/final', [
             'cooperative_contract_final' => fn() => $cooperativeContract,
         ]);
+    }
+
+    public function downloadContract(Request $request)
+    {
+        return response()->download(storage_path('app/private/cooperative-contract/' . $request->file_name));
     }
 }

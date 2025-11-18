@@ -14,16 +14,17 @@ import {
 } from '@/components/ui/select';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
-import type { SharedInterface } from '@/types';
+import type { CooperativeContractList, SharedInterface } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function CooperativeContract() {
     const { proposal_submissions, cooperative_contracts, auth } =
         usePage<SharedInterface>().props;
-    const [tab, setTab] = useState('proposal');
+    const page = usePage();
+    const params = new URLSearchParams(page.url.split('?')[1]);
+    const [tab, setTab] = useState(params.get('tab') ?? 'proposal');
     const user_role = auth.user.roles[0].name;
-    console.log(cooperative_contracts);
 
     const createProposal = () => {
         router.visit('/proposal-submission/add');
@@ -39,7 +40,7 @@ export default function CooperativeContract() {
 
     const getTagColorForProposal = (status: string) => {
         if (status === 'Disetujui') {
-            return 'bg-dallas-green text-white';
+            return 'bg-lime-green text-white';
         }
         if (status === 'Menunggu Persetujuan') {
             return 'bg-blue-pale text-white';
@@ -48,12 +49,23 @@ export default function CooperativeContract() {
     };
 
     const getTagColorForContract = (status: string) => {
-        if (status === 'Review' || status === 'Proses Finalisasi') {
+        if (status === 'Review' || status === 'Final') {
             return 'bg-tight-blue';
         }
         if (status === 'Aktif') {
-            return 'bg-dallas-green';
+            return 'bg-lime-green';
         }
+        return 'bg-smoke-gray';
+    };
+
+    const getLatesStatusContract = (contract: CooperativeContractList) => {
+        if (contract.latest_status === 'Review') {
+            return `/cooperative-contract/${contract.app_id}/in-review`;
+        }
+        if (contract.latest_status === 'Final') {
+            return `/cooperative-contract/${contract.app_id}/in-finalize`;
+        }
+        return '/cooperative-contract?tab=contract';
     };
 
     return (
@@ -152,7 +164,7 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        classNames={`pr-8 ${getTagColorForProposal(
+                                                        classNames={`pr-8 uppercase ${getTagColorForProposal(
                                                             proposal.latest_status,
                                                         )}`}
                                                     >
@@ -238,9 +250,12 @@ export default function CooperativeContract() {
                                     </div>
                                     {cooperative_contracts.map((contract) => (
                                         <Link
-                                            href={`/cooperative-contract/${contract.app_id}`}
+                                            href={getLatesStatusContract(
+                                                contract,
+                                            )}
                                             key={contract.app_id}
                                             className="w-full"
+                                            prefetch="click"
                                         >
                                             <CustomCard className="flex w-full flex-col gap-2.5 font-inter">
                                                 <div className="flex gap-10">
@@ -248,7 +263,7 @@ export default function CooperativeContract() {
                                                         <p className="text-[11px] opacity-50">
                                                             ID Pengajuan:
                                                         </p>
-                                                        <p className="text-xs">
+                                                        <p className="text-xs font-semibold">
                                                             {contract.code}
                                                         </p>
                                                     </div>
@@ -256,7 +271,7 @@ export default function CooperativeContract() {
                                                         <p className="text-[11px] opacity-50">
                                                             No Kontrak:
                                                         </p>
-                                                        <p>
+                                                        <p className="text-xs font-semibold">
                                                             {contract.reference_number ??
                                                                 '-'}
                                                         </p>
@@ -268,11 +283,11 @@ export default function CooperativeContract() {
 
                                                 <div className="flex flex-wrap gap-2">
                                                     <CustomTag
-                                                        classNames={`pr-8 ${getTagColorForContract(
+                                                        classNames={`pr-8 w-[116px] ${getTagColorForContract(
                                                             contract.latest_status,
                                                         )}`}
                                                     >
-                                                        <p className="text-[13px] font-bold text-white">
+                                                        <p className="text-[13px] font-bold text-white uppercase">
                                                             {
                                                                 contract.latest_status
                                                             }
@@ -315,7 +330,7 @@ export default function CooperativeContract() {
                                             name: 'Kontrak',
                                         },
                                     ]}
-                                    defaultValue="proposal"
+                                    defaultValue={tab as string}
                                     onValueChange={(e) => setTab(e)}
                                 />
                             </div>

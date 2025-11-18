@@ -12,3 +12,7 @@ export const formatCurrency = (value: number) => {
         maximumFractionDigits: 0,
     }).format(value);
 };
+
+export const formatDate = (date: Date | undefined, format: object) => {
+    return new Date(`${date}Z`).toLocaleDateString('id-ID', format);
+};

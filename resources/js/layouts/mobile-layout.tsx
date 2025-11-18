@@ -13,7 +13,6 @@ export default function MobileLayout({
     return (
         <div className="relative lg:hidden">
             <HeaderDesktop isAuthenticated={auth.user !== null} />
-
             <div className="absolute">
                 <img
                     src="/sikerma-bg-top.png"
@@ -31,7 +30,6 @@ export default function MobileLayout({
                 />
             </div>
             {children}
-
             {/* only show mobile navigation on index page */}
             {(component.includes('index') ||
                 component.includes('dashboard')) && <MobileNavigation />}
