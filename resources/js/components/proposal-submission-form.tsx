@@ -415,7 +415,7 @@ export default function ProposalSubmissionForm() {
 
                             <FormSection name="Rencana Pelaksanaan" />
                             <div className="space-y-6 px-8">
-                                <div className="flex max-w-96 gap-4">
+                                <div className="flex gap-4">
                                     <CustomLabelInput
                                         labelID="cooperation-period-numeric"
                                         labelName="Periode"

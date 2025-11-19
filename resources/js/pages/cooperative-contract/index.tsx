@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
+import { formatDate } from '@/lib/utils';
 import type { CooperativeContractList, SharedInterface } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
@@ -30,20 +31,12 @@ export default function CooperativeContract() {
         router.visit('/proposal-submission/add');
     };
 
-    const formatDate = (date: Date | undefined) => {
-        return new Date(`${date}Z`).toLocaleDateString('id-ID', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-        });
-    };
-
     const getTagColorForProposal = (status: string) => {
         if (status === 'Disetujui') {
             return 'bg-lime-green text-white';
         }
         if (status === 'Menunggu Persetujuan') {
-            return 'bg-blue-pale text-white';
+            return 'bg-tight-blue text-white';
         }
         return 'bg-smoke-gray';
     };
@@ -149,12 +142,20 @@ export default function CooperativeContract() {
                                                         Submit:
                                                         {formatDate(
                                                             proposal.created_at,
+                                                            {
+                                                                dateStyle:
+                                                                    'medium',
+                                                            },
                                                         )}
                                                     </p>
                                                     <p className="text-[11px] opacity-50">
                                                         Tenggat:
                                                         {formatDate(
                                                             proposal.submission_response_deadline,
+                                                            {
+                                                                dateStyle:
+                                                                    'medium',
+                                                            },
                                                         )}
                                                     </p>
                                                 </div>
@@ -300,12 +301,20 @@ export default function CooperativeContract() {
                                                         Tenggat:
                                                         {formatDate(
                                                             contract.finalization_deadline,
+                                                            {
+                                                                dateStyle:
+                                                                    'medium',
+                                                            },
                                                         )}
                                                     </p>
                                                     <p className="text-[11px] opacity-50">
                                                         Diperbaharui:
                                                         {formatDate(
                                                             contract.updated_at,
+                                                            {
+                                                                dateStyle:
+                                                                    'medium',
+                                                            },
                                                         )}
                                                     </p>
                                                 </div>
@@ -316,7 +325,7 @@ export default function CooperativeContract() {
                             )}
 
                         <div className="flex items-center justify-center">
-                            <div className="fixed bottom-[100px] w-[80%]">
+                            <div className="fixed bottom-[80px] w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%] px-10 pb-6">
                                 <CustomTab
                                     tabs={[
                                         {

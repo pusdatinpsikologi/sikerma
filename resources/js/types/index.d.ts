@@ -275,8 +275,8 @@ export interface Activity {
     app_id: string;
     code: string;
     name: string;
-    start_date: string;
-    end_date: string;
+    start_date: Date | undefined;
+    end_date: Date | undefined;
     partner_name: string;
     pic_name: string;
     status: string;

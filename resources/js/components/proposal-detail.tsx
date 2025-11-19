@@ -1,10 +1,20 @@
-import { formatCurrency } from '@/lib/utils';
-import type { ProposalSubmissionDetail } from '@/types';
+import { formatCurrency, formatDate } from '@/lib/utils';
+import type { ProposalReview, ProposalSubmissionDetail } from '@/types';
+import { router, useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import CustomButton from './custom-button';
 import CustomCard from './custom-card';
 import CustomFilePreview from './custom-file-preview';
 import CustomHeader from './custom-header';
 import { default as CustomTag } from './custom-tag';
+import CustomTextarea from './custom-textarea';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from './ui/dialog';
 
 export default function ProposalDetail({
     proposal,
@@ -15,13 +25,12 @@ export default function ProposalDetail({
     children: React.ReactNode;
     path: string;
 }) {
-    const formatDate = (date: Date | undefined) => {
-        return new Date(`${date}Z`).toLocaleDateString('id-ID', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-        });
-    };
+    const [openConfirmation, setOpenConfirmation] = useState(false);
+    const { data, setData, errors, post } = useForm<ProposalReview>({
+        proposal_submission_id: proposal.app_id,
+        status: '',
+        notes: '',
+    });
 
     const formatApprovalDate = (date: Date) => {
         const dateObject = new Date(date);
@@ -50,6 +59,24 @@ export default function ProposalDetail({
             return 'bg-tight-blue';
         }
     };
+
+    const onClickStatus = (status: string) => {
+        if (status === 'Menunggu Persetujuan') {
+            setOpenConfirmation(true);
+        }
+    };
+
+    function submit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        post('/proposal-submission/{id}/review', {
+            preserveScroll: true,
+            onSuccess: () => {
+                setOpenConfirmation(false);
+                router.reload({ only: ['proposal_submission'] });
+            },
+        });
+    }
+
     return (
         <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
             <CustomHeader name="Detail Pengajuan" path={path} />
@@ -59,13 +86,17 @@ export default function ProposalDetail({
                     <div className="flex flex-col">
                         <p className="text-sm text-soft-gray">Submit:</p>
                         <p className="text-sm font-semibold">
-                            {formatDate(proposal.created_at)}
+                            {formatDate(proposal.created_at, {
+                                dateStyle: 'medium',
+                            })}
                         </p>
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm text-soft-gray">Tenggat:</p>
                         <p className="text-sm font-semibold">
-                            {formatDate(proposal.submission_response_deadline)}
+                            {formatDate(proposal.submission_response_deadline, {
+                                dateStyle: 'medium',
+                            })}
                         </p>
                     </div>
                     <div className="flex flex-col">
@@ -76,8 +107,8 @@ export default function ProposalDetail({
 
                 <div className="space-y-3">
                     <p className="font-quicksand font-bold">Perihal</p>
-                    <div
-                        className={`space-y-5 rounded-[15px] px-[23px] py-[17px] font-inter ${getBackgroundColorCard()}`}
+                    <CustomCard
+                        className={`space-y-5 font-inter ${getBackgroundColorCard()}`}
                     >
                         <CustomTag
                             classNames={`uppercase ${getTagColor(proposal.latest_status)}`}
@@ -122,7 +153,7 @@ export default function ProposalDetail({
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </CustomCard>
                 </div>
 
                 <div className="flex gap-2">
@@ -141,15 +172,23 @@ export default function ProposalDetail({
 
                             <CustomCard className="space-y-4 px-5 py-[15px]">
                                 <div className="space-y-4">
-                                    <CustomTag
-                                        classNames={getTagColor(
-                                            approval.status,
-                                        )}
+                                    <button
+                                        type="button"
+                                        className="w-full"
+                                        onClick={() =>
+                                            onClickStatus(approval.status)
+                                        }
                                     >
-                                        <p className="text-[10px] font-semibold">
-                                            {approval.status}
-                                        </p>
-                                    </CustomTag>
+                                        <CustomTag
+                                            classNames={`px-2 ${getTagColor(
+                                                approval.status,
+                                            )}`}
+                                        >
+                                            <p className="text-[10px] font-semibold">
+                                                {approval.status}
+                                            </p>
+                                        </CustomTag>
+                                    </button>
                                     <p className="text-[10px]">
                                         {formatApprovalDate(
                                             approval.created_at,
@@ -318,6 +357,61 @@ export default function ProposalDetail({
                         })}
                     </CustomCard>
                 </div>
+
+                {/* ============================= CANCEL CONFIRMATION DIALOG ============================= */}
+                <Dialog
+                    open={openConfirmation}
+                    onOpenChange={setOpenConfirmation}
+                >
+                    <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                        <DialogHeader hidden>
+                            <DialogTitle hidden />
+                            <DialogDescription hidden />
+                        </DialogHeader>
+                        <form onSubmit={submit}>
+                            <div className="space-y-8">
+                                {/* <div className="flex flex-col items-center justify-center">
+                                    <img
+                                        src="/warning-dialog.svg"
+                                        alt="Warning Confirmation Icon"
+                                    />
+                                    <p className="text-center font-medium text-meteorite">
+                                        Batalkan Pengajuan Proposal Kerja Sama
+                                        ini?
+                                    </p>
+                                </div> */}
+                                <CustomTextarea
+                                    labelID="notes"
+                                    labelName="Catatan"
+                                    inputID="notes"
+                                    onChangeInput={(e) =>
+                                        setData('notes', e.target.value)
+                                    }
+                                />
+                                <div className="flex w-full gap-2">
+                                    <CustomButton
+                                        text="Ya, Batalkan"
+                                        variant="primary_ui"
+                                        type="button"
+                                        className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                        onClick={() =>
+                                            setOpenConfirmation(false)
+                                        }
+                                    />
+                                    <CustomButton
+                                        text="Setujui"
+                                        variant="primary_ui"
+                                        type="submit"
+                                        onClick={() =>
+                                            setData('status', 'Disetujui')
+                                        }
+                                        className="bg-yellow-golden text-white-mist hover:bg-yellow-golden"
+                                    />
+                                </div>
+                            </div>
+                        </form>
+                    </DialogContent>
+                </Dialog>
 
                 {children}
             </div>

@@ -9,31 +9,14 @@ import {
 } from '@/components/ui/dialog';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
-import type { ProposalReview, SharedInterface } from '@/types';
-import { Link, router, useForm, usePage } from '@inertiajs/react';
+import type { SharedInterface } from '@/types';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function ProposalSubmissionDetail() {
     const { proposal_submission, auth } = usePage<SharedInterface>().props;
     const [openConfirmation, setOpenConfirmation] = useState(false);
-    const { data, setData, errors, post } = useForm<ProposalReview>({
-        proposal_submission_id: proposal_submission.app_id,
-        status: 'Disetujui',
-        notes: 'OK',
-    });
-
     const user_role = auth.user.roles[0].name as string;
-    console.log(user_role);
-
-    function submit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-        post('/proposal-submission/{id}/review', {
-            preserveScroll: true,
-            onSuccess: () => {
-                router.reload({ only: ['proposal_submission'] });
-            },
-        });
-    }
 
     const cancelProposal = () => {
         router.post('/proposal-submission/{id}/cancel', {

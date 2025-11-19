@@ -20,7 +20,7 @@ class CooperativeContractRepository
 
     public function insertCooperativeContract(CreateCooperativeContractDTO $dto): CooperativeContract
     {
-        $initiator = auth()->guard('web')->user();
+        $approver = auth()->guard('web')->user();
         $newCooperativeContract = CooperativeContract::create([
             'code'  => $this->utils->generateUniqueCode(),
             'cooperation_area' => $dto->cooperation_area,
@@ -40,7 +40,7 @@ class CooperativeContractRepository
             'contract_type' => $dto->contract_type,
             'funding_type' => $dto->funding_type,
             'cooperation_value' => $dto->cooperation_value,
-            'created_by' => $initiator->email,
+            'created_by' => $approver->email,
         ]);
 
         // linked to proposal submission
@@ -48,9 +48,11 @@ class CooperativeContractRepository
         $newCooperativeContract->proposalSubmission()->associate($approvedProposal->id);
         $newCooperativeContract->save();
 
-        // first store for the initiator,
+
+        $initiator_from_proposal = $approvedProposal->users()->wherePivot('status', 'original initiator')->first();
+        // first store for the initiator from proposal,
         $newCooperativeContract->users()->attach(
-            auth()->guard('web')->user()->id,
+            $initiator_from_proposal->id,
             [
                 'status' => 'original initiator'
             ]
@@ -64,7 +66,7 @@ class CooperativeContractRepository
                     $partnerAccount->id,
                     [
                         'status' => 'executor from original initiator',
-                        'created_by' => $initiator->email,
+                        'created_by' => $approver->email,
                     ]
                 );
             }
@@ -73,7 +75,7 @@ class CooperativeContractRepository
         // then create approval log
         $firstApproval = CooperativeContractApproval::create([
             'approver_email' => 'venturralevel@gmail.com',
-            'created_by' => $initiator->email,
+            'created_by' => $approver->email,
         ]);
         $firstApproval->cooperativeContract()->associate($newCooperativeContract->id);
         $firstApproval->save();
@@ -95,7 +97,7 @@ class CooperativeContractRepository
                 'name' => 'Termin ' . ($index + 1),
                 'amount' => $paymentTerm['amount'],
                 'due_date' => $paymentTerm['due_date'],
-                'created_by' => $initiator->email,
+                'created_by' => $approver->email,
             ]);
             $newPaymentTerm->cooperativeContract()->associate($newCooperativeContract->id);
             $newPaymentTerm->save();

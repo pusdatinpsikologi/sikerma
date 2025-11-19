@@ -448,7 +448,7 @@ export default function AddCooperativeContract() {
                             <div className="space-y-4">
                                 <FormSection name="Periode Kerja Sama" />
                                 <div className="space-y-6 px-8">
-                                    <div className="flex max-w-96 gap-4">
+                                    <div className="flex gap-4">
                                         <CustomLabelInput
                                             labelID="cooperation-period-numeric"
                                             labelName="Periode"
@@ -583,7 +583,7 @@ export default function AddCooperativeContract() {
                                     <p className="font-quicksand font-bold text-blue-process">
                                         Civitas UI
                                     </p>
-                                    <div className="flex w-full max-w-96 gap-4">
+                                    <div className="flex w-full gap-4">
                                         <CustomLabelInput
                                             labelID="civitas-name"
                                             labelName="Yang bertanda tangan"
@@ -619,7 +619,7 @@ export default function AddCooperativeContract() {
                                     <p className="font-quicksand font-bold text-blue-process">
                                         Mitra
                                     </p>
-                                    <div className="flex w-full max-w-96 gap-4">
+                                    <div className="flex w-full gap-4">
                                         <CustomLabelInput
                                             labelID="partner-name"
                                             labelName="Yang bertanda tangan"
