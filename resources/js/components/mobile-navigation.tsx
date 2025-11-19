@@ -37,7 +37,7 @@ export default function MobileNavigation() {
                 <Link
                     href="/activity"
                     prefetch="click"
-                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url === '/activity' && 'bg-white-hover'}`}
+                    className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url.includes('activity') && 'bg-white-hover'}`}
                 >
                     <div>
                         <img

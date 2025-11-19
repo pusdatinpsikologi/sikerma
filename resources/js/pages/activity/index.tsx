@@ -1,13 +1,13 @@
 import CustomCard from '@/components/custom-card';
 import CustomFilter from '@/components/custom-filter';
-import CustomTab from '@/components/custom-tab';
+import CustomTabGroup from '@/components/custom-tab-group';
 import CustomTag from '@/components/custom-tag';
 import Search from '@/components/search';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import { formatDate } from '@/lib/utils';
-import type { SharedInterface } from '@/types';
-import { usePage } from '@inertiajs/react';
+import type { Activity, SharedInterface } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function Activities() {
@@ -21,6 +21,13 @@ export default function Activities() {
         if (status === 'Belum Dimulai') {
             return 'bg-smoke-gray text-soft-gray';
         }
+    };
+
+    const getLatesStatusContract = (activity: Activity) => {
+        if (activity.status === 'Belum Dimulai') {
+            return `/activity/${activity.app_id}`;
+        }
+        return '/activity?tab=kegiatan';
     };
 
     return (
@@ -87,86 +94,91 @@ export default function Activities() {
                                 </div>
                                 {activities.map((item) => {
                                     return (
-                                        <CustomCard
-                                            className="w-full space-y-4"
+                                        <Link
                                             key={item.activities.app_id}
+                                            href={getLatesStatusContract(
+                                                item.activities,
+                                            )}
+                                            className="w-full"
+                                            prefetch="click"
                                         >
-                                            <div className="flex justify-between">
-                                                <div>
-                                                    <p className="text-sm text-soft-gray">
-                                                        ID Kegiatan:
-                                                    </p>
-                                                    <p className="text-sm font-semibold">
-                                                        {item.activities.code}
-                                                    </p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-sm text-soft-gray">
-                                                        Mulai:
-                                                    </p>
-                                                    <p className="text-sm font-semibold">
-                                                        {formatDate(
-                                                            item.activities
-                                                                .start_date,
+                                            <CustomCard className="w-full space-y-4">
+                                                <div className="flex justify-between">
+                                                    <div>
+                                                        <p className="text-sm text-soft-gray">
+                                                            ID Kegiatan:
+                                                        </p>
+                                                        <p className="text-sm font-semibold">
                                                             {
-                                                                dateStyle:
-                                                                    'medium',
-                                                            },
-                                                        )}
-                                                    </p>
+                                                                item.activities
+                                                                    .code
+                                                            }
+                                                        </p>
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-sm text-soft-gray">
+                                                            Mulai:
+                                                        </p>
+                                                        <p className="text-sm font-semibold">
+                                                            {formatDate(
+                                                                item.activities
+                                                                    .start_date,
+                                                                {
+                                                                    dateStyle:
+                                                                        'medium',
+                                                                },
+                                                            )}
+                                                        </p>
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-sm text-soft-gray">
+                                                            Selesai:
+                                                        </p>
+                                                        <p className="text-sm font-semibold">
+                                                            {formatDate(
+                                                                item.activities
+                                                                    .end_date,
+                                                                {
+                                                                    dateStyle:
+                                                                        'medium',
+                                                                },
+                                                            )}
+                                                        </p>
+                                                    </div>
                                                 </div>
-                                                <div>
-                                                    <p className="text-sm text-soft-gray">
-                                                        Selesai:
-                                                    </p>
-                                                    <p className="text-sm font-semibold">
-                                                        {formatDate(
-                                                            item.activities
-                                                                .end_date,
-                                                            {
-                                                                dateStyle:
-                                                                    'medium',
-                                                            },
-                                                        )}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <p className="text-lg font-medium text-meteorite">
-                                                {item.activities.name}
-                                            </p>
-                                            <CustomTag
-                                                classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.activities.status)}`}
-                                            >
-                                                <p className="text-xs font-semibold">
-                                                    {item.activities.status}
+                                                <p className="text-lg font-medium text-meteorite">
+                                                    {item.activities.name}
                                                 </p>
-                                            </CustomTag>
-                                        </CustomCard>
+                                                <CustomTag
+                                                    classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.activities.status)}`}
+                                                >
+                                                    <p className="text-xs font-semibold">
+                                                        {item.activities.status}
+                                                    </p>
+                                                </CustomTag>
+                                            </CustomCard>
+                                        </Link>
                                     );
                                 })}
                             </div>
                         )}
 
-                        <div className="flex items-center justify-center">
-                            <div className="fixed bottom-[80px] w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%] px-10 pb-6">
-                                <CustomTab
-                                    tabs={[
-                                        {
-                                            id: 'kegiatan',
-                                            value: 'kegiatan',
-                                            name: 'Kegiatan',
-                                        },
-                                        {
-                                            id: 'pembayaran',
-                                            value: 'pembayaran',
-                                            name: 'Pembayaran',
-                                        },
-                                    ]}
-                                    defaultValue={tab as string}
-                                    onValueChange={(e) => setTab(e)}
-                                />
-                            </div>
-                        </div>
+                        <CustomTabGroup
+                            tabs={[
+                                {
+                                    id: 'kegiatan',
+                                    value: 'kegiatan',
+                                    name: 'Kegiatan',
+                                },
+                                {
+                                    id: 'pembayaran',
+                                    value: 'pembayaran',
+                                    name: 'Pembayaran',
+                                },
+                            ]}
+                            defaultValue={tab as string}
+                            onValueChange={(e) => setTab(e)}
+                        />
                     </div>
                 </div>
             </MobileLayout>

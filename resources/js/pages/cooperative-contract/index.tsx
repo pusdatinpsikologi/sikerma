@@ -1,7 +1,7 @@
 import CustomButton from '@/components/custom-button';
 import CustomCard from '@/components/custom-card';
 import CustomFilter from '@/components/custom-filter';
-import CustomTab from '@/components/custom-tab';
+import CustomTabGroup from '@/components/custom-tab-group';
 import CustomTag from '@/components/custom-tag';
 import Search from '@/components/search';
 import {
@@ -324,26 +324,22 @@ export default function CooperativeContract() {
                                 </div>
                             )}
 
-                        <div className="flex items-center justify-center">
-                            <div className="fixed bottom-[80px] w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%] px-10 pb-6">
-                                <CustomTab
-                                    tabs={[
-                                        {
-                                            id: 'proposal',
-                                            value: 'proposal',
-                                            name: 'Pengajuan',
-                                        },
-                                        {
-                                            id: 'contract',
-                                            value: 'contract',
-                                            name: 'Kontrak',
-                                        },
-                                    ]}
-                                    defaultValue={tab as string}
-                                    onValueChange={(e) => setTab(e)}
-                                />
-                            </div>
-                        </div>
+                        <CustomTabGroup
+                            tabs={[
+                                {
+                                    id: 'proposal',
+                                    value: 'proposal',
+                                    name: 'Pengajuan',
+                                },
+                                {
+                                    id: 'contract',
+                                    value: 'contract',
+                                    name: 'Kontrak',
+                                },
+                            ]}
+                            defaultValue={tab as string}
+                            onValueChange={(e) => setTab(e)}
+                        />
                     </div>
                 </div>
             </MobileLayout>

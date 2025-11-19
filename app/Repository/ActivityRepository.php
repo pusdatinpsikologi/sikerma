@@ -47,6 +47,7 @@ class ActivityRepository
             ->select(
                 'id',
                 'app_id',
+                'partner_id',
                 'cooperative_contract_id',
                 'code',
                 'name',

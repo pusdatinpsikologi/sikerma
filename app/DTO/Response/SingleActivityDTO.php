@@ -9,10 +9,22 @@ class SingleActivityDTO
         public readonly string $app_id,
         public readonly string $code,
         public readonly string $name,
+        public readonly string $partner_name,
+        public readonly string $partner_type,
+        public readonly string $cooperative_area,
+        public readonly string $cooperative_activity,
+        public readonly string $cooperative_value,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly string $status,
         public readonly array $paymentTerms,
+        public readonly string $undersigned_parties_from_university,
+        public readonly string $university_position,
+        public readonly string $undersigned_parties_from_partner,
+        public readonly string $partner_position,
+        public readonly string $implementer,
+        public readonly string $pic_implementer,
+        public readonly array $list_of_pic,
         public readonly ?array $documents,
         public readonly ?array $work_lists,
 
@@ -24,6 +36,28 @@ class SingleActivityDTO
 
     public static function fromModel(object $activity): ?self
     {
+        $activity->partner_name = $activity->partner->name;
+        $activity->partner_type = $activity->partner->category;
+        $activity->cooperative_area = $activity->cooperativeContract->cooperation_area;
+        $activity->cooperative_activity = $activity->cooperativeContract->cooperation_activity;
+        $activity->cooperative_value = $activity->cooperativeContract->cooperation_value;
+        $activity->undersigned_parties_from_university = $activity->cooperativeContract->undersigned_parties_from_university;
+        $activity->university_position = $activity->cooperativeContract->university_position;
+        $activity->undersigned_parties_from_partner = $activity->cooperativeContract->undersigned_parties_from_partner;
+        $activity->partner_position = $activity->cooperativeContract->partner_position;
+        $activity->implementer = $activity->cooperativeContract->implementer;
+        $activity->pic_implementer = $activity->cooperativeContract->pic_implementer;
+
+        $activity->list_of_pic = $activity->cooperativeContract->proposalSubmission->personInCharges->transform(function ($person) {
+            return (object)[
+                'app_id' => $person->app_id,
+                'name' => $person->name,
+                'email' => $person->email,
+                'occupation' => $person->occupation,
+                'phone_number' => $person->phone_number,
+            ];
+        })->all();
+
         $activity->paymentTerms = $activity->cooperativeContract->paymentTerms->transform(function ($payment) {
             return (object)[
                 'app_id' => $payment->app_id,
@@ -60,10 +94,22 @@ class SingleActivityDTO
             $activity->app_id,
             $activity->code,
             $activity->name,
+            $activity->partner_name,
+            $activity->partner_type,
+            $activity->cooperative_area,
+            $activity->cooperative_activity,
+            $activity->cooperative_value,
             $activity->start_date,
             $activity->end_date,
             $activity->status,
             $activity->paymentTerms,
+            $activity->undersigned_parties_from_university,
+            $activity->university_position,
+            $activity->undersigned_parties_from_partner,
+            $activity->partner_position,
+            $activity->implementer,
+            $activity->pic_implementer,
+            $activity->list_of_pic,
             $activity->documents,
             $activity->work_lists,
         );

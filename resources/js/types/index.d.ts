@@ -326,10 +326,22 @@ export interface ActivityDetail {
     app_id: string;
     code: string;
     name: string;
-    start_date: string;
-    end_date: string;
+    partner_name: string;
+    partner_type: string;
+    cooperative_area: string;
+    cooperative_activity: string;
+    cooperative_value: number;
+    start_date: Date;
+    end_date: Date;
     status: string;
     paymentTerms: PaymentTerm[];
+    undersigned_parties_from_university: string;
+    university_position: string;
+    undersigned_parties_from_partner: string;
+    partner_position: string;
+    implementer: string;
+    pic_implementer: string;
+    list_of_pic: PartnerPic[];
     documents: FileInterface[];
     work_lists: WorkList[];
 }
