@@ -309,7 +309,7 @@ export interface WorkList {
     app_id: string;
     name: string;
     status: string;
-    updated_at: Date | undefined;
+    updated_at: Date | string | undefined;
     attachment: FileInterface[] | undefined;
 }
 
@@ -351,12 +351,12 @@ export interface ActivityEvaluation {
     app_id: string;
     code: string;
     name: string;
-    start_date: string;
-    end_date: string;
+    start_date: Date;
+    end_date: Date;
     partner_name: string;
     pic_name: string;
     status: string;
-    result: string;
+    result: number;
 }
 
 export interface ActivityEvaluationDetail {
@@ -368,9 +368,12 @@ export interface ActivityEvaluationDetail {
     cooperative_area: string;
     cooperative_activity: string;
     cooperative_value: number;
-    start_date: string;
-    end_date: string;
+    start_date: Date;
+    end_date: Date;
     documents: FileInterface[];
+    implementer: string;
+    implementation_results: string;
+    work_lists: WorkList[];
 }
 
 export interface DocumentInterface {
@@ -391,7 +394,7 @@ export interface PaymentForm {
 }
 
 export interface Evaluator {
-    app_id: string;
+    app_id?: string;
     name: string;
     occupation: string;
     nup: string;
@@ -544,5 +547,7 @@ export interface SharedInterface {
     partner: PartnerDetail;
     partner_pic: PartnerList[];
     auth: Auth;
+    userTab: string;
+    activityTab: string;
     [key: string]: unknown;
 }

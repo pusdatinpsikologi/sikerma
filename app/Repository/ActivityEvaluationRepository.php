@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\SubmitActivityEvaluationDTO;
 use App\Models\Activity;
 use App\Models\ActivityEvaluation;
+use Illuminate\Http\Request;
 
 class ActivityEvaluationRepository
 {
@@ -13,9 +14,21 @@ class ActivityEvaluationRepository
      */
     public function __construct() {}
 
-    public function getAllActivityEvaluation(): array
+    public function getAllActivityEvaluation(Request $request): array
     {
-        return Activity::with(['users', 'cooperativeContract', 'evaluation'])
+        return Activity::with(['users', 'cooperativeContract', 'evaluation', 'lists'])
+            ->when($request, function ($query) use ($request) {
+                if ($request->tab === 'hasil') {
+                    $query->whereHas('evaluation', function ($query) {
+                        return $query->whereNotNull('final_result');
+                    });
+                    return;
+                }
+
+                $query->whereHas('evaluation', function ($query) {
+                    return $query->whereNull('final_result');
+                });
+            })
             ->select([
                 'id',
                 'app_id',
@@ -51,11 +64,11 @@ class ActivityEvaluationRepository
     {
         $activity_evaluation = ActivityEvaluation::whereCuid($dto->app_id)->first();
         $activity_evaluation->update([
-            'implementation_results' => $dto->implementation_result,
             'evaluator' => $dto->evaluator,
             'reviews' => $dto->reviews,
             'notes' => $dto->notes,
             'suggestions' => $dto->suggestion,
+            'final_result' => $dto->final_results,
             'updated_by' => auth()->guard('web')->user()->email,
         ]);
         return $activity_evaluation;

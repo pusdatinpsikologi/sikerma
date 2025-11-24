@@ -49,9 +49,9 @@ class ListActivityDTO
                 'code' => $activity->code,
                 'name' => $activity->name,
                 'number_of_terms' => $paymentTerms->count(),
-                'next_term' => $paymentNotPaid->name,
-                'due_date' => $paymentNotPaid->due_date,
-                'status' => $paymentNotPaid->status,
+                'next_term' => $paymentNotPaid?->name,
+                'due_date' => $paymentNotPaid?->due_date,
+                'status' => $paymentNotPaid?->status,
             ];
             return self::fromModel($activity);
         }, $activities);

@@ -19,19 +19,22 @@ class UserController extends Controller
     public function getUsers(Request $request)
     {
         $users = $this->userService->getUsers($request);
-        return Inertia::render('actor/index', ['users' => $users]);
+        return Inertia::render('actor/index', [
+            'userTab' => $request->tab ?? 'staff',
+            'users' => fn() => $users
+        ]);
     }
 
     public function getUserByID(Request $request)
     {
         $user_detail = $this->userService->getUserByID($request->id);
-        return Inertia::render('actor/detail', ['user_detail' => $user_detail]);
+        return Inertia::render('actor/detail', ['user_detail' => fn() => $user_detail]);
     }
 
     public function getPartnerByID(Request $request)
     {
         $partner = $this->partnerService->getPartnerByID($request->id);
-        return Inertia::render('actor/partner-detail', ['partner' => $partner]);
+        return Inertia::render('actor/partner-detail', ['partner' => fn() => $partner]);
     }
 
     public function updateUser(Request $request)

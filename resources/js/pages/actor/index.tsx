@@ -9,14 +9,12 @@ import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import type { SharedInterface } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
-import { useState } from 'react';
 
 export default function Actor() {
-    const { users } = usePage<SharedInterface>().props;
-    const [tab, setTab] = useState('staff');
+    const { users, userTab } = usePage<SharedInterface>().props;
     const debounceSeach = useDebounce((query: string) => {
         router.get(
-            `/user?tab=${tab}`,
+            `/user?tab=${userTab}`,
             { search: query || undefined },
             { preserveState: true, preserveScroll: true },
         );
@@ -54,54 +52,49 @@ export default function Actor() {
             </MobileLayout>
             <DesktopLayout>
                 <div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
-                    <div className="space-y-10">
-                        <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                            Pengguna
-                        </p>
-                        <div className="flex justify-between">
-                            <div className="flex w-full gap-16">
-                                <Search
-                                    placeholder={getPlaceholder(tab)}
-                                    className="my-auto w-[280px]"
-                                    onChange={(e) =>
-                                        debounceSeach(e.target.value)
-                                    }
-                                />
-                                <CustomTab
-                                    tabs={[
+                    <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+                        Pengguna
+                    </p>
+                    <div className="flex justify-between">
+                        <div className="flex w-full gap-16">
+                            <Search
+                                placeholder={getPlaceholder(userTab)}
+                                className="my-auto w-[280px]"
+                                onChange={(e) => debounceSeach(e.target.value)}
+                            />
+                            <CustomTab
+                                tabs={[
+                                    {
+                                        id: 'staff',
+                                        value: 'staff',
+                                        name: 'Staff',
+                                    },
+                                    {
+                                        id: 'mitra',
+                                        value: 'mitra',
+                                        name: 'Mitra',
+                                    },
+                                    {
+                                        id: 'civitas',
+                                        value: 'civitas',
+                                        name: 'Civitas',
+                                    },
+                                ]}
+                                defaultValue="staff"
+                                onValueChange={(e) => {
+                                    router.get(
+                                        '/user',
+                                        { tab: e },
                                         {
-                                            id: 'staff',
-                                            value: 'staff',
-                                            name: 'Staff',
+                                            preserveScroll: true,
+                                            preserveState: true,
                                         },
-                                        {
-                                            id: 'mitra',
-                                            value: 'mitra',
-                                            name: 'Mitra',
-                                        },
-                                        {
-                                            id: 'civitas',
-                                            value: 'civitas',
-                                            name: 'Civitas',
-                                        },
-                                    ]}
-                                    defaultValue="staff"
-                                    onValueChange={(e) => {
-                                        setTab(e);
-                                        router.get(
-                                            '/user',
-                                            { tab: e },
-                                            {
-                                                preserveScroll: true,
-                                                preserveState: true,
-                                            },
-                                        );
-                                    }}
-                                    className="w-[40%]"
-                                    classNameTrigger="cursor-pointer"
-                                />
-                            </div>
-                            {tab !== 'mitra' && (
+                                    );
+                                }}
+                                className="w-full"
+                                classNameTrigger="cursor-pointer"
+                            />
+                            {userTab !== 'mitra' && (
                                 <CustomFilter
                                     placeholder="Semua Peran"
                                     items={[
@@ -131,7 +124,7 @@ export default function Actor() {
                                             name: 'Admin',
                                         },
                                     ]}
-                                    className="my-auto"
+                                    className="my-auto w-1/3"
                                     onValueChange={(e) =>
                                         router.get(
                                             '/user',
@@ -149,7 +142,7 @@ export default function Actor() {
 
                     {/* ======================================= STAFF TABLE ======================================= */}
                     <div
-                        className={`${tab === 'staff' ? 'block space-y-4' : 'hidden'}`}
+                        className={`${userTab === 'staff' ? 'block space-y-4' : 'hidden'}`}
                     >
                         <div className="w-full overflow-x-auto">
                             <table className="w-full table-fixed border-separate border-spacing-1 border-0 border-gray-400">
@@ -223,7 +216,7 @@ export default function Actor() {
 
                     {/* ======================================= PARTNER CARD ======================================= */}
                     <div
-                        className={`${tab === 'mitra' ? 'block space-y-4' : 'hidden'}`}
+                        className={`${userTab === 'mitra' ? 'block space-y-4' : 'hidden'}`}
                     >
                         <div className="grid grid-cols-4 gap-10">
                             {users.map((partner) => (
@@ -296,7 +289,7 @@ export default function Actor() {
 
                     {/* ======================================= CIVITAS TABLE ======================================= */}
                     <div
-                        className={`${tab === 'civitas' ? 'block space-y-4' : 'hidden'}`}
+                        className={`${userTab === 'civitas' ? 'block space-y-4' : 'hidden'}`}
                     >
                         <div className="w-full overflow-x-auto">
                             <table className="w-full table-fixed border-separate border-spacing-1 border-0 border-gray-400">

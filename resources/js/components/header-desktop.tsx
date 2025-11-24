@@ -1,7 +1,11 @@
+import { cn } from '@/lib/utils';
+
 export default function HeaderDesktop({
     isAuthenticated,
+    classNames,
 }: {
     isAuthenticated: boolean;
+    classNames?: string;
 }) {
     return (
         <div className="relative">
@@ -22,7 +26,12 @@ export default function HeaderDesktop({
                     />
                 </div>
             ) : (
-                <div className="absolute top-10 right-64 z-20 hidden lg:block">
+                <div
+                    className={cn(
+                        'absolute top-12 right-64 z-20 hidden lg:block',
+                        classNames,
+                    )}
+                >
                     <img
                         src="/sikerma-logo-desktop.svg"
                         alt="Sikerma Logo After Login"

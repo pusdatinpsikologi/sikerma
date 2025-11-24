@@ -23,7 +23,7 @@ export default function DesktopNavigation() {
                 </Link>
                 <div className="flex w-[60%] gap-[25px] rounded-[70px] bg-blue-ui px-10 py-2.5 font-be-vietnam-pro text-white">
                     <Link
-                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === '/activity' && 'bg-white-hover'}`}
+                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes('activity') && !url.includes('evaluation') && 'bg-white-hover'}`}
                         href="/activity"
                         prefetch="click"
                     >
@@ -37,7 +37,7 @@ export default function DesktopNavigation() {
                         <p className="text-center font-semibold">Kegiatan</p>
                     </Link>
                     <Link
-                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === '/cooperative-contract' && 'bg-white-hover'}`}
+                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes('cooperative-contract') && 'bg-white-hover'}`}
                         href="/cooperative-contract"
                         prefetch="click"
                     >
@@ -51,7 +51,7 @@ export default function DesktopNavigation() {
                         <p className="text-center font-semibold">Kerjasama</p>
                     </Link>
                     <Link
-                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === '/activity-evaluation' && 'bg-white-hover'}`}
+                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes('evaluation') && 'bg-white-hover'}`}
                         href="/activity-evaluation"
                         prefetch="click"
                     >
@@ -65,7 +65,7 @@ export default function DesktopNavigation() {
                         <p className="text-center font-semibold">Evaluasi</p>
                     </Link>
                     <Link
-                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === '/user' && 'bg-white-hover'}`}
+                        className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes('user') && 'bg-white-hover'}`}
                         href="/user"
                         prefetch="click"
                     >

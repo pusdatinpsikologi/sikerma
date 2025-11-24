@@ -14,23 +14,25 @@ class ActivityEvaluationController extends Controller
         private readonly ActivityEvaluationService $activityEvaluationService
     ) {}
 
-    public function getAllActivityEvaluation()
+    public function getAllActivityEvaluation(Request $request)
     {
-        $activityEvaluations = $this->activityEvaluationService->getAllActivityEvaluation();
-        return Inertia::render('activity-evaluation/index', ['activity_evaluations' => $activityEvaluations]);
+        $activityEvaluations = $this->activityEvaluationService->getAllActivityEvaluation($request);
+        return Inertia::render('activity-evaluation/index', [
+            'activityTab' => $request->tab ?? 'evaluasi',
+            'activity_evaluations' => fn() => $activityEvaluations
+        ]);
     }
 
     public function getActivityEvaluationByID(Request $request)
     {
         $activityEvaluation = $this->activityEvaluationService->getActivityEvaluationByID($request->id);
-        return Inertia::render('activity-evaluation/detail', ['activity_evaluation' => $activityEvaluation]);
+        return Inertia::render('activity-evaluation/detail', ['activity_evaluation' => fn() => $activityEvaluation]);
     }
 
     public function saveActivityEvaluation(Request $request)
     {
         $validatedRequest = $request->validate([
             'app_id' => 'required|string',
-            'implementation_result' => 'required|string',
             'evaluator_approver' => 'required|array',
             'evaluator_reviewer' => 'required|array',
             'commpletion_accuracy' => 'required|numeric',
@@ -55,11 +57,11 @@ class ActivityEvaluationController extends Controller
 
         $mappedRequest = [
             'app_id' => $request->app_id,
-            'implementation_result' => $validatedRequest['implementation_result'],
             'evaluator' => $evaluator,
             'reviews' => $reviews,
             'notes' => $validatedRequest['notes'],
             'suggestion' => $validatedRequest['suggestion'],
+            'final_results' => 0,
         ];
 
         $requestPayloadDTO = SubmitActivityEvaluationDTO::fromRequest($mappedRequest);
@@ -70,6 +72,6 @@ class ActivityEvaluationController extends Controller
     public function getEvaluationByID(Request $request)
     {
         $activityEvaluationResult = $this->activityEvaluationService->getActivityAfterEvaluation($request->id);
-        return Inertia::render('activity-evaluation/result', ['activity_evaluation_result' => $activityEvaluationResult]);
+        return Inertia::render('activity-evaluation/result', ['activity_evaluation_result' =>  fn() => $activityEvaluationResult]);
     }
 }

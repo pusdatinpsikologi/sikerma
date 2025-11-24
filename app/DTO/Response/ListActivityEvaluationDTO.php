@@ -6,7 +6,15 @@ namespace App\DTO\Response;
 class ListActivityEvaluationDTO
 {
     public function __construct(
-        public readonly array $activity,
+        public readonly string $app_id,
+        public readonly string $code,
+        public readonly string $name,
+        public readonly string $start_date,
+        public readonly string $end_date,
+        public readonly string $partner_name,
+        public readonly string $pic_name,
+        public readonly string $status,
+        public readonly ?string $result,
     ) {}
     /**
      * Convert a single model into a DTO.
@@ -15,7 +23,15 @@ class ListActivityEvaluationDTO
     public static function fromModel(object $activityEvaluation): ?self
     {
         return new self(
-            $activityEvaluation->activity,
+            $activityEvaluation->app_id,
+            $activityEvaluation->code,
+            $activityEvaluation->name,
+            $activityEvaluation->start_date,
+            $activityEvaluation->end_date,
+            $activityEvaluation->partner_name,
+            $activityEvaluation->pic_name,
+            $activityEvaluation->status,
+            $activityEvaluation->result,
         );
     }
 
@@ -30,17 +46,9 @@ class ListActivityEvaluationDTO
         return array_map(function ($activityEvaluation) {
             $finalResult = $activityEvaluation->evaluation->final_result;
             $executor = $activityEvaluation->users()->wherePivot('status', 'executor from original initiator')->first();
-            $activityEvaluation->activity = [
-                'app_id' => $activityEvaluation->app_id,
-                'code' => $activityEvaluation->code,
-                'name' => $activityEvaluation->name,
-                'start_date' => $activityEvaluation->start_date,
-                'end_date' => $activityEvaluation->end_date,
-                'partner_name' => $executor->partner->name,
-                'pic_name' => $executor->name,
-                'status' => $activityEvaluation->status,
-                'result' => $finalResult,
-            ];
+            $activityEvaluation->partner_name = $executor->partner->name;
+            $activityEvaluation->pic_name = $executor->name;
+            $activityEvaluation->result = $finalResult;
             return self::fromModel($activityEvaluation);
         }, $activityEvaluations);
     }

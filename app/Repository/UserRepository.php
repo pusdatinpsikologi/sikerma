@@ -36,6 +36,9 @@ class UserRepository
                     });
                 }
             })
+            ->whereHas('roles', function ($query) {
+                $query->whereIn('name', ['admin', 'approver', 'supervisor']);
+            })
             ->select(
                 'id',
                 'app_id',

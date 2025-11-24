@@ -8,6 +8,7 @@ use App\DTO\Response\SingleActivityAfterEvaluationDTO;
 use App\DTO\Response\SingleActivityEvaluationDTO;
 use App\Models\ActivityEvaluation;
 use App\Repository\ActivityEvaluationRepository;
+use Illuminate\Http\Request;
 
 class ActivityEvaluationService
 {
@@ -16,9 +17,9 @@ class ActivityEvaluationService
      */
     public function __construct(private readonly ActivityEvaluationRepository $activityEvaluationRepository) {}
 
-    public function getAllActivityEvaluation(): array
+    public function getAllActivityEvaluation(Request $request): array
     {
-        $activityEvaluations = $this->activityEvaluationRepository->getAllActivityEvaluation();
+        $activityEvaluations = $this->activityEvaluationRepository->getAllActivityEvaluation($request);
         return ListActivityEvaluationDTO::fromCollection($activityEvaluations);
     }
 
@@ -30,6 +31,7 @@ class ActivityEvaluationService
 
     public function saveActivityEvaluation(SubmitActivityEvaluationDTO $dto): ActivityEvaluation
     {
+        $dto->final_results = array_sum($dto->reviews) / 4;
         return $this->activityEvaluationRepository->saveActivityEvaluation($dto);
     }
 
