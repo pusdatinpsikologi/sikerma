@@ -316,8 +316,8 @@ export interface WorkList {
 export interface PaymentTerm {
     app_id: string;
     name: string;
-    amount: string;
-    due_date: string;
+    amount: number;
+    due_date: Date | undefined;
     status: string;
     proof_of_payment: string;
 }
@@ -335,6 +335,7 @@ export interface ActivityDetail {
     end_date: Date;
     status: string;
     paymentTerms: PaymentTerm[];
+    remaining_payment: number;
     undersigned_parties_from_university: string;
     university_position: string;
     undersigned_parties_from_partner: string;
@@ -379,10 +380,15 @@ export interface DocumentInterface {
 
 export interface ActivityForm {
     app_id: string;
+    implementation_results: string;
     documents: DocumentInterface[];
     work_lists: WorkList[];
 }
-
+export interface PaymentForm {
+    app_id: string;
+    nominal: string;
+    proof_of_payment: File | undefined;
+}
 
 export interface Evaluator {
     app_id: string;

@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { useRef } from 'react';
 import CustomFilePreview from './custom-file-preview';
 
@@ -7,22 +8,29 @@ export default function CustomUploader({
     accept,
     onChange,
     data,
+    classNames,
+    name,
 }: {
     text: string;
     info: string;
     accept: string;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     data?: File | undefined;
+    classNames?: string;
+    name?: string;
 }) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     return (
-        <div>
+        <div className="w-full">
             {data === undefined || data === null ? (
                 <div className="space-y-2 font-inter">
                     <button
                         type="button"
                         onClick={() => fileInputRef?.current?.click()}
-                        className="flex w-full items-center justify-center gap-4 rounded-[20px] border border-dashed border-gray-lite px-4 py-5"
+                        className={cn(
+                            'flex w-full items-center justify-center gap-4 rounded-[20px] border border-dashed border-gray-lite px-4 py-5',
+                            classNames,
+                        )}
                     >
                         <img src="/upload.svg" alt="Upload Icon" />
                         <p className="text-sm text-gray-lite">{text}</p>
@@ -32,6 +40,7 @@ export default function CustomUploader({
                             ref={fileInputRef}
                             accept={accept}
                             onChange={onChange}
+                            name={name}
                         />
                     </button>
                     <p className="text-center text-[10px] text-gray-lite italic">

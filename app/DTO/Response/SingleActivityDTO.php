@@ -18,6 +18,7 @@ class SingleActivityDTO
         public readonly string $end_date,
         public readonly string $status,
         public readonly array $paymentTerms,
+        public readonly string $remaining_payment,
         public readonly string $undersigned_parties_from_university,
         public readonly string $university_position,
         public readonly string $undersigned_parties_from_partner,
@@ -58,7 +59,7 @@ class SingleActivityDTO
             ];
         })->all();
 
-        $activity->paymentTerms = $activity->cooperativeContract->paymentTerms->transform(function ($payment) {
+        $payment_items = $activity->cooperativeContract->paymentTerms->transform(function ($payment) {
             return (object)[
                 'app_id' => $payment->app_id,
                 'name' => $payment->name,
@@ -66,8 +67,11 @@ class SingleActivityDTO
                 'due_date' => $payment->due_date,
                 'status' => $payment->status,
                 'proof_of_payment' => $payment->proof_of_payment,
+                'paid_amount' => $payment->paid_amount,
             ];
-        })->all();
+        });
+        $activity->paymentTerms = $payment_items->sortBy('due_date')->values()->all();
+        $activity->remaining_payment = $payment_items->sum('amount') - $payment_items->sum('paid_amount');
 
         $activity->documents = $activity->documentations?->transform(function ($document) {
             return (object)[
@@ -103,6 +107,7 @@ class SingleActivityDTO
             $activity->end_date,
             $activity->status,
             $activity->paymentTerms,
+            $activity->remaining_payment,
             $activity->undersigned_parties_from_university,
             $activity->university_position,
             $activity->undersigned_parties_from_partner,

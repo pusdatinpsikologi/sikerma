@@ -18,7 +18,7 @@ export default function CustomCurrencyInput({
     labelID: string;
     labelName: string;
     inputID: string;
-    onValueChange:
+    onValueChange?:
         | ((
               value: string | undefined,
               name?: string | undefined,
@@ -56,6 +56,7 @@ export default function CustomCurrencyInput({
                 }}
                 onValueChange={onValueChange}
                 defaultValue={defaultValue}
+                name={name}
             />
         </div>
     );

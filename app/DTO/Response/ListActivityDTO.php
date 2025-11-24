@@ -32,7 +32,7 @@ class ListActivityDTO
     {
         return array_map(function ($activity) {
             $paymentTerms = $activity->cooperativeContract->paymentTerms;
-            $paymentNotPaid = $paymentTerms->where('status', 'not paid')->first();
+            $paymentNotPaid = $paymentTerms->where('status', 'Belum Lunas')->first();
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->first();
             $activity->activities = [
                 'app_id' => $activity->app_id,

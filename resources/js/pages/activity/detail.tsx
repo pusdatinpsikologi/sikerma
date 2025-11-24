@@ -1,14 +1,28 @@
+import CustomButton from '@/components/custom-button';
 import CustomCard from '@/components/custom-card';
+import CustomCurrencyInput from '@/components/custom-currency-input';
 import CustomHeader from '@/components/custom-header';
 import CustomTabGroup from '@/components/custom-tab-group';
 import CustomTag from '@/components/custom-tag';
+import CustomTextarea from '@/components/custom-textarea';
+import CustomUploader from '@/components/custom-uploader';
 import FormSection from '@/components/form-section';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type {
     ActivityForm,
     DocumentInterface,
+    PaymentForm,
+    PaymentTerm,
     SharedInterface,
     WorkList,
 } from '@/types';
@@ -18,11 +32,14 @@ import { v4 as uuidv4 } from 'uuid';
 
 export default function ActivityDetail() {
     const { activity } = usePage<SharedInterface>().props;
-    console.log(activity);
     const [tab, setTab] = useState('detil');
+    const [openConfirmation, setOpenConfirmation] = useState(false);
+    const [openFinishConfirmation, setOpenFinishConfirmation] = useState(false);
+    const [paymentDetail, setPaymentDetail] = useState<PaymentTerm>();
 
     const { data, setData, errors, post } = useForm<ActivityForm>({
         app_id: activity.app_id,
+        implementation_results: '',
         documents: [
             {
                 app_id: uuidv4(),
@@ -30,6 +47,18 @@ export default function ActivityDetail() {
             },
         ],
         work_lists: [],
+    });
+
+    const {
+        data: paymentData,
+        setData: setPaymentData,
+        errors: paymentErrors,
+        post: postPayment,
+        reset: resetPaymentData,
+    } = useForm<PaymentForm>({
+        app_id: '',
+        nominal: '',
+        proof_of_payment: undefined,
     });
 
     const firstPIC = activity.list_of_pic[0];
@@ -99,7 +128,7 @@ export default function ActivityDetail() {
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        post('/activity/{id}', {
+        post('/activity/{id}/save', {
             preserveScroll: true,
             onSuccess: () => {
                 router.reload({ only: ['activity'] });
@@ -119,11 +148,31 @@ export default function ActivityDetail() {
         );
     }
 
+    const getPaymentStatusTag = (status: string) => {
+        if (status === 'Lunas') {
+            return 'bg-lime-green text-white';
+        }
+
+        return 'bg-gray-smoke text-soft-gray';
+    };
+
+    const updatePaymentTerm = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        postPayment('/activity/pay', {
+            preserveScroll: true,
+            onSuccess: () => {
+                resetPaymentData();
+                setOpenConfirmation(false);
+                router.reload({ only: ['activity'] });
+            },
+        });
+    };
+
     return (
         <div>
             <MobileLayout>
                 <div className="relative lg:hidden">
-                    <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-20 font-inter">
+                    <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-24 font-inter">
                         <CustomHeader
                             name="Kegiatan"
                             path="/activity?tab=kegiatan"
@@ -416,6 +465,472 @@ export default function ActivityDetail() {
                                     </CustomCard>
                                 </>
                             )}
+
+                            {tab === 'pelaksanaan' && (
+                                <div className="space-y-4">
+                                    <FormSection
+                                        name="Laporan Kegiatan"
+                                        useAnotherElement
+                                        className="px-0"
+                                    >
+                                        <div className="my-auto flex gap-4">
+                                            <p className="text-sm font-medium text-blue-process">
+                                                Unduh Format
+                                            </p>
+                                            <img
+                                                src="/blue-download.svg"
+                                                alt="Blue Download Icon"
+                                                className="h-5 w-5"
+                                            />
+                                        </div>
+                                    </FormSection>
+
+                                    <form
+                                        onSubmit={finishActivity}
+                                        className="space-y-4"
+                                        id="finish-activity"
+                                    >
+                                        <CustomCard className="space-y-4">
+                                            <CustomTextarea
+                                                labelID="implementation-result"
+                                                inputID="implementation-result"
+                                                labelName="Hasil Pelaksanaan"
+                                                onChangeInput={(e) =>
+                                                    setData(
+                                                        'implementation_results',
+                                                        e.target.value,
+                                                    )
+                                                }
+                                            />
+                                            {data.documents.map(
+                                                (document, index) => (
+                                                    <div
+                                                        key={document.app_id}
+                                                        className="flex gap-2"
+                                                    >
+                                                        <CustomUploader
+                                                            text="Dokumen pengajuan Kerja Sama"
+                                                            info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                                            accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                                            onChange={(e) => {
+                                                                handleDocumentChange(
+                                                                    document.app_id,
+                                                                    'file',
+                                                                    e.target
+                                                                        ?.files?.[0],
+                                                                );
+                                                            }}
+                                                            data={document.file}
+                                                        />
+                                                        {index > 0 && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    removeDocument(
+                                                                        document.app_id,
+                                                                    )
+                                                                }
+                                                                className="my-auto"
+                                                            >
+                                                                Hapus
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                ),
+                                            )}
+                                            <div className="flex justify-end">
+                                                <CustomButton
+                                                    text="+Tambah Dokumen"
+                                                    variant={'outline_ui'}
+                                                    className="w-fit"
+                                                    onClick={addDocument}
+                                                />
+                                            </div>
+                                        </CustomCard>
+
+                                        <FormSection
+                                            name="Daftar Pekerjaan"
+                                            className="px-0"
+                                            useAnotherElement
+                                        >
+                                            <div className="my-auto flex gap-4">
+                                                <button
+                                                    type="button"
+                                                    onClick={addWorkItem}
+                                                >
+                                                    <p className="text-sm font-medium text-blue-process">
+                                                        + Tambah Pekerjaan
+                                                    </p>
+                                                </button>
+                                            </div>
+                                        </FormSection>
+
+                                        {data.work_lists.map(
+                                            (workItem, index) => (
+                                                <div
+                                                    key={workItem.app_id}
+                                                    className="flex gap-2 px-1"
+                                                >
+                                                    <div className="flex w-full flex-col gap-2">
+                                                        <p>
+                                                            Work Item{' '}
+                                                            {index + 1}
+                                                        </p>
+                                                        <div>
+                                                            <Input
+                                                                type="text"
+                                                                id="document"
+                                                                autoComplete="off"
+                                                                className="w-full"
+                                                                onChange={(e) =>
+                                                                    handleWorkItemhange(
+                                                                        workItem.app_id,
+                                                                        'name',
+                                                                        e.target
+                                                                            .value,
+                                                                    )
+                                                                }
+                                                            />
+                                                        </div>
+                                                    </div>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            removeWorkItem(
+                                                                workItem.app_id,
+                                                            )
+                                                        }
+                                                        className="my-auto pt-4"
+                                                    >
+                                                        Hapus
+                                                    </button>
+                                                </div>
+                                            ),
+                                        )}
+
+                                        <CustomButton
+                                            text="Selesaikan Kegiatan"
+                                            variant={'primary_ui'}
+                                            onClick={() =>
+                                                setOpenFinishConfirmation(true)
+                                            }
+                                            className="bg-dallas-green text-white hover:bg-dallas-green"
+                                        />
+
+                                        <Dialog
+                                            open={openFinishConfirmation}
+                                            onOpenChange={
+                                                setOpenFinishConfirmation
+                                            }
+                                        >
+                                            <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                                                <DialogHeader hidden>
+                                                    <DialogTitle hidden />
+                                                    <DialogDescription hidden />
+                                                </DialogHeader>
+                                                <form onSubmit={finishActivity}>
+                                                    <div className="space-y-8">
+                                                        <div className="flex flex-col items-center justify-center">
+                                                            <img
+                                                                src="/warning-dialog.svg"
+                                                                alt="Warning Confirmation Icon"
+                                                            />
+                                                            <div className="space-y-3">
+                                                                <p className="text-center font-medium text-meteorite">
+                                                                    Selesaikan
+                                                                    Kegiatan
+                                                                </p>
+                                                                <p className="text-center text-sm text-meteorite">
+                                                                    Kemajuan
+                                                                    pekerjaan
+                                                                    pada
+                                                                    kegiatan ini
+                                                                    10%. Apakah
+                                                                    Anda yakin
+                                                                    ingin
+                                                                    menyelesaikan
+                                                                    kegiatan ini
+                                                                    ?
+                                                                </p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="flex w-full gap-2">
+                                                            <CustomButton
+                                                                text="Tidak"
+                                                                variant="primary_ui"
+                                                                type="button"
+                                                                className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                                                onClick={() =>
+                                                                    setOpenFinishConfirmation(
+                                                                        false,
+                                                                    )
+                                                                }
+                                                            />
+                                                            <CustomButton
+                                                                text="Ya, Selesaikan"
+                                                                variant="primary_ui"
+                                                                type="submit"
+                                                                form="finish-activity"
+                                                                className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </form>
+                                </div>
+                            )}
+
+                            {tab === 'pembayaran' && (
+                                <div className="space-y-4">
+                                    <FormSection
+                                        name="Term Pembayaran"
+                                        className="px-0"
+                                    />
+
+                                    {activity.paymentTerms?.map(
+                                        (paymentTerm) => (
+                                            <CustomCard
+                                                key={paymentTerm.app_id}
+                                            >
+                                                <div
+                                                    key={paymentTerm.app_id}
+                                                    className="flex flex-col gap-6"
+                                                >
+                                                    <div className="flex justify-between">
+                                                        <p className="my-auto">
+                                                            {paymentTerm.name}
+                                                        </p>
+                                                        <CustomTag
+                                                            classNames={`py-2 px-[15px] ${getPaymentStatusTag(
+                                                                paymentTerm.status,
+                                                            )}`}
+                                                        >
+                                                            <p className="text-sm">
+                                                                {
+                                                                    paymentTerm.status
+                                                                }
+                                                            </p>
+                                                        </CustomTag>
+                                                    </div>
+                                                    <div className="grid grid-cols-2">
+                                                        <div>
+                                                            <p className="text-sm text-soft-gray">
+                                                                Jumlah
+                                                            </p>
+                                                            <p className="font-medium text-meteorite">
+                                                                {formatCurrency(
+                                                                    Number(
+                                                                        paymentTerm.amount,
+                                                                    ),
+                                                                )}
+                                                            </p>
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm text-soft-gray">
+                                                                Jatuh Tempo
+                                                            </p>
+                                                            <p className="font-medium text-meteorite">
+                                                                {new Date(
+                                                                    `${paymentTerm.due_date}Z`,
+                                                                ).toLocaleDateString()}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    {paymentTerm.status ===
+                                                        'Belum Lunas' && (
+                                                        <div>
+                                                            <div className="w-fit">
+                                                                <CustomButton
+                                                                    text="Konfirmasi Pembayaran"
+                                                                    variant={
+                                                                        'outline_ui'
+                                                                    }
+                                                                    onClick={() => {
+                                                                        setOpenConfirmation(
+                                                                            true,
+                                                                        );
+                                                                        setPaymentDetail(
+                                                                            paymentTerm,
+                                                                        );
+
+                                                                        if (
+                                                                            paymentDetail
+                                                                        ) {
+                                                                            setPaymentData(
+                                                                                'app_id',
+                                                                                paymentDetail?.app_id as string,
+                                                                            );
+                                                                        }
+                                                                    }}
+                                                                    className="text-blue-process"
+                                                                />
+                                                            </div>
+                                                            <Dialog
+                                                                open={
+                                                                    openConfirmation
+                                                                }
+                                                                onOpenChange={
+                                                                    setOpenConfirmation
+                                                                }
+                                                            >
+                                                                <DialogContent className="w-[400px] rounded-2xl border-none p-8 sm:max-w-[400px] [&>button]:hidden">
+                                                                    <DialogHeader>
+                                                                        <DialogTitle className="font-inter font-medium">
+                                                                            Konfirmasi
+                                                                            Pembayaran
+                                                                        </DialogTitle>
+                                                                        <DialogDescription
+                                                                            hidden
+                                                                        />
+                                                                    </DialogHeader>
+                                                                    <div className="space-y-8">
+                                                                        <div className="space-y-4">
+                                                                            <p className="font-quicksand font-bold">
+                                                                                {
+                                                                                    paymentDetail?.name
+                                                                                }
+                                                                            </p>
+
+                                                                            <div className="space-y-8">
+                                                                                <div>
+                                                                                    <p className="text-soft-gray">
+                                                                                        Jumlah
+                                                                                        yang
+                                                                                        harus
+                                                                                        dibayarkan
+                                                                                    </p>
+                                                                                    <p className="font-medium text-meteorite">
+                                                                                        {formatCurrency(
+                                                                                            paymentDetail?.amount as number,
+                                                                                        )}
+                                                                                    </p>
+                                                                                </div>
+                                                                                <div className="grid grid-cols-2">
+                                                                                    <div>
+                                                                                        <p className="text-soft-gray">
+                                                                                            Sisa
+                                                                                            Pembayaran
+                                                                                        </p>
+                                                                                        <p className="font-medium text-meteorite">
+                                                                                            {formatCurrency(
+                                                                                                activity.remaining_payment,
+                                                                                            )}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <p className="text-soft-gray">
+                                                                                            Jatuh
+                                                                                            Tempo
+                                                                                        </p>
+                                                                                        <p className="font-medium text-meteorite">
+                                                                                            {formatDate(
+                                                                                                paymentTerm.due_date,
+                                                                                                {
+                                                                                                    dateStyle:
+                                                                                                        'medium',
+                                                                                                },
+                                                                                            )}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <form
+                                                                                className="space-y-8"
+                                                                                id="payment-form"
+                                                                                onSubmit={
+                                                                                    updatePaymentTerm
+                                                                                }
+                                                                            >
+                                                                                <input
+                                                                                    type="hidden"
+                                                                                    name="app_id"
+                                                                                    value={
+                                                                                        paymentDetail?.app_id
+                                                                                    }
+                                                                                />
+                                                                                <CustomCurrencyInput
+                                                                                    labelID="paid-amount"
+                                                                                    inputID="paid-amount"
+                                                                                    labelName="Nominal"
+                                                                                    onValueChange={(
+                                                                                        e,
+                                                                                    ) =>
+                                                                                        setPaymentData(
+                                                                                            'nominal',
+                                                                                            e as string,
+                                                                                        )
+                                                                                    }
+                                                                                />
+                                                                                <CustomUploader
+                                                                                    text="Unggah Bukti Pembayaran"
+                                                                                    info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+                                                                                    onChange={(
+                                                                                        e,
+                                                                                    ) => {
+                                                                                        const file =
+                                                                                            e
+                                                                                                .target
+                                                                                                ?.files?.[0];
+                                                                                        const maximumSize = 5242880; // 5MB
+                                                                                        if (
+                                                                                            file &&
+                                                                                            file.size >
+                                                                                                maximumSize
+                                                                                        ) {
+                                                                                            e.target.value =
+                                                                                                '';
+                                                                                            return;
+                                                                                        }
+                                                                                        setPaymentData(
+                                                                                            'proof_of_payment',
+                                                                                            file,
+                                                                                        );
+                                                                                    }}
+                                                                                    data={
+                                                                                        paymentData.proof_of_payment
+                                                                                    }
+                                                                                    accept="image/jpeg,image/png"
+                                                                                />
+
+                                                                                <div className="flex w-full gap-2">
+                                                                                    <CustomButton
+                                                                                        text="Batal"
+                                                                                        variant="primary_ui"
+                                                                                        type="button"
+                                                                                        onClick={() => {
+                                                                                            setOpenConfirmation(
+                                                                                                false,
+                                                                                            );
+                                                                                            resetPaymentData();
+                                                                                        }}
+                                                                                        className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                                                                    />
+                                                                                    <CustomButton
+                                                                                        text="Ya, Simpan"
+                                                                                        variant="primary_ui"
+                                                                                        type="submit"
+                                                                                        form="payment-form"
+                                                                                        className="bg-dallas-green-hover hover:bg-dallas-green-hover"
+                                                                                    />
+                                                                                </div>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </DialogContent>
+                                                            </Dialog>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </CustomCard>
+                                        ),
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </div>
                     <CustomTabGroup
@@ -452,6 +967,7 @@ export default function ActivityDetail() {
             </DesktopLayout>
         </div>
 
+        // <div>
         //     <form onSubmit={submit} className="space-y-6">
         //         <section>
         //             <Button
@@ -606,5 +1122,6 @@ export default function ActivityDetail() {
         //     <Button type="button" onClick={finishActivity}>
         //         Selesaikan Kegiatan
         //     </Button>
+        // </div>
     );
 }

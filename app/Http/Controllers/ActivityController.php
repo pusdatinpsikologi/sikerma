@@ -72,11 +72,11 @@ class ActivityController extends Controller
     {
         $validatedRequest = $request->validate([
             'app_id' => 'required|string',
-            'paid_amount' => 'required',
-            'document' => 'required|file',
+            'nominal' => 'required',
+            'proof_of_payment' => 'required|file',
         ]);
 
-        $validatedRequest['document'] = $this->utilService->saveDocument($validatedRequest['document'], 'payment-term');
+        $validatedRequest['proof_of_payment'] = $this->utilService->saveDocument($validatedRequest['proof_of_payment'], 'payment-term');
 
         $requestPayloadDTO = UpdatePaymentTermDTO::fromRequest($validatedRequest);
         $this->activityService->updatePaymentTerm($requestPayloadDTO);

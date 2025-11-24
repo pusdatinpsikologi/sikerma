@@ -99,8 +99,8 @@ class ActivityRepository
     {
         $paymentTerm = ContractPaymentTerm::whereCuid($dto->app_id)->first();
         $paymentTerm->update([
-            'paid_amount' => $dto->paid_amount,
-            'proof_of_payment' => $dto->document,
+            'paid_amount' => $dto->nominal,
+            'proof_of_payment' => $dto->proof_of_payment,
             'status' => 'paid',
             'updated_by' => auth()->guard('web')->user()->email,
         ]);
