@@ -21,16 +21,15 @@ class SingleActivityAfterEvaluationDTO
         public readonly string $cooperation_scope,
         public readonly string $cooperation_period_in_numeric,
         public readonly string $cooperation_period_in_text,
-        public readonly string $partner_pic,
-        public readonly string $implementation_result,
+        public readonly string $implementation_results,
         public readonly string $partner_category,
-        public readonly string $pic_occupation,
-        public readonly string $pic_phone_number,
-        public readonly string $pic_email,
         public readonly array $evaluator,
         public readonly array $reviews,
         public readonly string $notes,
         public readonly string $suggestions,
+        public readonly string $implementer,
+        public readonly array $work_lists,
+        public readonly array $pic
     ) {}
 
     /**
@@ -39,7 +38,7 @@ class SingleActivityAfterEvaluationDTO
 
     public static function fromModel(object $activityEvaluation): ?self
     {
-        $executor = $activityEvaluation->users()->wherePivot('status', 'executor from original initiator')->first();
+        $executor = $activityEvaluation->users()->wherePivot('status', 'executor from original initiator')->get();
         $activityEvaluation->partner_name = $activityEvaluation->partner->name;
         $activityEvaluation->cooperative_area = $activityEvaluation->cooperativeContract->cooperation_area;
         $activityEvaluation->cooperative_activity = $activityEvaluation->cooperativeContract->cooperation_activity;
@@ -60,16 +59,38 @@ class SingleActivityAfterEvaluationDTO
         $activityEvaluation->cooperation_scope = $activityEvaluation->cooperativeContract->cooperation_scope;
         $activityEvaluation->cooperation_period_in_numeric = $activityEvaluation->cooperativeContract->cooperation_period_in_numeric;
         $activityEvaluation->cooperation_period_in_text = $activityEvaluation->cooperativeContract->cooperation_period_in_text;
-        $activityEvaluation->partner_pic = $executor->name;
-        $activityEvaluation->implementation_result = $activityEvaluation->evaluation->implementation_results;
+        $activityEvaluation->implementation_results = $activityEvaluation->evaluation->implementation_results;
         $activityEvaluation->partner_category = $activityEvaluation->partner->category;
-        $activityEvaluation->pic_occupation = $executor->occupation;
-        $activityEvaluation->pic_phone_number = $executor->phone_number;
-        $activityEvaluation->pic_email = $executor->email;
         $activityEvaluation->evaluator = $activityEvaluation->evaluation->evaluator;
         $activityEvaluation->reviews = $activityEvaluation->evaluation->reviews;
         $activityEvaluation->notes = $activityEvaluation->evaluation->notes;
         $activityEvaluation->suggestions = $activityEvaluation->evaluation->suggestions;
+        $activityEvaluation->implementer = $activityEvaluation->cooperativeContract->implementer;
+        $activityEvaluation->work_lists = $activityEvaluation->lists->transform(function ($list) {
+            $list->loadMissing('attachments');
+            return (object)[
+                'app_id' => $list->app_id,
+                'name' => $list->name,
+                'status' => $list->status,
+                'updated_at' => $list->updated_at,
+                'attachment' => $list->attachments->transform(function ($attachment) {
+                    return (object)[
+                        'app_id' => $attachment->app_id,
+                        'file_name' => $attachment->file_name,
+                    ];
+                })->all(),
+            ];
+        })->all();
+
+        $activityEvaluation->pic = $executor->transform(function ($user) {
+            return (object) [
+                'app_id' => $user->app_id,
+                'email' => $user->email,
+                'name' => $user->name,
+                'occupation' => $user->occupation,
+                'phone_number' => $user->phone_number,
+            ];
+        })->all();
 
         return new self(
             $activityEvaluation->app_id,
@@ -88,16 +109,15 @@ class SingleActivityAfterEvaluationDTO
             $activityEvaluation->cooperation_scope,
             $activityEvaluation->cooperation_period_in_numeric,
             $activityEvaluation->cooperation_period_in_text,
-            $activityEvaluation->partner_pic,
-            $activityEvaluation->implementation_result,
+            $activityEvaluation->implementation_results,
             $activityEvaluation->partner_category,
-            $activityEvaluation->pic_occupation,
-            $activityEvaluation->pic_phone_number,
-            $activityEvaluation->pic_email,
             $activityEvaluation->evaluator,
             $activityEvaluation->reviews,
             $activityEvaluation->notes,
             $activityEvaluation->suggestions,
+            $activityEvaluation->implementer,
+            $activityEvaluation->work_lists,
+            $activityEvaluation->pic
         );
     }
 }

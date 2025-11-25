@@ -7,7 +7,7 @@ import Search from '@/components/search';
 import { useDebounce } from '@/hooks/use-debounce';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
-import { formatDate } from '@/lib/utils';
+import { formatDate, getRatingText, getTagColorByRating } from '@/lib/utils';
 import type { SharedInterface } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 
@@ -23,43 +23,6 @@ export default function ActivityEvaluation() {
     }, 300);
 
     console.log(activity_evaluations);
-
-    const getRatingText = (rating: number) => {
-        if (rating >= 1.0 && rating <= 1.59) {
-            return 'Sangat Kurang';
-        }
-        if (rating >= 1.6 && rating <= 2.59) {
-            return 'Kurang Baik';
-        }
-        if (rating >= 2.6 && rating <= 3.59) {
-            return 'Cukup';
-        }
-        if (rating >= 3.6 && rating <= 4.59) {
-            return 'Baik';
-        }
-        if (rating >= 4.6 && rating <= 5.0) {
-            return 'Sangat Baik';
-        }
-        return 'Belum Dinilai';
-    };
-
-    const getTagColorByRating = (rating: number) => {
-        if (rating >= 1.0 && rating <= 1.59) {
-            return 'bg-warm-red-hover text-white';
-        }
-        if (rating >= 1.6 && rating <= 2.59) {
-            return 'bg-golden-yellow text-white';
-        }
-        if (rating >= 2.6 && rating <= 3.59) {
-            return 'bg-golden-yellow text-white';
-        }
-        if (rating >= 3.6 && rating <= 4.59) {
-            return 'bg-blue-ui text-white';
-        }
-        if (rating >= 4.6 && rating <= 5.0) {
-            return 'bg-lime-green text-white';
-        }
-    };
 
     return (
         <div>

@@ -35,7 +35,7 @@ class ActivityEvaluationController extends Controller
             'app_id' => 'required|string',
             'evaluator_approver' => 'required|array',
             'evaluator_reviewer' => 'required|array',
-            'commpletion_accuracy' => 'required|numeric',
+            'completion_accuracy' => 'required|numeric',
             'payment_accuracy' => 'required|numeric',
             'coordination_communication' => 'required|numeric',
             'deliverable_quality' => 'required|numeric',
@@ -49,7 +49,7 @@ class ActivityEvaluationController extends Controller
         ];
 
         $reviews = [
-            'commpletion_accuracy' => $validatedRequest['commpletion_accuracy'],
+            'completion_accuracy' => $validatedRequest['completion_accuracy'],
             'payment_accuracy' => $validatedRequest['payment_accuracy'],
             'coordination_communication' => $validatedRequest['coordination_communication'],
             'deliverable_quality' => $validatedRequest['deliverable_quality'],

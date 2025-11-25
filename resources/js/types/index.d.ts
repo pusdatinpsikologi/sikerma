@@ -405,7 +405,7 @@ export interface ActivityEvaluationForm {
     implementation_result: string;
     evaluator_approver: Evaluator[];
     evaluator_reviewer: Evaluator[];
-    commpletion_accuracy: number;
+    completion_accuracy: number;
     payment_accuracy: number;
     coordination_communication: number;
     deliverable_quality: number;
@@ -426,11 +426,14 @@ export interface SingleActivityAfterEvaluation {
     partner_name: string;
     cooperative_area: string;
     cooperative_activity: string;
-    cooperative_value: string;
-    start_date: string;
-    end_date: string;
+    cooperative_value: number;
+    start_date: Date;
+    end_date: Date;
     documents: FileInterface[];
-    final_result: string;
+    implementer: string;
+    implementation_results: string;
+    final_result: number;
+    work_lists: WorkList[];
     refence_number: string;
     cooperation_name: string;
     cooperation_scope: string;
@@ -439,14 +442,19 @@ export interface SingleActivityAfterEvaluation {
     start_date: string;
     end_date: string;
     cooperative_value: string;
-    partner_pic: string;
     implementation_result: string;
     partner_category: string;
-    pic_occupation: string;
-    pic_phone_number: string;
-    pic_email: string;
-    evaluator: Evaluator[];
-    reviews: Review[];
+    pic: PartnerPic[];
+    evaluator: {
+        approver: Evaluator[];
+        reviewer: Evaluator[];
+    };
+    reviews: {
+        completion_accuracy: number;
+        payment_accuracy: number;
+        coordination_communication: number;
+        deliverable_quality: number;
+    }
     notes: string;
     suggestions: string;
 }
