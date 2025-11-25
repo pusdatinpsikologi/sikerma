@@ -31,7 +31,8 @@ export default function ProposalSubmissionForm() {
     const [openPICList, setOpenPICList] = useState(false);
     const [openPICForm, setOpenPICForm] = useState(false);
     const [partnerID, setPartnerID] = useState('');
-    const { partner_list, partner_pic } = usePage<SharedInterface>().props;
+    const { partner_list, partner_pic, auth } =
+        usePage<SharedInterface>().props;
 
     const debounceSeach = useDebounce((query: string) => {
         router.get(
@@ -318,131 +319,146 @@ export default function ProposalSubmissionForm() {
                             </div>
 
                             {/* PARTNER INFORMATION ========================================================================== */}
-                            <FormSection name="Mitra" />
-                            <div className="space-y-6 px-8">
-                                <CustomSelectbox
-                                    labelID="partner-type"
-                                    labelName="Jenis Mitra"
-                                    selectID="partner-type"
-                                    onValueChange={(e) => {
-                                        setData('partner_type', e);
-                                    }}
-                                    defaultValue={data.partner_type}
-                                    items={partner_type}
-                                />
-                                <div className="flex w-full flex-col gap-2">
-                                    <Label
-                                        htmlFor="partner-name"
-                                        className="text-xs text-soft-gray"
-                                    >
-                                        Nama Mitra/Organisasi
-                                    </Label>
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            setOpenPartnerDialog(true)
-                                        }
-                                        className="flex justify-between border-b-2 p-2 text-left text-sm"
-                                    >
-                                        <p>
-                                            {data.partners &&
-                                            data.partners.length === 0
-                                                ? 'Pilih Mitra'
-                                                : partner_list.find(
-                                                      (partner) =>
-                                                          partner.partner_id ===
-                                                          data.partners[0]
-                                                              .partner_id,
-                                                  )?.name}
-                                        </p>
-                                        <img
-                                            src="/chevron-down.svg"
-                                            alt="Chevron Down"
-                                            className="h-3 w-3"
+                            {auth.user.partner_id === null && (
+                                <>
+                                    <FormSection name="Mitra" />
+                                    <div className="space-y-6 px-8">
+                                        <CustomSelectbox
+                                            labelID="partner-type"
+                                            labelName="Jenis Mitra"
+                                            selectID="partner-type"
+                                            onValueChange={(e) => {
+                                                setData('partner_type', e);
+                                            }}
+                                            defaultValue={data.partner_type}
+                                            items={partner_type}
                                         />
-                                    </button>
-                                </div>
-                                {data.partners &&
-                                    data?.partners?.length > 0 && (
-                                        <div className="flex flex-col gap-3">
-                                            {data.partners.map((partner) => (
-                                                <CustomCard
-                                                    key={partner.pic_id}
-                                                    className="font-inter"
-                                                >
-                                                    <div className="flex flex-col gap-2">
-                                                        <div>
-                                                            <Label className="text-xs text-soft-gray">
-                                                                Mitra PIC
-                                                            </Label>
-                                                            <p className="text-sm">
-                                                                {
-                                                                    partner.pic_name
-                                                                }
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <Label className="text-xs text-soft-gray">
-                                                                Email
-                                                            </Label>
-                                                            <p className="text-sm">
-                                                                {partner.email}
-                                                            </p>
-                                                        </div>
-                                                        <div className="flex w-full flex-wrap gap-16">
-                                                            <div>
-                                                                <Label className="text-xs text-soft-gray">
-                                                                    Kontak PIC
-                                                                </Label>
-                                                                <p className="text-sm">
-                                                                    {
-                                                                        partner.pic_phone_number
-                                                                    }
-                                                                </p>
-                                                            </div>
-                                                            <div>
-                                                                <Label className="text-xs text-soft-gray">
-                                                                    Jabatan
-                                                                </Label>
-                                                                <p className="text-sm">
-                                                                    {
-                                                                        partner.pic_occupation
-                                                                    }
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </CustomCard>
-                                            ))}
+                                        <div className="flex w-full flex-col gap-2">
+                                            <Label
+                                                htmlFor="partner-name"
+                                                className="text-xs text-soft-gray"
+                                            >
+                                                Nama Mitra/Organisasi
+                                            </Label>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setOpenPartnerDialog(true)
+                                                }
+                                                className="flex justify-between border-b-2 p-2 text-left text-sm"
+                                            >
+                                                <p>
+                                                    {data.partners &&
+                                                    data.partners.length === 0
+                                                        ? 'Pilih Mitra'
+                                                        : partner_list.find(
+                                                              (partner) =>
+                                                                  partner.partner_id ===
+                                                                  data
+                                                                      .partners[0]
+                                                                      .partner_id,
+                                                          )?.name}
+                                                </p>
+                                                <img
+                                                    src="/chevron-down.svg"
+                                                    alt="Chevron Down"
+                                                    className="h-3 w-3"
+                                                />
+                                            </button>
                                         </div>
-                                    )}
-                                <CustomButton
-                                    text="+ Tambah/Ganti PIC"
-                                    onClick={() => {
-                                        router.get(
-                                            '/proposal-submission/add',
-                                            {
-                                                partner_id: partnerID,
-                                            },
-                                            {
-                                                preserveScroll: true,
-                                                preserveState: true,
-                                                onSuccess: () => {
-                                                    router.reload({
-                                                        only: ['partner_pic'],
-                                                    });
-                                                },
-                                            },
-                                        );
-                                        setOpenPICList(true);
-                                    }}
-                                    variant="outline_ui"
-                                    disabled={
-                                        data.partners === undefined ||
-                                        data.partners.length === 0
-                                    }
-                                />
-                            </div>
+                                        {data.partners &&
+                                            data?.partners?.length > 0 && (
+                                                <div className="flex flex-col gap-3">
+                                                    {data.partners.map(
+                                                        (partner) => (
+                                                            <CustomCard
+                                                                key={
+                                                                    partner.pic_id
+                                                                }
+                                                                className="font-inter"
+                                                            >
+                                                                <div className="flex flex-col gap-2">
+                                                                    <div>
+                                                                        <Label className="text-xs text-soft-gray">
+                                                                            Mitra
+                                                                            PIC
+                                                                        </Label>
+                                                                        <p className="text-sm">
+                                                                            {
+                                                                                partner.pic_name
+                                                                            }
+                                                                        </p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <Label className="text-xs text-soft-gray">
+                                                                            Email
+                                                                        </Label>
+                                                                        <p className="text-sm">
+                                                                            {
+                                                                                partner.email
+                                                                            }
+                                                                        </p>
+                                                                    </div>
+                                                                    <div className="flex w-full flex-wrap gap-16">
+                                                                        <div>
+                                                                            <Label className="text-xs text-soft-gray">
+                                                                                Kontak
+                                                                                PIC
+                                                                            </Label>
+                                                                            <p className="text-sm">
+                                                                                {
+                                                                                    partner.pic_phone_number
+                                                                                }
+                                                                            </p>
+                                                                        </div>
+                                                                        <div>
+                                                                            <Label className="text-xs text-soft-gray">
+                                                                                Jabatan
+                                                                            </Label>
+                                                                            <p className="text-sm">
+                                                                                {
+                                                                                    partner.pic_occupation
+                                                                                }
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </CustomCard>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            )}
+                                        <CustomButton
+                                            text="+ Tambah/Ganti PIC"
+                                            onClick={() => {
+                                                router.get(
+                                                    '/proposal-submission/add',
+                                                    {
+                                                        partner_id: partnerID,
+                                                    },
+                                                    {
+                                                        preserveScroll: true,
+                                                        preserveState: true,
+                                                        onSuccess: () => {
+                                                            router.reload({
+                                                                only: [
+                                                                    'partner_pic',
+                                                                ],
+                                                            });
+                                                        },
+                                                    },
+                                                );
+                                                setOpenPICList(true);
+                                            }}
+                                            variant="outline_ui"
+                                            disabled={
+                                                data.partners === undefined ||
+                                                data.partners.length === 0
+                                            }
+                                        />
+                                    </div>
+                                </>
+                            )}
 
                             <FormSection name="Rencana Pelaksanaan" />
                             <div className="space-y-6 px-8">
@@ -1046,463 +1062,6 @@ export default function ProposalSubmissionForm() {
                     </div>
                 </div>
             </MobileLayout>
-
-            {/* <DesktopLayout>
-                <form className="space-y-4" onSubmit={submit}>
-                    <div className="flex gap-4">
-                        <div>
-                            <Label htmlFor="cooperation-area">
-                                Area Kerja Sama
-                            </Label>
-                            <Select
-                                onValueChange={(e) => {
-                                    setData('cooperation_area', e);
-                                }}
-                                defaultValue={data.cooperation_area}
-                            >
-                                <SelectTrigger className="w-[180px]">
-                                    <SelectValue placeholder="Pilih" />
-                                </SelectTrigger>
-                                <SelectContent id="cooperation-area">
-                                    <SelectGroup>
-                                        <SelectItem value="Non Akademik">
-                                            Non Akademik
-                                        </SelectItem>
-                                        <SelectItem value="Akademik">
-                                            Akademik
-                                        </SelectItem>
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div>
-                            <Label htmlFor="cooperation-activity">
-                                Aktivitas
-                            </Label>
-                            <Select
-                                onValueChange={(e) => {
-                                    setData('cooperation_activity', e);
-                                }}
-                                defaultValue={data.cooperation_activity}
-                            >
-                                <SelectTrigger className="w-[180px]">
-                                    <SelectValue placeholder="Pilih" />
-                                </SelectTrigger>
-                                <SelectContent id="cooperation-activity">
-                                    <SelectGroup>
-                                        {activities.map((activity) => (
-                                            <SelectItem
-                                                value={activity.name}
-                                                key={activity.id}
-                                            >
-                                                {activity.name}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="flex flex-col gap-1">
-                            <Label
-                                htmlFor="submission-response-deadline"
-                                className="pt-1"
-                            >
-                                Tenggat Usulan
-                            </Label>
-                            <Popover open={open} onOpenChange={setOpen}>
-                                <PopoverTrigger asChild>
-                                    <Button
-                                        variant="outline"
-                                        id="date"
-                                        className="w-48 justify-between font-normal"
-                                    >
-                                        {data.submission_response_deadline
-                                            ? typeof data.submission_response_deadline ===
-                                              'string'
-                                                ? data.submission_response_deadline
-                                                : (
-                                                      data.submission_response_deadline as Date
-                                                  ).toLocaleDateString()
-                                            : 'Pilih Tanggal'}
-                                        <ChevronDownIcon />
-                                    </Button>
-                                </PopoverTrigger>
-                                <PopoverContent
-                                    className="w-auto overflow-hidden p-0"
-                                    align="start"
-                                >
-                                    <Calendar
-                                        mode="single"
-                                        selected={
-                                            typeof data.submission_response_deadline ===
-                                            'string'
-                                                ? data.submission_response_deadline
-                                                    ? new Date(
-                                                          data.submission_response_deadline,
-                                                      )
-                                                    : undefined
-                                                : data.submission_response_deadline
-                                        }
-                                        onSelect={(date) => {
-                                            setData(
-                                                'submission_response_deadline',
-                                                date,
-                                            );
-                                            setOpen(false);
-                                        }}
-                                        captionLayout="dropdown"
-                                    />
-                                </PopoverContent>
-                            </Popover>
-                        </div>
-                    </div>
-                    <div>
-                        <Label htmlFor="cooperation-name">
-                            Perihal Kerja Sama
-                        </Label>
-                        <Input
-                            type="text"
-                            id="cooperation-name"
-                            onChange={(e) =>
-                                setData('cooperation_name', e.target.value)
-                            }
-                        />
-                    </div>
-                    <div>
-                        <Label htmlFor="cooperation-scope">Ruang Lingkup</Label>
-                        <Textarea
-                            id="cooperation-scope"
-                            onChange={(e) =>
-                                setData('cooperation_scope', e.target.value)
-                            }
-                        />
-                    </div>
-                    <div>
-                        <Label htmlFor="partner-type">Jenis Mitra</Label>
-                        <Select
-                            onValueChange={(e) => setData('partner_type', e)}
-                        >
-                            <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Pilih" />
-                            </SelectTrigger>
-                            <SelectContent id="partner-type">
-                                <SelectGroup>
-                                    <SelectItem value="Institusi Pendidikan">
-                                        Institusi Pendidikan
-                                    </SelectItem>
-                                    <SelectItem value="Pemerintah">
-                                        Pemerintah
-                                    </SelectItem>
-                                    <SelectItem value="BUMN">BUMN</SelectItem>
-                                    <SelectItem value="Swasta">
-                                        Swasta
-                                    </SelectItem>
-                                    <SelectItem value="Individu">
-                                        Individu
-                                    </SelectItem>
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div>
-                        <Label htmlFor="partner-name">
-                            Nama Mitra/Organisasi
-                        </Label>
-                        <Select
-                            onValueChange={(e) => {
-                                setData('partner_name', e);
-                                const firstPIC = partner_list.find(
-                                    (partner) => partner.app_id === e,
-                                );
-                                setData('partner_id', firstPIC?.app_id ?? '');
-                                setData(
-                                    'partner_pic_name',
-                                    firstPIC?.pic_name ?? '',
-                                );
-                                setData(
-                                    'partner_pic_occupation',
-                                    firstPIC?.pic_occupation ?? '',
-                                );
-                                setData(
-                                    'partner_pic_email',
-                                    firstPIC?.email ?? '',
-                                );
-                                setData(
-                                    'partner_pic_phone_number',
-                                    firstPIC?.pic_phone_number ?? '',
-                                );
-                            }}
-                        >
-                            <SelectTrigger className="w-[180px]">
-                                <SelectValue placeholder="Pilih" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    {partner_list.length > 0 ? (
-                                        partner_list.map((partner) => (
-                                            <SelectItem
-                                                key={partner.app_id}
-                                                value={partner.app_id}
-                                            >
-                                                {partner.name}
-                                            </SelectItem>
-                                        ))
-                                    ) : (
-                                        <SelectLabel className="text-gray-400">
-                                            Daftar Mitra belum tersedia
-                                        </SelectLabel>
-                                    )}
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
-                        <Button
-                            variant="outline"
-                            onClick={addPartner}
-                            type="button"
-                        >
-                            Daftarkan Mitra
-                        </Button>
-                    </div>
-
-                    <section className="space-y-2">
-                        <p>PIC</p>
-                        <div className="flex gap-4">
-                            <div className="w-full">
-                                <Label htmlFor="pic-name">Mitra PIC</Label>
-                                <Input
-                                    type="text"
-                                    id="pic-name"
-                                    value={data.partner_pic_name}
-                                    disabled
-                                />
-                            </div>
-                            <div className="w-full">
-                                <Label
-                                    htmlFor="pic-occupation"
-                                    className="w-full"
-                                >
-                                    Jabatan
-                                </Label>
-                                <Input
-                                    type="text"
-                                    id="pic-occupation"
-                                    value={data.partner_pic_occupation}
-                                    disabled
-                                />
-                            </div>
-                        </div>
-                        <div className="w-full">
-                            <Label htmlFor="pic-email" className="w-full">
-                                Email
-                            </Label>
-                            <Input
-                                type="text"
-                                id="pic-email"
-                                value={data.partner_pic_email}
-                                disabled
-                            />
-                        </div>
-                        <div className="w-full">
-                            <Label
-                                htmlFor="pic-phone-number"
-                                className="w-full"
-                            >
-                                No HP
-                            </Label>
-                            <Input
-                                type="text"
-                                id="pic-phone-number"
-                                value={data.partner_pic_phone_number}
-                                disabled
-                            />
-                        </div>
-                    </section>
-
-                    <section className="flex-col space-y-4">
-                        <div className="flex gap-4">
-                            <div className="w-full">
-                                <Label htmlFor="cooperation-period-numeric">
-                                    Periode Kerja Sama
-                                </Label>
-                                <Input
-                                    type="text"
-                                    id="cooperation-period-numeric"
-                                    onChange={(e) =>
-                                        setData(
-                                            'cooperation_period_in_numeric',
-                                            e.target.value,
-                                        )
-                                    }
-                                />
-                            </div>
-                            <div className="w-full pt-6">
-                                <Label htmlFor="cooperation-period-text" hidden>
-                                    Periode Kerja Sama
-                                </Label>
-                                <Select
-                                    onValueChange={(e) => {
-                                        setData(
-                                            'cooperation_period_in_text',
-                                            e,
-                                        );
-                                    }}
-                                    defaultValue={
-                                        data.cooperation_period_in_text
-                                    }
-                                >
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Pilih" />
-                                    </SelectTrigger>
-                                    <SelectContent id="cooperation-period-text">
-                                        <SelectGroup>
-                                            <SelectItem value="Bulan">
-                                                Bulan
-                                            </SelectItem>
-                                            <SelectItem value="Tahun">
-                                                Tahun
-                                            </SelectItem>
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-
-                        <div className="flex gap-4">
-                            <div className="w-full">
-                                <Label htmlFor="funding-type">
-                                    Jenis Pendanaan
-                                </Label>
-                                <Select
-                                    onValueChange={(e) => {
-                                        setData('funding_type', e);
-                                    }}
-                                    defaultValue={data.funding_type}
-                                >
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Pilih" />
-                                    </SelectTrigger>
-                                    <SelectContent id="funding-type">
-                                        <SelectGroup>
-                                            <SelectItem value="Non Nominal">
-                                                Non Nominal
-                                            </SelectItem>
-                                            <SelectItem value="Nominal">
-                                                Nominal
-                                            </SelectItem>
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            {data.funding_type === 'Nominal' && (
-                                <div className="w-full">
-                                    <Label htmlFor="cooperation-value">
-                                        Nilai Kerja Sama
-                                    </Label>
-                                    <Input
-                                        type="text"
-                                        id="cooperation-value"
-                                        onChange={(e) =>
-                                            setData(
-                                                'cooperation_value',
-                                                e.target.value,
-                                            )
-                                        }
-                                    />
-                                </div>
-                            )}
-                        </div>
-                    </section>
-                    <section className="space-y-4">
-                        <p>Rencana Pelaksanaan Kerja Sama</p>
-                        <div>
-                            <Label htmlFor="documents">
-                                Dokumen Pengajuan Kerja Sama (PDF/DOCX)
-                            </Label>
-                            <Input
-                                type="file"
-                                id="documents"
-                                onChange={(e) => {
-                                    const file = e.target?.files?.[0];
-                                    const maximumSize = 5242880; // 5MB
-                                    if (file && file.size > maximumSize) {
-                                        e.target.value = '';
-                                        return;
-                                    }
-                                    setData('documents', file);
-                                }}
-                                accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                            />
-                        </div>
-
-                        <div className="flex gap-4">
-                            <div className="w-full">
-                                <Label htmlFor="draft-contract">
-                                    Draft Kontrak (MoU/PKS)
-                                </Label>
-                                <Input
-                                    type="file"
-                                    id="draft-contract"
-                                    onChange={(e) => {
-                                        const file = e.target?.files?.[0];
-                                        const maximumSize = 5242880; // 5MB
-                                        if (file && file.size > maximumSize) {
-                                            e.target.value = '';
-                                            return;
-                                        }
-                                        setData('draft_contract', file);
-                                    }}
-                                    accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                                />
-                            </div>
-                            <div className="w-full">
-                                <Label htmlFor="contract-type">
-                                    Jenis Kontrak
-                                </Label>
-                                <Select
-                                    onValueChange={(e) => {
-                                        setData('contract_type', e);
-                                    }}
-                                    defaultValue={data.funding_type}
-                                >
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Pilih" />
-                                    </SelectTrigger>
-                                    <SelectContent id="contract-type">
-                                        <SelectGroup>
-                                            <SelectItem value="MoU">
-                                                MoU
-                                            </SelectItem>
-                                            <SelectItem value="PKS">
-                                                PKS
-                                            </SelectItem>
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-                        <div className="w-full">
-                            <Label htmlFor="attachments">Lampiran</Label>
-                            <Input
-                                type="file"
-                                id="attachments"
-                                onChange={(e) => {
-                                    const file = e.target?.files?.[0];
-                                    const maximumSize = 5242880; // 5MB
-                                    if (file && file.size > maximumSize) {
-                                        e.target.value = '';
-                                        return;
-                                    }
-                                    setData('attachments', file);
-                                }}
-                                accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                            />
-                        </div>
-                    </section>
-                    <Button type="submit" variant="default" className="w-full">
-                        Submit
-                    </Button>
-                </form>
-            </DesktopLayout> */}
         </div>
     );
 }

@@ -25,13 +25,41 @@ class CreateAccounts extends Seeder
     {
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
-            'name' => "Mitra Inisiator",
+            'name' => "Civitas Inisiator",
             'email' => "tegarjgap99@gmail.com",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",
-            'occupation' => "Mitra",
+            'occupation' => "Civitas",
             'birthdate' => Carbon::parse('1995-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
+            'created_by' => 'System',
+        ]);
+
+        $role = Role::findByName('inisiator_eksekutor');
+        $permissions = [
+            Permission::findByName('edit-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('view-pembayaran')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $user->assignRole($role);
+    }
+
+    public function createPartnerInisiator()
+    {
+        $user = User::create([
+            'code' => $this->utilService->generateUniqueCode(),
+            'name' => "Mitra Inisiator",
+            'email' => "tegarjagatgeni@gmail.com",
+            'password' => bcrypt('12345678'),
+            'email_verified_at' => now(),
+            'gender' => "Laki-laki",
+            'occupation' => "Mitra",
+            'birthdate' => Carbon::parse('1996-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
             'created_by' => 'System',
         ]);
 

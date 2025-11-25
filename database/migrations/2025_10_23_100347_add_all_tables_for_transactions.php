@@ -255,7 +255,7 @@ return new class extends Migration
             $table->jsonb('reviews')->nullable();
             $table->text('notes')->nullable();
             $table->text('suggestions')->nullable();
-            $table->jsonb('final_result')->nullable();
+            $table->float('final_result')->nullable();
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

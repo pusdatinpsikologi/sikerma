@@ -6,9 +6,9 @@ namespace App\DTO\Response;
 class ListPartnerDTO
 {
     public function __construct(
-        public readonly string $partner_id,
-        public readonly string $name,
-        public readonly string $pic_id,
+        public readonly ?string $partner_id,
+        public readonly ?string $name,
+        public readonly ?string $pic_id,
         public readonly ?string $pic_name,
         public readonly ?string $pic_occupation,
         public readonly ?string $email,

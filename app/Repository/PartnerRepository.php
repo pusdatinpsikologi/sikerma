@@ -37,6 +37,18 @@ class PartnerRepository
         ]);
 
         $partnerAccount->partner()->associate($newPartner->id);
+        $role = Role::findByName('eksekutor');
+        $permissions = [
+            Permission::findByName('view-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('view-pembayaran')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $partnerAccount->assignRole($role);
         $partnerAccount->save();
         return $newPartner;
     }
