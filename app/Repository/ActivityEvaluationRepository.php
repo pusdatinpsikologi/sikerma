@@ -18,6 +18,24 @@ class ActivityEvaluationRepository
     {
         return Activity::with(['users', 'cooperativeContract', 'evaluation', 'lists'])
             ->when($request, function ($query) use ($request) {
+                if ($request->search !== '' && $request->tab === 'evaluasi') {
+                    $query->whereHas('evaluation', function ($query) {
+                        return $query->whereNull('final_result');
+                    })->where(function ($query) use ($request) {
+                        return $query->whereLike('name', '%' . $request->search . '%');
+                    });
+                    return;
+                }
+
+                if ($request->search !== '' && $request->tab === 'hasil') {
+                    $query->whereHas('evaluation', function ($query) {
+                        return $query->whereNotNull('final_result');
+                    })->where(function ($query) use ($request) {
+                        return $query->whereLike('name', '%' . $request->search . '%');
+                    });
+                    return;
+                }
+
                 if ($request->tab === 'hasil') {
                     $query->whereHas('evaluation', function ($query) {
                         return $query->whereNotNull('final_result');
