@@ -498,11 +498,17 @@ export interface PartnerPic {
 
 export interface PartnerActivity {
     app_id: string;
+    code: string;
     contract_type: string;
     reference_number: string;
     cooperation_name: string;
-    final_result: string;
+    final_result: number;
     status: string;
+    start_date: Date;
+    end_date: Date;
+    work_list_done: number;
+    work_list_pending: number;
+    work_list_total: number;
 }
 
 export interface PartnerDetail {
@@ -513,6 +519,9 @@ export interface PartnerDetail {
     address: string;
     pic: PartnerPic[];
     activity: PartnerActivity[];
+    total_activity: number;
+    ongoing_activity: number;
+    completed_activity: number;
 }
 
 export interface PartnerPic {
