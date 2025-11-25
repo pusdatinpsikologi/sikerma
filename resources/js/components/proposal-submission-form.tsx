@@ -151,8 +151,8 @@ export default function ProposalSubmissionForm() {
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         post('/proposal-submission/submit', {
-            preserveScroll: false,
-            preserveState: false,
+            preserveScroll: true,
+            preserveState: true,
         });
     }
 
@@ -179,7 +179,13 @@ export default function ProposalSubmissionForm() {
                                             e.target.value,
                                         )
                                     }
-                                />
+                                >
+                                    {errors.cooperation_name && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan isi
+                                        </p>
+                                    )}
+                                </CustomLabelInput>
 
                                 <div className="flex w-full gap-8">
                                     <CustomSelectbox
@@ -223,7 +229,14 @@ export default function ProposalSubmissionForm() {
                                                 type: 'cooperation-area',
                                             },
                                         ]}
-                                    />
+                                    >
+                                        {errors.cooperation_area && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan pilih
+                                            </p>
+                                        )}
+                                    </CustomSelectbox>
+
                                     <CustomSelectbox
                                         labelID="cooperation-activity"
                                         labelName="Aktifitas"
@@ -234,7 +247,13 @@ export default function ProposalSubmissionForm() {
                                         defaultValue={data.cooperation_activity}
                                         items={activities}
                                         disabled={data.cooperation_area === ''}
-                                    />
+                                    >
+                                        {errors.cooperation_activity && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan pilih
+                                            </p>
+                                        )}
+                                    </CustomSelectbox>
                                 </div>
 
                                 <CustomDatepicker
@@ -271,7 +290,13 @@ export default function ProposalSubmissionForm() {
                                         );
                                         setOpen(false);
                                     }}
-                                />
+                                >
+                                    {errors.submission_response_deadline && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan pilih
+                                        </p>
+                                    )}
+                                </CustomDatepicker>
 
                                 <CustomTextarea
                                     labelID="cooperation-scope"
@@ -283,7 +308,13 @@ export default function ProposalSubmissionForm() {
                                             e.target.value,
                                         )
                                     }
-                                />
+                                >
+                                    {errors.cooperation_scope && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan isi
+                                        </p>
+                                    )}
+                                </CustomTextarea>
                             </div>
 
                             {/* PARTNER INFORMATION ========================================================================== */}
@@ -426,7 +457,13 @@ export default function ProposalSubmissionForm() {
                                                 e.target.value,
                                             )
                                         }
-                                    />
+                                    >
+                                        {errors.cooperation_period_in_numeric && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomLabelInput>
 
                                     <CustomSelectbox
                                         labelID="cooperation-period-text"
@@ -452,7 +489,13 @@ export default function ProposalSubmissionForm() {
                                         }}
                                         hidden
                                         className="mt-[13px]"
-                                    />
+                                    >
+                                        {errors.cooperation_period_in_text && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan pilih
+                                            </p>
+                                        )}
+                                    </CustomSelectbox>
                                 </div>
                                 <CustomSelectbox
                                     labelID="fund-type"
@@ -472,8 +515,17 @@ export default function ProposalSubmissionForm() {
                                     ]}
                                     onValueChange={(e) => {
                                         setData('funding_type', e);
+                                        if (e === 'Non Nominal') {
+                                            setData('cooperation_value', '');
+                                        }
                                     }}
-                                />
+                                >
+                                    {errors.funding_type && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan pilih
+                                        </p>
+                                    )}
+                                </CustomSelectbox>
 
                                 {data.funding_type === 'Nominal' && (
                                     <CustomCurrencyInput
@@ -487,7 +539,13 @@ export default function ProposalSubmissionForm() {
                                             )
                                         }
                                         defaultValue={data.cooperation_value}
-                                    />
+                                    >
+                                        {errors.cooperation_value && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomCurrencyInput>
                                 )}
                             </div>
 
@@ -507,7 +565,14 @@ export default function ProposalSubmissionForm() {
                                         setData('documents', file);
                                     }}
                                     data={data.documents}
-                                />
+                                >
+                                    {errors.documents && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan pilih
+                                        </p>
+                                    )}
+                                </CustomUploader>
+
                                 <CustomUploader
                                     text="Draft Kontrak"
                                     info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
@@ -543,7 +608,13 @@ export default function ProposalSubmissionForm() {
                                             type: 'contract-type',
                                         },
                                     ]}
-                                />
+                                >
+                                    {errors.contract_type && (
+                                        <p className="text-xs text-red-500">
+                                            silahkan pilih
+                                        </p>
+                                    )}
+                                </CustomSelectbox>
                                 <CustomUploader
                                     text="Lampiran"
                                     info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"

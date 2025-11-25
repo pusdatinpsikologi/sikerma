@@ -85,11 +85,15 @@ class ProposalSubmissionController extends Controller
             'funding_type' => 'required',
             'cooperation_value' => 'nullable',
             'documents' => 'required',
+            'contract_type' => 'required',
             'draft_contract' => 'nullable',
-            'contract_type' => 'nullable',
             'attachments' => 'nullable',
             'partners' => 'nullable'
         ]);
+
+        if ($request->get('funding_type') === 'Nominal') {
+            $request->validate(['cooperation_value' => 'required|numeric']);
+        }
 
         $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
 

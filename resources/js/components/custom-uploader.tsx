@@ -10,6 +10,7 @@ export default function CustomUploader({
     data,
     classNames,
     name,
+    children,
 }: {
     text: string;
     info: string;
@@ -18,6 +19,7 @@ export default function CustomUploader({
     data?: File | undefined;
     classNames?: string;
     name?: string;
+    children?: React.ReactNode;
 }) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     return (
@@ -55,6 +57,7 @@ export default function CustomUploader({
                     </div>
                 </CustomFilePreview>
             )}
+            {children}
         </div>
     );
 }

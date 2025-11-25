@@ -18,7 +18,7 @@ class SubmitProposalDTO
         public readonly ?string $draft_contract,
         public readonly ?string $contract_type,
         public readonly ?array $attachments,
-        public readonly array $partners,
+        public readonly ?array $partners,
     ) {}
 
     public static function fromRequest(array $request): self
@@ -37,7 +37,7 @@ class SubmitProposalDTO
             $request['draft_contract'] ?? null,
             $request['contract_type'] ?? null,
             $request['attachments'] ?? null,
-            $request['partners'],
+            $request['partners'] ?? null,
         );
     }
 }

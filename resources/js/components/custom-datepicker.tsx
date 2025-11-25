@@ -15,6 +15,7 @@ export default function CustomDatepicker({
     onSelect,
     month,
     useDefaultIcon = true,
+    children,
 }: {
     labelID: string;
     labelName: string;
@@ -26,6 +27,7 @@ export default function CustomDatepicker({
     onSelect: (date: Date | undefined) => void;
     month?: Date | undefined;
     useDefaultIcon?: boolean;
+    children?: React.ReactNode;
 }) {
     return (
         <div className="flex w-full flex-col gap-2">
@@ -68,6 +70,7 @@ export default function CustomDatepicker({
                     />
                 </PopoverContent>
             </Popover>
+            {children}
         </div>
     );
 }

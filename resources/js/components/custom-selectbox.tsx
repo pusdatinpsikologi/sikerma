@@ -23,6 +23,7 @@ export default function CustomSelectbox({
     name,
     hidden = false,
     className,
+    children,
 }: {
     labelID: string;
     labelName: string;
@@ -34,6 +35,7 @@ export default function CustomSelectbox({
     name?: string;
     hidden?: boolean;
     className?: string;
+    children?: React.ReactNode;
 }) {
     return (
         <div className="flex w-full flex-col gap-2">
@@ -76,6 +78,7 @@ export default function CustomSelectbox({
                     </SelectGroup>
                 </SelectContent>
             </Select>
+            {children}
         </div>
     );
 }

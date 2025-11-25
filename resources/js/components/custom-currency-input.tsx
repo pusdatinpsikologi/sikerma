@@ -14,6 +14,7 @@ export default function CustomCurrencyInput({
     className,
     hideLabel = false,
     defaultValue,
+    children,
 }: {
     labelID: string;
     labelName: string;
@@ -30,6 +31,7 @@ export default function CustomCurrencyInput({
     className?: string;
     hideLabel?: boolean;
     defaultValue?: string;
+    children?: React.ReactNode;
 }) {
     return (
         <div className="flex w-full flex-col gap-2">
@@ -42,6 +44,7 @@ export default function CustomCurrencyInput({
 
             <CurrencyInput
                 id={inputID}
+                type={type}
                 prefix="Rp"
                 decimalsLimit={2}
                 autoComplete="off"
@@ -58,6 +61,7 @@ export default function CustomCurrencyInput({
                 defaultValue={defaultValue}
                 name={name}
             />
+            {children}
         </div>
     );
 }
