@@ -24,6 +24,8 @@ class ProposalSubmission extends Model
     protected function casts(): array
     {
         return [
+            'documents' => 'array',
+            'draft_contract' => 'array',
             'attachments' => 'array'
         ];
     }

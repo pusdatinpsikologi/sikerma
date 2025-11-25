@@ -26,8 +26,8 @@ class ProposalSubmissionController extends Controller
         $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
         $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
         return Inertia::render('proposal-submission/upsert', [
-            'partner_list' => $partner_list ?? [],
-            'partner_pic' => $partner_pic ?? [],
+            'partner_list' =>  fn() => $partner_list ?? [],
+            'partner_pic' => fn() => $partner_pic ?? [],
         ]);
     }
 
@@ -50,7 +50,7 @@ class ProposalSubmissionController extends Controller
         $requestPayloadDTO = AddPartnerDTO::fromRequest($validRequest);
         $newPartner =  $this->partnerService->addPartner($requestPayloadDTO);
         return Inertia::render('proposal-submission/upsert', [
-            'partner_list' => $newPartner ?? [],
+            'partner_list' => fn() => $newPartner ?? [],
         ]);
     }
 
@@ -68,7 +68,7 @@ class ProposalSubmissionController extends Controller
         $requestPayloadDTO = AddPICDTO::fromRequest($validRequest);
         $newPIC =  $this->partnerService->addPIC($requestPayloadDTO);
         return Inertia::render('proposal-submission/upsert', [
-            'partner_pic' => $newPIC ?? [],
+            'partner_pic' => fn() => $newPIC ?? [],
         ]);
     }
 
@@ -95,13 +95,28 @@ class ProposalSubmissionController extends Controller
             $request->validate(['cooperation_value' => 'required|numeric']);
         }
 
-        $validRequest['documents'] = $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission');
+        $validRequest['documents'] =  [
+            'name' => $validRequest['documents']->getClientOriginalName(),
+            'mime_type' => $validRequest['documents']->getClientMimeType(),
+            'size' => $validRequest['documents']->getSize(),
+            'url' => $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission')
+        ];
 
         if ($validRequest['draft_contract']) {
-            $validRequest['draft_contract'] = $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract');
+            $validRequest['draft_contract'] = [
+                'name' => $validRequest['draft_contract']->getClientOriginalName(),
+                'mime_type' => $validRequest['draft_contract']->getClientMimeType(),
+                'size' => $validRequest['draft_contract']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract')
+            ];
         }
         if ($validRequest['attachments']) {
-            $validRequest['attachments'] = [$this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')];
+            $validRequest['attachments'] =  [
+                'name' => $validRequest['attachments']->getClientOriginalName(),
+                'mime_type' => $validRequest['attachments']->getClientMimeType(),
+                'size' => $validRequest['attachments']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')
+            ];
         }
 
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
@@ -121,7 +136,20 @@ class ProposalSubmissionController extends Controller
             $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);
         }
         return Inertia::render('proposal-submission/detail', [
-            'proposal_submission' => $proposalSubmission,
+            'proposal_submission' => fn() => $proposalSubmission,
+        ]);
+    }
+
+    public function showProposalSubmissionFormForEdit(Request $request)
+    {
+        $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
+        $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
+        $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($request->id);
+
+        return Inertia::render('proposal-submission/upsert', [
+            'partner_list' => fn() => $partner_list ?? [],
+            'partner_pic' => fn() => $partner_pic ?? [],
+            'proposal_submission' => fn() => $proposalSubmission,
         ]);
     }
 

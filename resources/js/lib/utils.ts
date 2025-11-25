@@ -13,8 +13,8 @@ export const formatCurrency = (value: number) => {
     }).format(value);
 };
 
-export const formatDate = (date: Date | undefined, format: object) => {
-    return new Date(`${date}Z`).toLocaleDateString('id-ID', format);
+export const formatDate = (date: Date | undefined, format: object, locale = 'id-ID') => {
+    return new Date(`${date}Z`).toLocaleDateString(locale, format);
 };
 
 

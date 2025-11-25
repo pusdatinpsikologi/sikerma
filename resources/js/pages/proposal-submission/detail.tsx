@@ -31,6 +31,7 @@ export default function ProposalSubmissionDetail() {
                     <ProposalDetail
                         proposal={proposal_submission}
                         path="/cooperative-contract?tab=proposal"
+                        user_role={user_role}
                     >
                         {user_role === 'inisiator_eksekutor' &&
                             proposal_submission.latest_status ===

@@ -25,6 +25,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/submit', 'submitProposal');
         Route::get('/{id}', 'getProposalSubmissionByID')->name('proposal-detail');
         Route::get('/{id}/preview', 'getProposalSubmissionPreviewByID')->name('proposal-preview');
+        Route::get('/{id}/edit', 'showProposalSubmissionFormForEdit')->name('proposal-edit');
         Route::post('/{id}/review', 'reviewProposal');
     });
 

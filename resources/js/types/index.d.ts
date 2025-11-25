@@ -76,9 +76,9 @@ export interface ProposalSubmission {
     cooperation_period_in_numeric: string;
     cooperation_period_in_text: string;
     funding_type: string;
-    cooperation_value: string;
-    documents: File | undefined;
-    draft_contract: File | undefined;
+    cooperation_value: string | number;
+    documents: FileInterface | File | undefined;
+    draft_contract: FileInterface | File | undefined;
     contract_type: string;
     attachments: File | undefined;
     partner_id: string | undefined;
@@ -128,9 +128,9 @@ export interface ProposalSubmissionDetail {
     cooperation_period_in_text: string;
     funding_type: string;
     cooperation_value: string | number;
-    documents: File | string | undefined;
-    draft_contract: File | string | undefined;
-    attachment: File | array | undefined;
+    documents: File | undefined;
+    draft_contract: File | undefined;
+    attachment: array | undefined;
     contract_type: string;
     partners: PartnerDetail[] | undefined;
     approval_logs: ApprovalLogs[] | undefined;

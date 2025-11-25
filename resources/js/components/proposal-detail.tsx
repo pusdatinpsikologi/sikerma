@@ -1,6 +1,6 @@
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type { ProposalReview, ProposalSubmissionDetail } from '@/types';
-import { router, useForm } from '@inertiajs/react';
+import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import CustomButton from './custom-button';
 import CustomCard from './custom-card';
@@ -20,10 +20,12 @@ export default function ProposalDetail({
     proposal,
     children,
     path,
+    user_role,
 }: {
     proposal: ProposalSubmissionDetail;
     children: React.ReactNode;
     path: string;
+    user_role?: string;
 }) {
     const [openConfirmation, setOpenConfirmation] = useState(false);
     const { data, setData, errors, post } = useForm<ProposalReview>({
@@ -32,14 +34,12 @@ export default function ProposalDetail({
         notes: '',
     });
 
+    console.log(proposal);
+
     const formatApprovalDate = (date: Date) => {
         const dateObject = new Date(date);
         const pad = (n: number) => n.toString().padStart(2, '0');
         return `${pad(dateObject.getDate())}-${pad(dateObject.getMonth() + 1)}-${dateObject.getFullYear()} ${pad(dateObject.getHours())}:${pad(dateObject.getMinutes())}`;
-    };
-
-    const getFileName = (path: string) => {
-        return path?.substring(path?.lastIndexOf('/') + 1);
     };
 
     const getBackgroundColorCard = () => {
@@ -175,9 +175,11 @@ export default function ProposalDetail({
                                     <button
                                         type="button"
                                         className="w-full"
-                                        onClick={() =>
-                                            onClickStatus(approval.status)
-                                        }
+                                        onClick={() => {
+                                            if (user_role === 'approver') {
+                                                onClickStatus(approval.status);
+                                            }
+                                        }}
                                     >
                                         <CustomTag
                                             classNames={`px-2 ${getTagColor(
@@ -201,12 +203,17 @@ export default function ProposalDetail({
                 </div>
 
                 {proposal.latest_status === 'Menunggu Persetujuan' && (
-                    <CustomButton
-                        text="Edit Usulan"
-                        type="button"
-                        variant={'primary_ui'}
-                        className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
-                    />
+                    <Link
+                        href={`/proposal-submission/${proposal.app_id}/edit`}
+                        prefetch="click"
+                    >
+                        <CustomButton
+                            text="Edit Usulan"
+                            type="button"
+                            variant={'primary_ui'}
+                            className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
+                        />
+                    </Link>
                 )}
 
                 <div className="space-y-3">
@@ -311,12 +318,12 @@ export default function ProposalDetail({
                                     Dokumen Pengajuan Kerja Sama
                                 </p>
                                 <p className="text-meteorite">
-                                    {getFileName(proposal.documents as string)}
+                                    {proposal.documents?.name}
                                 </p>
                             </div>
                         </CustomFilePreview>
 
-                        {proposal.draft_contract !== '' && (
+                        {proposal.draft_contract !== null && (
                             <CustomFilePreview>
                                 <div className="flex flex-wrap justify-between gap-3">
                                     <div>
@@ -324,9 +331,7 @@ export default function ProposalDetail({
                                             Draft Kontrak
                                         </p>
                                         <p className="text-meteorite">
-                                            {getFileName(
-                                                proposal.draft_contract as string,
-                                            )}
+                                            {proposal.draft_contract?.name}
                                         </p>
                                     </div>
                                     <div>
@@ -349,7 +354,7 @@ export default function ProposalDetail({
                                             Lampiran
                                         </p>
                                         <p className="text-meteorite">
-                                            {getFileName(attachment as string)}
+                                            {/* {attachment.name} */}
                                         </p>
                                     </div>
                                 </CustomFilePreview>

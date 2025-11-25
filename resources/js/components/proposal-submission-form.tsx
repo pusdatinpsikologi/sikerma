@@ -1,5 +1,6 @@
 import { useDebounce } from '@/hooks/use-debounce';
 import MobileLayout from '@/layouts/mobile-layout';
+import { formatDate } from '@/lib/utils';
 import type { ProposalSubmission, SharedInterface } from '@/types';
 import { Form, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
@@ -31,9 +32,11 @@ export default function ProposalSubmissionForm() {
     const [openPICList, setOpenPICList] = useState(false);
     const [openPICForm, setOpenPICForm] = useState(false);
     const [partnerID, setPartnerID] = useState('');
-    const { partner_list, partner_pic, auth } =
+    const { partner_list, partner_pic, auth, proposal_submission } =
         usePage<SharedInterface>().props;
+    const page = usePage();
 
+    console.log(proposal_submission);
     const debounceSeach = useDebounce((query: string) => {
         router.get(
             '/proposal-submission/add',
@@ -43,22 +46,25 @@ export default function ProposalSubmissionForm() {
     }, 300);
 
     const { data, setData, errors, post } = useForm<ProposalSubmission>({
-        cooperation_area: '',
-        cooperation_activity: '',
-        submission_response_deadline: undefined,
-        cooperation_name: '',
+        cooperation_area: proposal_submission?.cooperation_area ?? '',
+        cooperation_activity: proposal_submission?.cooperation_activity ?? '',
+        submission_response_deadline:
+            proposal_submission?.submission_response_deadline ?? undefined,
+        cooperation_name: proposal_submission?.cooperation_name ?? '',
         partner_type: '',
         partner_name: '',
         partner_pic_name: '',
         partner_pic_occupation: '',
         partner_pic_email: '',
         partner_pic_phone_number: '',
-        cooperation_scope: '',
-        cooperation_period_in_numeric: '',
-        cooperation_period_in_text: '',
-        funding_type: '',
-        cooperation_value: '',
-        documents: undefined,
+        cooperation_scope: proposal_submission?.cooperation_scope ?? '',
+        cooperation_period_in_numeric:
+            proposal_submission?.cooperation_period_in_numeric ?? '',
+        cooperation_period_in_text:
+            proposal_submission?.cooperation_period_in_text ?? '',
+        funding_type: proposal_submission?.funding_type ?? '',
+        cooperation_value: proposal_submission?.cooperation_value ?? '',
+        documents: proposal_submission?.documents ?? undefined,
         draft_contract: undefined,
         contract_type: '',
         attachments: undefined,
@@ -164,7 +170,7 @@ export default function ProposalSubmissionForm() {
                     <div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
                         <CustomHeader
                             name="Pengajuan"
-                            path="/cooperative-contract"
+                            path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}` : '/cooperative-contract'}`}
                         />
                         <form className="w-full space-y-6" onSubmit={submit}>
                             {/* COOPERATION INFORMATION ========================================================================== */}
@@ -180,6 +186,7 @@ export default function ProposalSubmissionForm() {
                                             e.target.value,
                                         )
                                     }
+                                    defaultValue={data.cooperation_name}
                                 >
                                     {errors.cooperation_name && (
                                         <p className="text-xs text-red-500">
@@ -268,7 +275,13 @@ export default function ProposalSubmissionForm() {
                                         data.submission_response_deadline
                                             ? typeof data.submission_response_deadline ===
                                               'string'
-                                                ? data.submission_response_deadline
+                                                ? formatDate(
+                                                      data.submission_response_deadline,
+                                                      {
+                                                          dateStyle: 'short',
+                                                      },
+                                                      'en-EN',
+                                                  )
                                                 : (
                                                       data.submission_response_deadline as Date
                                                   ).toLocaleDateString()
@@ -279,7 +292,7 @@ export default function ProposalSubmissionForm() {
                                         'string'
                                             ? data.submission_response_deadline
                                                 ? new Date(
-                                                      data.submission_response_deadline,
+                                                      `${data.submission_response_deadline}Z`,
                                                   )
                                                 : undefined
                                             : data.submission_response_deadline
@@ -309,6 +322,7 @@ export default function ProposalSubmissionForm() {
                                             e.target.value,
                                         )
                                     }
+                                    defaultValue={data.cooperation_scope}
                                 >
                                     {errors.cooperation_scope && (
                                         <p className="text-xs text-red-500">
@@ -473,6 +487,9 @@ export default function ProposalSubmissionForm() {
                                                 e.target.value,
                                             )
                                         }
+                                        defaultValue={
+                                            data.cooperation_period_in_numeric
+                                        }
                                     >
                                         {errors.cooperation_period_in_numeric && (
                                             <p className="text-xs text-red-500">
@@ -503,6 +520,9 @@ export default function ProposalSubmissionForm() {
                                                 e,
                                             );
                                         }}
+                                        defaultValue={
+                                            data.cooperation_period_in_text
+                                        }
                                         hidden
                                         className="mt-[13px]"
                                     >
@@ -535,6 +555,9 @@ export default function ProposalSubmissionForm() {
                                             setData('cooperation_value', '');
                                         }
                                     }}
+                                    defaultValue={
+                                        data.cooperation_value as string
+                                    }
                                 >
                                     {errors.funding_type && (
                                         <p className="text-xs text-red-500">
@@ -554,7 +577,9 @@ export default function ProposalSubmissionForm() {
                                                 e as string,
                                             )
                                         }
-                                        defaultValue={data.cooperation_value}
+                                        defaultValue={
+                                            data.cooperation_value as string
+                                        }
                                     >
                                         {errors.cooperation_value && (
                                             <p className="text-xs text-red-500">
@@ -580,7 +605,7 @@ export default function ProposalSubmissionForm() {
                                         }
                                         setData('documents', file);
                                     }}
-                                    data={data.documents}
+                                    data={data.documents as File}
                                 >
                                     {errors.documents && (
                                         <p className="text-xs text-red-500">
@@ -602,7 +627,7 @@ export default function ProposalSubmissionForm() {
                                         }
                                         setData('draft_contract', file);
                                     }}
-                                    data={data.draft_contract}
+                                    data={data.draft_contract as File}
                                 />
                                 <CustomSelectbox
                                     labelID="contract-type"

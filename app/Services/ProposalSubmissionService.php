@@ -20,11 +20,15 @@ class ProposalSubmissionService
 
     public function submit(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
     {
-        $user_role = auth()->guard('web')->user()->roles->first()?->name;
+        $user = auth()->guard('web')->user();
+        $user_role = $user->roles->first()?->name;
+
         $newProposal = null;
-        if ($user_role === 'approver') {
+        if ($user_role === 'approver') { // civitas as a approver
             $newProposal = $this->proposalSubmissionRepository->insertProposalByApprover($dto);
-        } else {
+        } else if ($user_role === 'inisiator_eksekutor' && $user->partner_id !== null) { // partner
+            $newProposal = $this->proposalSubmissionRepository->insertProposalByPartner($dto);
+        } else { // civitas only
             $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
         }
         event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
