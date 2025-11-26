@@ -24,10 +24,7 @@ return new class extends Migration
             $table->string('cooperation_period_in_text');
             $table->string('funding_type');
             $table->decimal('cooperation_value', 30, 2)->nullable();
-            $table->jsonb('documents');
-            $table->jsonb('draft_contract')->nullable();
             $table->string('contract_type')->nullable();
-            $table->jsonb('attachments')->nullable();
             $table->string('latest_status')->default('Menunggu Persetujuan');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();

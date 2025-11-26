@@ -18,6 +18,18 @@ export const formatDate = (date: Date | undefined, format: object, locale = 'id-
 };
 
 
+export const formatDateWithTimezone = (date: Date | undefined, locale = 'id-ID') => {
+    const dateObject = new Date(`${date}`);
+    const formattedDate = dateObject.toLocaleDateString(locale);
+    const formattedTime = dateObject.toLocaleTimeString(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+    }).replace('.', ':');
+    return `${formattedDate.replace(/\//g, '-')} ${formattedTime}`;
+
+};
+
+
 export const getRatingText = (rating: number) => {
     if (rating >= 1.0 && rating <= 1.59) {
         return 'Sangat Kurang';

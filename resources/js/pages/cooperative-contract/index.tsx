@@ -1,6 +1,7 @@
 import CustomButton from '@/components/custom-button';
 import CustomCard from '@/components/custom-card';
 import CustomFilter from '@/components/custom-filter';
+import CustomTab from '@/components/custom-tab';
 import CustomTabGroup from '@/components/custom-tab-group';
 import CustomTag from '@/components/custom-tag';
 import Search from '@/components/search';
@@ -12,6 +13,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { useDebounce } from '@/hooks/use-debounce';
 import DesktopLayout from '@/layouts/desktop-layout';
 import MobileLayout from '@/layouts/mobile-layout';
 import { formatDate } from '@/lib/utils';
@@ -20,12 +22,20 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 export default function CooperativeContract() {
-    const { proposal_submissions, cooperative_contracts, auth } =
+    const { proposal_submissions, cooperative_contracts, auth, contractTab } =
         usePage<SharedInterface>().props;
     const page = usePage();
     const params = new URLSearchParams(page.url.split('?')[1]);
     const [tab, setTab] = useState(params.get('tab') ?? 'proposal');
     const user_role = auth.user.roles[0].name;
+
+    const debounceSeach = useDebounce((query: string) => {
+        router.get(
+            `/cooperative-contract?tab=${contractTab}`,
+            { search: query || undefined },
+            { preserveState: true, preserveScroll: true },
+        );
+    }, 300);
 
     const createProposal = () => {
         router.visit('/proposal-submission/add');
@@ -35,7 +45,7 @@ export default function CooperativeContract() {
         if (status === 'Disetujui') {
             return 'bg-lime-green text-white';
         }
-        if (status === 'Menunggu Persetujuan') {
+        if (status === 'Menunggu Persetujuan' || status === 'Revisi') {
             return 'bg-tight-blue text-white';
         }
         return 'bg-smoke-gray';
@@ -344,10 +354,143 @@ export default function CooperativeContract() {
                 </div>
             </MobileLayout>
             <DesktopLayout>
-                <div className="flex flex-col gap-6 px-[217px] py-10">
+                <div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
                     <p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-                        Kerja Sama
+                        Pengguna
                     </p>
+                    <div className="flex justify-between">
+                        <div className="flex w-full gap-16">
+                            <Search
+                                placeholder="Cari Kerja Sama"
+                                className="my-auto w-[280px]"
+                                onChange={(e) => debounceSeach(e.target.value)}
+                            />
+                            <CustomTab
+                                tabs={[
+                                    {
+                                        id: 'pengajuan',
+                                        value: 'pengajuan',
+                                        name: 'Pengajuan',
+                                    },
+                                    {
+                                        id: 'kontrak',
+                                        value: 'kontrak',
+                                        name: 'Kontrak',
+                                    },
+                                ]}
+                                defaultValue="pengajuan"
+                                onValueChange={(e) => {
+                                    router.get(
+                                        '/cooperative-contract',
+                                        { tab: e },
+                                        {
+                                            preserveScroll: true,
+                                            preserveState: true,
+                                        },
+                                    );
+                                }}
+                                className="w-full"
+                                classNameTrigger="cursor-pointer"
+                            />
+                            <CustomFilter
+                                placeholder="Semua Status"
+                                items={[
+                                    {
+                                        id: 'inisiator_eksekutor',
+                                        value: 'inisiator_eksekutor',
+                                        name: 'Inisiator',
+                                    },
+                                    {
+                                        id: 'eksekutor',
+                                        value: 'eksekutor',
+                                        name: 'Eksekutor',
+                                    },
+                                    {
+                                        id: 'approver',
+                                        value: 'approver',
+                                        name: 'Approver',
+                                    },
+                                    {
+                                        id: 'supervisor',
+                                        value: 'supervisor',
+                                        name: 'Supervisor',
+                                    },
+                                    {
+                                        id: 'admin',
+                                        value: 'admin',
+                                        name: 'Admin',
+                                    },
+                                ]}
+                                className="my-auto w-1/3"
+                                onValueChange={(e) =>
+                                    router.get(
+                                        '/user',
+                                        { filter: e },
+                                        {
+                                            preserveScroll: true,
+                                            preserveState: true,
+                                        },
+                                    )
+                                }
+                            />
+                        </div>
+                    </div>
+
+                    {/* ======================================= PROPOSAL CARD ======================================= */}
+                    <div
+                        className={`${contractTab === 'pengajuan' ? 'block space-y-4' : 'hidden'}`}
+                    >
+                        <div className="grid grid-cols-2 gap-10">
+                            {proposal_submissions?.map((proposal) => (
+                                <Link
+                                    href={`/proposal-submission/${proposal.app_id}`}
+                                    key={proposal.app_id}
+                                    className="w-full"
+                                    prefetch="click"
+                                >
+                                    <CustomCard className="flex w-full flex-col gap-2.5 bg-transparent font-inter">
+                                        <div className="flex justify-between">
+                                            <p className="text-[11px] opacity-50">
+                                                Submit:
+                                                {formatDate(
+                                                    proposal.created_at,
+                                                    {
+                                                        dateStyle: 'medium',
+                                                    },
+                                                )}
+                                            </p>
+                                            <p className="text-[11px] opacity-50">
+                                                Tenggat:
+                                                {formatDate(
+                                                    proposal.submission_response_deadline,
+                                                    {
+                                                        dateStyle: 'medium',
+                                                    },
+                                                )}
+                                            </p>
+                                        </div>
+                                        <p className="text-lg font-medium">
+                                            {proposal.cooperation_name}
+                                        </p>
+
+                                        <div className="flex flex-wrap gap-2">
+                                            <CustomTag
+                                                classNames={`pr-8 uppercase ${getTagColorForProposal(
+                                                    proposal.latest_status,
+                                                )}`}
+                                            >
+                                                <p className="text-xs font-bold">
+                                                    {proposal.latest_status}
+                                                </p>
+                                            </CustomTag>
+                                        </div>
+                                    </CustomCard>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* ======================================= CIVITAS TABLE ======================================= */}
                 </div>
             </DesktopLayout>
         </div>

@@ -41,16 +41,13 @@ class ProposalSubmission extends Model
         'cooperation_period_in_text',
         'funding_type',
         'cooperation_value',
-        'documents',
-        'draft_contract',
         'contract_type',
-        'attachments',
         'latest_status',
         'created_by',
         'updated_by',
     ];
 
-    public function documents(): HasMany
+    public function listOfDocuments(): HasMany
     {
         return $this->hasMany(ProposalSubmissionDocument::class);
     }

@@ -102,11 +102,17 @@ class CooperativeContractController extends Controller
 
     public function getAllCooperativeContracts(Request $request)
     {
-        $proposal_submission = $this->proposalSubmissionService->getAllProposal();
-        $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request->tab);
+        if ($request->tab === 'pengajuan') {
+            $proposal_submission = $this->proposalSubmissionService->getAllProposal($request);
+        } else if ($request->tab === 'kontrak') {
+            $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request->tab);
+        } else {
+            $proposal_submission = $this->proposalSubmissionService->getAllProposal($request);
+        }
         return Inertia::render('cooperative-contract/index', [
             'proposal_submissions' => fn() => $proposal_submission ?? [],
             'cooperative_contracts' => fn() => $cooperativeContracts ?? [],
+            'contractTab' => $request->tab ?? 'pengajuan',
         ]);
     }
 

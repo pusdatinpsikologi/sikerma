@@ -46,7 +46,10 @@ export default function ProposalDetail({
         if (proposal.latest_status === 'Disetujui') {
             return 'bg-green-pale shadow-green-card';
         }
-        if (proposal.latest_status === 'Menunggu Persetujuan') {
+        if (
+            proposal.latest_status === 'Menunggu Persetujuan' ||
+            proposal.latest_status === 'Revisi'
+        ) {
             return 'bg-blue-pale shadow-blue-card';
         }
     };
@@ -55,7 +58,7 @@ export default function ProposalDetail({
         if (status === 'Disetujui') {
             return 'bg-lime-green';
         }
-        if (status === 'Menunggu Persetujuan') {
+        if (status === 'Menunggu Persetujuan' || status === 'Revisi') {
             return 'bg-tight-blue';
         }
     };
@@ -203,17 +206,19 @@ export default function ProposalDetail({
                 </div>
 
                 {proposal.latest_status === 'Menunggu Persetujuan' && (
-                    <Link
-                        href={`/proposal-submission/${proposal.app_id}/edit`}
-                        prefetch="click"
-                    >
-                        <CustomButton
-                            text="Edit Usulan"
-                            type="button"
-                            variant={'primary_ui'}
-                            className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
-                        />
-                    </Link>
+                    <div className="space-y-3">
+                        <Link
+                            href={`/proposal-submission/${proposal.app_id}/edit`}
+                            prefetch="click"
+                        >
+                            <CustomButton
+                                text="Edit Usulan"
+                                type="button"
+                                variant={'primary_ui'}
+                                className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
+                            />
+                        </Link>
+                    </div>
                 )}
 
                 <div className="space-y-3">
@@ -363,7 +368,7 @@ export default function ProposalDetail({
                     </CustomCard>
                 </div>
 
-                {/* ============================= CANCEL CONFIRMATION DIALOG ============================= */}
+                {/* ============================= APPROVAL DIALOG ============================= */}
                 <Dialog
                     open={openConfirmation}
                     onOpenChange={setOpenConfirmation}

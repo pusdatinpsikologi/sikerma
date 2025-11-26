@@ -16,7 +16,7 @@ class SingleProposalSubmissionDTO
         public readonly string $cooperation_period_in_text,
         public readonly string $funding_type,
         public readonly ?string $cooperation_value,
-        public readonly array $documents,
+        public readonly ?array $documents,
         public readonly ?array $draft_contract,
         public readonly ?string $contract_type,
         public readonly ?array $attachments,

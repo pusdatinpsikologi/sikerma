@@ -72,6 +72,39 @@ class DetailProposalSubmissionDTO
             'email' => $initiator->email,
         ];
 
+        $proposal->documents = $proposal->listOfDocuments->where('type', 'cooperative document')->transform(function ($document) {
+            return (object)[
+                'name' => $document->name,
+                'mime_type' => $document->mime_type,
+                'size' => $document->size,
+                'url' => $document->url,
+                'type' => $document->type,
+                'created_at' => $document->created_at,
+            ];
+        })->first();
+
+        $proposal->draft_contract = $proposal->listOfDocuments->where('type', 'cooperative draft contract')->transform(function ($document) {
+            return (object)[
+                'name' => $document->name,
+                'mime_type' => $document->mime_type,
+                'size' => $document->size,
+                'url' => $document->url,
+                'type' => $document->type,
+                'created_at' => $document->created_at,
+            ];
+        })->first();
+
+        $proposal->attachments = $proposal->listOfDocuments->where('type', 'cooperative attachment')->transform(function ($document) {
+            return (object)[
+                'name' => $document->name,
+                'mime_type' => $document->mime_type,
+                'size' => $document->size,
+                'url' => $document->url,
+                'type' => $document->type,
+                'created_at' => $document->created_at,
+            ];
+        })->all();
+
         return new self(
             $proposal->app_id,
             $proposal->code,
@@ -88,7 +121,7 @@ class DetailProposalSubmissionDTO
             $proposal->cooperation_value,
             $proposal->documents,
             $proposal->draft_contract,
-            $proposal->attachments,
+            $proposal->attachments === [] ? null : $proposal->attachments,
             $proposal->contract_type,
             $proposal->partners,
             $proposal->approval_logs,

@@ -106,6 +106,14 @@ export interface PartnerDetail {
     partner_type: string;
     partner_name: string;
 }
+export interface InitiatorDetail {
+    app_id: string;
+    name: string;
+    email: string;
+    occupation: string;
+    phone_number: string;
+    type: string;
+}
 
 export interface ApprovalLogs {
     app_id: string;
@@ -133,7 +141,8 @@ export interface ProposalSubmissionDetail {
     attachment: array | undefined;
     contract_type: string;
     partners: PartnerDetail[] | undefined;
-    approval_logs: ApprovalLogs[] | undefined;
+    initiator: InitiatorDetail;
+    approval_logs: ApprovalLogs[];
 }
 
 export interface ProposalReview {
@@ -566,5 +575,6 @@ export interface SharedInterface {
     auth: Auth;
     userTab: string;
     activityTab: string;
+    contractTab: string;
     [key: string]: unknown;
 }

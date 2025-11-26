@@ -6,10 +6,10 @@ use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\Models\ProposalSubmission;
 use App\Models\ProposalSubmissionApproval;
+use App\Models\ProposalSubmissionDocument;
 use App\Models\User;
 use App\Services\UtilService;
-
-use function PHPUnit\Framework\isEmpty;
+use Illuminate\Http\Request;
 
 class ProposalSubmissionRepository
 {
@@ -30,10 +30,7 @@ class ProposalSubmissionRepository
             "cooperation_period_in_text" => $dto->cooperation_period_in_text,
             "funding_type" => $dto->funding_type,
             "cooperation_value" => $dto->cooperation_value,
-            "documents" => $dto->documents,
-            "draft_contract" => $dto->draft_contract,
             "contract_type" => $dto->contract_type,
-            "attachments" => $dto->attachments,
             "created_by" => $initiator->email,
         ]);
         // first store for the initiator,
@@ -63,6 +60,49 @@ class ProposalSubmissionRepository
             'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
+
+        // also store the documents
+        $newDocument = ProposalSubmissionDocument::create([
+            'name' => $dto->documents['name'],
+            'mime_type' => $dto->documents['mime_type'],
+            'size' => $dto->documents['size'],
+            'url' => $dto->documents['url'],
+            'type' => 'cooperative document',
+            'created_by' => $initiator->email,
+        ]);
+        $newDocument->proposalSubmission()->associate($newProposal->id);
+        $newDocument->save();
+
+        if ($dto->draft_contract) {
+            $newDraftContract = ProposalSubmissionDocument::create([
+                'name' => $dto->draft_contract['name'],
+                'mime_type' => $dto->draft_contract['mime_type'],
+                'size' => $dto->draft_contract['size'],
+                'url' => $dto->draft_contract['url'],
+                'type' => 'cooperative draft contract',
+                'created_by' => $initiator->email,
+
+            ]);
+            $newDraftContract->proposalSubmission()->associate($newProposal->id);
+            $newDraftContract->save();
+        }
+
+        if ($dto->attachments) {
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $dto->attachments['name'],
+                    'mime_type' => $dto->attachments['mime_type'],
+                    'size' => $dto->attachments['size'],
+                    'url' => $dto->attachments['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($newProposal->id);
+                $newAttachment->save();
+            }
+        }
+
         $firstApproval->save();
         // finally, return the new proposal
         return $newProposal;
@@ -83,10 +123,7 @@ class ProposalSubmissionRepository
             "cooperation_period_in_text" => $dto->cooperation_period_in_text,
             "funding_type" => $dto->funding_type,
             "cooperation_value" => $dto->cooperation_value,
-            "documents" => $dto->documents,
-            "draft_contract" => $dto->draft_contract,
             "contract_type" => $dto->contract_type,
-            "attachments" => $dto->attachments,
             "created_by" => $initiator->email,
         ]);
         // first store for the initiator,
@@ -119,6 +156,49 @@ class ProposalSubmissionRepository
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
         $firstApproval->save();
+
+        //also store the documents
+        $newDocument = ProposalSubmissionDocument::create([
+            'name' => $dto->documents['name'],
+            'mime_type' => $dto->documents['mime_type'],
+            'size' => $dto->documents['size'],
+            'url' => $dto->documents['url'],
+            'type' => 'cooperative document',
+            'created_by' => $initiator->email,
+
+        ]);
+        $newDocument->proposalSubmission()->associate($newProposal->id);
+        $newDocument->save();
+
+        if ($dto->draft_contract) {
+            $newDraftContract = ProposalSubmissionDocument::create([
+                'name' => $dto->draft_contract['name'],
+                'mime_type' => $dto->draft_contract['mime_type'],
+                'size' => $dto->draft_contract['size'],
+                'url' => $dto->draft_contract['url'],
+                'type' => 'cooperative draft contract',
+                'created_by' => $initiator->email,
+
+            ]);
+            $newDraftContract->proposalSubmission()->associate($newProposal->id);
+            $newDraftContract->save();
+        }
+
+        if ($dto->attachments) {
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $dto->attachments['name'],
+                    'mime_type' => $dto->attachments['mime_type'],
+                    'size' => $dto->attachments['size'],
+                    'url' => $dto->attachments['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($newProposal->id);
+                $newAttachment->save();
+            }
+        }
         // sync status with proposal
         $newProposal->update(['latest_status' => $firstApproval->status, 'updated_by' => $initiator->email]);
         // finally, return the new proposal
@@ -141,10 +221,7 @@ class ProposalSubmissionRepository
             "cooperation_period_in_text" => $dto->cooperation_period_in_text,
             "funding_type" => $dto->funding_type,
             "cooperation_value" => $dto->cooperation_value,
-            "documents" => $dto->documents,
-            "draft_contract" => $dto->draft_contract,
             "contract_type" => $dto->contract_type,
-            "attachments" => $dto->attachments,
             "created_by" => $initiator->email,
         ]);
         // first store for the initiator,
@@ -164,16 +241,60 @@ class ProposalSubmissionRepository
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
         $firstApproval->save();
+
+        // also store the documents
+        $newDocument = ProposalSubmissionDocument::create([
+            'name' => $dto->documents['name'],
+            'mime_type' => $dto->documents['mime_type'],
+            'size' => $dto->documents['size'],
+            'url' => $dto->documents['url'],
+            'type' => 'cooperative document',
+            'created_by' => $initiator->email,
+
+        ]);
+        $newDocument->proposalSubmission()->associate($newProposal->id);
+        $newDocument->save();
+
+        if ($dto->draft_contract) {
+            $newDraftContract = ProposalSubmissionDocument::create([
+                'name' => $dto->draft_contract['name'],
+                'mime_type' => $dto->draft_contract['mime_type'],
+                'size' => $dto->draft_contract['size'],
+                'url' => $dto->draft_contract['url'],
+                'type' => 'cooperative draft contract',
+                'created_by' => $initiator->email,
+
+            ]);
+            $newDraftContract->proposalSubmission()->associate($newProposal->id);
+            $newDraftContract->save();
+        }
+
+        if ($dto->attachments) {
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $dto->attachments['name'],
+                    'mime_type' => $dto->attachments['mime_type'],
+                    'size' => $dto->attachments['size'],
+                    'url' => $dto->attachments['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($newProposal->id);
+                $newAttachment->save();
+            }
+        }
         // finally, return the new proposal
         return $newProposal;
     }
 
     // from iniator only
-    public function getAllProposalFromInitiator(): array
+    public function getAllProposalFromInitiator(Request $request): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
-            'personInCharges'
+            'personInCharges',
+            'listOfDocuments'
         ])
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->guard('web')->user()->id);
@@ -198,7 +319,8 @@ class ProposalSubmissionRepository
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
-            'personInCharges'
+            'personInCharges',
+            'listOfDocuments'
         ])
             ->select(
                 'id',
@@ -221,7 +343,8 @@ class ProposalSubmissionRepository
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
             'users.partner:id,name',
-            'approvals:id,app_id,approver_email,status,notes,created_at,proposal_submission_id'
+            'approvals:id,app_id,approver_email,status,notes,created_at,proposal_submission_id',
+            'listOfDocuments:id,name,mime_type,size,url,type,created_at,proposal_submission_id',
         ])
             ->whereHas('users', function ($query) use ($initiatorId) {
                 $query->where('users.id', $initiatorId);
@@ -242,10 +365,7 @@ class ProposalSubmissionRepository
                 'cooperation_period_in_text',
                 'funding_type',
                 'cooperation_value',
-                'documents',
-                'draft_contract',
                 'contract_type',
-                'attachments',
                 'deleted_at',
             )
             ->first();
@@ -256,7 +376,8 @@ class ProposalSubmissionRepository
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
             'users.partner:id,name',
-            'approvals:id,app_id,approver_email,status,notes,created_at,proposal_submission_id'
+            'approvals:id,app_id,approver_email,status,notes,created_at,proposal_submission_id',
+            'listOfDocuments:id,name,mime_type,size,url,type,created_at,proposal_submission_id',
         ])
             ->where('app_id', $app_id)
             ->select(
@@ -274,10 +395,7 @@ class ProposalSubmissionRepository
                 'cooperation_period_in_text',
                 'funding_type',
                 'cooperation_value',
-                'documents',
-                'draft_contract',
                 'contract_type',
-                'attachments',
                 'deleted_at'
             )
             ->first();
@@ -334,6 +452,7 @@ class ProposalSubmissionRepository
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,occupation,phone_number,email',
             'users.partner:id,name',
+            'listOfDocuments:id,name,mime_type,size,url,type,created_at,proposal_submission_id',
         ])
             ->where('app_id', $app_id)
             ->select(
@@ -347,14 +466,11 @@ class ProposalSubmissionRepository
                 'cooperation_scope',
                 'cooperation_period_in_numeric',
                 'cooperation_period_in_text',
-                'draft_contract',
                 'contract_type',
                 'funding_type',
                 'cooperation_value',
                 'created_at',
                 'latest_status',
-                'documents',
-                'attachments'
             )
             ->first();
     }

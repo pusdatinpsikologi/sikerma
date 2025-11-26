@@ -817,6 +817,7 @@ export default function ProposalSubmissionForm() {
                                         setOpenPartnerForm(false);
                                         setOpenPartnerDialog(true);
                                     }}
+                                    onError={(e) => console.log(e)}
                                     options={{
                                         preserveScroll: true,
                                         preserveState: true,

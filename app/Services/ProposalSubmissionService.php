@@ -10,6 +10,7 @@ use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Events\CanceledProposalByInitiatorEvent;
 use App\Events\SubmittedProposalForInitiatorEvent;
 use App\Repository\ProposalSubmissionRepository;
+use Illuminate\Http\Request;
 
 class ProposalSubmissionService
 {
@@ -35,28 +36,28 @@ class ProposalSubmissionService
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
-    public function getAllProposal(): array
+    public function getAllProposal(Request $request): array
     {
         $userRole = auth()->guard('web')->user()->roles->first()?->name;
         $allProposalSubmissions = [];
 
         if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {
-            $allProposalSubmissions = $this->getAllProposalExceptInitiator();
+            $allProposalSubmissions = $this->getAllProposalExceptInitiator($request);
         } else {
-            $allProposalSubmissions = $this->getAllProposalFromInitiator();
+            $allProposalSubmissions = $this->getAllProposalFromInitiator($request);
         }
         return $allProposalSubmissions;
     }
 
-    public function getAllProposalFromInitiator(): array
+    public function getAllProposalFromInitiator(Request $request): array
     {
-        $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator();
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator($request);
         return ListProposalSubmissionDTO::fromCollection($allProposal);
     }
 
-    public function getAllProposalExceptInitiator(): array
+    public function getAllProposalExceptInitiator(Request $request): array
     {
-        $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiator();
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiator($request);
         return ListProposalSubmissionDTO::fromCollection($allProposal);
     }
 
