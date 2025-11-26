@@ -555,9 +555,7 @@ export default function ProposalSubmissionForm() {
                                             setData('cooperation_value', '');
                                         }
                                     }}
-                                    defaultValue={
-                                        data.cooperation_value as string
-                                    }
+                                    defaultValue={data.funding_type as string}
                                 >
                                     {errors.funding_type && (
                                         <p className="text-xs text-red-500">

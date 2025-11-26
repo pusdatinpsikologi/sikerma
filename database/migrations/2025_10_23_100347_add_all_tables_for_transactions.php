@@ -36,6 +36,22 @@ return new class extends Migration
             $table->index(['cooperation_name', 'latest_status'], 'proposal_submission_index');
         });
 
+        Schema::create('proposal_submission_documents', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('proposal_submission_id')->nullable();
+            $table->foreign('proposal_submission_id')->references('id')->on('proposal_submissions');
+            $table->string('name');
+            $table->string('mime_type');
+            $table->bigInteger('size');
+            $table->text('url');
+            $table->string('type');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->string('updated_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
+        });
+
         Schema::create('proposal_submission_accounts', function (Blueprint $table) {
             $table->id()->generatedAs()->always();
             $table->string('app_id', length: 15)->unique();
@@ -145,7 +161,7 @@ return new class extends Migration
             $table->string('version_name');
             $table->text('notes')->nullable();
             $table->string('status')->default('draft');
-            $table->string('file_name');
+            $table->string('name');
             $table->string('mime_type');
             $table->bigInteger('size');
             $table->text('url');
@@ -222,7 +238,7 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('activity_work_list_id')->nullable();
             $table->foreign('activity_work_list_id')->references('id')->on('activity_work_lists');
-            $table->string('file_name');
+            $table->string('name');
             $table->string('mime_type');
             $table->bigInteger('size');
             $table->text('url');
@@ -236,7 +252,7 @@ return new class extends Migration
             $table->string('app_id', length: 15)->unique();
             $table->unsignedBigInteger('activity_id')->nullable();
             $table->foreign('activity_id')->references('id')->on('activities');
-            $table->string('file_name');
+            $table->string('name');
             $table->string('mime_type');
             $table->bigInteger('size');
             $table->text('url');

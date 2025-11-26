@@ -50,6 +50,11 @@ class ProposalSubmission extends Model
         'updated_by',
     ];
 
+    public function documents(): HasMany
+    {
+        return $this->hasMany(ProposalSubmissionDocument::class);
+    }
+
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'proposal_submission_accounts')
