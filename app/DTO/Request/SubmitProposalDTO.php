@@ -5,6 +5,7 @@ namespace App\DTO\Request;
 class SubmitProposalDTO
 {
     public function __construct(
+        public readonly ?string $app_id,
         public readonly string $cooperation_area,
         public readonly string $cooperation_activity,
         public readonly string $submission_response_deadline,
@@ -24,6 +25,7 @@ class SubmitProposalDTO
     public static function fromRequest(array $request): self
     {
         return new self(
+            $request['app_id'] ?? null,
             $request['cooperation_area'],
             $request['cooperation_activity'],
             $request['submission_response_deadline'],

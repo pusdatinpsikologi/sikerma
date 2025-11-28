@@ -62,6 +62,7 @@ export interface PartnerList {
 }
 
 export interface ProposalSubmission {
+    app_id?: string;
     cooperation_area: string;
     cooperation_activity: string;
     submission_response_deadline: Date | undefined;
@@ -95,6 +96,9 @@ export interface ProposalSubmissionList {
     cooperation_activity: string;
     submission_response_deadline: Date | undefined;
     latest_status: string;
+    approval_pending_count: number;
+    approval_revision_count: number;
+    approvals: ApprovalLogs[];
 }
 
 export interface PartnerDetail {
@@ -143,6 +147,8 @@ export interface ProposalSubmissionDetail {
     partners: PartnerDetail[] | undefined;
     initiator: InitiatorDetail;
     approval_logs: ApprovalLogs[];
+    pending_approvals: ApprovalLogs[];
+    revision_approvals: ApprovalLogs[];
 }
 
 export interface ProposalReview {

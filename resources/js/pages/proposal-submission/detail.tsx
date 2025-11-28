@@ -163,7 +163,7 @@ export default function ProposalSubmissionDetail() {
                 <div className="flex flex-col gap-8 px-[180px] py-10">
                     <div>
                         <CustomBreadcrumbDesktop
-                            text="Daftar Staff"
+                            text="Kerja Sama"
                             className="text-blue-process"
                             href="/cooperative-contract"
                         />
@@ -265,7 +265,7 @@ export default function ProposalSubmissionDetail() {
                             <CustomCard className="h-[350px] max-h-[350px] w-full space-y-5 font-inter">
                                 <FormSection name="Status" className="px-0" />
 
-                                <div className="space-y-4">
+                                <div className="max-h-[350px] space-y-4 overflow-auto">
                                     {proposal_submission?.approval_logs?.map(
                                         (log, index: number) => {
                                             return (
@@ -301,27 +301,32 @@ export default function ProposalSubmissionDetail() {
                                                                     </p>
                                                                 )}
                                                             </div>
-                                                            {auth.user.roles[0]
+                                                            {((auth.user
+                                                                .roles[0]
                                                                 .name ===
                                                                 'approver' &&
                                                                 index ===
                                                                     proposal_submission
                                                                         ?.approval_logs
                                                                         ?.length -
-                                                                        1 && (
-                                                                    <CustomButton
-                                                                        text="Ubah Status"
-                                                                        variant={
-                                                                            'primary_ui'
-                                                                        }
-                                                                        onClick={() =>
-                                                                            setOpenApprovalDialog(
-                                                                                true,
-                                                                            )
-                                                                        }
-                                                                        className="w-fit cursor-pointer bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
-                                                                    />
-                                                                )}
+                                                                        1 &&
+                                                                proposal_submission.latest_status !==
+                                                                    'Disetujui') ||
+                                                                proposal_submission.latest_status ===
+                                                                    'Ditolak') && (
+                                                                <CustomButton
+                                                                    text="Ubah Status"
+                                                                    variant={
+                                                                        'primary_ui'
+                                                                    }
+                                                                    onClick={() =>
+                                                                        setOpenApprovalDialog(
+                                                                            true,
+                                                                        )
+                                                                    }
+                                                                    className="w-fit cursor-pointer bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
+                                                                />
+                                                            )}
 
                                                             {/* ============================= APPROVAL DIALOG ============================= */}
                                                             <Dialog
@@ -605,7 +610,7 @@ export default function ProposalSubmissionDetail() {
                                         </div>
                                     </div>
                                 </div>
-                                <div>
+                                <div className="space-y-2.5">
                                     <CustomFilePreview>
                                         <div>
                                             <p className="text-sm text-soft-gray">

@@ -28,6 +28,7 @@ export default function CooperativeContract() {
     const params = new URLSearchParams(page.url.split('?')[1]);
     const [tab, setTab] = useState(params.get('tab') ?? 'proposal');
     const user_role = auth.user.roles[0].name;
+    console.log(proposal_submissions);
 
     const debounceSeach = useDebounce((query: string) => {
         router.get(
@@ -174,16 +175,51 @@ export default function CooperativeContract() {
                                                 </p>
 
                                                 <div className="flex flex-wrap gap-2">
+                                                    {/* Status: Menunggu Persetujuan */}
+                                                    <CustomTag
+                                                        classNames={`pr-8 uppercase ${getTagColorForProposal(
+                                                            'Menunggu Persetujuan',
+                                                        )}`}
+                                                    >
+                                                        <div className="pt-1">
+                                                            <p className="text-xs font-bold uppercase">
+                                                                menunggu
+                                                            </p>
+                                                        </div>
+                                                    </CustomTag>
+                                                    {/* Status: Revisi */}
+                                                    <CustomTag
+                                                        classNames={`pr-3 ${getTagColorForProposal(
+                                                            'Revisi',
+                                                        )} `}
+                                                    >
+                                                        <div className="flex justify-between gap-4">
+                                                            <div className="my-auto">
+                                                                <p className="text-xs font-bold uppercase">
+                                                                    revisi
+                                                                </p>
+                                                            </div>
+                                                            <p className="rounded-[30px] bg-white px-[7px] py-1 text-xs font-semibold text-tight-blue">
+                                                                Ke-
+                                                                {
+                                                                    proposal.approval_revision_count
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                    </CustomTag>
+                                                    {/* Status: Disetujui or Ditolak */}
                                                     <CustomTag
                                                         classNames={`pr-8 uppercase ${getTagColorForProposal(
                                                             proposal.latest_status,
-                                                        )}`}
+                                                        )} ${proposal.latest_status === 'Disetujui' || proposal.latest_status === 'Ditolak' ? 'block' : 'hidden'}`}
                                                     >
-                                                        <p className="text-[13px] font-bold">
-                                                            {
-                                                                proposal.latest_status
-                                                            }
-                                                        </p>
+                                                        <div className="pt-1">
+                                                            <p className="text-xs font-bold uppercase">
+                                                                {
+                                                                    proposal.latest_status
+                                                                }
+                                                            </p>
+                                                        </div>
                                                     </CustomTag>
                                                 </div>
                                             </CustomCard>
@@ -473,15 +509,52 @@ export default function CooperativeContract() {
                                             {proposal.cooperation_name}
                                         </p>
 
-                                        <div className="flex flex-wrap gap-2">
+                                        <div className="grid grid-cols-3 gap-2">
+                                            {/* Status: Menunggu Persetujuan */}
                                             <CustomTag
-                                                classNames={`pr-8 uppercase ${getTagColorForProposal(
+                                                classNames={`pr-8  ${getTagColorForProposal(
+                                                    'Menunggu Persetujuan',
+                                                )}`}
+                                            >
+                                                <div className="pt-1">
+                                                    <p className="text-xs font-bold uppercase">
+                                                        menunggu
+                                                    </p>
+                                                </div>
+                                            </CustomTag>
+
+                                            {/* Status: Revisi */}
+                                            <CustomTag
+                                                classNames={`pr-3 ${getTagColorForProposal(
+                                                    'Revisi',
+                                                )} `}
+                                            >
+                                                <div className="flex justify-between">
+                                                    <div className="my-auto">
+                                                        <p className="text-xs font-bold uppercase">
+                                                            revisi
+                                                        </p>
+                                                    </div>
+                                                    <p className="rounded-[30px] bg-white px-[7px] py-1 text-xs font-semibold text-tight-blue">
+                                                        Ke-
+                                                        {
+                                                            proposal.approval_revision_count
+                                                        }
+                                                    </p>
+                                                </div>
+                                            </CustomTag>
+
+                                            {/* Status: Disetujui or Ditolak */}
+                                            <CustomTag
+                                                classNames={`pr-8  ${getTagColorForProposal(
                                                     proposal.latest_status,
                                                 )}`}
                                             >
-                                                <p className="text-xs font-bold">
-                                                    {proposal.latest_status}
-                                                </p>
+                                                <div className="pt-1">
+                                                    <p className="text-xs font-bold uppercase">
+                                                        {proposal.latest_status}
+                                                    </p>
+                                                </div>
                                             </CustomTag>
                                         </div>
                                     </CustomCard>
@@ -489,8 +562,6 @@ export default function CooperativeContract() {
                             ))}
                         </div>
                     </div>
-
-                    {/* ======================================= CIVITAS TABLE ======================================= */}
                 </div>
             </DesktopLayout>
         </div>

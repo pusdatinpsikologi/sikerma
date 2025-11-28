@@ -1,4 +1,8 @@
-import { formatCurrency, formatDate } from '@/lib/utils';
+import {
+    formatCurrency,
+    formatDate,
+    formatDateWithTimezone,
+} from '@/lib/utils';
 import type { ProposalReview, ProposalSubmissionDetail } from '@/types';
 import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
@@ -28,6 +32,8 @@ export default function ProposalDetail({
     user_role?: string;
 }) {
     const [openConfirmation, setOpenConfirmation] = useState(false);
+    const [openRevisionApprovalDialog, setOpenRevisionApprovalDialog] =
+        useState(false);
     const { data, setData, errors, post } = useForm<ProposalReview>({
         proposal_submission_id: proposal.app_id,
         status: '',
@@ -35,6 +41,11 @@ export default function ProposalDetail({
     });
 
     console.log(proposal);
+
+    const latest_pending_approval = proposal.pending_approvals[0];
+    const latest_revision_approval = proposal.revision_approvals[0];
+    const latest_approval =
+        proposal.approval_logs[proposal.approval_logs.length - 1];
 
     const formatApprovalDate = (date: Date) => {
         const dateObject = new Date(date);
@@ -66,6 +77,9 @@ export default function ProposalDetail({
     const onClickStatus = (status: string) => {
         if (status === 'Menunggu Persetujuan') {
             setOpenConfirmation(true);
+        }
+        if (status === 'Revisi') {
+            setOpenRevisionApprovalDialog(true);
         }
     };
 
@@ -159,67 +173,162 @@ export default function ProposalDetail({
                     </CustomCard>
                 </div>
 
-                <div className="flex gap-2">
-                    {proposal.approval_logs?.map((approval, index) => (
-                        <div className="relative w-1/2" key={approval.app_id}>
-                            {proposal.approval_logs &&
-                                proposal.approval_logs?.length - 1 !==
-                                    index && (
-                                    <div className="absolute -right-5 z-20 translate-y-10/12">
-                                        <img
-                                            src="/approval-arrow.svg"
-                                            alt="Approval Arrow"
-                                        />
-                                    </div>
-                                )}
+                <div className="overflow-auto px-2 py-1">
+                    <div className="flex gap-2">
+                        <div className="relative w-full">
+                            <div className="absolute -right-5 z-20 translate-y-12">
+                                <img
+                                    src="/approval-arrow.svg"
+                                    alt="Approval Arrow"
+                                />
+                            </div>
 
-                            <CustomCard className="space-y-4 px-5 py-[15px]">
-                                <div className="space-y-4">
+                            <CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
+                                {/* Status: Menunggu Persetujuan */}
+                                <div className="space-y-2">
                                     <button
                                         type="button"
                                         className="w-full"
                                         onClick={() => {
                                             if (user_role === 'approver') {
-                                                onClickStatus(approval.status);
+                                                onClickStatus(
+                                                    latest_pending_approval.status,
+                                                );
                                             }
                                         }}
                                     >
                                         <CustomTag
                                             classNames={`px-2 ${getTagColor(
-                                                approval.status,
+                                                'Menunggu Persetujuan',
                                             )}`}
                                         >
-                                            <p className="text-[10px] font-semibold">
-                                                {approval.status}
+                                            <p className="truncate text-[10px] font-semibold">
+                                                <span className="uppercase">
+                                                    menunggu
+                                                </span>{' '}
+                                                Ke-
+                                                {
+                                                    proposal.pending_approvals
+                                                        .length
+                                                }
                                             </p>
                                         </CustomTag>
                                     </button>
-                                    <p className="text-[10px]">
+                                    <p className="text-[10px] font-semibold text-meteorite">
                                         {formatApprovalDate(
-                                            approval.created_at,
+                                            latest_pending_approval.created_at,
                                         )}
                                     </p>
                                 </div>
                             </CustomCard>
                         </div>
-                    ))}
+
+                        <div className="relative w-full">
+                            {(proposal.latest_status === 'Disetujui' ||
+                                proposal.latest_status === 'Ditolak') && (
+                                <div className="absolute -right-5 z-20 translate-y-12">
+                                    <img
+                                        src="/approval-arrow.svg"
+                                        alt="Approval Arrow"
+                                    />
+                                </div>
+                            )}
+
+                            <CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
+                                {/* Status: Revisi */}
+                                <div className="space-y-2">
+                                    <button
+                                        type="button"
+                                        className="w-full"
+                                        onClick={() => {
+                                            onClickStatus(
+                                                latest_revision_approval.status,
+                                            );
+                                        }}
+                                    >
+                                        <CustomTag
+                                            classNames={`px-2 ${getTagColor(
+                                                'Revisi',
+                                            )}`}
+                                        >
+                                            <p className="truncate text-[10px] font-semibold">
+                                                <span className="uppercase">
+                                                    revisi
+                                                </span>{' '}
+                                                Ke-
+                                                {
+                                                    proposal.revision_approvals
+                                                        .length
+                                                }
+                                            </p>
+                                        </CustomTag>
+                                    </button>
+                                    <p className="text-[10px] font-semibold text-meteorite">
+                                        {formatApprovalDate(
+                                            latest_revision_approval.created_at,
+                                        )}
+                                    </p>
+                                    <div>
+                                        <p className="text-[10px] text-meteorite">
+                                            Catatan:
+                                        </p>
+                                        <p className="text-[10px] text-meteorite">
+                                            {latest_revision_approval.notes}
+                                        </p>
+                                    </div>
+                                </div>
+                            </CustomCard>
+                        </div>
+
+                        <div className="w-full">
+                            <CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
+                                {/* Status: Disetujui or Ditolak */}
+                                <div className="space-y-2">
+                                    <CustomTag
+                                        classNames={`px-2 ${getTagColor(
+                                            proposal.latest_status,
+                                        )}`}
+                                    >
+                                        <p className="text-center text-[10px] font-semibold uppercase">
+                                            {proposal.latest_status}
+                                        </p>
+                                    </CustomTag>
+                                    <p className="text-[10px] font-semibold text-meteorite">
+                                        {formatApprovalDate(
+                                            latest_approval.created_at,
+                                        )}
+                                    </p>
+                                    <div>
+                                        <p className="text-[10px] text-meteorite">
+                                            Catatan:
+                                        </p>
+                                        <p className="text-[10px] text-meteorite">
+                                            {latest_approval.notes}
+                                        </p>
+                                    </div>
+                                </div>
+                            </CustomCard>
+                        </div>
+                    </div>
                 </div>
 
-                {proposal.latest_status === 'Menunggu Persetujuan' && (
-                    <div className="space-y-3">
-                        <Link
-                            href={`/proposal-submission/${proposal.app_id}/edit`}
-                            prefetch="click"
-                        >
-                            <CustomButton
-                                text="Edit Usulan"
-                                type="button"
-                                variant={'primary_ui'}
-                                className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
-                            />
-                        </Link>
-                    </div>
-                )}
+                {user_role !== 'approver' &&
+                    (proposal.latest_status === 'Menunggu Persetujuan' ||
+                        proposal.latest_status === 'Revisi') && (
+                        <div className="space-y-3">
+                            <Link
+                                href={`/proposal-submission/${proposal.app_id}/edit`}
+                                prefetch="click"
+                            >
+                                <CustomButton
+                                    text="Edit Usulan"
+                                    type="button"
+                                    variant={'primary_ui'}
+                                    className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
+                                />
+                            </Link>
+                        </div>
+                    )}
 
                 <div className="space-y-3">
                     <p className="font-quicksand font-bold">Mitra</p>
@@ -246,7 +355,7 @@ export default function ProposalDetail({
                                             <p className="text-sm text-soft-gray">
                                                 Email
                                             </p>
-                                            <p className="w-32 truncate text-sm font-medium">
+                                            <p className="w-44 truncate text-sm font-medium">
                                                 {pic.email}
                                             </p>
                                         </div>
@@ -380,46 +489,95 @@ export default function ProposalDetail({
                         </DialogHeader>
                         <form onSubmit={submit}>
                             <div className="space-y-8">
-                                {/* <div className="flex flex-col items-center justify-center">
-                                    <img
-                                        src="/warning-dialog.svg"
-                                        alt="Warning Confirmation Icon"
-                                    />
-                                    <p className="text-center font-medium text-meteorite">
-                                        Batalkan Pengajuan Proposal Kerja Sama
-                                        ini?
-                                    </p>
-                                </div> */}
                                 <CustomTextarea
                                     labelID="notes"
-                                    labelName="Catatan"
+                                    labelName="Komentar"
                                     inputID="notes"
                                     onChangeInput={(e) =>
                                         setData('notes', e.target.value)
                                     }
+                                    className="h-20"
                                 />
-                                <div className="flex w-full gap-2">
+                                <div className="space-y-4">
+                                    <div className="flex w-full gap-2">
+                                        <CustomButton
+                                            text="Revisi"
+                                            variant="primary_ui"
+                                            type="submit"
+                                            className="cursor-pointer bg-mist-grey text-soft-gray hover:bg-mist-grey"
+                                            onClick={() =>
+                                                setData('status', 'Revisi')
+                                            }
+                                        />
+                                        <CustomButton
+                                            text="Setujui"
+                                            variant="primary_ui"
+                                            type="submit"
+                                            onClick={() =>
+                                                setData('status', 'Disetujui')
+                                            }
+                                            className="cursor-pointer bg-blue-ui text-white-mist hover:bg-blue-ui"
+                                        />
+                                    </div>
                                     <CustomButton
-                                        text="Ya, Batalkan"
-                                        variant="primary_ui"
-                                        type="button"
-                                        className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-                                        onClick={() =>
-                                            setOpenConfirmation(false)
-                                        }
-                                    />
-                                    <CustomButton
-                                        text="Setujui"
-                                        variant="primary_ui"
+                                        text="Tolak Pengajuan"
+                                        variant="ghost"
                                         type="submit"
                                         onClick={() =>
                                             setData('status', 'Disetujui')
                                         }
-                                        className="bg-yellow-golden text-white-mist hover:bg-yellow-golden"
+                                        className="cursor-pointer text-warm-red-hover hover:text-warm-red-hover"
                                     />
                                 </div>
                             </div>
                         </form>
+                    </DialogContent>
+                </Dialog>
+
+                {/* ============================= REVISION DIALOG ============================= */}
+                <Dialog
+                    open={openRevisionApprovalDialog}
+                    onOpenChange={setOpenRevisionApprovalDialog}
+                >
+                    <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                        <DialogHeader>
+                            <DialogTitle
+                                title="Revisi"
+                                className="font-inter font-medium"
+                            >
+                                Revisi
+                            </DialogTitle>
+                            <DialogDescription hidden />
+                        </DialogHeader>
+                        {proposal.revision_approvals.map((approval, index) => (
+                            <CustomCard
+                                key={approval.app_id}
+                                className="space-y-4"
+                            >
+                                <CustomTag classNames="bg-tight-blue text-sm font-semibold w-[110px]">
+                                    <span className="uppercase">Revisi</span> ke{' '}
+                                    {index + 1}
+                                </CustomTag>
+                                <div className="space-y-1">
+                                    <p className="text-sm text-soft-gray">
+                                        Tanggal:
+                                    </p>
+                                    <p className="text-sm font-medium text-meteorite">
+                                        {formatDateWithTimezone(
+                                            approval.created_at,
+                                        )}
+                                    </p>
+                                </div>
+                                <div className="space-y-1">
+                                    <p className="text-sm text-soft-gray">
+                                        Catatan:
+                                    </p>
+                                    <p className="text-sm font-medium text-meteorite">
+                                        {approval.notes}
+                                    </p>
+                                </div>
+                            </CustomCard>
+                        ))}
                     </DialogContent>
                 </Dialog>
 

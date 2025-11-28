@@ -17,6 +17,9 @@ class ListProposalSubmissionDTO
         public readonly string $submission_response_deadline,
         public readonly string $latest_status,
         public readonly ?Collection $personInCharges,
+        public readonly array $approvals,
+        public readonly int $approval_pending_count,
+        public readonly int $approval_revision_count,
     ) {}
 
     /**
@@ -36,6 +39,9 @@ class ListProposalSubmissionDTO
             $proposal->submission_response_deadline,
             $proposal->latest_status,
             $proposal->personInCharges,
+            $proposal->approvals,
+            $proposal->approval_pending_count,
+            $proposal->approval_revision_count,
         );
     }
 
@@ -58,6 +64,16 @@ class ListProposalSubmissionDTO
                 ];
             });
 
+            $proposal->approval_pending_count = $proposal->approvals->where('status', 'Menunggu Persetujuan')->count();
+            $proposal->approval_revision_count = $proposal->approvals->where('status', 'Revisi')->count();
+            $proposal->approvals = $proposal->approvals->transform(function ($approval) {
+                return (object)[
+                    'app_id' => $approval->app_id,
+                    'status' => $approval->status,
+                    'notes' => $approval->notes,
+                    'created_at' => $approval->created_at,
+                ];
+            })->all();
             $proposal->partners = $partners->all();
             return self::fromModel($proposal);
         }, $proposals);

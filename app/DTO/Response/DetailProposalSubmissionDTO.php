@@ -30,6 +30,8 @@ class DetailProposalSubmissionDTO
         public readonly ?Collection $personInCharges,
         public readonly ?Collection $approvals,
         public readonly ?string $deleted_at,
+        public readonly array $pending_approvals,
+        public readonly array $revision_approvals,
     ) {}
 
     /**
@@ -74,6 +76,7 @@ class DetailProposalSubmissionDTO
 
         $proposal->documents = $proposal->listOfDocuments->where('type', 'cooperative document')->transform(function ($document) {
             return (object)[
+                'app_id' => $document->app_id,
                 'name' => $document->name,
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
@@ -85,6 +88,7 @@ class DetailProposalSubmissionDTO
 
         $proposal->draft_contract = $proposal->listOfDocuments->where('type', 'cooperative draft contract')->transform(function ($document) {
             return (object)[
+                'app_id' => $document->app_id,
                 'name' => $document->name,
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
@@ -96,6 +100,7 @@ class DetailProposalSubmissionDTO
 
         $proposal->attachments = $proposal->listOfDocuments->where('type', 'cooperative attachment')->transform(function ($document) {
             return (object)[
+                'app_id' => $document->app_id,
                 'name' => $document->name,
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
@@ -104,6 +109,34 @@ class DetailProposalSubmissionDTO
                 'created_at' => $document->created_at,
             ];
         })->all();
+
+        $proposal->pending_approvals = $proposal->approvals
+            ->where('status', 'Menunggu Persetujuan')
+            ->sortByDesc('created_at')
+            ->transform(function ($approval) {
+                return (object)[
+                    'app_id' => $approval->app_id,
+                    'status' => $approval->status,
+                    'notes' => $approval->notes,
+                    'created_at' => $approval->created_at,
+                ];
+            })
+            ->values()
+            ->all();
+
+        $proposal->revision_approvals = $proposal->approvals
+            ->where('status', 'Revisi')
+            ->sortByDesc('created_at')
+            ->transform(function ($approval) {
+                return (object)[
+                    'app_id' => $approval->app_id,
+                    'status' => $approval->status,
+                    'notes' => $approval->notes,
+                    'created_at' => $approval->created_at,
+                ];
+            })
+            ->values()
+            ->all();
 
         return new self(
             $proposal->app_id,
@@ -129,6 +162,8 @@ class DetailProposalSubmissionDTO
             $proposal->personInCharges,
             $proposal->approvals,
             $proposal->deleted_at,
+            $proposal->pending_approvals,
+            $proposal->revision_approvals,
         );
     }
 }

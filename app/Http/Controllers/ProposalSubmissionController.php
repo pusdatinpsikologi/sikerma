@@ -72,7 +72,7 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
-    public function submitProposal(Request $request)
+    public function getValidRequest(Request $request)
     {
         $validRequest = $request->validate([
             'cooperation_area' => 'required',
@@ -91,37 +91,62 @@ class ProposalSubmissionController extends Controller
             'partners' => 'nullable'
         ]);
 
+        if ($request->get('app_id')) {
+            $validRequest['app_id'] = $request->get('app_id');
+        }
+
         if ($request->get('funding_type') === 'Nominal') {
             $request->validate(['cooperation_value' => 'required|numeric']);
         }
 
-        $validRequest['documents'] =  [
-            'name' => $validRequest['documents']->getClientOriginalName(),
-            'mime_type' => $validRequest['documents']->getClientMimeType(),
-            'size' => $validRequest['documents']->getSize(),
-            'url' => $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission')
-        ];
-
-        if ($validRequest['draft_contract']) {
-            $validRequest['draft_contract'] = [
-                'name' => $validRequest['draft_contract']->getClientOriginalName(),
-                'mime_type' => $validRequest['draft_contract']->getClientMimeType(),
-                'size' => $validRequest['draft_contract']->getSize(),
-                'url' => $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract')
+        // kalo ada file, simpen dulu
+        if (gettype($validRequest['documents']) !== 'array') {
+            $validRequest['documents'] =  [
+                'name' => $validRequest['documents']->getClientOriginalName(),
+                'mime_type' => $validRequest['documents']->getClientMimeType(),
+                'size' => $validRequest['documents']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['documents'], 'proposal-submission')
             ];
         }
-        if ($validRequest['attachments']) {
-            $validRequest['attachments'] =  [
-                'name' => $validRequest['attachments']->getClientOriginalName(),
-                'mime_type' => $validRequest['attachments']->getClientMimeType(),
-                'size' => $validRequest['attachments']->getSize(),
-                'url' => $this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')
-            ];
+        // kalo ada file, simpen dulu
+        if (array_key_exists('draft_contract', $validRequest) && gettype($validRequest['draft_contract']) !== 'array') {
+            if ($validRequest['draft_contract']) {
+                $validRequest['draft_contract'] = [
+                    'name' => $validRequest['draft_contract']->getClientOriginalName(),
+                    'mime_type' => $validRequest['draft_contract']->getClientMimeType(),
+                    'size' => $validRequest['draft_contract']->getSize(),
+                    'url' => $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract')
+                ];
+            }
         }
+        // kalo ada file, simpen dulu
+        if (array_key_exists('attachments', $validRequest) && gettype($validRequest['attachments']) !== 'array') {
+            if ($validRequest['attachments']) {
+                $validRequest['attachments'] =  [
+                    'name' => $validRequest['attachments']->getClientOriginalName(),
+                    'mime_type' => $validRequest['attachments']->getClientMimeType(),
+                    'size' => $validRequest['attachments']->getSize(),
+                    'url' => $this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')
+                ];
+            }
+        }
+        return $validRequest;
+    }
 
+    public function submitProposal(Request $request)
+    {
+        $validRequest = $this->getValidRequest($request);
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
         return to_route('cooperative-contracts');
+    }
+
+    public function updateProposal(Request $request)
+    {
+        $validRequest = $this->getValidRequest($request);
+        $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
+        $this->proposalSubmissionService->update($requestPayloadDTO);
+        return to_route('proposal-detail', ['id' => $requestPayloadDTO->app_id]);
     }
 
     public function getProposalSubmissionByID(Request $request)

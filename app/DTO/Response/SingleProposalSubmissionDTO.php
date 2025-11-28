@@ -16,10 +16,7 @@ class SingleProposalSubmissionDTO
         public readonly string $cooperation_period_in_text,
         public readonly string $funding_type,
         public readonly ?string $cooperation_value,
-        public readonly ?array $documents,
-        public readonly ?array $draft_contract,
         public readonly ?string $contract_type,
-        public readonly ?array $attachments,
         public readonly ?string $latest_status,
         public readonly string $created_by,
     ) {}
@@ -40,10 +37,7 @@ class SingleProposalSubmissionDTO
             $proposal->cooperation_period_in_text,
             $proposal->funding_type,
             $proposal->cooperation_value,
-            $proposal->documents,
-            $proposal->draft_contract,
             $proposal->contract_type,
-            $proposal->attachments,
             $proposal->latest_status,
             $proposal->created_by,
         );

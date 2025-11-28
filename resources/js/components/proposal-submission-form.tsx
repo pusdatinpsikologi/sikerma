@@ -45,7 +45,8 @@ export default function ProposalSubmissionForm() {
         );
     }, 300);
 
-    const { data, setData, errors, post } = useForm<ProposalSubmission>({
+    const { data, setData, errors, post, put } = useForm<ProposalSubmission>({
+        app_id: proposal_submission?.app_id ?? '',
         cooperation_area: proposal_submission?.cooperation_area ?? '',
         cooperation_activity: proposal_submission?.cooperation_activity ?? '',
         submission_response_deadline:
@@ -65,9 +66,9 @@ export default function ProposalSubmissionForm() {
         funding_type: proposal_submission?.funding_type ?? '',
         cooperation_value: proposal_submission?.cooperation_value ?? '',
         documents: proposal_submission?.documents ?? undefined,
-        draft_contract: undefined,
-        contract_type: '',
-        attachments: undefined,
+        draft_contract: proposal_submission?.draft_contract ?? undefined,
+        contract_type: proposal_submission?.contract_type ?? '',
+        attachments: proposal_submission?.attachment ?? undefined,
         partner_id: undefined,
         partners: [],
     });
@@ -157,10 +158,17 @@ export default function ProposalSubmissionForm() {
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        post('/proposal-submission/submit', {
-            preserveScroll: true,
-            preserveState: true,
-        });
+        if (proposal_submission?.app_id === undefined) {
+            post('/proposal-submission/submit', {
+                preserveScroll: true,
+                preserveState: true,
+            });
+        } else {
+            put('/proposal-submission/submit', {
+                preserveScroll: true,
+                preserveState: true,
+            });
+        }
     }
 
     return (

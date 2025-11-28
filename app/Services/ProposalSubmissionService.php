@@ -36,6 +36,23 @@ class ProposalSubmissionService
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
+    public function update(SubmitProposalDTO $dto): SingleProposalSubmissionDTO
+    {
+        $user = auth()->guard('web')->user();
+        $user_role = $user->roles->first()?->name;
+
+        $newProposal = null;
+        if ($user_role === 'approver') { // civitas as a approver
+            $newProposal = $this->proposalSubmissionRepository->insertProposalByApprover($dto);
+        } else if ($user_role === 'inisiator_eksekutor' && $user->partner_id !== null) { // partner
+            $newProposal = $this->proposalSubmissionRepository->updateProposalByPartner($dto);
+        } else { // civitas only
+            $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
+        }
+        // event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
+        return SingleProposalSubmissionDTO::fromModel($newProposal);
+    }
+
     public function getAllProposal(Request $request): array
     {
         $userRole = auth()->guard('web')->user()->roles->first()?->name;
