@@ -265,7 +265,7 @@ export default function ProposalSubmissionDetail() {
                             <CustomCard className="h-[350px] max-h-[350px] w-full space-y-5 font-inter">
                                 <FormSection name="Status" className="px-0" />
 
-                                <div className="max-h-[350px] space-y-4 overflow-auto">
+                                <div className="max-h-[250px] space-y-4 overflow-auto">
                                     {proposal_submission?.approval_logs?.map(
                                         (log, index: number) => {
                                             return (

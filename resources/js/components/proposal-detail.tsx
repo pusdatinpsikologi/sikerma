@@ -176,12 +176,14 @@ export default function ProposalDetail({
                 <div className="overflow-auto px-2 py-1">
                     <div className="flex gap-2">
                         <div className="relative w-full">
-                            <div className="absolute -right-5 z-20 translate-y-12">
-                                <img
-                                    src="/approval-arrow.svg"
-                                    alt="Approval Arrow"
-                                />
-                            </div>
+                            {proposal.latest_status === 'Revisi' && (
+                                <div className="absolute -right-5 z-20 translate-y-12">
+                                    <img
+                                        src="/approval-arrow.svg"
+                                        alt="Approval Arrow"
+                                    />
+                                </div>
+                            )}
 
                             <CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
                                 {/* Status: Menunggu Persetujuan */}
@@ -223,7 +225,9 @@ export default function ProposalDetail({
                             </CustomCard>
                         </div>
 
-                        <div className="relative w-full">
+                        <div
+                            className={`relative w-full ${proposal.latest_status === 'Revisi' ? 'block' : 'hidden'}`}
+                        >
                             {(proposal.latest_status === 'Disetujui' ||
                                 proposal.latest_status === 'Ditolak') && (
                                 <div className="absolute -right-5 z-20 translate-y-12">
@@ -242,7 +246,7 @@ export default function ProposalDetail({
                                         className="w-full"
                                         onClick={() => {
                                             onClickStatus(
-                                                latest_revision_approval.status,
+                                                latest_revision_approval?.status,
                                             );
                                         }}
                                     >
@@ -265,7 +269,7 @@ export default function ProposalDetail({
                                     </button>
                                     <p className="text-[10px] font-semibold text-meteorite">
                                         {formatApprovalDate(
-                                            latest_revision_approval.created_at,
+                                            latest_revision_approval?.created_at,
                                         )}
                                     </p>
                                     <div>
@@ -273,14 +277,16 @@ export default function ProposalDetail({
                                             Catatan:
                                         </p>
                                         <p className="text-[10px] text-meteorite">
-                                            {latest_revision_approval.notes}
+                                            {latest_revision_approval?.notes}
                                         </p>
                                     </div>
                                 </div>
                             </CustomCard>
                         </div>
 
-                        <div className="w-full">
+                        <div
+                            className={`w-full ${proposal.latest_status === 'Disetujui' || proposal.latest_status === 'Ditolak' ? 'block' : 'hidden'}`}
+                        >
                             <CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
                                 {/* Status: Disetujui or Ditolak */}
                                 <div className="space-y-2">
@@ -539,7 +545,7 @@ export default function ProposalDetail({
                     open={openRevisionApprovalDialog}
                     onOpenChange={setOpenRevisionApprovalDialog}
                 >
-                    <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                    <DialogContent className="max-h-[550px] w-[400px] overflow-y-auto rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
                         <DialogHeader>
                             <DialogTitle
                                 title="Revisi"

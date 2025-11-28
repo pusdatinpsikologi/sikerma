@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
+
+Route::view('mail-template', 'mail-template.revised-proposal-initiator');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/private/{folder}/{filename}', function ($folder, $filename) {
         $file_path = Storage::disk('local')->path($folder . '/' . $filename);

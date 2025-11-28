@@ -191,7 +191,7 @@ export default function CooperativeContract() {
                                                     <CustomTag
                                                         classNames={`pr-3 ${getTagColorForProposal(
                                                             'Revisi',
-                                                        )} `}
+                                                        )} ${proposal.latest_status === 'Revisi' ? 'block' : 'hidden'} `}
                                                     >
                                                         <div className="flex justify-between gap-4">
                                                             <div className="my-auto">
@@ -548,7 +548,7 @@ export default function CooperativeContract() {
                                             <CustomTag
                                                 classNames={`pr-8  ${getTagColorForProposal(
                                                     proposal.latest_status,
-                                                )}`}
+                                                )} ${proposal.latest_status === 'Disetujui' || proposal.latest_status === 'Ditolak' ? 'block' : 'hidden'}`}
                                             >
                                                 <div className="pt-1">
                                                     <p className="text-xs font-bold uppercase">

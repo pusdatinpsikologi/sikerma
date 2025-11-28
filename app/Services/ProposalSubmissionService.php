@@ -8,6 +8,7 @@ use App\DTO\Response\DetailProposalSubmissionDTO;
 use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Events\CanceledProposalByInitiatorEvent;
+use App\Events\ProposalRevisionEvent;
 use App\Events\SubmittedProposalForInitiatorEvent;
 use App\Repository\ProposalSubmissionRepository;
 use Illuminate\Http\Request;
@@ -106,6 +107,10 @@ class ProposalSubmissionService
     public function review(ReviewProposalDTO $dto): DetailProposalSubmissionDTO
     {
         $proposal = $this->proposalSubmissionRepository->reviewProposal($dto);
+
+        if ($proposal->latest_status === 'Revisi') {
+            event(new ProposalRevisionEvent($proposal));
+        }
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 }
