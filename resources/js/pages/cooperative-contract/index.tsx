@@ -44,10 +44,13 @@ export default function CooperativeContract() {
 
     const getTagColorForProposal = (status: string) => {
         if (status === 'Disetujui') {
-            return 'bg-lime-green text-white';
+            return 'bg-lime-green';
         }
         if (status === 'Menunggu Persetujuan' || status === 'Revisi') {
-            return 'bg-tight-blue text-white';
+            return 'bg-tight-blue';
+        }
+        if (status === 'Ditolak') {
+            return 'bg-warm-red';
         }
         return 'bg-smoke-gray';
     };

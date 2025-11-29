@@ -62,6 +62,9 @@ export default function ProposalSubmissionDetail() {
         if (status === 'Menunggu Persetujuan' || status === 'Revisi') {
             return 'bg-tight-blue';
         }
+        if (status === 'Ditolak') {
+            return 'bg-warm-red';
+        }
     };
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -265,7 +268,9 @@ export default function ProposalSubmissionDetail() {
                             <CustomCard className="h-[350px] max-h-[350px] w-full space-y-5 font-inter">
                                 <FormSection name="Status" className="px-0" />
 
-                                <div className="max-h-[250px] space-y-4 overflow-auto">
+                                <div
+                                    className={`space-y-4 ${proposal_submission.approval_logs.length > 4 && 'max-h-[250px] overflow-auto'}`}
+                                >
                                     {proposal_submission?.approval_logs?.map(
                                         (log, index: number) => {
                                             return (
@@ -292,14 +297,16 @@ export default function ProposalSubmissionDetail() {
                                                                     )}
                                                                 </p>
                                                                 {log.status ===
-                                                                    'Revisi' && (
-                                                                    <p className="text-sm font-medium text-grey-secondary">
-                                                                        Catatan:{' '}
-                                                                        {
-                                                                            log.notes
-                                                                        }
-                                                                    </p>
-                                                                )}
+                                                                    'Revisi' ||
+                                                                    (log.status ===
+                                                                        'Ditolak' && (
+                                                                        <p className="text-sm font-medium text-grey-secondary">
+                                                                            Catatan:{' '}
+                                                                            {
+                                                                                log.notes
+                                                                            }
+                                                                        </p>
+                                                                    ))}
                                                             </div>
                                                             {((auth.user
                                                                 .roles[0]
@@ -310,10 +317,10 @@ export default function ProposalSubmissionDetail() {
                                                                         ?.approval_logs
                                                                         ?.length -
                                                                         1 &&
-                                                                proposal_submission.latest_status !==
-                                                                    'Disetujui') ||
                                                                 proposal_submission.latest_status ===
-                                                                    'Ditolak') && (
+                                                                    'Menunggu Persetujuan') ||
+                                                                proposal_submission.latest_status ===
+                                                                    'Revisi') && (
                                                                 <CustomButton
                                                                     text="Ubah Status"
                                                                     variant={
@@ -404,7 +411,7 @@ export default function ProposalSubmissionDetail() {
                                                                                     onClick={() =>
                                                                                         setData(
                                                                                             'status',
-                                                                                            'Disetujui',
+                                                                                            'Ditolak',
                                                                                         )
                                                                                     }
                                                                                     className="cursor-pointer text-warm-red-hover hover:text-warm-red-hover"

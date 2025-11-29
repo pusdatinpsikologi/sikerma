@@ -72,6 +72,9 @@ export default function ProposalDetail({
         if (status === 'Menunggu Persetujuan' || status === 'Revisi') {
             return 'bg-tight-blue';
         }
+        if (status === 'Ditolak') {
+            return 'bg-warm-red';
+        }
     };
 
     const onClickStatus = (status: string) => {
@@ -532,7 +535,7 @@ export default function ProposalDetail({
                                         variant="ghost"
                                         type="submit"
                                         onClick={() =>
-                                            setData('status', 'Disetujui')
+                                            setData('status', 'Ditolak')
                                         }
                                         className="cursor-pointer text-warm-red-hover hover:text-warm-red-hover"
                                     />

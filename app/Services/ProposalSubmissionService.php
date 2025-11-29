@@ -10,6 +10,7 @@ use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Events\ApprovedProposalEvent;
 use App\Events\CanceledProposalByInitiatorEvent;
 use App\Events\ProposalRevisionEvent;
+use App\Events\RejectedProposalEvent;
 use App\Events\SubmittedProposalForInitiatorEvent;
 use App\Repository\ProposalSubmissionRepository;
 use Illuminate\Http\Request;
@@ -115,6 +116,10 @@ class ProposalSubmissionService
 
         if ($proposal->latest_status === 'Disetujui') {
             event(new ApprovedProposalEvent($proposal));
+        }
+
+        if ($proposal->latest_status === 'Ditolak') {
+            event(new RejectedProposalEvent($proposal));
         }
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
