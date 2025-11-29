@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
+use NumberFormatter;
 
 class UtilService
 {
@@ -40,5 +41,12 @@ class UtilService
         ), '=');
 
         return [$codeVerifier, $codeChallenge];
+    }
+
+    function formatCurrency($value)
+    {
+        $formatter = new NumberFormatter('id_ID', NumberFormatter::CURRENCY);
+        $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 0);
+        return $formatter->formatCurrency($value, 'IDR');
     }
 }

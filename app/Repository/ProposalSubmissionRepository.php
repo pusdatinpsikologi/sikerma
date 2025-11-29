@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
+use App\Events\SubmitAfterRevisionEvent;
 use App\Models\ProposalSubmission;
 use App\Models\ProposalSubmissionApproval;
 use App\Models\ProposalSubmissionDocument;
@@ -308,7 +309,7 @@ class ProposalSubmissionRepository
         ]);
         // get existing approvals
         $existingApprovals = $proposal->approvals;
-        // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan)
+        // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan) again.
         if ($existingApprovals->last()->status === 'Revisi') {
             $firstApproval = ProposalSubmissionApproval::create([
                 'approver_email' => 'venturralevel@gmail.com',
@@ -316,6 +317,7 @@ class ProposalSubmissionRepository
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
             $firstApproval->save();
+            event(new SubmitAfterRevisionEvent($proposal));
         }
 
         // get existing document, if data type is file then re-create the document

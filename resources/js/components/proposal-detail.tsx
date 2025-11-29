@@ -555,35 +555,41 @@ export default function ProposalDetail({
                             </DialogTitle>
                             <DialogDescription hidden />
                         </DialogHeader>
-                        {proposal.revision_approvals.map((approval, index) => (
-                            <CustomCard
-                                key={approval.app_id}
-                                className="space-y-4"
-                            >
-                                <CustomTag classNames="bg-tight-blue text-sm font-semibold w-[110px]">
-                                    <span className="uppercase">Revisi</span> ke{' '}
-                                    {index + 1}
-                                </CustomTag>
-                                <div className="space-y-1">
-                                    <p className="text-sm text-soft-gray">
-                                        Tanggal:
-                                    </p>
-                                    <p className="text-sm font-medium text-meteorite">
-                                        {formatDateWithTimezone(
-                                            approval.created_at,
-                                        )}
-                                    </p>
-                                </div>
-                                <div className="space-y-1">
-                                    <p className="text-sm text-soft-gray">
-                                        Catatan:
-                                    </p>
-                                    <p className="text-sm font-medium text-meteorite">
-                                        {approval.notes}
-                                    </p>
-                                </div>
-                            </CustomCard>
-                        ))}
+                        {proposal.revision_approvals.map((approval, index) => {
+                            const descIndex =
+                                proposal.revision_approvals.length - 1 - index;
+                            return (
+                                <CustomCard
+                                    key={approval.app_id}
+                                    className="space-y-4"
+                                >
+                                    <CustomTag classNames="bg-tight-blue text-sm font-semibold w-[110px]">
+                                        <span className="uppercase">
+                                            Revisi
+                                        </span>{' '}
+                                        ke {descIndex + 1}
+                                    </CustomTag>
+                                    <div className="space-y-1">
+                                        <p className="text-sm text-soft-gray">
+                                            Tanggal:
+                                        </p>
+                                        <p className="text-sm font-medium text-meteorite">
+                                            {formatDateWithTimezone(
+                                                approval.created_at,
+                                            )}
+                                        </p>
+                                    </div>
+                                    <div className="space-y-1">
+                                        <p className="text-sm text-soft-gray">
+                                            Catatan:
+                                        </p>
+                                        <p className="text-sm font-medium text-meteorite">
+                                            {approval.notes}
+                                        </p>
+                                    </div>
+                                </CustomCard>
+                            );
+                        })}
                     </DialogContent>
                 </Dialog>
 
