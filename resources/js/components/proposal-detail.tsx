@@ -176,7 +176,9 @@ export default function ProposalDetail({
                 <div className="overflow-auto px-2 py-1">
                     <div className="flex gap-2">
                         <div className="relative w-full">
-                            {proposal.latest_status === 'Revisi' && (
+                            {(proposal.latest_status === 'Revisi' ||
+                                proposal.latest_status === 'Disetujui' ||
+                                proposal.latest_status === 'Ditolak') && (
                                 <div className="absolute -right-5 z-20 translate-y-12">
                                     <img
                                         src="/approval-arrow.svg"

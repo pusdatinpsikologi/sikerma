@@ -33,12 +33,12 @@
 
                 <div class="border-t border-b py-4 border-black">
                     <ul class="list-disc list-inside px-8 space-y-3">
-                        <li><b>Perihal Kerja Sama: {{$cooperation_name}}</b></li>
-                        <li><b>Area Kerja Sama: {{$cooperation_area}}</b></li>
-                        <li><b>Aktivitas: {{$cooperation_activity}} </b></li>
-                        <li><b>Jenis pendanaan: {{$funding_type}} </b></li>
-                        <li><b>Nilai Kerja Sama: @if($cooperation_value) {{ $cooperation_value }} @else - @endif</b></li>
-                        <li><b>Tenggat Usulan: {{$submission_response_deadline}} </b></li>
+                        <li><b>Perihal Kerja Sama:</b> {{$cooperation_name}}</li>
+                        <li><b>Area Kerja Sama:</b> {{$cooperation_area}}</li>
+                        <li><b>Aktivitas:</b> {{$cooperation_activity}} </li>
+                        <li><b>Jenis pendanaan:</b> {{$funding_type}} </li>
+                        <li><b>Nilai Kerja Sama:</b> @if($cooperation_value) {{ $cooperation_value }} @else - @endif</li>
+                        <li><b>Tenggat Usulan:</b> {{$submission_response_deadline}}</li>
                     </ul>
                 </div>
                 <p>
