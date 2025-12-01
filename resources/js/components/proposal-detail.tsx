@@ -63,6 +63,9 @@ export default function ProposalDetail({
         ) {
             return 'bg-blue-pale shadow-blue-card';
         }
+        if (proposal.latest_status === 'Ditolak') {
+            return 'bg-red-pale shadow-red-card';
+        }
     };
 
     const getTagColor = (status: string) => {

@@ -90,6 +90,7 @@
 	--color-green-pale: #f5fff4;
 	--color-warm-red: #eb5757;
 	--color-warm-red-hover: #cc4746;
+	--color-red-pale: #fff4f4;
 	--color-soft-gray: #707070;
 	--color-grey-bone: #cecece;
 	--color-gray-lite: #8e8e8e;
@@ -115,6 +116,7 @@
 	--shadow-card: 0px 0px 4px 0px #00000026;
 	--shadow-blue-card: 0px 4px 16px 0px #0e62cf66;
 	--shadow-green-card: 0px 4px 10px 0px #207e0f33;
+	--shadow-red-card: 0px 4px 10px 0px #de000033;
 	--shadow-pdf: 0px 0px 14px 0px #00000033 inset;
 }
 

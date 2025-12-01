@@ -53,6 +53,9 @@ export default function ProposalSubmissionDetail() {
         ) {
             return 'bg-blue-pale shadow-blue-card';
         }
+        if (proposal_submission.latest_status === 'Ditolak') {
+            return 'bg-red-pale shadow-red-card';
+        }
     };
 
     const getTagColor = (status: string) => {
@@ -63,7 +66,7 @@ export default function ProposalSubmissionDetail() {
             return 'bg-tight-blue';
         }
         if (status === 'Ditolak') {
-            return 'bg-warm-red';
+            return 'bg-warm-red-hover';
         }
     };
 
