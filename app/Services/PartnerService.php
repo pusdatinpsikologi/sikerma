@@ -8,6 +8,7 @@ use App\DTO\Response\AllPICDTO;
 use App\DTO\Response\ListPartnerDTO;
 use App\DTO\Response\SinglePartnerDTO;
 use App\DTO\Response\SinglePICDTO;
+use App\Events\addPICEvent;
 use App\Repository\PartnerRepository;
 
 class PartnerService
@@ -44,6 +45,7 @@ class PartnerService
     public function addPIC(AddPICDTO $dto): SinglePICDTO
     {
         $newPIC = $this->partnerRepository->insertPIC($dto);
+        event(new addPICEvent($newPIC));
         return SinglePICDTO::fromModel($newPIC);
     }
 }
