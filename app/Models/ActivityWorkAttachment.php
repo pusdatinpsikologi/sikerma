@@ -18,7 +18,7 @@ class ActivityWorkAttachment extends Model
     }
 
     protected $fillable = [
-        'file_name',
+        'name',
         'mime_type',
         'size',
         'url',

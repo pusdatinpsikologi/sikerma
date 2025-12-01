@@ -14,8 +14,10 @@ export default function CustomDatepicker({
     selected,
     onSelect,
     month,
-    useDefaultIcon = true,
     children,
+    useDefaultIcon = true,
+    disabledPopover = false,
+    disabled,
 }: {
     labelID: string;
     labelName: string;
@@ -26,8 +28,10 @@ export default function CustomDatepicker({
     selected: Date | undefined;
     onSelect: (date: Date | undefined) => void;
     month?: Date | undefined;
-    useDefaultIcon?: boolean;
     children?: React.ReactNode;
+    useDefaultIcon?: boolean;
+    disabledPopover?: boolean;
+    disabled?: (date: Date) => boolean;
 }) {
     return (
         <div className="flex w-full flex-col gap-2">
@@ -37,6 +41,7 @@ export default function CustomDatepicker({
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger
                     asChild
+                    disabled={disabledPopover}
                     className="rounded-none border-t-0 border-r-0 border-b-2 border-l-0 bg-transparent shadow-none outline-0 hover:bg-transparent focus:border-blue-sky focus:ring-0"
                 >
                     <Button
@@ -67,6 +72,7 @@ export default function CustomDatepicker({
                         onSelect={onSelect}
                         captionLayout="dropdown"
                         month={month}
+                        disabled={disabled}
                     />
                 </PopoverContent>
             </Popover>

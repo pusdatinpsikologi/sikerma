@@ -110,7 +110,7 @@ return new class extends Migration
             $table->text('latest_draft_contract');
             $table->string('contract_type');
             $table->string('funding_type');
-            $table->string('cooperation_value');
+            $table->string('cooperation_value')->nullable();
             $table->string('implementer')->nullable();
             $table->string('pic_implementer')->nullable();
             $table->string('latest_status')->default('Review');

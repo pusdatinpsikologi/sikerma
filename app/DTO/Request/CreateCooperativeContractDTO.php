@@ -23,8 +23,8 @@ class CreateCooperativeContractDTO
         public readonly array $draft_contract,
         public readonly string $contract_type,
         public readonly string $funding_type,
-        public readonly string $cooperation_value,
-        public readonly array $payment_terms,
+        public readonly ?string $cooperation_value,
+        public readonly ?array $payment_terms,
     ) {}
 
 

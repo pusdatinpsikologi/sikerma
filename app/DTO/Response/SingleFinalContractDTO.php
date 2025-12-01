@@ -55,7 +55,7 @@ class SingleFinalContractDTO
             return (object)[
                 'app_id' => $document->app_id,
                 'status' => $document->status,
-                'file_name' => $document->file_name,
+                'name' => $document->name,
                 'version_name' => $document->version_name,
                 'url' => $document->url,
                 'notes' => $document->notes,

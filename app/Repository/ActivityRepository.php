@@ -68,7 +68,7 @@ class ActivityRepository
         // store the documents
         foreach ($dto->documents as $document) {
             $newDocument = ActivityDocumentation::create([
-                'file_name' => $document['file_name'],
+                'name' => $document['file_name'],
                 'mime_type' => $document['mime_type'],
                 'size' => $document['size'],
                 'url' => $document['url'],

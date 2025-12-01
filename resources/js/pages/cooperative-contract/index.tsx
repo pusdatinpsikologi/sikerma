@@ -19,16 +19,13 @@ import MobileLayout from '@/layouts/mobile-layout';
 import { formatDate } from '@/lib/utils';
 import type { CooperativeContractList, SharedInterface } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
-import { useState } from 'react';
 
 export default function CooperativeContract() {
     const { proposal_submissions, cooperative_contracts, auth, contractTab } =
         usePage<SharedInterface>().props;
-    const page = usePage();
-    const params = new URLSearchParams(page.url.split('?')[1]);
-    const [tab, setTab] = useState(params.get('tab') ?? 'proposal');
     const user_role = auth.user.roles[0].name;
-    console.log(proposal_submissions);
+    console.log('proposal', proposal_submissions);
+    console.log('contract', cooperative_contracts);
 
     const debounceSeach = useDebounce((query: string) => {
         router.get(
@@ -72,7 +69,7 @@ export default function CooperativeContract() {
         if (contract.latest_status === 'Final') {
             return `/cooperative-contract/${contract.app_id}/in-finalize`;
         }
-        return '/cooperative-contract?tab=contract';
+        return '/cooperative-contract?tab=kontrak';
     };
 
     return (
@@ -89,7 +86,7 @@ export default function CooperativeContract() {
                         </div>
 
                         {proposal_submissions?.length === 0 &&
-                            tab === 'proposal' && (
+                            contractTab === 'proposal' && (
                                 <div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
                                     <div>
                                         <img
@@ -115,7 +112,7 @@ export default function CooperativeContract() {
                             )}
 
                         {proposal_submissions.length > 0 &&
-                            tab === 'proposal' && (
+                            contractTab === 'proposal' && (
                                 <div className="flex flex-col items-start gap-4 px-5">
                                     <div className="flex w-full flex-wrap justify-between">
                                         <div className="my-auto">
@@ -245,7 +242,7 @@ export default function CooperativeContract() {
                                 </div>
                             )}
 
-                        {tab === 'contract' &&
+                        {contractTab === 'kontrak' &&
                             cooperative_contracts?.length === 0 && (
                                 <div className="flex flex-col items-center justify-center gap-6 font-inter">
                                     <div>
@@ -261,7 +258,7 @@ export default function CooperativeContract() {
                                 </div>
                             )}
 
-                        {tab === 'contract' &&
+                        {contractTab === 'kontrak' &&
                             cooperative_contracts?.length > 0 && (
                                 <div className="flex flex-col items-start gap-4 px-5">
                                     <div className="flex w-full flex-wrap justify-between">
@@ -381,13 +378,22 @@ export default function CooperativeContract() {
                                     name: 'Pengajuan',
                                 },
                                 {
-                                    id: 'contract',
-                                    value: 'contract',
+                                    id: 'kontrak',
+                                    value: 'kontrak',
                                     name: 'Kontrak',
                                 },
                             ]}
-                            defaultValue={tab as string}
-                            onValueChange={(e) => setTab(e)}
+                            defaultValue={contractTab}
+                            onValueChange={(e) => {
+                                router.get(
+                                    '/cooperative-contract',
+                                    { tab: e },
+                                    {
+                                        preserveScroll: true,
+                                        preserveState: true,
+                                    },
+                                );
+                            }}
                         />
                     </div>
                 </div>

@@ -42,7 +42,7 @@ class ActivityController extends Controller
             $file = $document['file'];
             $url = $this->utilService->saveDocument($document['file'], 'activity-document');
             return [
-                'file_name' => $file->getClientOriginalName(),
+                'name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientMimeType(),
                 'size' => $file->getSize(),
                 'url' => $url,

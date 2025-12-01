@@ -52,8 +52,8 @@ export default function AddCooperativeContract() {
         'Aktivitas Lainnya',
     ];
 
-    const { data, setData, errors, post } = useForm<CooperativeContractForm>({
-        approved_proposal: {
+    const { data, setData, errors, post, reset } =
+        useForm<CooperativeContractForm>({
             app_id: approved_proposal.app_id,
             code: approved_proposal.code,
             initiator_name: approved_proposal.initiator_name,
@@ -78,15 +78,14 @@ export default function AddCooperativeContract() {
             funding_type: approved_proposal.funding_type,
             cooperation_value: approved_proposal.cooperation_value,
             partners: approved_proposal.partners,
-        },
-        payment_terms: [
-            {
-                app_id: uuidv4(),
-                amount: '',
-                due_date: undefined,
-            },
-        ],
-    });
+            payment_terms: [
+                {
+                    app_id: uuidv4(),
+                    amount: '',
+                    due_date: undefined,
+                },
+            ],
+        });
 
     const activity_lists = [
         {
@@ -142,6 +141,12 @@ export default function AddCooperativeContract() {
     ];
     const [activities, setActivities] = useState(activity_lists);
 
+    function setDisabledEndDate(date: Date) {
+        if (data.start_contract) {
+            return date <= data.start_contract;
+        }
+    }
+
     const [openStates, setOpenStates] = useState<Record<string, boolean>>(() =>
         data.payment_terms.reduce<Record<string, boolean>>((acc, d) => {
             acc[d.app_id] = false;
@@ -188,7 +193,11 @@ export default function AddCooperativeContract() {
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         post('/cooperative-contract/add', {
-            preserveScroll: true,
+            preserveScroll: false,
+            onError: (e) => {
+                setOpenConfirmation(false);
+                console.log(e);
+            },
         });
     }
 
@@ -268,7 +277,7 @@ export default function AddCooperativeContract() {
                                         <p className="text-xs text-soft-gray">
                                             Email
                                         </p>
-                                        <p className="w-32 truncate text-sm">
+                                        <p className="w-44 truncate text-sm">
                                             {
                                                 approved_proposal.partners?.[0]
                                                     .email
@@ -280,7 +289,7 @@ export default function AddCooperativeContract() {
                                     <p className="text-xs text-soft-gray">
                                         Mitra
                                     </p>
-                                    <p className="w-32 truncate text-sm">
+                                    <p className="w-44 truncate text-sm">
                                         {
                                             approved_proposal.partners?.[0]
                                                 .partner_name
@@ -305,24 +314,27 @@ export default function AddCooperativeContract() {
                                         inputID="cooperation-name"
                                         onChangeInput={(e) =>
                                             setData(
-                                                'approved_proposal.cooperation_name',
+                                                'cooperation_name',
                                                 e.target.value,
                                             )
                                         }
                                         defaultValue={
                                             approved_proposal.cooperation_name
                                         }
-                                    />
+                                    >
+                                        {errors.cooperation_name && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomLabelInput>
                                     <div className="flex w-full gap-8">
                                         <CustomSelectbox
                                             labelID="cooperation-area"
                                             labelName="Area Kerja Sama"
                                             selectID="cooperation-area"
                                             onValueChange={(e) => {
-                                                setData(
-                                                    'approved_proposal.cooperation_area',
-                                                    e,
-                                                );
+                                                setData('cooperation_area', e);
                                                 if (e === 'Akademik') {
                                                     setActivities(
                                                         activity_lists.filter(
@@ -345,10 +357,7 @@ export default function AddCooperativeContract() {
                                                     );
                                                 }
                                             }}
-                                            defaultValue={
-                                                data.approved_proposal
-                                                    .cooperation_area
-                                            }
+                                            defaultValue={data.cooperation_area}
                                             items={[
                                                 {
                                                     app_id: '1',
@@ -362,24 +371,23 @@ export default function AddCooperativeContract() {
                                                 },
                                             ]}
                                         />
+
                                         <CustomSelectbox
                                             labelID="cooperation-activity"
                                             labelName="Aktifitas"
                                             selectID="cooperation-activity"
                                             onValueChange={(e) => {
                                                 setData(
-                                                    'approved_proposal.cooperation_activity',
+                                                    'cooperation_activity',
                                                     e,
                                                 );
                                             }}
                                             defaultValue={
-                                                data.approved_proposal
-                                                    .cooperation_activity
+                                                data.cooperation_activity
                                             }
                                             items={activities}
                                             disabled={
-                                                data.approved_proposal
-                                                    .cooperation_area === ''
+                                                data.cooperation_area === ''
                                             }
                                         />
                                     </div>
@@ -392,40 +400,39 @@ export default function AddCooperativeContract() {
                                         dateID="finalization-deadline"
                                         useDefaultIcon={false}
                                         dateName={
-                                            data.approved_proposal
-                                                .finalization_deadline
-                                                ? typeof data.approved_proposal
-                                                      .finalization_deadline ===
+                                            data.finalization_deadline
+                                                ? typeof data.finalization_deadline ===
                                                   'string'
-                                                    ? data.approved_proposal
-                                                          .finalization_deadline
+                                                    ? data.finalization_deadline
                                                     : (
-                                                          data.approved_proposal
-                                                              .finalization_deadline as Date
+                                                          data.finalization_deadline as Date
                                                       ).toLocaleDateString()
                                                 : 'Pilih Tanggal'
                                         }
                                         selected={
-                                            typeof data.approved_proposal
-                                                .finalization_deadline ===
+                                            typeof data.finalization_deadline ===
                                             'string'
-                                                ? data.approved_proposal
-                                                      .finalization_deadline
+                                                ? data.finalization_deadline
                                                     ? new Date(
-                                                          data.approved_proposal.finalization_deadline,
+                                                          data.finalization_deadline,
                                                       )
                                                     : undefined
-                                                : data.approved_proposal
-                                                      .finalization_deadline
+                                                : data.finalization_deadline
                                         }
                                         onSelect={(date) => {
                                             setData(
-                                                'approved_proposal.finalization_deadline',
+                                                'finalization_deadline',
                                                 date,
                                             );
                                             setOpenFinalizationDeadline(false);
                                         }}
-                                    />
+                                    >
+                                        {errors.finalization_deadline && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomDatepicker>
 
                                     <CustomTextarea
                                         labelID="cooperation-scope"
@@ -433,14 +440,20 @@ export default function AddCooperativeContract() {
                                         inputID="cooperation-scope"
                                         onChangeInput={(e) =>
                                             setData(
-                                                'approved_proposal.cooperation_scope',
+                                                'cooperation_scope',
                                                 e.target.value,
                                             )
                                         }
                                         defaultValue={
                                             approved_proposal.cooperation_scope
                                         }
-                                    />
+                                    >
+                                        {errors.cooperation_scope && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomTextarea>
                                 </div>
                             </div>
 
@@ -455,14 +468,20 @@ export default function AddCooperativeContract() {
                                             inputID="cooperation-period-numeric"
                                             onChangeInput={(e) =>
                                                 setData(
-                                                    'approved_proposal.cooperation_period_in_numeric',
+                                                    'cooperation_period_in_numeric',
                                                     e.target.value,
                                                 )
                                             }
                                             defaultValue={
                                                 approved_proposal.cooperation_period_in_numeric
                                             }
-                                        />
+                                        >
+                                            {errors.cooperation_period_in_numeric && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomLabelInput>
 
                                         <CustomSelectbox
                                             labelID="cooperation-period-text"
@@ -482,7 +501,7 @@ export default function AddCooperativeContract() {
                                             ]}
                                             onValueChange={(e) => {
                                                 setData(
-                                                    'approved_proposal.cooperation_period_in_text',
+                                                    'cooperation_period_in_text',
                                                     e,
                                                 );
                                             }}
@@ -501,39 +520,36 @@ export default function AddCooperativeContract() {
                                         dateID="start-contract"
                                         useDefaultIcon={false}
                                         dateName={
-                                            data.approved_proposal
-                                                .start_contract
-                                                ? typeof data.approved_proposal
-                                                      .start_contract ===
+                                            data.start_contract
+                                                ? typeof data.start_contract ===
                                                   'string'
-                                                    ? data.approved_proposal
-                                                          .start_contract
+                                                    ? data.start_contract
                                                     : (
-                                                          data.approved_proposal
-                                                              .start_contract as Date
+                                                          data.start_contract as Date
                                                       ).toLocaleDateString()
                                                 : 'Pilih Tanggal'
                                         }
                                         selected={
-                                            typeof data.approved_proposal
-                                                .start_contract === 'string'
-                                                ? data.approved_proposal
-                                                      .start_contract
+                                            typeof data.start_contract ===
+                                            'string'
+                                                ? data.start_contract
                                                     ? new Date(
-                                                          data.approved_proposal.start_contract,
+                                                          data.start_contract,
                                                       )
                                                     : undefined
-                                                : data.approved_proposal
-                                                      .start_contract
+                                                : data.start_contract
                                         }
                                         onSelect={(date) => {
-                                            setData(
-                                                'approved_proposal.start_contract',
-                                                date,
-                                            );
+                                            setData('start_contract', date);
                                             setOpenStartContract(false);
                                         }}
-                                    />
+                                    >
+                                        {errors.start_contract && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomDatepicker>
                                     <CustomDatepicker
                                         labelID="end-contract"
                                         labelName="Selesai Kontrak"
@@ -541,38 +557,43 @@ export default function AddCooperativeContract() {
                                         setOpen={setOpenEndContract}
                                         dateID="end-contract"
                                         useDefaultIcon={false}
+                                        disabledPopover={
+                                            data.start_contract === undefined
+                                        }
+                                        disabled={(date) =>
+                                            setDisabledEndDate(date) as boolean
+                                        }
                                         dateName={
-                                            data.approved_proposal.end_contract
-                                                ? typeof data.approved_proposal
-                                                      .end_contract === 'string'
-                                                    ? data.approved_proposal
-                                                          .end_contract
+                                            data.end_contract
+                                                ? typeof data.end_contract ===
+                                                  'string'
+                                                    ? data.end_contract
                                                     : (
-                                                          data.approved_proposal
-                                                              .end_contract as Date
+                                                          data.end_contract as Date
                                                       ).toLocaleDateString()
                                                 : 'Pilih Tanggal'
                                         }
                                         selected={
-                                            typeof data.approved_proposal
-                                                .end_contract === 'string'
-                                                ? data.approved_proposal
-                                                      .end_contract
+                                            typeof data.end_contract ===
+                                            'string'
+                                                ? data.end_contract
                                                     ? new Date(
-                                                          data.approved_proposal.end_contract,
+                                                          data.end_contract,
                                                       )
                                                     : undefined
-                                                : data.approved_proposal
-                                                      .end_contract
+                                                : data.end_contract
                                         }
                                         onSelect={(date) => {
-                                            setData(
-                                                'approved_proposal.end_contract',
-                                                date,
-                                            );
+                                            setData('end_contract', date);
                                             setOpenEndContract(false);
                                         }}
-                                    />
+                                    >
+                                        {errors.end_contract && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi
+                                            </p>
+                                        )}
+                                    </CustomDatepicker>
                                 </div>
                             </div>
 
@@ -590,21 +611,27 @@ export default function AddCooperativeContract() {
                                             inputID="civitas-name"
                                             onChangeInput={(e) =>
                                                 setData(
-                                                    'approved_proposal.undersigned_parties_from_university',
+                                                    'undersigned_parties_from_university',
                                                     e.target.value,
                                                 )
                                             }
                                             defaultValue={
                                                 approved_proposal.undersigned_parties_from_university
                                             }
-                                        />
+                                        >
+                                            {errors.undersigned_parties_from_university && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomLabelInput>
                                         <CustomLabelInput
                                             labelID="civitas-occupation-name"
                                             labelName="Jabatan"
                                             inputID="civitas-occupation-name"
                                             onChangeInput={(e) =>
                                                 setData(
-                                                    'approved_proposal.university_position',
+                                                    'university_position',
                                                     e.target.value,
                                                 )
                                             }
@@ -612,7 +639,13 @@ export default function AddCooperativeContract() {
                                                 approved_proposal.university_position
                                             }
                                             className="w-full"
-                                        />
+                                        >
+                                            {errors.university_position && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomLabelInput>
                                     </div>
                                 </div>
                                 <div className="space-y-6 px-8">
@@ -626,21 +659,27 @@ export default function AddCooperativeContract() {
                                             inputID="partner-name"
                                             onChangeInput={(e) =>
                                                 setData(
-                                                    'approved_proposal.undersigned_parties_from_partner',
+                                                    'undersigned_parties_from_partner',
                                                     e.target.value,
                                                 )
                                             }
                                             defaultValue={
                                                 approved_proposal.undersigned_parties_from_partner
                                             }
-                                        />
+                                        >
+                                            {errors.undersigned_parties_from_partner && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomLabelInput>
                                         <CustomLabelInput
                                             labelID="partner-occupation"
                                             labelName="Jabatan"
                                             inputID="partner-occupation"
                                             onChangeInput={(e) =>
                                                 setData(
-                                                    'approved_proposal.partner_position',
+                                                    'partner_position',
                                                     e.target.value,
                                                 )
                                             }
@@ -648,7 +687,13 @@ export default function AddCooperativeContract() {
                                                 approved_proposal.partner_position
                                             }
                                             className="w-full"
-                                        />
+                                        >
+                                            {errors.partner_position && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomLabelInput>
                                     </div>
                                 </div>
                             </div>
@@ -663,15 +708,9 @@ export default function AddCooperativeContract() {
                                             labelName="Jenis kontrak"
                                             selectID="contract-type"
                                             onValueChange={(e) => {
-                                                setData(
-                                                    'approved_proposal.contract_type',
-                                                    e,
-                                                );
+                                                setData('contract_type', e);
                                             }}
-                                            defaultValue={
-                                                data.approved_proposal
-                                                    .contract_type
-                                            }
+                                            defaultValue={data.contract_type}
                                             items={[
                                                 {
                                                     app_id: '1',
@@ -701,42 +740,48 @@ export default function AddCooperativeContract() {
                                                     type: 'fund-type',
                                                 },
                                             ]}
-                                            defaultValue={
-                                                data.approved_proposal
-                                                    .funding_type
-                                            }
+                                            defaultValue={data.funding_type}
                                             onValueChange={(e) => {
-                                                setData(
-                                                    'approved_proposal.funding_type',
-                                                    e,
-                                                );
+                                                setData('funding_type', e);
 
                                                 if (e === 'Non Nominal') {
                                                     setData(
-                                                        'approved_proposal.cooperation_value',
+                                                        'cooperation_value',
                                                         '',
                                                     );
+                                                    reset('payment_terms');
+                                                    setData('payment_terms', [
+                                                        {
+                                                            app_id: uuidv4(),
+                                                            amount: '',
+                                                            due_date: undefined,
+                                                        },
+                                                    ]);
                                                 }
                                             }}
                                         />
                                     </div>
-                                    {data.approved_proposal.funding_type ===
-                                        'Nominal' && (
+                                    {data.funding_type === 'Nominal' && (
                                         <CustomCurrencyInput
                                             labelID="cooperation-value"
                                             labelName="Nilai Kerja Sama"
                                             inputID="cooperation-value"
                                             onValueChange={(e) =>
                                                 setData(
-                                                    'approved_proposal.cooperation_value',
+                                                    'cooperation_value',
                                                     e as string,
                                                 )
                                             }
                                             defaultValue={
-                                                data.approved_proposal
-                                                    .cooperation_value as string
+                                                data.cooperation_value as string
                                             }
-                                        />
+                                        >
+                                            {errors.cooperation_value && (
+                                                <p className="text-xs text-red-500">
+                                                    silahkan isi
+                                                </p>
+                                            )}
+                                        </CustomCurrencyInput>
                                     )}
                                     <CustomUploader
                                         text="Draft Kontrak"
@@ -752,115 +797,145 @@ export default function AddCooperativeContract() {
                                                 e.target.value = '';
                                                 return;
                                             }
-                                            setData(
-                                                'approved_proposal.draft_contract',
-                                                file,
-                                            );
+                                            setData('draft_contract', file);
                                         }}
-                                        data={
-                                            data.approved_proposal
-                                                .draft_contract
-                                        }
-                                    />
+                                        data={data.draft_contract}
+                                    >
+                                        {errors.draft_contract && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan pilih
+                                            </p>
+                                        )}
+                                    </CustomUploader>
                                 </div>
                             </div>
 
                             {/* PAYMENT TERM INFORMATION ========================================================================== */}
-                            <div className="space-y-4">
-                                <FormSection name="Term Pembayaran" />
-                                <div className="space-y-4 px-4">
-                                    {data.payment_terms.map(
-                                        (paymentTerm, index) => (
-                                            <CustomCard
-                                                key={paymentTerm.app_id}
-                                                className="space-y-4 bg-blue-pale"
-                                            >
-                                                <div className="flex justify-between rounded-[80px] bg-purple-lite px-5 py-2.5">
-                                                    <p className="font-quicksand text-sm font-bold">
-                                                        Termin {index + 1}
-                                                    </p>
-                                                    <button
-                                                        type="button"
-                                                        className="font-quicksand text-xs font-bold text-warm-red"
-                                                        onClick={() =>
-                                                            removeDocument(
-                                                                paymentTerm.app_id,
-                                                            )
-                                                        }
-                                                    >
-                                                        Hapus
-                                                    </button>
-                                                </div>
-                                                <div className="flex gap-4">
-                                                    <CustomCurrencyInput
-                                                        labelID={`amount ${index + 1}`}
-                                                        labelName="Jumlah"
-                                                        inputID={`amount ${index + 1}`}
-                                                        onValueChange={(e) => {
-                                                            handlePaymentTermChange(
-                                                                paymentTerm.app_id,
-                                                                'amount',
-                                                                e as string,
-                                                            );
-                                                        }} // val is unformatted string number
-                                                        className="w-full pt-2.5"
-                                                    />
+                            {data.funding_type === 'Nominal' && (
+                                <div className="space-y-4">
+                                    <FormSection name="Term Pembayaran" />
+                                    <div className="space-y-4 px-4">
+                                        {data.payment_terms.map(
+                                            (paymentTerm, index) => (
+                                                <CustomCard
+                                                    key={paymentTerm.app_id}
+                                                    className="space-y-4 bg-blue-pale"
+                                                >
+                                                    <div className="flex justify-between rounded-[80px] bg-purple-lite px-5 py-2.5">
+                                                        <p className="font-quicksand text-sm font-bold">
+                                                            Termin {index + 1}
+                                                        </p>
+                                                        <button
+                                                            type="button"
+                                                            className="font-quicksand text-xs font-bold text-warm-red"
+                                                            onClick={() =>
+                                                                removeDocument(
+                                                                    paymentTerm.app_id,
+                                                                )
+                                                            }
+                                                        >
+                                                            Hapus
+                                                        </button>
+                                                    </div>
+                                                    <div className="flex gap-4">
+                                                        <CustomCurrencyInput
+                                                            labelID={`amount ${index + 1}`}
+                                                            labelName="Jumlah"
+                                                            inputID={`amount ${index + 1}`}
+                                                            onValueChange={(
+                                                                e,
+                                                            ) => {
+                                                                handlePaymentTermChange(
+                                                                    paymentTerm.app_id,
+                                                                    'amount',
+                                                                    e as string,
+                                                                );
+                                                            }} // val is unformatted string number
+                                                            className="w-full pt-2.5"
+                                                        >
+                                                            {errors[
+                                                                `payment_terms.${index}.amount`
+                                                            ] && (
+                                                                <p className="text-xs text-red-500">
+                                                                    silahkan isi
+                                                                </p>
+                                                            )}
+                                                        </CustomCurrencyInput>
 
-                                                    <CustomDatepicker
-                                                        labelID={`due-date ${index + 1}`}
-                                                        labelName="Jatuh Tempo"
-                                                        open={
-                                                            !!openStates[
-                                                                paymentTerm
-                                                                    .app_id
-                                                            ]
-                                                        }
-                                                        setOpen={(isOpen) =>
-                                                            setOpenById(
-                                                                paymentTerm.app_id,
-                                                                isOpen as boolean,
-                                                            )
-                                                        }
-                                                        dateID={`due-date ${index + 1}`}
-                                                        useDefaultIcon={false}
-                                                        dateName={
-                                                            paymentTerm.due_date
-                                                                ? format(
-                                                                      paymentTerm.due_date,
-                                                                      'dd/MM/yyyy',
-                                                                  )
-                                                                : 'Pilih'
-                                                        }
-                                                        selected={
-                                                            paymentTerm.due_date ??
-                                                            undefined
-                                                        }
-                                                        onSelect={(value) => {
-                                                            handlePaymentTermChange(
-                                                                paymentTerm.app_id,
-                                                                'due_date',
-                                                                value ??
-                                                                    undefined,
-                                                            );
-                                                            setOpenById(
-                                                                paymentTerm.app_id,
-                                                                false,
-                                                            );
-                                                        }}
-                                                    />
-                                                </div>
-                                            </CustomCard>
-                                        ),
-                                    )}
+                                                        <CustomDatepicker
+                                                            labelID={`due-date ${index + 1}`}
+                                                            labelName="Jatuh Tempo"
+                                                            open={
+                                                                !!openStates[
+                                                                    paymentTerm
+                                                                        .app_id
+                                                                ]
+                                                            }
+                                                            setOpen={(isOpen) =>
+                                                                setOpenById(
+                                                                    paymentTerm.app_id,
+                                                                    isOpen as boolean,
+                                                                )
+                                                            }
+                                                            dateID={`due-date ${index + 1}`}
+                                                            useDefaultIcon={
+                                                                false
+                                                            }
+                                                            dateName={
+                                                                paymentTerm.due_date
+                                                                    ? format(
+                                                                          paymentTerm.due_date,
+                                                                          'dd/MM/yyyy',
+                                                                      )
+                                                                    : 'Pilih'
+                                                            }
+                                                            selected={
+                                                                paymentTerm.due_date ??
+                                                                undefined
+                                                            }
+                                                            onSelect={(
+                                                                value,
+                                                            ) => {
+                                                                handlePaymentTermChange(
+                                                                    paymentTerm.app_id,
+                                                                    'due_date',
+                                                                    value ??
+                                                                        undefined,
+                                                                );
+                                                                setOpenById(
+                                                                    paymentTerm.app_id,
+                                                                    false,
+                                                                );
+                                                            }}
+                                                        >
+                                                            {errors[
+                                                                `payment_terms.${index}.due_date`
+                                                            ] && (
+                                                                <p className="text-xs text-red-500">
+                                                                    silahkan
+                                                                    pilih
+                                                                </p>
+                                                            )}
+                                                        </CustomDatepicker>
+                                                    </div>
+                                                </CustomCard>
+                                            ),
+                                        )}
 
-                                    <CustomButton
-                                        variant="outline_ui"
-                                        text="+ Tambah Termin"
-                                        type="button"
-                                        onClick={addTermPayment}
-                                    />
+                                        <CustomButton
+                                            variant="outline_ui"
+                                            text="+ Tambah Termin"
+                                            type="button"
+                                            onClick={addTermPayment}
+                                        />
+                                        {errors.payment_terms && (
+                                            <p className="text-xs text-red-500">
+                                                silahkan isi pembayaran
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
 
                             <div className="px-4 text-center">
                                 <p className="font-inter text-sm text-meteorite">

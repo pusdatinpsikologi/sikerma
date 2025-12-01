@@ -76,7 +76,7 @@ class SingleActivityDTO
         $activity->documents = $activity->documentations?->transform(function ($document) {
             return (object)[
                 'app_id' => $document->app_id,
-                'file_name' => $document->file_name,
+                'name' => $document->name,
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
                 'url' => $document->url,

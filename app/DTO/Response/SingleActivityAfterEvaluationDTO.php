@@ -46,7 +46,7 @@ class SingleActivityAfterEvaluationDTO
         $activityEvaluation->documents = $activityEvaluation->documentations->transform(function ($document) {
             return (object)[
                 'app_id' => $document->app_id,
-                'file_name' => $document->file_name,
+                'name' => $document->name,
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
                 'url' => $document->url,
@@ -76,7 +76,7 @@ class SingleActivityAfterEvaluationDTO
                 'attachment' => $list->attachments->transform(function ($attachment) {
                     return (object)[
                         'app_id' => $attachment->app_id,
-                        'file_name' => $attachment->file_name,
+                        'name' => $attachment->file_name,
                     ];
                 })->all(),
             ];

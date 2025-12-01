@@ -32,7 +32,7 @@ class CooperativeContractDocument extends Model
         'version_name',
         'url',
         'notes',
-        'file_name',
+        'name',
         'mime_type',
         'size',
         'status',

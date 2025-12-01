@@ -83,7 +83,7 @@ class CooperativeContractRepository
         // added draft contract
         $firstDraftContract = CooperativeContractDocument::create([
             'version_name' => $dto->draft_contract['version_name'],
-            'file_name' => $dto->draft_contract['file_name'],
+            'name' => $dto->draft_contract['file_name'],
             'mime_type' => $dto->draft_contract['mime_type'],
             'size' => $dto->draft_contract['size'],
             'url' => $dto->draft_contract['url'],
@@ -92,15 +92,17 @@ class CooperativeContractRepository
         $firstDraftContract->save();
 
         // then store the payment terms
-        foreach ($dto->payment_terms as $index => $paymentTerm) {
-            $newPaymentTerm = ContractPaymentTerm::create([
-                'name' => 'Termin ' . ($index + 1),
-                'amount' => $paymentTerm['amount'],
-                'due_date' => $paymentTerm['due_date'],
-                'created_by' => $approver->email,
-            ]);
-            $newPaymentTerm->cooperativeContract()->associate($newCooperativeContract->id);
-            $newPaymentTerm->save();
+        if ($dto->cooperation_value !== null) {
+            foreach ($dto->payment_terms as $index => $paymentTerm) {
+                $newPaymentTerm = ContractPaymentTerm::create([
+                    'name' => 'Termin ' . ($index + 1),
+                    'amount' => $paymentTerm['amount'],
+                    'due_date' => $paymentTerm['due_date'],
+                    'created_by' => $approver->email,
+                ]);
+                $newPaymentTerm->cooperativeContract()->associate($newCooperativeContract->id);
+                $newPaymentTerm->save();
+            }
         }
 
         // finally, return the new cooperative contract

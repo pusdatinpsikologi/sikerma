@@ -32,66 +32,74 @@ class CooperativeContractController extends Controller
     public function addCooperativeContract(Request $request)
     {
         $validRequest = $request->validate([
-            'approved_proposal' => 'required|array',
-            'approved_proposal.app_id' => 'required|string',
-            'approved_proposal.cooperation_name' => 'required|string',
-            'approved_proposal.cooperation_area' => 'required|string',
-            'approved_proposal.cooperation_activity' => 'required|string',
-            'approved_proposal.finalization_deadline' => 'required|date',
-            'approved_proposal.cooperation_scope' => 'required|string',
-            'approved_proposal.cooperation_period_in_numeric' => 'required|string',
-            'approved_proposal.cooperation_period_in_text' => 'required|string',
-            'approved_proposal.start_contract' => 'required|date',
-            'approved_proposal.end_contract' => 'required|date',
-            'approved_proposal.undersigned_parties_from_university' => 'required|string',
-            'approved_proposal.university_position' => 'required|string',
-            'approved_proposal.undersigned_parties_from_partner' => 'required|string',
-            'approved_proposal.partner_position' => 'required|string',
-            'approved_proposal.draft_contract' => 'required|file',
-            'approved_proposal.contract_type' => 'required|string',
-            'approved_proposal.funding_type' => 'required|string',
-            'approved_proposal.cooperation_value' => 'required|string',
-            'approved_proposal.partners' => 'nullable|array',
-
-            'payment_terms' => 'required|array',
-            'payment_terms.*.app_id' => 'required|string',
-            'payment_terms.*.amount' => 'required|string',
-            'payment_terms.*.due_date' => 'required|date',
+            'app_id' => 'required|string',
+            'cooperation_name' => 'required|string',
+            'cooperation_area' => 'required|string',
+            'cooperation_activity' => 'required|string',
+            'finalization_deadline' => 'required|date',
+            'cooperation_scope' => 'required|string',
+            'cooperation_period_in_numeric' => 'required|string',
+            'cooperation_period_in_text' => 'required|string',
+            'start_contract' => 'required|date',
+            'end_contract' => 'required|date',
+            'undersigned_parties_from_university' => 'required|string',
+            'university_position' => 'required|string',
+            'undersigned_parties_from_partner' => 'required|string',
+            'partner_position' => 'required|string',
+            'draft_contract' => 'required|file',
+            'contract_type' => 'required|string',
+            'funding_type' => 'required|string',
+            'cooperation_value' => 'nullable',
+            'partners' => 'nullable|array',
+            'payment_terms' => 'nullable|array',
+            'payment_terms.*.app_id' => 'nullable|string',
+            'payment_terms.*.amount' => 'nullable|string',
+            'payment_terms.*.due_date' => 'nullable|date',
         ]);
 
-        $draftContract = $validRequest['approved_proposal']['draft_contract'];
+        if ($request->get('funding_type') === 'Nominal') {
+            $request->validate([
+                'cooperation_value' => 'required|numeric',
+                'payment_terms' => 'required|array',
+                'payment_terms.*.app_id' => 'required|string',
+                'payment_terms.*.amount' => 'required|string',
+                'payment_terms.*.due_date' => 'required|date',
+            ]);
+        }
+
+        $draftContract = $validRequest['draft_contract'];
         $file_name = $draftContract->getClientOriginalName();
         $mime_type = $draftContract->getClientMimeType();
         $size = $draftContract->getSize();
         $firstDraftContract = [
             'version_name' => 'Versi 1',
-            'file_name' => $file_name,
+            'name' => $file_name,
             'mime_type' => $mime_type,
             'size' => $size,
         ];
-        $draftContractURL = $this->utilService->saveDocument($validRequest['approved_proposal']['draft_contract'], 'cooperative-contract');
+        $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'cooperative-contract');
         $firstDraftContract['url'] = $draftContractURL;
 
         $mappedValidRequest = [
-            'approved_proposal_id' => $validRequest['approved_proposal']['app_id'],
-            'cooperation_area' => $validRequest['approved_proposal']['cooperation_area'],
-            'cooperation_activity' => $validRequest['approved_proposal']['cooperation_activity'],
-            'finalization_deadline' => $validRequest['approved_proposal']['finalization_deadline'],
-            'cooperation_name' => $validRequest['approved_proposal']['cooperation_name'],
-            'cooperation_scope' => $validRequest['approved_proposal']['cooperation_scope'],
-            'cooperation_period_in_numeric' => $validRequest['approved_proposal']['cooperation_period_in_numeric'],
-            'cooperation_period_in_text' => $validRequest['approved_proposal']['cooperation_period_in_text'],
-            'start_contract' => $validRequest['approved_proposal']['start_contract'],
-            'end_contract' => $validRequest['approved_proposal']['end_contract'],
-            'undersigned_parties_from_university' => $validRequest['approved_proposal']['undersigned_parties_from_university'],
-            'university_position' => $validRequest['approved_proposal']['university_position'],
-            'undersigned_parties_from_partner' => $validRequest['approved_proposal']['undersigned_parties_from_partner'],
-            'partner_position' => $validRequest['approved_proposal']['partner_position'],
-            'partners' => $validRequest['approved_proposal']['partners'],
+            'approved_proposal_id' => $validRequest['app_id'],
+            'cooperation_area' => $validRequest['cooperation_area'],
+            'cooperation_activity' => $validRequest['cooperation_activity'],
+            'finalization_deadline' => $validRequest['finalization_deadline'],
+            'cooperation_name' => $validRequest['cooperation_name'],
+            'cooperation_scope' => $validRequest['cooperation_scope'],
+            'cooperation_period_in_numeric' => $validRequest['cooperation_period_in_numeric'],
+            'cooperation_period_in_text' => $validRequest['cooperation_period_in_text'],
+            'start_contract' => $validRequest['start_contract'],
+            'end_contract' => $validRequest['end_contract'],
+            'undersigned_parties_from_university' => $validRequest['undersigned_parties_from_university'],
+            'university_position' => $validRequest['university_position'],
+            'undersigned_parties_from_partner' => $validRequest['undersigned_parties_from_partner'],
+            'partner_position' => $validRequest['partner_position'],
+            'partners' => $validRequest['partners'],
             'draft_contract' => $firstDraftContract,
-            'contract_type' => $validRequest['approved_proposal']['contract_type'],
-            'funding_type' => $validRequest['approved_proposal']['funding_type'],
-            'cooperation_value' => $validRequest['approved_proposal']['cooperation_value'],
+            'contract_type' => $validRequest['contract_type'],
+            'funding_type' => $validRequest['funding_type'],
+            'cooperation_value' => $validRequest['cooperation_value'],
             'payment_terms' => $validRequest['payment_terms'],
         ];
 

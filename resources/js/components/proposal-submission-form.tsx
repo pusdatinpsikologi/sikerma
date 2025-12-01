@@ -164,12 +164,12 @@ export default function ProposalSubmissionForm() {
         e.preventDefault();
         if (proposal_submission?.app_id === undefined) {
             post('/proposal-submission/submit', {
-                preserveScroll: true,
+                preserveScroll: false,
                 preserveState: true,
             });
         } else {
             put('/proposal-submission/submit', {
-                preserveScroll: true,
+                preserveScroll: false,
                 preserveState: true,
             });
         }
