@@ -46,7 +46,7 @@ class ProposalSubmissionService
 
         $newProposal = null;
         if ($user_role === 'approver') { // civitas as a approver
-            $newProposal = $this->proposalSubmissionRepository->insertProposalByApprover($dto);
+            $newProposal = $this->proposalSubmissionRepository->updateProposalByApprover($dto);
         } else if ($user_role === 'inisiator_eksekutor' && $user->partner_id !== null) { // partner
             $newProposal = $this->proposalSubmissionRepository->updateProposalByPartner($dto);
         } else { // civitas only

@@ -136,7 +136,20 @@ class ProposalSubmissionRepository
             }
             // and then sync the person in charge to the proposal also sync the proposal to the account.
             $proposal->personInCharges()->sync($personInCharge);
-            $proposal->users()->sync(array_merge($personInCharge, [$initiator->id]));
+            $pivotValues = [];
+            $accountIds = array_merge($personInCharge, [$initiator->id]);
+            foreach ($accountIds as $account) {
+                if ($account !== $initiator->id) {
+                    $pivotValues[$account] = [
+                        'status' => 'executor from original initiator',
+                    ];
+                } else {
+                    $pivotValues[$account] = [
+                        'status' => 'original initiator'
+                    ];
+                }
+            }
+            $proposal->users()->sync($pivotValues);
         }
 
         // get existing approvals
@@ -300,6 +313,100 @@ class ProposalSubmissionRepository
         $newProposal->update(['latest_status' => $firstApproval->status, 'updated_by' => $initiator->email]);
         // finally, return the new proposal
         return $newProposal;
+    }
+
+    public function updateProposalByApprover(SubmitProposalDTO $dto): ProposalSubmission
+    {
+        $initiator = auth()->guard('web')->user();
+        $proposal = ProposalSubmission::where('app_id', $dto->app_id)->first();
+        $proposal->update([
+            'cooperation_area' => $dto->cooperation_area,
+            'cooperation_activity' => $dto->cooperation_activity,
+            'submission_response_deadline' => $dto->submission_response_deadline,
+            'cooperation_name' => $dto->cooperation_name,
+            'cooperation_scope' => $dto->cooperation_scope,
+            'cooperation_period_in_numeric' => $dto->cooperation_period_in_numeric,
+            'cooperation_period_in_text' => $dto->cooperation_period_in_text,
+            'funding_type' => $dto->funding_type,
+            'cooperation_value' => $dto->cooperation_value,
+            'contract_type' => $dto->contract_type,
+            'updated_by' => $initiator->email,
+        ]);
+
+        if ($dto->partners) {
+            $personInCharge = [];
+            foreach ($dto->partners as $partner) {
+                array_push($personInCharge, User::where('app_id', $partner['pic_id'])->first()->id);
+            }
+            // and then sync the person in charge to the proposal also sync the proposal to the account.
+            $proposal->personInCharges()->sync($personInCharge);
+            $pivotValues = [];
+            $accountIds = array_merge($personInCharge, [$initiator->id]);
+            foreach ($accountIds as $account) {
+                if ($account !== $initiator->id) {
+                    $pivotValues[$account] = [
+                        'status' => 'executor from original initiator',
+                    ];
+                } else {
+                    $pivotValues[$account] = [
+                        'status' => 'original initiator'
+                    ];
+                }
+            }
+            $proposal->users()->sync($pivotValues);
+        }
+
+        // get existing document, if data type is file then re-create the document
+        if (gettype($dto->documents) !== 'array') {
+            $existingDocument = $proposal->listOfDocuments->where('app_id', $dto->documents['app_id']);
+            $existingDocument->delete();
+            //  store the document
+            $newDocument = ProposalSubmissionDocument::create([
+                'name' => $dto->documents['name'],
+                'mime_type' => $dto->documents['mime_type'],
+                'size' => $dto->documents['size'],
+                'url' => $dto->documents['url'],
+                'type' => 'cooperative document',
+                'created_by' => $initiator->email,
+
+            ]);
+            $newDocument->proposalSubmission()->associate($proposal->id);
+            $newDocument->save();
+        }
+
+        if ($dto->draft_contract != null && gettype($dto->draft_contract) !== 'array') {
+            $existingDraftContract = $proposal->listOfDocuments->where('app_id', $dto->draft_contract['app_id']);
+            $existingDraftContract->delete();
+            $newDraftContract = ProposalSubmissionDocument::create([
+                'name' => $dto->draft_contract['name'],
+                'mime_type' => $dto->draft_contract['mime_type'],
+                'size' => $dto->draft_contract['size'],
+                'url' => $dto->draft_contract['url'],
+                'type' => 'cooperative draft contract',
+                'created_by' => $initiator->email,
+
+            ]);
+            $newDraftContract->proposalSubmission()->associate($proposal->id);
+            $newDraftContract->save();
+        }
+
+        // if ($dto->attachments) {
+        //     foreach ($dto->attachments as $attachment) {
+        //         $newAttachment = ProposalSubmissionDocument::create([
+        //             'name' => $dto->attachments['name'],
+        //             'mime_type' => $dto->attachments['mime_type'],
+        //             'size' => $dto->attachments['size'],
+        //             'url' => $dto->attachments['url'],
+        //             'type' => 'cooperative attachment',
+        //             'created_by' => $initiator->email,
+
+        //         ]);
+        //         $newAttachment->proposalSubmission()->associate($proposal->id);
+        //         $newAttachment->save();
+        //     }
+        // }
+        // finally, return updated proposal
+        return $proposal;
     }
 
 

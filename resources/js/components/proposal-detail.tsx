@@ -42,8 +42,14 @@ export default function ProposalDetail({
 
     console.log(proposal);
 
-    const latest_pending_approval = proposal.pending_approvals[0];
-    const latest_revision_approval = proposal.revision_approvals[0];
+    const latest_pending_approval =
+        proposal.pending_approvals?.length === 0
+            ? proposal.approval_logs[0]
+            : proposal.pending_approvals[0];
+    const latest_revision_approval =
+        proposal.revision_approvals?.length === 0
+            ? proposal.approval_logs[0]
+            : proposal.revision_approvals[0];
     const latest_approval =
         proposal.approval_logs[proposal.approval_logs.length - 1];
 
@@ -223,7 +229,7 @@ export default function ProposalDetail({
                                                         {
                                                             proposal
                                                                 .pending_approvals
-                                                                .length
+                                                                ?.length
                                                         }
                                                     </>
                                                 )}
@@ -232,7 +238,7 @@ export default function ProposalDetail({
                                     </button>
                                     <p className="text-[10px] font-semibold text-meteorite">
                                         {formatApprovalDate(
-                                            latest_pending_approval.created_at,
+                                            latest_pending_approval?.created_at,
                                         )}
                                     </p>
                                 </div>
@@ -276,7 +282,7 @@ export default function ProposalDetail({
                                                 Ke-
                                                 {
                                                     proposal.revision_approvals
-                                                        .length
+                                                        ?.length
                                                 }
                                             </p>
                                         </CustomTag>
@@ -332,23 +338,23 @@ export default function ProposalDetail({
                     </div>
                 </div>
 
-                {user_role !== 'approver' &&
-                    (proposal.latest_status === 'Menunggu Persetujuan' ||
-                        proposal.latest_status === 'Revisi') && (
-                        <div className="space-y-3">
-                            <Link
-                                href={`/proposal-submission/${proposal.app_id}/edit`}
-                                prefetch="click"
-                            >
-                                <CustomButton
-                                    text="Edit Usulan"
-                                    type="button"
-                                    variant={'primary_ui'}
-                                    className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
-                                />
-                            </Link>
-                        </div>
-                    )}
+                {(user_role === 'approver' ||
+                    proposal.latest_status === 'Menunggu Persetujuan' ||
+                    proposal.latest_status === 'Revisi') && (
+                    <div className="space-y-3">
+                        <Link
+                            href={`/proposal-submission/${proposal.app_id}/edit`}
+                            prefetch="click"
+                        >
+                            <CustomButton
+                                text="Edit Usulan"
+                                type="button"
+                                variant={'primary_ui'}
+                                className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
+                            />
+                        </Link>
+                    </div>
+                )}
 
                 <div className="space-y-3">
                     <p className="font-quicksand font-bold">Mitra</p>

@@ -184,7 +184,7 @@ export default function CooperativeContract() {
                                                             'Menunggu Persetujuan',
                                                         )}`}
                                                     >
-                                                        <div className="pt-0.5">
+                                                        <div className="py-1">
                                                             <p className="text-xs font-bold uppercase">
                                                                 menunggu
                                                             </p>
@@ -216,7 +216,7 @@ export default function CooperativeContract() {
                                                             proposal.latest_status,
                                                         )} ${proposal.latest_status === 'Disetujui' || proposal.latest_status === 'Ditolak' ? 'block' : 'hidden'}`}
                                                     >
-                                                        <div className="pt-0.5">
+                                                        <div className="py-1">
                                                             <p className="text-xs font-bold uppercase">
                                                                 {
                                                                     proposal.latest_status
@@ -519,7 +519,7 @@ export default function CooperativeContract() {
                                                     'Menunggu Persetujuan',
                                                 )}`}
                                             >
-                                                <div className="pt-0.5">
+                                                <div className="py-1">
                                                     <p className="text-xs font-bold uppercase">
                                                         menunggu
                                                     </p>
@@ -553,7 +553,7 @@ export default function CooperativeContract() {
                                                     proposal.latest_status,
                                                 )} ${proposal.latest_status === 'Disetujui' || proposal.latest_status === 'Ditolak' ? 'block' : 'hidden'}`}
                                             >
-                                                <div className="pt-0.5">
+                                                <div className="py-1">
                                                     <p className="text-xs font-bold uppercase">
                                                         {proposal.latest_status}
                                                     </p>
