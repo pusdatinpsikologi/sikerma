@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Parables\Cuid\GeneratesCuid;
 
 class ProposalSubmissionPersonInCharge extends Pivot
 {
-    use HasFactory, GeneratesCuid, SoftDeletes;
+    use HasFactory, GeneratesCuid;
 
     public static function cuidColumn(): string
     {
@@ -17,4 +16,7 @@ class ProposalSubmissionPersonInCharge extends Pivot
     }
 
     protected $table = 'proposal_submission_person_in_charges';
+    protected $fillable = [
+        'created_by'
+    ];
 }

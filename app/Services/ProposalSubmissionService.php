@@ -50,9 +50,8 @@ class ProposalSubmissionService
         } else if ($user_role === 'inisiator_eksekutor' && $user->partner_id !== null) { // partner
             $newProposal = $this->proposalSubmissionRepository->updateProposalByPartner($dto);
         } else { // civitas only
-            $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
+            $newProposal = $this->proposalSubmissionRepository->updateProposalByInitiator($dto);
         }
-        // event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 

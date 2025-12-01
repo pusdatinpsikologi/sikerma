@@ -43,11 +43,12 @@ class DetailProposalSubmissionDTO
         $proposal->partners = $proposal->personInCharges->transform(function ($pic) {
             $pic_user = $pic->loadMissing('partner');
             return (object)[
-                'app_id' => $pic_user->app_id,
-                'name' => $pic_user->name,
+                'pic_id' => $pic_user->app_id,
+                'partner_id' => $pic_user->partner->app_id,
+                'pic_name' => $pic_user->name,
                 'email' => $pic_user->email,
-                'occupation' => $pic_user->occupation,
-                'phone_number' => $pic_user->phone_number,
+                'pic_occupation' => $pic_user->occupation,
+                'pic_phone_number' => $pic_user->phone_number,
                 'partner_type' => $pic_user->partner?->category,
                 'partner_name' => $pic_user->partner?->name,
             ];

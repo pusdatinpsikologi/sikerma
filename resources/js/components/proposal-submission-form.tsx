@@ -34,9 +34,8 @@ export default function ProposalSubmissionForm() {
     const [partnerID, setPartnerID] = useState('');
     const { partner_list, partner_pic, auth, proposal_submission } =
         usePage<SharedInterface>().props;
-    const page = usePage();
+    console.log(partnerID);
 
-    console.log(proposal_submission);
     const debounceSeach = useDebounce((query: string) => {
         router.get(
             '/proposal-submission/add',
@@ -52,12 +51,8 @@ export default function ProposalSubmissionForm() {
         submission_response_deadline:
             proposal_submission?.submission_response_deadline ?? undefined,
         cooperation_name: proposal_submission?.cooperation_name ?? '',
-        partner_type: '',
-        partner_name: '',
-        partner_pic_name: '',
-        partner_pic_occupation: '',
-        partner_pic_email: '',
-        partner_pic_phone_number: '',
+        partner_type: proposal_submission?.partners?.[0]?.partner_type ?? '',
+        partner_name: proposal_submission?.partners?.[0]?.partner_name ?? '',
         cooperation_scope: proposal_submission?.cooperation_scope ?? '',
         cooperation_period_in_numeric:
             proposal_submission?.cooperation_period_in_numeric ?? '',
@@ -69,9 +64,11 @@ export default function ProposalSubmissionForm() {
         draft_contract: proposal_submission?.draft_contract ?? undefined,
         contract_type: proposal_submission?.contract_type ?? '',
         attachments: proposal_submission?.attachment ?? undefined,
-        partner_id: undefined,
-        partners: [],
+        partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
+        partners: proposal_submission?.partners ?? [],
     });
+
+    console.log(data.partner_id);
 
     const activity_lists = [
         {
@@ -155,6 +152,13 @@ export default function ProposalSubmissionForm() {
             type: 'partner-type',
         },
     ];
+
+    const getFormRoute = () => {
+        if (proposal_submission?.app_id === undefined) {
+            return '/proposal-submission/add';
+        }
+        return `/proposal-submission/${proposal_submission?.app_id}/edit`;
+    };
 
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -377,7 +381,7 @@ export default function ProposalSubmissionForm() {
                                                               (partner) =>
                                                                   partner.partner_id ===
                                                                   data
-                                                                      .partners[0]
+                                                                      ?.partners?.[0]
                                                                       .partner_id,
                                                           )?.name}
                                                 </p>
@@ -399,7 +403,12 @@ export default function ProposalSubmissionForm() {
                                                                 }
                                                                 className="font-inter"
                                                             >
-                                                                <div className="flex flex-col gap-2">
+                                                                <div
+                                                                    className="flex flex-col gap-2"
+                                                                    key={
+                                                                        partner.pic_id
+                                                                    }
+                                                                >
                                                                     <div>
                                                                         <Label className="text-xs text-soft-gray">
                                                                             Mitra
@@ -454,9 +463,12 @@ export default function ProposalSubmissionForm() {
                                             text="+ Tambah/Ganti PIC"
                                             onClick={() => {
                                                 router.get(
-                                                    '/proposal-submission/add',
+                                                    getFormRoute(),
                                                     {
-                                                        partner_id: partnerID,
+                                                        partner_id:
+                                                            partnerID === ''
+                                                                ? data.partner_id
+                                                                : partnerID,
                                                     },
                                                     {
                                                         preserveScroll: true,
@@ -731,7 +743,9 @@ export default function ProposalSubmissionForm() {
                                                     key={partner.partner_id}
                                                     className="flex rounded-[6px] hover:bg-slate-divide-100"
                                                 >
-                                                    {data.partners.length > 0 &&
+                                                    {data.partners &&
+                                                        data.partners?.length >
+                                                            0 &&
                                                         partner.partner_id ===
                                                             data?.partners?.[0]
                                                                 .partner_id && (
@@ -745,7 +759,7 @@ export default function ProposalSubmissionForm() {
                                                         )}
                                                     <button
                                                         type="button"
-                                                        className={`w-full cursor-pointer ${data.partners.length > 0 && partner.partner_id === data?.partners?.[0]?.partner_id ? 'px-2' : 'px-8'} py-1 text-left`}
+                                                        className={`w-full cursor-pointer ${data.partners && data?.partners?.length > 0 && partner.partner_id === data?.partners?.[0]?.partner_id ? 'px-2' : 'px-8'} py-1 text-left`}
                                                         onClick={() => {
                                                             setData(
                                                                 'partners',
@@ -802,7 +816,7 @@ export default function ProposalSubmissionForm() {
                             open={openPartnerForm}
                             onOpenChange={setOpenPartnerForm}
                         >
-                            <DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+                            <DialogContent className="w-[430px] rounded-2xl border-none px-4 sm:max-w-[430px] [&>button]:hidden">
                                 <DialogHeader>
                                     <DialogTitle className="font-inter font-medium">
                                         Mitra Baru
@@ -967,6 +981,7 @@ export default function ProposalSubmissionForm() {
                                                 <Checkbox
                                                     id={partner.partner_id}
                                                     defaultChecked={
+                                                        data.partners &&
                                                         data.partners.filter(
                                                             (p) =>
                                                                 p.pic_id ===
@@ -1042,6 +1057,7 @@ export default function ProposalSubmissionForm() {
                                         setOpenPICForm(false);
                                         setOpenPICList(true);
                                     }}
+                                    onError={(e) => console.log(e)}
                                     options={{
                                         preserveScroll: true,
                                         preserveState: true,

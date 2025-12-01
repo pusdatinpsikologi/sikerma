@@ -60,7 +60,6 @@ return new class extends Migration
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
-            $table->softDeletes('deleted_at');
         });
 
         Schema::create('proposal_submission_person_in_charges', function (Blueprint $table) {
@@ -73,7 +72,6 @@ return new class extends Migration
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
-            $table->softDeletes('deleted_at');
         });
 
         Schema::create('proposal_submission_approvals', function (Blueprint $table) {
@@ -134,7 +132,6 @@ return new class extends Migration
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
-            $table->softDeletes('deleted_at');
         });
 
         Schema::create('cooperative_contract_approvals', function (Blueprint $table) {
@@ -214,7 +211,6 @@ return new class extends Migration
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
-            $table->softDeletes('deleted_at');
         });
 
         Schema::create('activity_work_lists', function (Blueprint $table) {

@@ -165,11 +165,18 @@ class ProposalSubmissionController extends Controller
         ]);
     }
 
-    public function showProposalSubmissionFormForEdit(Request $request)
+    public function showProposalSubmissionFormForEdit(Request $request, string $app_id)
     {
+        $userRole = auth()->guard('web')->user()->roles->first()?->name;
+        $proposalSubmission = [];
+
+        if ($userRole == 'approver') {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($app_id);
+        } else {
+            $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);
+        }
         $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
         $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
-        $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($request->id);
 
         return Inertia::render('proposal-submission/upsert', [
             'partner_list' => fn() => $partner_list ?? [],

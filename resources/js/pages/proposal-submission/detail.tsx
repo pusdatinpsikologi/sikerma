@@ -452,7 +452,7 @@ export default function ProposalSubmissionDetail() {
                                     {proposal_submission.partners?.map(
                                         (pic) => (
                                             <div
-                                                key={pic.app_id}
+                                                key={pic.pic_id}
                                                 className="space-y-6"
                                             >
                                                 <div className="grid grid-cols-2">
@@ -479,7 +479,7 @@ export default function ProposalSubmissionDetail() {
                                                             Mitra PIC
                                                         </p>
                                                         <p className="text-sm font-medium">
-                                                            {pic.name}
+                                                            {pic.pic_name}
                                                         </p>
                                                     </div>
                                                     <div>
@@ -487,7 +487,7 @@ export default function ProposalSubmissionDetail() {
                                                             Jabatan
                                                         </p>
                                                         <p className="w-44 truncate text-sm font-medium">
-                                                            {pic.occupation}
+                                                            {pic.pic_occupation}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -496,7 +496,7 @@ export default function ProposalSubmissionDetail() {
                                                         Kontak PIC
                                                     </p>
                                                     <p className="w-44 truncate text-sm font-medium">
-                                                        {pic.phone_number}
+                                                        {pic.pic_phone_number}
                                                     </p>
                                                 </div>
                                             </div>

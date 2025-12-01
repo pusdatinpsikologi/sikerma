@@ -216,11 +216,17 @@ export default function ProposalDetail({
                                                 <span className="uppercase">
                                                     menunggu
                                                 </span>{' '}
-                                                Ke-
-                                                {
-                                                    proposal.pending_approvals
-                                                        .length
-                                                }
+                                                {proposal.pending_approvals
+                                                    .length > 1 && (
+                                                    <>
+                                                        Ke-
+                                                        {
+                                                            proposal
+                                                                .pending_approvals
+                                                                .length
+                                                        }
+                                                    </>
+                                                )}
                                             </p>
                                         </CustomTag>
                                     </button>
@@ -355,7 +361,7 @@ export default function ProposalDetail({
                         </div>
                         <div className="flex flex-col gap-4">
                             {proposal.partners?.map((pic) => (
-                                <div key={pic.app_id} className="space-y-6">
+                                <div key={pic.pic_id} className="space-y-6">
                                     <div className="grid grid-cols-2">
                                         <div>
                                             <p className="text-sm text-soft-gray">
@@ -380,7 +386,7 @@ export default function ProposalDetail({
                                                 Mitra PIC
                                             </p>
                                             <p className="text-sm font-medium">
-                                                {pic.name}
+                                                {pic.pic_name}
                                             </p>
                                         </div>
                                         <div>
@@ -388,7 +394,7 @@ export default function ProposalDetail({
                                                 Jabatan
                                             </p>
                                             <p className="w-44 truncate text-sm font-medium">
-                                                {pic.occupation}
+                                                {pic.pic_occupation}
                                             </p>
                                         </div>
                                     </div>
@@ -397,7 +403,7 @@ export default function ProposalDetail({
                                             Kontak PIC
                                         </p>
                                         <p className="w-44 truncate text-sm font-medium">
-                                            {pic.phone_number}
+                                            {pic.pic_phone_number}
                                         </p>
                                     </div>
                                 </div>

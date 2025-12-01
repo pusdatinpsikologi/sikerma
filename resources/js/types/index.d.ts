@@ -59,6 +59,8 @@ export interface PartnerList {
     pic_occupation: string;
     email: string;
     pic_phone_number: string;
+    partner_type?: string;
+    partner_name?: string;
 }
 
 export interface ProposalSubmission {
@@ -69,10 +71,6 @@ export interface ProposalSubmission {
     cooperation_name: string;
     partner_type: string;
     partner_name: string;
-    partner_pic_name: string;
-    partner_pic_occupation: string;
-    partner_pic_email: string;
-    partner_pic_phone_number: string;
     cooperation_scope: string;
     cooperation_period_in_numeric: string;
     cooperation_period_in_text: string;
@@ -83,7 +81,7 @@ export interface ProposalSubmission {
     contract_type: string;
     attachments: File | undefined;
     partner_id: string | undefined;
-    partners: PartnerList[];
+    partners: PartnerList[] | undefined;
 }
 
 export interface ProposalSubmissionList {
@@ -144,7 +142,7 @@ export interface ProposalSubmissionDetail {
     draft_contract: File | undefined;
     attachment: array | undefined;
     contract_type: string;
-    partners: PartnerDetail[] | undefined;
+    partners: PartnerList[] | undefined;
     initiator: InitiatorDetail;
     approval_logs: ApprovalLogs[];
     pending_approvals: ApprovalLogs[];
