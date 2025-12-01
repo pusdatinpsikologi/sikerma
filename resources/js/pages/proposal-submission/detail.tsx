@@ -70,6 +70,15 @@ export default function ProposalSubmissionDetail() {
         }
     };
 
+    const getLabelStatusColor = (status: string) => {
+        if (status === 'Disetujui') {
+            return 'text-dallas-green';
+        }
+        if (status === 'Ditolak') {
+            return 'text-warm-red';
+        }
+    };
+
     function submit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         post('/proposal-submission/{id}/review', {
@@ -290,7 +299,9 @@ export default function ProposalSubmissionDetail() {
                                                     <div className="space-y-4">
                                                         <div className="space-y-4">
                                                             <div>
-                                                                <p className="font-semibold">
+                                                                <p
+                                                                    className={`font-semibold ${getLabelStatusColor(log.status)}`}
+                                                                >
                                                                     {log.status}
                                                                 </p>
                                                                 <p className="text-sm font-medium text-grey-secondary">
