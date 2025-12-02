@@ -14,6 +14,7 @@ use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
 use App\DTO\Response\SingleFinalContractDTO;
+use App\Events\ProcessToContractEvent;
 use App\Repository\CooperativeContractRepository;
 use App\Repository\ProposalSubmissionRepository;
 
@@ -36,6 +37,7 @@ class CooperativeContractService
     public function createCooperativeContract(CreateCooperativeContractDTO $dto): SingleCooperativeContractDTO
     {
         $cooperativeContract = $this->cooperativeContractRepository->insertCooperativeContract($dto);
+        event(new ProcessToContractEvent($cooperativeContract));
         return SingleCooperativeContractDTO::fromModel($cooperativeContract);
     }
 
