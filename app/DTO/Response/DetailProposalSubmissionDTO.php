@@ -32,6 +32,7 @@ class DetailProposalSubmissionDTO
         public readonly ?string $deleted_at,
         public readonly array $pending_approvals,
         public readonly array $revision_approvals,
+        public readonly ?bool $is_have_contract
     ) {}
 
     /**
@@ -139,6 +140,8 @@ class DetailProposalSubmissionDTO
             ->values()
             ->all();
 
+        $proposal->is_have_contract = $proposal->cooperativeContract->id !== null;
+
         return new self(
             $proposal->app_id,
             $proposal->code,
@@ -165,6 +168,7 @@ class DetailProposalSubmissionDTO
             $proposal->deleted_at,
             $proposal->pending_approvals,
             $proposal->revision_approvals,
+            $proposal->is_have_contract
         );
     }
 }

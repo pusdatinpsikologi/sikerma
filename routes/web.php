@@ -39,6 +39,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/add', 'addCooperativeContract');
         Route::get('/', 'getAllCooperativeContracts')->name('cooperative-contracts');
         Route::get('/download', 'downloadContract');
+        Route::get('/{id}/preview', 'getContractPreview')->name('cooperative-contract-preview');
         Route::get('/{id}/in-review', 'showCooperativeContractInReviewForm');
         Route::post('/{id}/review', 'reviewCooperativeContract');
         Route::get('/{id}/in-finalize', 'showCooperativeContractInFinalizationForm');

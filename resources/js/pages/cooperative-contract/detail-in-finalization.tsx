@@ -133,7 +133,7 @@ export default function CooperativeContractDetailInFinalization() {
                     <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
                         <CustomHeader
                             name="Kontrak Kerja Sama"
-                            path="/cooperative-contract?tab=contract"
+                            path="/cooperative-contract?tab=kontrak"
                         />
 
                         <div className="space-y-4 px-5">
@@ -702,7 +702,6 @@ export default function CooperativeContractDetailInFinalization() {
                                             )}
 
                                             <div className="px-5">
-                                                 
                                                 <CustomButton
                                                     variant="outline_ui"
                                                     text="+ Tambah Termin"

@@ -147,6 +147,7 @@ export interface ProposalSubmissionDetail {
     approval_logs: ApprovalLogs[];
     pending_approvals: ApprovalLogs[];
     revision_approvals: ApprovalLogs[];
+    is_have_contract: boolean;
 }
 
 export interface ProposalReview {
@@ -247,6 +248,32 @@ export interface DocumentDetail {
     url: string;
     notes: string;
     created_at: string
+}
+
+export interface ContractPreview {
+    app_id: string;
+    reference_number: string;
+    created_at: Date;
+    latest_status: string;
+    cooperation_area: string;
+    cooperation_activity: string;
+    cooperation_name: string;
+    cooperation_scope: string;
+    cooperation_period_in_numeric: string;
+    cooperation_period_in_text: string;
+    funding_type: string;
+    cooperation_value: number;
+    start_date: Date;
+    end_date: Date;
+    undersigned_parties_from_university: string;
+    university_position: string;
+    undersigned_parties_from_partner: string;
+    partner_position: string;
+    implementer: string;
+    pic_implementer: string;
+    partners: PartnerList[];
+    documents: DocumentDetail[];
+    payment_terms: PaymentTerm[];
 }
 
 export interface CooperativeContractReview {
@@ -590,6 +617,7 @@ export interface SharedInterface {
     proposal_submission: ProposalSubmissionDetail;
     approved_proposal: ApprovedProposal;
     cooperative_contracts: CooperativeContractList[];
+    cooperative_contract_preview: ContractPreview;
     cooperative_contract_review: CooperativeContractReview;
     cooperative_contract_final: FinalizedContract;
     cooperative_contract_final: FinalContract;

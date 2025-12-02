@@ -5,6 +5,7 @@ namespace App\Services;
 use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
+use App\DTO\Response\ContractPreviewDTO;
 use App\DTO\Response\CooperativeContractReviewDTO;
 use App\DTO\Response\DetailApprovedProposalDTO;
 use App\DTO\Response\FinalContractDTO;
@@ -71,5 +72,11 @@ class CooperativeContractService
     {
         $cooperativeContract = $this->cooperativeContractRepository->getFinalContractByID($app_id);
         return FinalContractDTO::fromModel($cooperativeContract);
+    }
+
+    public function getContractPreview(string $app_id): ContractPreviewDTO
+    {
+        $cooperativeContract = $this->cooperativeContractRepository->getContractPreview($app_id);
+        return ContractPreviewDTO::fromModel($cooperativeContract);
     }
 }

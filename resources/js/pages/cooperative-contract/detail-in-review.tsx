@@ -60,7 +60,7 @@ export default function CooperativeContractDetailInReview() {
                     <div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
                         <CustomHeader
                             name="Review Kontrak"
-                            path="/cooperative-contract?tab=contract"
+                            path="/cooperative-contract?tab=kontrak"
                         />
 
                         <div className="space-y-4 px-5">
@@ -87,7 +87,7 @@ export default function CooperativeContractDetailInReview() {
                                     </div>
                                     <div className="my-auto">
                                         <Link
-                                            href={`/cooperative-contract/${cooperative_contract_review.app_id}`}
+                                            href={`/cooperative-contract/${cooperative_contract_review.app_id}/preview`}
                                             prefetch="click"
                                         >
                                             <CustomButton

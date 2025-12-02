@@ -200,4 +200,12 @@ class CooperativeContractController extends Controller
     {
         return response()->download(storage_path('app/private/cooperative-contract/' . $request->file_name));
     }
+
+    public function getContractPreview(string $app_id)
+    {
+        $cooperativeContract = $this->cooperativeContractService->getContractPreview($app_id);
+        return Inertia::render('cooperative-contract/preview', [
+            'cooperative_contract_preview' => fn() => $cooperativeContract,
+        ]);
+    }
 }
