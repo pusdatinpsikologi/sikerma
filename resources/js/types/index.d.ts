@@ -1,638 +1,649 @@
-import type { InertiaLinkProps } from '@inertiajs/react';
-import type { LucideIcon } from 'lucide-react';
+import type { InertiaLinkProps } from "@inertiajs/react";
+import type { LucideIcon } from "lucide-react";
 
 export interface AuthToken {
-    access: string;
-    expires_in: number;
-    refresh: string
+	access: string;
+	expires_in: number;
+	refresh: string;
 }
 
 export interface Auth {
-    user: User;
-    token: AuthToken;
+	user: User;
+	token: AuthToken;
 }
 
 export interface BreadcrumbItem {
-    title: string;
-    href: string;
+	title: string;
+	href: string;
 }
 
 export interface NavItem {
-    title: string;
-    href: NonNullable<InertiaLinkProps['href']>;
-    icon?: LucideIcon | null;
-    isActive?: boolean;
+	title: string;
+	href: NonNullable<InertiaLinkProps["href"]>;
+	icon?: LucideIcon | null;
+	isActive?: boolean;
 }
 
 export interface SharedData {
-    name: string;
-    quote: { message: string; author: string };
-    auth: Auth;
-    sidebarOpen: boolean;
-    [key: string]: unknown;
+	name: string;
+	quote: { message: string; author: string };
+	auth: Auth;
+	sidebarOpen: boolean;
+	[key: string]: unknown;
 }
 
 export interface User {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    two_factor_enabled?: boolean;
-    created_at: string;
-    updated_at: string;
-    roles: array;
-    [key: string]: unknown; // This allows for additional properties...
+	id: number;
+	name: string;
+	email: string;
+	avatar?: string;
+	email_verified_at: string | null;
+	two_factor_enabled?: boolean;
+	created_at: string;
+	updated_at: string;
+	roles: array;
+	[key: string]: unknown; // This allows for additional properties...
 }
 
 export interface CustomSelectboxInterface {
-    app_id: string;
-    name: string;
-    type: string;
+	app_id: string;
+	name: string;
+	type: string;
 }
 
 export interface PartnerList {
-    partner_id: string;
-    name?: string;
-    pic_id?: string;
-    pic_name: string;
-    pic_occupation: string;
-    email: string;
-    pic_phone_number: string;
-    partner_type?: string;
-    partner_name?: string;
+	partner_id: string;
+	name?: string;
+	pic_id?: string;
+	pic_name: string;
+	pic_occupation: string;
+	email: string;
+	pic_phone_number: string;
+	partner_type?: string;
+	partner_name?: string;
 }
 
 export interface ProposalSubmission {
-    app_id?: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    submission_response_deadline: Date | undefined;
-    cooperation_name: string;
-    partner_type: string;
-    partner_name: string;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    funding_type: string;
-    cooperation_value: string | number;
-    documents: FileInterface | File | undefined;
-    draft_contract: FileInterface | File | undefined;
-    contract_type: string;
-    attachments: File | undefined;
-    partner_id: string | undefined;
-    partners: PartnerList[] | undefined;
+	app_id?: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	submission_response_deadline: Date | undefined;
+	cooperation_name: string;
+	partner_type: string;
+	partner_name: string;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	funding_type: string;
+	cooperation_value: string | number;
+	documents: FileInterface | File | undefined;
+	draft_contract: FileInterface | File | undefined;
+	contract_type: string;
+	attachments: File | undefined;
+	partner_id: string | undefined;
+	partners: PartnerList[] | undefined;
 }
 
 export interface ProposalSubmissionList {
-    app_id: string;
-    code: string;
-    created_at: Date | undefined;
-    cooperation_name: string;
-    partner_name: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    submission_response_deadline: Date | undefined;
-    latest_status: string;
-    approval_pending_count: number;
-    approval_revision_count: number;
-    approvals: ApprovalLogs[];
+	app_id: string;
+	code: string;
+	created_at: Date | undefined;
+	cooperation_name: string;
+	partner_name: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	submission_response_deadline: Date | undefined;
+	latest_status: string;
+	approval_pending_count: number;
+	approval_revision_count: number;
+	approvals: ApprovalLogs[];
 }
 
 export interface PartnerDetail {
-    app_id: string;
-    name: string;
-    email: string;
-    occupation: string;
-    phone_number: string;
-    partner_type: string;
-    partner_name: string;
+	app_id: string;
+	name: string;
+	email: string;
+	occupation: string;
+	phone_number: string;
+	partner_type: string;
+	partner_name: string;
 }
 export interface InitiatorDetail {
-    app_id: string;
-    name: string;
-    email: string;
-    occupation: string;
-    phone_number: string;
-    type: string;
+	app_id: string;
+	name: string;
+	email: string;
+	occupation: string;
+	phone_number: string;
+	type: string;
 }
 
 export interface ApprovalLogs {
-    app_id: string;
-    status: string;
-    notes: string;
-    created_at: Date;
+	app_id: string;
+	status: string;
+	notes: string;
+	created_at: Date;
 }
 
 export interface ProposalSubmissionDetail {
-    app_id: string;
-    code: string;
-    created_at: Date | undefined;
-    latest_status: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    submission_response_deadline: Date | undefined;
-    cooperation_name: string;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    funding_type: string;
-    cooperation_value: string | number;
-    documents: File | undefined;
-    draft_contract: File | undefined;
-    attachment: array | undefined;
-    contract_type: string;
-    partners: PartnerList[] | undefined;
-    initiator: InitiatorDetail;
-    approval_logs: ApprovalLogs[];
-    pending_approvals: ApprovalLogs[];
-    revision_approvals: ApprovalLogs[];
-    is_have_contract: boolean;
+	app_id: string;
+	code: string;
+	created_at: Date | undefined;
+	latest_status: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	submission_response_deadline: Date | undefined;
+	cooperation_name: string;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	funding_type: string;
+	cooperation_value: string | number;
+	documents: File | undefined;
+	draft_contract: File | undefined;
+	attachment: array | undefined;
+	contract_type: string;
+	partners: PartnerList[] | undefined;
+	initiator: InitiatorDetail;
+	approval_logs: ApprovalLogs[];
+	pending_approvals: ApprovalLogs[];
+	revision_approvals: ApprovalLogs[];
+	is_have_contract: boolean;
 }
 
 export interface ProposalReview {
-    proposal_submission_id: string;
-    status: string;
-    notes: string;
+	proposal_submission_id: string;
+	status: string;
+	notes: string;
 }
 
 export interface ApprovedProposal {
-    app_id: string;
-    code: string;
-    initiator_name: string;
-    cooperation_name: string;
-    partner_name: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    finalization_deadline: Date | undefined;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    start_contract: Date | undefined;
-    end_contract: Date | undefined;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    draft_contract: File | undefined;
-    contract_type: string;
-    funding_type: string;
-    cooperation_value: string | number;
-    partners: {
-        app_id: string;
-        name: string;
-        email: string;
-        partner_name: string;
-    }[] | undefined;
+	app_id: string;
+	code: string;
+	initiator_name: string;
+	cooperation_name: string;
+	partner_name: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	finalization_deadline: Date | undefined;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	start_contract: Date | undefined;
+	end_contract: Date | undefined;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	draft_contract: File | undefined;
+	contract_type: string;
+	funding_type: string;
+	cooperation_value: string | number;
+	partners:
+		| {
+				app_id: string;
+				name: string;
+				email: string;
+				partner_name: string;
+		  }[]
+		| undefined;
 }
 
 export interface PaymentTerms {
-    app_id: string;
-    amount: string;
-    due_date: Date | undefined;
+	app_id: string;
+	amount: string;
+	due_date: Date | undefined;
 }
 
 export interface CooperativeContractForm {
-    app_id: string;
-    code: string;
-    initiator_name: string;
-    cooperation_name: string;
-    partner_name: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    finalization_deadline: Date | undefined;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    start_contract: Date | undefined;
-    end_contract: Date | undefined;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    draft_contract: File | undefined;
-    contract_type: string;
-    funding_type: string;
-    cooperation_value: string | number;
-    partners: {
-        app_id: string;
-        name: string;
-        email: string;
-        partner_name: string;
-    }[] | undefined;
-    payment_terms: PaymentTerms[];
+	app_id: string;
+	code: string;
+	initiator_name: string;
+	cooperation_name: string;
+	partner_name: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	finalization_deadline: Date | undefined;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	start_contract: Date | undefined;
+	end_contract: Date | undefined;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	draft_contract: File | undefined;
+	contract_type: string;
+	funding_type: string;
+	cooperation_value: string | number;
+	partners:
+		| {
+				app_id: string;
+				name: string;
+				email: string;
+				partner_name: string;
+		  }[]
+		| undefined;
+	payment_terms: PaymentTerms[];
 }
 
 export interface CooperativeContractList {
-    app_id: string;
-    code: string;
-    reference_number: string;
-    cooperation_name: string;
-    cooperation_area: string;
-    cooperation_value: string;
-    finalization_deadline: Date | undefined;
-    updated_by: string;
-    latest_status: string;
-    created_at: Date | undefined;
-    updated_at: Date | undefined;
-    partner_name: string;
-    cooperation_activity: string;
-    submission_response_deadline: Date | undefined;
+	app_id: string;
+	code: string;
+	reference_number: string;
+	cooperation_name: string;
+	cooperation_area: string;
+	cooperation_value: string;
+	finalization_deadline: Date | undefined;
+	updated_by: string;
+	latest_status: string;
+	created_at: Date | undefined;
+	updated_at: Date | undefined;
+	partner_name: string;
+	cooperation_activity: string;
+	submission_response_deadline: Date | undefined;
 }
 
 export interface DocumentDetail {
-    app_id: string;
-    status: string;
-    file_name: string;
-    version_name: string;
-    url: string;
-    notes: string;
-    created_at: string
+	app_id: string;
+	status: string;
+	name: string;
+	version_name: string;
+	url: string;
+	notes: string;
+	created_at: string;
+	created_by?: string;
+	email?: string;
+}
+
+export interface UploadDraftContract {
+	file: File | undefined;
+	version_name: string;
+	notes: string;
 }
 
 export interface ContractPreview {
-    app_id: string;
-    reference_number: string;
-    created_at: Date;
-    latest_status: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    cooperation_name: string;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    funding_type: string;
-    cooperation_value: number;
-    start_date: Date;
-    end_date: Date;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    implementer: string;
-    pic_implementer: string;
-    partners: PartnerList[];
-    documents: DocumentDetail[];
-    payment_terms: PaymentTerm[];
+	app_id: string;
+	reference_number: string;
+	created_at: Date;
+	latest_status: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	cooperation_name: string;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	funding_type: string;
+	cooperation_value: number;
+	start_date: Date;
+	end_date: Date;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	implementer: string;
+	pic_implementer: string;
+	partners: PartnerList[];
+	documents: DocumentDetail[];
+	payment_terms: PaymentTerm[];
 }
 
 export interface CooperativeContractReview {
-    app_id: string;
-    code: string;
-    initiator_name: string;
-    initiator_email: string;
-    cooperation_name: string;
-    partner_name: string;
-    finalization_deadline: Date | undefined;
-    documents: DocumentDetail[];
+	app_id: string;
+	code: string;
+	initiator_name: string;
+	initiator_email: string;
+	cooperation_name: string;
+	partner_name: string;
+	finalization_deadline: Date | undefined;
+	documents: DocumentDetail[];
 }
 
 export interface FinalizedContract {
-    app_id: string;
-    code: string;
-    initiator_name: string;
-    initiator_email: string;
-    implementer: string;
-    pic_implementer: string;
-    cooperation_name: string;
-    partner_name: string;
-    final_document_version: DocumentDetail;
-    reference_number: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    start_contract: Date | undefined;
-    end_contract: Date | undefined;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    partners: PartnerDetail[];
-    fund_type: string;
-    cooperation_value: string;
-    payment_terms: PaymentTerms[];
-    latest_status: string;
+	app_id: string;
+	code: string;
+	initiator_name: string;
+	initiator_email: string;
+	implementer: string;
+	pic_implementer: string;
+	cooperation_name: string;
+	partner_name: string;
+	final_document_version: DocumentDetail;
+	reference_number: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	start_contract: Date | undefined;
+	end_contract: Date | undefined;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	partners: PartnerDetail[];
+	fund_type: string;
+	cooperation_value: string;
+	payment_terms: PaymentTerms[];
+	latest_status: string;
 }
 
 export interface FinalContract {
-    app_id: string;
-    code: string;
-    created_at: string;
-    latest_status: string;
-    cooperation_area: string;
-    cooperation_activity: string;
-    cooperation_name: string;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    start_date: string;
-    end_date: string;
-    cooperation_value: string;
-    funding_type: string;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    partners: PartnerDetail[];
-    documents: DocumentDetail[];
-    payment_terms: PaymentTerms[];
+	app_id: string;
+	code: string;
+	created_at: string;
+	latest_status: string;
+	cooperation_area: string;
+	cooperation_activity: string;
+	cooperation_name: string;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	start_date: string;
+	end_date: string;
+	cooperation_value: string;
+	funding_type: string;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	partners: PartnerDetail[];
+	documents: DocumentDetail[];
+	payment_terms: PaymentTerms[];
 }
 
 export interface Activity {
-    app_id: string;
-    code: string;
-    name: string;
-    start_date: Date | undefined;
-    end_date: Date | undefined;
-    partner_name: string;
-    pic_name: string;
-    status: string;
+	app_id: string;
+	code: string;
+	name: string;
+	start_date: Date | undefined;
+	end_date: Date | undefined;
+	partner_name: string;
+	pic_name: string;
+	status: string;
 }
 
 export interface Payment {
-    app_id: string;
-    code: string;
-    name: string;
-    number_of_terms: number;
-    next_term: string;
-    due_date: string
-    status: string;
+	app_id: string;
+	code: string;
+	name: string;
+	number_of_terms: number;
+	next_term: string;
+	due_date: string;
+	status: string;
 }
 
 export interface ActivityList {
-    activities: Activity;
-    payments: Payment;
+	activities: Activity;
+	payments: Payment;
 }
 
 export interface FileInterface {
-    app_id: string;
-    file_name: string;
-    mime_type: string;
-    size: number;
-    url: string;
+	app_id: string;
+	file_name: string;
+	mime_type: string;
+	size: number;
+	url: string;
 }
 
 export interface WorkList {
-    app_id: string;
-    name: string;
-    status: string;
-    updated_at: Date | string | undefined;
-    attachment: FileInterface[] | undefined;
+	app_id: string;
+	name: string;
+	status: string;
+	updated_at: Date | string | undefined;
+	attachment: FileInterface[] | undefined;
 }
 
 export interface PaymentTerm {
-    app_id: string;
-    name: string;
-    amount: number;
-    due_date: Date | undefined;
-    status: string;
-    proof_of_payment: string;
+	app_id: string;
+	name: string;
+	amount: number;
+	due_date: Date | undefined;
+	status: string;
+	proof_of_payment: string;
 }
 
 export interface ActivityDetail {
-    app_id: string;
-    code: string;
-    name: string;
-    partner_name: string;
-    partner_type: string;
-    cooperative_area: string;
-    cooperative_activity: string;
-    cooperative_value: number;
-    start_date: Date;
-    end_date: Date;
-    status: string;
-    paymentTerms: PaymentTerm[];
-    remaining_payment: number;
-    undersigned_parties_from_university: string;
-    university_position: string;
-    undersigned_parties_from_partner: string;
-    partner_position: string;
-    implementer: string;
-    pic_implementer: string;
-    list_of_pic: PartnerPic[];
-    documents: FileInterface[];
-    work_lists: WorkList[];
+	app_id: string;
+	code: string;
+	name: string;
+	partner_name: string;
+	partner_type: string;
+	cooperative_area: string;
+	cooperative_activity: string;
+	cooperative_value: number;
+	start_date: Date;
+	end_date: Date;
+	status: string;
+	paymentTerms: PaymentTerm[];
+	remaining_payment: number;
+	undersigned_parties_from_university: string;
+	university_position: string;
+	undersigned_parties_from_partner: string;
+	partner_position: string;
+	implementer: string;
+	pic_implementer: string;
+	list_of_pic: PartnerPic[];
+	documents: FileInterface[];
+	work_lists: WorkList[];
 }
 
 export interface ActivityEvaluation {
-    app_id: string;
-    code: string;
-    name: string;
-    start_date: Date;
-    end_date: Date;
-    partner_name: string;
-    pic_name: string;
-    status: string;
-    result: number;
+	app_id: string;
+	code: string;
+	name: string;
+	start_date: Date;
+	end_date: Date;
+	partner_name: string;
+	pic_name: string;
+	status: string;
+	result: number;
 }
 
 export interface ActivityEvaluationDetail {
-    app_id: string;
-    evaluation_id: string;
-    code: string;
-    name: string;
-    partner_name: string;
-    cooperative_area: string;
-    cooperative_activity: string;
-    cooperative_value: number;
-    start_date: Date;
-    end_date: Date;
-    documents: FileInterface[];
-    implementer: string;
-    implementation_results: string;
-    work_lists: WorkList[];
+	app_id: string;
+	evaluation_id: string;
+	code: string;
+	name: string;
+	partner_name: string;
+	cooperative_area: string;
+	cooperative_activity: string;
+	cooperative_value: number;
+	start_date: Date;
+	end_date: Date;
+	documents: FileInterface[];
+	implementer: string;
+	implementation_results: string;
+	work_lists: WorkList[];
 }
 
 export interface DocumentInterface {
-    app_id: string;
-    file: File | undefined;
+	app_id: string;
+	file: File | undefined;
 }
 
 export interface ActivityForm {
-    app_id: string;
-    implementation_results: string;
-    documents: DocumentInterface[];
-    work_lists: WorkList[];
+	app_id: string;
+	implementation_results: string;
+	documents: DocumentInterface[];
+	work_lists: WorkList[];
 }
 export interface PaymentForm {
-    app_id: string;
-    nominal: string;
-    proof_of_payment: File | undefined;
+	app_id: string;
+	nominal: string;
+	proof_of_payment: File | undefined;
 }
 
 export interface Evaluator {
-    app_id?: string;
-    name: string;
-    occupation: string;
-    nup: string;
+	app_id?: string;
+	name: string;
+	occupation: string;
+	nup: string;
 }
 
 export interface ActivityEvaluationForm {
-    app_id: string;
-    implementation_result: string;
-    evaluator_approver: Evaluator[];
-    evaluator_reviewer: Evaluator[];
-    completion_accuracy: number;
-    payment_accuracy: number;
-    coordination_communication: number;
-    deliverable_quality: number;
-    notes: string;
-    suggestion: string;
+	app_id: string;
+	implementation_result: string;
+	evaluator_approver: Evaluator[];
+	evaluator_reviewer: Evaluator[];
+	completion_accuracy: number;
+	payment_accuracy: number;
+	coordination_communication: number;
+	deliverable_quality: number;
+	notes: string;
+	suggestion: string;
 }
 
 export interface SinglePaymenTerm {
-    app_id: string
-    paid_amount: string;
-    document: File | undefined;
+	app_id: string;
+	paid_amount: string;
+	document: File | undefined;
 }
 
 export interface SingleActivityAfterEvaluation {
-    app_id: string;
-    code: string;
-    name: string;
-    partner_name: string;
-    cooperative_area: string;
-    cooperative_activity: string;
-    cooperative_value: number;
-    start_date: Date;
-    end_date: Date;
-    documents: FileInterface[];
-    implementer: string;
-    implementation_results: string;
-    final_result: number;
-    work_lists: WorkList[];
-    refence_number: string;
-    cooperation_name: string;
-    cooperation_scope: string;
-    cooperation_period_in_numeric: string;
-    cooperation_period_in_text: string;
-    start_date: string;
-    end_date: string;
-    cooperative_value: string;
-    implementation_result: string;
-    partner_category: string;
-    pic: PartnerPic[];
-    evaluator: {
-        approver: Evaluator[];
-        reviewer: Evaluator[];
-    };
-    reviews: {
-        completion_accuracy: number;
-        payment_accuracy: number;
-        coordination_communication: number;
-        deliverable_quality: number;
-    }
-    notes: string;
-    suggestions: string;
+	app_id: string;
+	code: string;
+	name: string;
+	partner_name: string;
+	cooperative_area: string;
+	cooperative_activity: string;
+	cooperative_value: number;
+	start_date: Date;
+	end_date: Date;
+	documents: FileInterface[];
+	implementer: string;
+	implementation_results: string;
+	final_result: number;
+	work_lists: WorkList[];
+	refence_number: string;
+	cooperation_name: string;
+	cooperation_scope: string;
+	cooperation_period_in_numeric: string;
+	cooperation_period_in_text: string;
+	start_date: string;
+	end_date: string;
+	cooperative_value: string;
+	implementation_result: string;
+	partner_category: string;
+	pic: PartnerPic[];
+	evaluator: {
+		approver: Evaluator[];
+		reviewer: Evaluator[];
+	};
+	reviews: {
+		completion_accuracy: number;
+		payment_accuracy: number;
+		coordination_communication: number;
+		deliverable_quality: number;
+	};
+	notes: string;
+	suggestions: string;
 }
 
 export interface StaffAndCivitas {
-    app_id: string;
-    code: string;
-    name: string;
-    email: string;
-    phone_number: string;
-    occupation: string;
-    role: string;
-    name: string;
-    category: string;
-    address: string;
-    activity_amount: string;
-    rating: array | null;
+	app_id: string;
+	code: string;
+	name: string;
+	email: string;
+	phone_number: string;
+	occupation: string;
+	role: string;
+	name: string;
+	category: string;
+	address: string;
+	activity_amount: string;
+	rating: array | null;
 }
 
 export interface UserDetail {
-    app_id: string;
-    code: string;
-    nip: string;
-    nim: string;
-    name: string;
-    email: string;
-    phone_number: string;
-    occupation: string;
-    role: string;
-    gender: string;
-    birthdate: string;
+	app_id: string;
+	code: string;
+	nip: string;
+	nim: string;
+	name: string;
+	email: string;
+	phone_number: string;
+	occupation: string;
+	role: string;
+	gender: string;
+	birthdate: string;
 }
 
 export interface PartnerPic {
-    app_id: string;
-    name: string;
-    email: string;
-    occupation: string;
-    phone_number: string;
+	app_id: string;
+	name: string;
+	email: string;
+	occupation: string;
+	phone_number: string;
 }
 
 export interface PartnerActivity {
-    app_id: string;
-    code: string;
-    contract_type: string;
-    reference_number: string;
-    cooperation_name: string;
-    final_result: number;
-    status: string;
-    start_date: Date;
-    end_date: Date;
-    work_list_done: number;
-    work_list_pending: number;
-    work_list_total: number;
+	app_id: string;
+	code: string;
+	contract_type: string;
+	reference_number: string;
+	cooperation_name: string;
+	final_result: number;
+	status: string;
+	start_date: Date;
+	end_date: Date;
+	work_list_done: number;
+	work_list_pending: number;
+	work_list_total: number;
 }
 
 export interface PartnerDetail {
-    app_id: string;
-    code: string;
-    name: string;
-    category: string;
-    address: string;
-    pic: PartnerPic[];
-    activity: PartnerActivity[];
-    total_activity: number;
-    ongoing_activity: number;
-    completed_activity: number;
+	app_id: string;
+	code: string;
+	name: string;
+	category: string;
+	address: string;
+	pic: PartnerPic[];
+	activity: PartnerActivity[];
+	total_activity: number;
+	ongoing_activity: number;
+	completed_activity: number;
 }
 
 export interface PartnerPic {
-    app_id: string;
-    name: string;
-    email: string;
-    occupation: string;
-    phone_number: string;
+	app_id: string;
+	name: string;
+	email: string;
+	occupation: string;
+	phone_number: string;
 }
 
 export interface TabInterface {
-    id: string;
-    value: string;
-    name: string
+	id: string;
+	value: string;
+	name: string;
 }
 
 export interface FilterInterface {
-    id: string;
-    value: string;
-    name: string
+	id: string;
+	value: string;
+	name: string;
 }
 
-
 export interface SharedInterface {
-    partner_list: PartnerList[];
-    proposal_submissions: ProposalSubmissionList[];
-    proposal_submission: ProposalSubmissionDetail;
-    approved_proposal: ApprovedProposal;
-    cooperative_contracts: CooperativeContractList[];
-    cooperative_contract_preview: ContractPreview;
-    cooperative_contract_review: CooperativeContractReview;
-    cooperative_contract_final: FinalizedContract;
-    cooperative_contract_final: FinalContract;
-    activities: ActivityList[];
-    activity: ActivityDetail;
-    activity_evaluations: ActivityEvaluation[];
-    activity_evaluation: ActivityEvaluationDetail;
-    activity_evaluation_result: SingleActivityAfterEvaluation;
-    users: StaffAndCivitas[];
-    user_detail: UserDetail;
-    partner: PartnerDetail;
-    partner_pic: PartnerList[];
-    auth: Auth;
-    userTab: string;
-    activityTab: string;
-    contractTab: string;
-    [key: string]: unknown;
+	partner_list: PartnerList[];
+	proposal_submissions: ProposalSubmissionList[];
+	proposal_submission: ProposalSubmissionDetail;
+	approved_proposal: ApprovedProposal;
+	cooperative_contracts: CooperativeContractList[];
+	cooperative_contract_preview: ContractPreview;
+	cooperative_contract_review: CooperativeContractReview;
+	cooperative_contract_final: FinalizedContract;
+	cooperative_contract_final: FinalContract;
+	activities: ActivityList[];
+	activity: ActivityDetail;
+	activity_evaluations: ActivityEvaluation[];
+	activity_evaluation: ActivityEvaluationDetail;
+	activity_evaluation_result: SingleActivityAfterEvaluation;
+	users: StaffAndCivitas[];
+	user_detail: UserDetail;
+	partner: PartnerDetail;
+	partner_pic: PartnerList[];
+	auth: Auth;
+	userTab: string;
+	activityTab: string;
+	contractTab: string;
+	[key: string]: unknown;
 }

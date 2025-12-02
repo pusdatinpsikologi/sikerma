@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
+use App\DTO\Request\UploadDraftContractDTO;
 use App\Services\CooperativeContractService;
 use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
@@ -137,7 +138,7 @@ class CooperativeContractController extends Controller
         $validatedRequest = $request->validate([
             'cooperative_contract_id' => 'required|string',
             'document_id' => 'required|string',
-            'notes' => 'required|string',
+            'notes' => 'nullable|string',
         ]);
 
         $requestPayloadDTO = ReviewContractDocumentDTO::fromRequest($validatedRequest);
@@ -207,5 +208,31 @@ class CooperativeContractController extends Controller
         return Inertia::render('cooperative-contract/preview', [
             'cooperative_contract_preview' => fn() => $cooperativeContract,
         ]);
+    }
+
+    public function uploadDraftContract(Request $request, string $id)
+    {
+        $validRequest = $request->validate([
+            'file' => 'required|file',
+            'version_name' => 'required|string',
+            'notes' => 'required|string',
+        ]);
+
+        $draftContract = $validRequest['file'];
+        $file_name = $draftContract->getClientOriginalName();
+        $mime_type = $draftContract->getClientMimeType();
+        $size = $draftContract->getSize();
+        $firstDraftContract = [
+            'version_name' => $request->version_name,
+            'name' => $file_name,
+            'mime_type' => $mime_type,
+            'size' => $size,
+        ];
+        $draftContractURL = $this->utilService->saveDocument($validRequest['file'], 'draft-contract');
+        $firstDraftContract['url'] = $draftContractURL;
+        $validRequest['file'] = $firstDraftContract;
+
+        $requestPayloadDTO = UploadDraftContractDTO::fromRequest($validRequest);
+        $this->cooperativeContractService->uploadDraftContract($requestPayloadDTO, $id);
     }
 }

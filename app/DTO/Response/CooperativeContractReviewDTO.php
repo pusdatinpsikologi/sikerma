@@ -2,6 +2,8 @@
 
 namespace App\DTO\Response;
 
+use App\Models\User;
+
 class CooperativeContractReviewDTO
 {
     public function __construct(
@@ -20,6 +22,7 @@ class CooperativeContractReviewDTO
         $initiator = $proposal->users()->wherePivot('status', 'original initiator')->first();
         $partner = $proposal->users()->wherePivot('status', 'executor from original initiator')->first();
         $mapped_documents = array_map(function ($document) {
+            $uploader = User::whereEmail($document->created_by)->first();
             return (object)[
                 'app_id' => $document->app_id,
                 'status' => $document->status,
@@ -28,6 +31,8 @@ class CooperativeContractReviewDTO
                 'url' => $document->url,
                 'notes' => $document->notes,
                 'created_at' => $document->created_at,
+                'created_by' => $uploader?->name,
+                'email' => $uploader?->email,
             ];
         }, $proposal->documents->all());
 

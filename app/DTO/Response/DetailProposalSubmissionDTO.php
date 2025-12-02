@@ -140,7 +140,7 @@ class DetailProposalSubmissionDTO
             ->values()
             ->all();
 
-        $proposal->is_have_contract = $proposal->cooperativeContract->id !== null;
+        $proposal->is_have_contract = $proposal->cooperativeContract?->id !== null;
 
         return new self(
             $proposal->app_id,

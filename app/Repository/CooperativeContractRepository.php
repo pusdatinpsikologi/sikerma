@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
+use App\DTO\Request\UploadDraftContractDTO;
 use App\Models\Activity;
 use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
@@ -83,10 +84,11 @@ class CooperativeContractRepository
         // added draft contract
         $firstDraftContract = CooperativeContractDocument::create([
             'version_name' => $dto->draft_contract['version_name'],
-            'name' => $dto->draft_contract['file_name'],
+            'name' => $dto->draft_contract['name'],
             'mime_type' => $dto->draft_contract['mime_type'],
             'size' => $dto->draft_contract['size'],
             'url' => $dto->draft_contract['url'],
+            'created_by' => $approver->email,
         ]);
         $firstDraftContract->cooperativeContract()->associate($newCooperativeContract->id);
         $firstDraftContract->save();
@@ -143,7 +145,7 @@ class CooperativeContractRepository
 
         // set final document
         $cooperativeContract = CooperativeContract::whereCuid($request->cooperative_contract_id)->first();
-        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('app_id', $request->document_id)->first();
+        $updatedContractDocument = CooperativeContractDocument::whereCuid($request->document_id)->first();
         $updatedContractDocument->status = 'Final';
         $updatedContractDocument->notes = $request->notes;
         $updatedContractDocument->updated_by = $loggedInUser->email;
@@ -352,5 +354,23 @@ class CooperativeContractRepository
                 'partner_position',
             )
             ->first();
+    }
+
+    public function uploadDraftContract(UploadDraftContractDTO $dto, string $contract_id): CooperativeContract
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $cooperativeContract = CooperativeContract::whereCuid($contract_id)->first();
+        $document = CooperativeContractDocument::create([
+            'version_name' => $dto->version_name,
+            'name' => $dto->file['name'],
+            'mime_type' => $dto->file['mime_type'],
+            'size' => $dto->file['size'],
+            'url' => $dto->file['url'],
+            'notes' => $dto->notes,
+            'created_by' => $loggedInUser->email,
+        ]);
+        $document->cooperativeContract()->associate($cooperativeContract->id);
+        $document->save();
+        return $cooperativeContract;
     }
 }
