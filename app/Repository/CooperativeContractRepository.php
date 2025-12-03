@@ -243,10 +243,10 @@ class CooperativeContractRepository
         $firstPartners = $partners->first();
 
         // make another final document
-        $updatedContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->whereCuid($dto->final_document_version['app_id'])->first();
-        $updatedContractDocument->status = 'Final';
-        $updatedContractDocument->updated_by = $loggedInUser->email;
-        $updatedContractDocument->save();
+        $existingFinalContractDocument = CooperativeContractDocument::where('cooperative_contract_id', $cooperativeContract->id)->where('status', 'Final')->first();
+        $existingFinalContractDocument->update(['status' => 'Draft', 'updated_by' => $loggedInUser->email]);
+        $updatedContractDocument = CooperativeContractDocument::whereCuid($dto->final_document_version['app_id'])->first();
+        $updatedContractDocument->update(['status' => 'Final', 'updated_by' => $loggedInUser->email]);
 
         // update the cooperative contract
         $cooperativeContract->cooperation_name = $dto->cooperation_name;
@@ -320,40 +320,6 @@ class CooperativeContractRepository
         }
         $activity->save();
         return $cooperativeContract;
-    }
-
-    public function getFinalContractByID(string $app_id): CooperativeContract
-    {
-        $loggedInUser = auth()->guard('web')->user();
-        return CooperativeContract::with(['users', 'documents', 'paymentTerms'])
-            ->whereCuid($app_id)
-            ->when($loggedInUser->roles->first()?->name != 'approver', function ($query) use ($loggedInUser) {
-                $query->whereHas('users', function ($query) use ($loggedInUser) {
-                    $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
-                });
-            })
-            ->select(
-                'id',
-                'app_id',
-                'code',
-                'created_at',
-                'latest_status',
-                'cooperation_area',
-                'cooperation_activity',
-                'cooperation_name',
-                'cooperation_scope',
-                'cooperation_period_in_numeric',
-                'cooperation_period_in_text',
-                'start_date',
-                'end_date',
-                'cooperation_value',
-                'funding_type',
-                'undersigned_parties_from_university',
-                'university_position',
-                'undersigned_parties_from_partner',
-                'partner_position',
-            )
-            ->first();
     }
 
     public function uploadDraftContract(UploadDraftContractDTO $dto, string $contract_id): CooperativeContract

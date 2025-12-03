@@ -138,7 +138,7 @@ class ProposalSubmissionController extends Controller
         $validRequest = $this->getValidRequest($request);
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
-        return to_route('cooperative-contracts');
+        return to_route('cooperative-contracts', ['tab' => 'proposal']);
     }
 
     public function updateProposal(Request $request)
@@ -209,7 +209,7 @@ class ProposalSubmissionController extends Controller
 
         if (!$validRequest) return;
         $this->proposalSubmissionService->cancelProposal($request->app_id);
-        return to_route('cooperative-contracts');
+        return to_route('cooperative-contracts', ['tab' => 'proposal']);
     }
 
     public function reviewProposal(Request $request)

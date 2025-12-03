@@ -196,7 +196,6 @@ export default function AddCooperativeContract() {
             preserveScroll: false,
             onError: (e) => {
                 setOpenConfirmation(false);
-                console.log(e);
             },
         });
     }

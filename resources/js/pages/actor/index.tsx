@@ -33,7 +33,6 @@ export default function Actor() {
         }
     };
 
-    console.log(users);
     return (
         <div>
             <MobileLayout>

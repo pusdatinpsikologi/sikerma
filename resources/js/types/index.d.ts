@@ -308,6 +308,7 @@ export interface FinalizedContract {
 	pic_implementer: string;
 	cooperation_name: string;
 	partner_name: string;
+	documents: DocumentDetail[];
 	final_document_version: DocumentDetail;
 	reference_number: string;
 	cooperation_period_in_numeric: string;

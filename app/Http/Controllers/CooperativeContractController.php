@@ -106,7 +106,7 @@ class CooperativeContractController extends Controller
 
         $requestPayloadDTO = CreateCooperativeContractDTO::fromRequest($mappedValidRequest);
         $this->cooperativeContractService->createCooperativeContract($requestPayloadDTO);
-        return to_route('cooperative-contracts');
+        return to_route('cooperative-contracts', ['tab' => 'kontrak']);
     }
 
     public function getAllCooperativeContracts(Request $request)
@@ -143,7 +143,7 @@ class CooperativeContractController extends Controller
 
         $requestPayloadDTO = ReviewContractDocumentDTO::fromRequest($validatedRequest);
         $this->cooperativeContractService->reviewCooperativeContract($requestPayloadDTO);
-        return to_route('cooperative-contracts');
+        return to_route('cooperative-contracts', ['tab' => 'kontrak']);
     }
 
     public function showCooperativeContractInFinalizationForm(Request $request)
@@ -178,23 +178,26 @@ class CooperativeContractController extends Controller
             'partner_position' => 'nullable|string',
             'partners' => 'nullable|array',
             'fund_type' => 'required|string',
-            'cooperation_value' => 'required|string',
-            'payment_terms' => 'required|array',
+            'cooperation_value' => 'nullable|string',
+            'payment_terms' => 'nullable|array',
+            'payment_terms.*.app_id' => 'nullable|string',
+            'payment_terms.*.amount' => 'nullable|string',
+            'payment_terms.*.due_date' => 'nullable|date',
             'latest_status' => 'nullable|string',
         ]);
 
+        if ($request->get('fund_type') === 'Nominal') {
+            $request->validate([
+                'cooperation_value' => 'required|numeric',
+                'payment_terms' => 'required|array',
+                'payment_terms.*.app_id' => 'required|string',
+                'payment_terms.*.amount' => 'required|string',
+                'payment_terms.*.due_date' => 'required|date',
+            ]);
+        }
         $requestPayloadDTO = FinalizeContractDocumentDTO::fromRequest($validRequest);
         $this->cooperativeContractService->finalizeCooperativeContract($requestPayloadDTO);
-        return to_route('cooperative-contracts');
-    }
-
-    public function getFinalContractByID(Request $request)
-    {
-        $app_id = $request->id;
-        $cooperativeContract = $this->cooperativeContractService->getFinalContractByID($app_id);
-        return Inertia::render('cooperative-contract/final', [
-            'cooperative_contract_final' => fn() => $cooperativeContract,
-        ]);
+        return to_route('cooperative-contracts', ['tab' => 'kontrak']);
     }
 
     public function downloadContract(Request $request)

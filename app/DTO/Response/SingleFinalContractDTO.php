@@ -2,6 +2,7 @@
 
 namespace App\DTO\Response;
 
+use App\Models\User;
 
 class SingleFinalContractDTO
 {
@@ -51,7 +52,9 @@ class SingleFinalContractDTO
         $cooperativeContract->implementer = empty($partners) ? 'Internal' : 'Mitra';
         $cooperativeContract->pic_implementer = empty($partners) ?  $initiator->name : $cooperativeContract->partners[0]->name;
 
+
         $cooperativeContract->documents = $cooperativeContract->documents->transform(function ($document) {
+            $uploader = User::whereEmail($document->created_by)->first();
             return (object)[
                 'app_id' => $document->app_id,
                 'status' => $document->status,
@@ -60,6 +63,8 @@ class SingleFinalContractDTO
                 'url' => $document->url,
                 'notes' => $document->notes,
                 'created_at' => $document->created_at,
+                'created_by' => $uploader?->name,
+                'email' => $uploader?->email,
             ];
         })->all();
 

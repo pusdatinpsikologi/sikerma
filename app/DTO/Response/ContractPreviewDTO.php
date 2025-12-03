@@ -39,7 +39,7 @@ class ContractPreviewDTO
     {
         $cooperativeContract->partners = $cooperativeContract->proposalSubmission->personInCharges->transform(function ($pic) {
             return (object)[
-                'app_id' => $pic->app_id,
+                'pic_id' => $pic->app_id,
                 'pic_name' => $pic->name,
                 'partner_name' => $pic->partner->name,
                 'email' => $pic->email,

@@ -71,12 +71,6 @@ class CooperativeContractService
         return FinalizedContractDTO::fromModel($cooperativeContract);
     }
 
-    public function getFinalContractByID(string $app_id): FinalContractDTO
-    {
-        $cooperativeContract = $this->cooperativeContractRepository->getFinalContractByID($app_id);
-        return FinalContractDTO::fromModel($cooperativeContract);
-    }
-
     public function getContractPreview(string $app_id): ContractPreviewDTO
     {
         $cooperativeContract = $this->cooperativeContractRepository->getContractPreview($app_id);

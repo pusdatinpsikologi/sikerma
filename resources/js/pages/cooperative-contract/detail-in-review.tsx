@@ -60,8 +60,7 @@ export default function CooperativeContractDetailInReview() {
 	const [numPages, setNumPages] = useState<number>(0);
 	const [pageNumber, setPageNumber] = useState<number>(1);
 
-	console.log(cooperative_contract_review);
-	const { data, setData, errors, post, reset } = useForm<UploadDraftContract>({
+	const { data, setData, post, reset } = useForm<UploadDraftContract>({
 		file: undefined,
 		version_name: "",
 		notes: "",
