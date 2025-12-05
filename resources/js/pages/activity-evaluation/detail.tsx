@@ -26,13 +26,14 @@ import type {
 	Evaluator,
 	SharedInterface,
 } from "@/types";
-import { useForm, usePage } from "@inertiajs/react";
+import { Link, router, useForm, usePage } from "@inertiajs/react";
 import { Star } from "lucide-react";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityEvaluationDetail() {
 	const { activity_evaluation } = usePage<SharedInterface>().props;
+	console.log(activity_evaluation);
 	const [completion_accuracy_category, setCompletionAccuracyCategory] =
 		useState<string>("");
 	const [payment_accuracy_category, setPaymentAccuracyCategory] =
@@ -47,7 +48,6 @@ export default function ActivityEvaluationDetail() {
 	const [openApproverForm, setOpenApproverForm] = useState(false);
 	const [openReviewerForm, setOpenReviewerForm] = useState(false);
 	const [openSaveConfirmation, setOpenSaveConfirmation] = useState(false);
-	const [openCancelConfirmation, setOpenCancelConfirmation] = useState(false);
 
 	const { data, setData, errors, post } = useForm<ActivityEvaluationForm>({
 		app_id: activity_evaluation.evaluation_id,
@@ -116,7 +116,7 @@ export default function ActivityEvaluationDetail() {
 				<div className="flex flex-col gap-8 px-[180px] py-10 pb-44">
 					<div>
 						<CustomBreadcrumbDesktop
-							text="Daftar Staff"
+							text="Evaluasi"
 							className="text-blue-process"
 							href="/activity-evaluation"
 						/>
@@ -160,7 +160,7 @@ export default function ActivityEvaluationDetail() {
 											<CustomFilePreview key={activity.app_id}>
 												<div className="flex flex-col">
 													<p className="text-xs text-soft-gray">
-														Dokumen Laporan:
+														Dokumen Laporan
 													</p>
 													<p>{activity.name}</p>
 												</div>
@@ -629,9 +629,10 @@ export default function ActivityEvaluationDetail() {
 							<div>
 								<CustomButton
 									text="Batal"
-									className="w-[120px] bg-mist-grey text-soft-gray hover:bg-mist-grey"
+									className="w-[120px] bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
 									type="button"
 									variant={"primary_ui"}
+									onClick={() => router.visit("/activity-evaluation")}
 								/>
 							</div>
 							<div>

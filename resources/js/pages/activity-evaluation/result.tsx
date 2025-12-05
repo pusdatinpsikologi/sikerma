@@ -46,7 +46,7 @@ export default function ActivityEvaluationResult() {
 						<CustomBreadcrumbDesktop
 							text="Daftar Evaluasi"
 							className="text-blue-process"
-							href="/activity-evaluation"
+							href="/activity-evaluation?tab=hasil"
 						/>
 						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 							{activity_evaluation_result.name}
@@ -151,7 +151,7 @@ export default function ActivityEvaluationResult() {
 												</div>
 												<div>
 													<p className="text-sm text-soft-gray">Email</p>
-													<p className="w-64 truncate text-sm font-medium">
+													<p className="w-56 truncate text-sm font-medium">
 														{pic.email}
 													</p>
 												</div>

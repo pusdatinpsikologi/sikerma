@@ -47,10 +47,10 @@ class SingleActivityEvaluationDTO
                 'name' => $list->name,
                 'status' => $list->status,
                 'updated_at' => $list->updated_at,
-                'attachment' => $list->attachments->transform(function ($attachment) {
+                'attachments' => $list->attachments->transform(function ($attachment) {
                     return (object)[
                         'app_id' => $attachment->app_id,
-                        'name' => $attachment->file_name,
+                        'name' => $attachment->name,
                     ];
                 })->all(),
             ];
