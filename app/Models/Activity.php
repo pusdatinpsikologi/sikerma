@@ -45,7 +45,7 @@ class Activity extends Model
 
     public function lists(): HasMany
     {
-        return $this->hasMany(ActivityWorkList::class);
+        return $this->hasMany(ActivityWorkList::class)->orderBy('id', 'asc');
     }
 
     public function documentations(): HasMany

@@ -2,9 +2,11 @@
 
 namespace App\Repository;
 
+use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\SubmitActivityEvaluationDTO;
 use App\Models\Activity;
 use App\Models\ActivityEvaluation;
+use App\Models\ActivityWorkList;
 use Illuminate\Http\Request;
 
 class ActivityEvaluationRepository

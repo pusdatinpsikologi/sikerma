@@ -365,9 +365,14 @@ export interface Payment {
 	app_id: string;
 	code: string;
 	name: string;
-	number_of_terms: number;
+	partner_name: string;
+	number_of_terms: {
+		app_id: string;
+		num_index: number;
+		status: string;
+	}[];
 	next_term: string;
-	due_date: string;
+	due_date: Date;
 	status: string;
 }
 
@@ -378,10 +383,18 @@ export interface ActivityList {
 
 export interface FileInterface {
 	app_id: string;
-	file_name: string;
+	name: string;
 	mime_type: string;
 	size: number;
 	url: string;
+}
+
+export interface WorkItem {
+	app_id: string;
+	name: string;
+	status: string;
+	updated_at: Date | undefined;
+	attachment: File | undefined;
 }
 
 export interface WorkList {
@@ -389,7 +402,7 @@ export interface WorkList {
 	name: string;
 	status: string;
 	updated_at: Date | string | undefined;
-	attachment: FileInterface[] | undefined;
+	attachments: FileInterface[] | undefined;
 }
 
 export interface PaymentTerm {
@@ -414,6 +427,7 @@ export interface ActivityDetail {
 	end_date: Date;
 	status: string;
 	paymentTerms: PaymentTerm[];
+	implementation_results: string;
 	remaining_payment: number;
 	undersigned_parties_from_university: string;
 	university_position: string;
@@ -424,6 +438,9 @@ export interface ActivityDetail {
 	list_of_pic: PartnerPic[];
 	documents: FileInterface[];
 	work_lists: WorkList[];
+	work_list_total: number;
+	work_list_pending: number;
+	work_list_done: number;
 }
 
 export interface ActivityEvaluation {

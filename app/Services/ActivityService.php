@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\DTO\Request\SaveActivityDTO;
+use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
 use App\DTO\Response\ListActivityDTO;
 use App\DTO\Response\SingleActivityDTO;
@@ -27,10 +28,9 @@ class ActivityService
         return SingleActivityDTO::fromModel($activity);
     }
 
-    public function saveActivity(SaveActivityDTO $dto): SingleActivityDTO
+    public function finishActivity(SaveActivityDTO $dto)
     {
-        $activity = $this->activityRepository->saveActivity($dto);
-        return SingleActivityDTO::fromModel($activity);
+        return $this->activityRepository->finishActivity($dto);
     }
 
     public function updatePaymentTerm(UpdatePaymentTermDTO $dto)
@@ -38,8 +38,23 @@ class ActivityService
         return $this->activityRepository->updatePaymentTerm($dto);
     }
 
-    public function finishActivity(string $app_id)
+    public function saveWorkItem(SaveWorkItemDTO $dto, string $activity_id)
     {
-        return $this->activityRepository->finishActivity($app_id);
+        return $this->activityRepository->saveWorkItem($dto, $activity_id);
+    }
+
+    public function deleteWorkItem(string $id)
+    {
+        return $this->activityRepository->deleteWorkItem($id);
+    }
+
+    public function changeWorkItemStatus(string $id, string $status)
+    {
+        return $this->activityRepository->changeWorkItemStatus($id, $status);
+    }
+
+    public function insertWorkItemAttachment(string $id, array $attachment)
+    {
+        return $this->activityRepository->insertWorkItemAttachment($id, $attachment);
     }
 }

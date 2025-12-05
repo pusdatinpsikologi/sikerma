@@ -17,6 +17,7 @@ class SingleActivityDTO
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly string $status,
+        public readonly ?string $implementation_results,
         public readonly array $paymentTerms,
         public readonly string $remaining_payment,
         public readonly string $undersigned_parties_from_university,
@@ -28,6 +29,9 @@ class SingleActivityDTO
         public readonly array $list_of_pic,
         public readonly ?array $documents,
         public readonly ?array $work_lists,
+        public readonly ?int $work_list_total,
+        public readonly ?int $work_list_pending,
+        public readonly ?int $work_list_done,
 
     ) {}
 
@@ -84,16 +88,26 @@ class SingleActivityDTO
             ];
         })->all();
 
-
+        $activity->work_list_total = $activity->lists?->count();
+        $activity->work_list_pending = $activity->lists?->where('status', '=', 'Belum Selesai')->count();
+        $activity->work_list_done = $activity->lists?->where('status', '=', 'Selesai')->count();
         $activity->work_lists = $activity->lists?->transform(function ($list) {
+            $list->loadMissing('attachments');
+            $attachments = $list->attachments?->transform(function ($attachment) {
+                return (object)[
+                    'app_id' => $attachment->app_id,
+                    'name' => $attachment->name,
+                ];
+            });
             return (object)[
                 'app_id' => $list->app_id,
                 'name' => $list->name,
                 'status' => $list->status,
                 'updated_at' => $list->updated_at,
+                'attachments' => $attachments,
             ];
         })->all();
-
+        $activity->implementation_results = $activity->evaluation?->implementation_results;
         return new self(
             $activity->app_id,
             $activity->code,
@@ -106,6 +120,7 @@ class SingleActivityDTO
             $activity->start_date,
             $activity->end_date,
             $activity->status,
+            $activity->implementation_results,
             $activity->paymentTerms,
             $activity->remaining_payment,
             $activity->undersigned_parties_from_university,
@@ -117,6 +132,9 @@ class SingleActivityDTO
             $activity->list_of_pic,
             $activity->documents,
             $activity->work_lists,
+            $activity->work_list_total,
+            $activity->work_list_pending,
+            $activity->work_list_done,
         );
     }
 }

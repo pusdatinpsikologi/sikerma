@@ -31,6 +31,7 @@ class ListActivityDTO
     public static function fromCollection(array $activities): ?array
     {
         return array_map(function ($activity) {
+            $activity->cooperativeContract->loadMissing('paymentTerms');
             $paymentTerms = $activity->cooperativeContract->paymentTerms;
             $paymentNotPaid = $paymentTerms->where('status', 'Belum Lunas')->first();
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->first();
@@ -44,14 +45,24 @@ class ListActivityDTO
                 'pic_name' => $executor->name,
                 'status' => $activity->status,
             ];
+
+            $number_of_terms = $paymentTerms->transform(function ($payment, $index) {
+                return (object)[
+                    'app_id' => $payment->app_id,
+                    'num_index' => $index + 1,
+                    'status' => $payment->status,
+                ];
+            })->all();
+
             $activity->payments = [
                 'app_id' => $activity->app_id,
                 'code' => $activity->code,
                 'name' => $activity->name,
-                'number_of_terms' => $paymentTerms->count(),
+                'partner_name' => $executor->partner->name,
+                'number_of_terms' => $number_of_terms,
                 'next_term' => $paymentNotPaid?->name,
                 'due_date' => $paymentNotPaid?->due_date,
-                'status' => $paymentNotPaid?->status,
+                'status' => $paymentNotPaid?->status ?? 'Lunas',
             ];
             return self::fromModel($activity);
         }, $activities);

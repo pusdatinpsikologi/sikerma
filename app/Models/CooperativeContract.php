@@ -71,7 +71,7 @@ class CooperativeContract extends Model
 
     public function paymentTerms(): HasMany
     {
-        return $this->hasMany(ContractPaymentTerm::class);
+        return $this->hasMany(ContractPaymentTerm::class)->orderBy('id', 'asc');
     }
 
     public function activities(): HasMany

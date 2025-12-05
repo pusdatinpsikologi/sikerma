@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\SaveActivityDTO;
+use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
 use App\Services\ActivityService;
 use App\Services\UtilService;
@@ -28,14 +29,14 @@ class ActivityController extends Controller
         return Inertia::render('activity/detail', ['activity' => $activity]);
     }
 
-    public function saveActivity(Request $request)
+    public function finishActivity(Request $request, string $id)
     {
         $validatedRequest = $request->validate([
+            'implementation_results' => 'required|string',
             'documents' => 'required|array',
             'documents.*.app_id' => 'required|string',
             'documents.*.file' => 'required|file',
-
-            'work_lists' => 'nullable|array',
+            'work_lists' => 'required|array',
         ]);
 
         $mappedDocuments = array_map(function ($document) {
@@ -51,21 +52,23 @@ class ActivityController extends Controller
 
         $mappedWorkLists = array_map(function ($workList) {
             return [
+                'app_id' => $workList['app_id'],
                 'name' => $workList['name'],
                 'status' => $workList['status'],
                 'updated_at' => $workList['updated_at'],
-                'attachment' => $workList['attachment'],
+                'attachment' => $workList['attachment'] ?? null,
             ];
         }, $validatedRequest['work_lists']);
 
         $mappedValidRequest = [
-            'app_id' => $request->app_id,
+            'app_id' => $id,
+            'implementation_results' => $validatedRequest['implementation_results'],
             'documents' => $mappedDocuments,
             'work_lists' => $mappedWorkLists,
         ];
 
         $requestPayloadDTO = SaveActivityDTO::fromRequest($mappedValidRequest);
-        $this->activityService->saveActivity($requestPayloadDTO);
+        $this->activityService->finishActivity($requestPayloadDTO);
     }
 
     public function updatePaymentTerm(Request $request)
@@ -82,12 +85,42 @@ class ActivityController extends Controller
         $this->activityService->updatePaymentTerm($requestPayloadDTO);
     }
 
-    public function finishActivity(Request $request)
+    public function saveWorkItem(Request $request, string $activity_id)
     {
         $validatedRequest = $request->validate([
             'app_id' => 'required|string',
+            'name' => 'required|string',
+            'status' => 'required|string',
+            'updated_at' => 'required|string',
+            'attachment' => 'nullable|array',
         ]);
-        $this->activityService->finishActivity($validatedRequest['app_id']);
-        return to_route('activity-evaluations');
+
+        $requestPayloadDTO = SaveWorkItemDTO::fromRequest($validatedRequest);
+        $this->activityService->saveWorkItem($requestPayloadDTO, $activity_id);
+    }
+
+    public function deleteWorkItem(string $_, string $work_item_id)
+    {
+        $this->activityService->deleteWorkItem($work_item_id);
+    }
+
+    public function changeWorkItemStatus(string $_, string $work_item_id, Request $request)
+    {
+        $this->activityService->changeWorkItemStatus($work_item_id, $request->status);
+    }
+
+    public function insertWorkItemAttachment(string $_, string $work_item_id, Request $request)
+    {
+        $validatedRequest = $request->validate([
+            'attachment' => 'required|file',
+        ]);
+
+        $mappedDocuments = [
+            'name' => $validatedRequest['attachment']->getClientOriginalName(),
+            'mime_type' => $validatedRequest['attachment']->getClientMimeType(),
+            'size' => $validatedRequest['attachment']->getSize(),
+            'url' => $this->utilService->saveDocument($validatedRequest['attachment'], 'activity-work-attachment'),
+        ];
+        $this->activityService->insertWorkItemAttachment($work_item_id, $mappedDocuments);
     }
 }

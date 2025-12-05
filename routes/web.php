@@ -48,11 +48,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(ActivityController::class)->prefix('activity')->group(function () {
-        Route::get('/', 'getAllActivities');
+        Route::get('/', 'getAllActivities')->name('activities');
         Route::get('/{id}', 'getActivityByID');
-        Route::post('/{id}/save', 'saveActivity');
         Route::post('/pay', 'updatePaymentTerm');
         Route::post('/{id}/finish', 'finishActivity');
+        Route::post('/{id}/workItem', 'saveWorkItem');
+        Route::delete('{id}/work-item/{work_item_id}', 'deleteWorkItem');
+        Route::patch('{id}/work-item/{work_item_id}', 'changeWorkItemStatus');
+        Route::post('{id}/work-item/{work_item_id}/attachment', 'insertWorkItemAttachment');
     });
 
     Route::controller(ActivityEvaluationController::class)->prefix('activity-evaluation')->group(function () {

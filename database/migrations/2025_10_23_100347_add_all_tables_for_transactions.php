@@ -175,7 +175,7 @@ return new class extends Migration
             $table->decimal('paid_amount', 30, 2)->nullable();
             $table->timestamp('due_date');
             $table->text('proof_of_payment')->nullable();
-            $table->string('status')->default('not paid');
+            $table->string('status')->default('Belum Lunas');
             $table->timestamps();
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();

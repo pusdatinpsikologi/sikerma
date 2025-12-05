@@ -14,7 +14,6 @@ export default function ContractPreview() {
 	const finale_document = cooperative_contract_preview.documents.find(
 		(document) => document.status === "Final",
 	);
-	console.log(cooperative_contract_preview);
 	const getBackgroundColorCard = () => {
 		if (
 			cooperative_contract_preview.latest_status === "Review" ||

@@ -22,8 +22,6 @@ export default function ActivityEvaluation() {
         );
     }, 300);
 
-    console.log(activity_evaluations);
-
     return (
         <div>
             <MobileLayout>

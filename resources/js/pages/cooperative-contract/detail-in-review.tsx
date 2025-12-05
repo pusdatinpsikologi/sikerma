@@ -84,7 +84,6 @@ export default function CooperativeContractDetailInReview() {
 		setNumPages(numPages);
 	}
 	const setToFinalDocument = () => {
-		console.log();
 		router.post(
 			"/cooperative-contract/{id}/review",
 			{

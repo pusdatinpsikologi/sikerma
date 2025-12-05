@@ -3,13 +3,17 @@
 namespace App\Repository;
 
 use App\DTO\Request\SaveActivityDTO;
+use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
 use App\Models\Activity;
 use App\Models\ActivityDocumentation;
 use App\Models\ActivityEvaluation;
+use App\Models\ActivityWorkAttachment;
 use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
 use App\Services\UtilService;
+
+use function PHPUnit\Framework\isEmpty;
 
 class ActivityRepository
 {
@@ -21,12 +25,13 @@ class ActivityRepository
     public function getAllActivities(): array
     {
         $loggedInUser = auth()->guard('web')->user();
-        return Activity::with(['users', 'cooperativeContract'])
+        return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms'])
             ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
                 $query->whereHas('users', function ($query) use ($loggedInUser) {
                     $query->where('activity_accounts.user_id', $loggedInUser->id);
                 });
             })
+            ->orderBy('id', 'desc')
             ->select([
                 'id',
                 'app_id',
@@ -59,16 +64,15 @@ class ActivityRepository
     }
 
 
-    public function saveActivity(SaveActivityDTO $dto): Activity
+    public function finishActivity(SaveActivityDTO $dto): Activity
     {
-        // TODO: update after UI is ready
         $loggedInUser = auth()->guard('web')->user();
         $activity = Activity::where('app_id', $dto->app_id)->first();
 
         // store the documents
         foreach ($dto->documents as $document) {
             $newDocument = ActivityDocumentation::create([
-                'name' => $document['file_name'],
+                'name' => $document['name'],
                 'mime_type' => $document['mime_type'],
                 'size' => $document['size'],
                 'url' => $document['url'],
@@ -77,20 +81,32 @@ class ActivityRepository
             $newDocument->activity()->associate($activity->id);
             $newDocument->save();
         }
+        // update work list to be done, if there is any unresolved work item.
+        $unresolvedWorkItems = array_filter($dto->work_lists, function ($workList) {
+            return $workList['status'] === 'Belum Selesai';
+        });
 
-        // store the work lists
-
-        if (!empty($dto->work_lists)) {
+        if (!empty($unresolvedWorkItems)) {
             foreach ($dto->work_lists as $workList) {
-                $newWorkList = ActivityWorkList::create([
-                    'name' => $workList['name'],
-                    'status' => $workList['status'],
-                    'created_by' => $loggedInUser->email,
-                ]);
-                $newWorkList->activity()->associate($activity->id);
-                $newWorkList->save();
+                $workItem = ActivityWorkList::where('app_id', $workList['app_id'])->first();
+                if ($workItem->status === 'Belum Selesai') {
+                    $workItem->update(['status' => 'Selesai']);
+                }
             }
         }
+        // update activity status first,
+        $activity->update([
+            'status' => 'Selesai',
+            'updated_by' => $loggedInUser->email,
+        ]);
+
+        // then, create activity evaluation
+        $evaluation = ActivityEvaluation::create([
+            'implementation_results' => $dto->implementation_results,
+            'created_by' => $loggedInUser->email,
+        ]);
+        $evaluation->activity()->associate($activity->id);
+        $evaluation->save();
 
         return $activity;
     }
@@ -107,23 +123,53 @@ class ActivityRepository
         return $paymentTerm;
     }
 
-    public function finishActivity(string $app_id): Activity
+    public function saveWorkItem(SaveWorkItemDTO $dto, string $activity_id): Activity
     {
         $loggedInUser = auth()->guard('web')->user();
-
-        // update activity status first,
-        $activity = Activity::whereCuid($app_id)->first();
-        $activity->update([
-            'status' => 'Selesai',
+        $activity = Activity::whereCuid($activity_id)->first();
+        $newWorkItem = ActivityWorkList::create([
+            'name' => $dto->name,
+            'status' => $dto->status,
+            'created_by' => $loggedInUser->email,
             'updated_by' => $loggedInUser->email,
         ]);
+        $newWorkItem->activity()->associate($activity->id);
+        $newWorkItem->save();
+        return $activity;
+    }
 
-        // then, create activity evaluation
-        $evaluation = ActivityEvaluation::create([
+    public function deleteWorkItem(string $id): ActivityWorkList
+    {
+        $workItem = ActivityWorkList::where('app_id', $id)->first();
+        if ($workItem->attachments) {
+            $workItem->attachments->each(function ($attachment) {
+                $attachment->delete();
+            });
+        }
+        $workItem->delete();
+        return $workItem;
+    }
+
+    public function changeWorkItemStatus(string $id, string $status): ActivityWorkList
+    {
+        $workItem = ActivityWorkList::where('app_id', $id)->first();
+        $workItem->update(['status' => $status]);
+        return $workItem;
+    }
+
+    public function insertWorkItemAttachment(string $id, array $attachment): ActivityWorkList
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $workItem = ActivityWorkList::where('app_id', $id)->first();
+        $newAttachment = ActivityWorkAttachment::create([
+            'name' => $attachment['name'],
+            'mime_type' => $attachment['mime_type'],
+            'size' => $attachment['size'],
+            'url' => $attachment['url'],
             'created_by' => $loggedInUser->email,
         ]);
-        $evaluation->activity()->associate($activity->id);
-        $evaluation->save();
-        return $activity;
+        $newAttachment->activityWorkList()->associate($workItem->id);
+        $newAttachment->save();
+        return $workItem;
     }
 }
