@@ -117,7 +117,7 @@ class ActivityRepository
         $paymentTerm->update([
             'paid_amount' => $dto->nominal,
             'proof_of_payment' => $dto->proof_of_payment,
-            'status' => 'paid',
+            'status' => 'Lunas',
             'updated_by' => auth()->guard('web')->user()->email,
         ]);
         return $paymentTerm;

@@ -18,21 +18,6 @@ class ContractPaymentTerm extends Model
         return 'app_id';
     }
 
-
-    protected function status(): Attribute
-    {
-        return Attribute::make(
-            get: function (?string $value) {
-                switch ($value) {
-                    case 'not paid':
-                        return 'Belum Lunas';
-                    case 'paid':
-                        return 'Lunas';
-                }
-            },
-        );
-    }
-
     protected $fillable = [
         'name',
         'amount',
