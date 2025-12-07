@@ -9,15 +9,17 @@ export default function CustomTextarea({
 	children,
 	className,
 	disabled,
+	name,
 }: {
 	labelID: string;
 	labelName: string;
 	inputID: string;
-	onChangeInput: React.ChangeEventHandler<HTMLTextAreaElement> | undefined;
+	onChangeInput?: React.ChangeEventHandler<HTMLTextAreaElement> | undefined;
 	defaultValue?: string;
 	children?: React.ReactNode;
 	className?: string;
 	disabled?: boolean;
+	name?: string;
 }) {
 	return (
 		<div className="flex w-full flex-col gap-2">
@@ -33,6 +35,7 @@ export default function CustomTextarea({
 				)}
 				onChange={onChangeInput}
 				defaultValue={defaultValue}
+				name={name}
 			/>
 			{children}
 		</div>

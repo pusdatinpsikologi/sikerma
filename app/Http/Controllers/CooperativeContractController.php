@@ -238,4 +238,14 @@ class CooperativeContractController extends Controller
         $requestPayloadDTO = UploadDraftContractDTO::fromRequest($validRequest);
         $this->cooperativeContractService->uploadDraftContract($requestPayloadDTO, $id);
     }
+
+    public function cancelContract(Request $request, string $id)
+    {
+        $validRequest = $request->validate([
+            'notes' => 'required|string',
+        ]);
+
+        $this->cooperativeContractService->cancelContract($validRequest['notes'], $id);
+        return to_route('cooperative-contracts', ['tab' => 'proposal']);
+    }
 }

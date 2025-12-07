@@ -36,11 +36,12 @@ import { useState } from "react";
 import { Document, Page } from "react-pdf";
 
 export default function CooperativeContractDetailInReview() {
-	const { cooperative_contract_review } = usePage<SharedInterface>().props;
+	const { cooperative_contract_review, auth } =
+		usePage<SharedInterface>().props;
 	const document = cooperative_contract_review.documents[0];
-	const documents = cooperative_contract_review.documents;
 	const [openUploadDraft, setOpenUploadDraft] = useState(false);
 	const [openCreateNewDocument, setOpenCreateNewDocument] = useState(false);
+	const [openCancelContract, setOpenCancelContract] = useState(false);
 	const [documentPreview, setDocumentPreview] = useState<{
 		id: string | undefined;
 		url: string | undefined;
@@ -65,6 +66,7 @@ export default function CooperativeContractDetailInReview() {
 		version_name: "",
 		notes: "",
 	});
+	const user_role = auth.user?.roles[0]?.name;
 
 	const uploadDraftContract = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -398,6 +400,7 @@ export default function CooperativeContractDetailInReview() {
 											<DialogTrigger asChild>
 												<button
 													type="button"
+													disabled={user_role !== "approver"}
 													className="flex flex-col items-center justify-center gap-2"
 												>
 													<img
@@ -490,13 +493,87 @@ export default function CooperativeContractDetailInReview() {
 							</div>
 						</div>
 
-						<div className="flex items-center justify-center bg-white px-2 pb-4">
-							<CustomButton
-								text="Batalkan Kontrak"
-								className="w-[200px] bg-warm-red-hover text-white hover:bg-warm-red-hover"
-								variant={"primary_ui"}
-							/>
-						</div>
+						{user_role === "approver" && (
+							<div className="flex items-center justify-center bg-white px-2 pb-4">
+								<CustomButton
+									text="Batalkan Kontrak"
+									className="w-[200px] bg-warm-red-hover text-white hover:bg-warm-red-hover"
+									variant={"primary_ui"}
+									onClick={() => setOpenCancelContract(true)}
+								/>
+							</div>
+						)}
+
+						{/* ======================= CANCEL CONTRACT CONFIRMATION DIALOG */}
+						<Dialog
+							open={openCancelContract}
+							onOpenChange={setOpenCancelContract}
+						>
+							<DialogContent className="w-[400px] rounded-2xl border-none p-0 sm:max-w-[350px] [&>button]:hidden">
+								<DialogHeader className="hidden">
+									<DialogTitle />
+									<DialogDescription />
+								</DialogHeader>
+								<div className="flex flex-col items-center justify-center gap-4 px-[23px] py-[17px] font-inter">
+									<img src="/circle-cross.svg" alt="Circle Cross Icon" />
+									<Form
+										action={`/cooperative-contract/${cooperative_contract_review.app_id}/cancel`}
+										method="post"
+										className="space-y-6"
+										onSuccess={() => setOpenCancelContract(false)}
+										options={{
+											preserveScroll: true,
+										}}
+									>
+										{({ errors }) => (
+											<div>
+												<div className="space-y-8 font-inter">
+													<div className=" text-center">
+														<p className="font-medium">Batalkan Kontrak</p>
+														<p className="text-sm">
+															Membatalkan kontrak artinya proses Kerja sama
+															tidak dapat dilanjutkan hingga pelaksanaan
+															kegiatan. Apakah anda yakin untuk membatalkan
+															kontrak?
+														</p>
+													</div>
+
+													<div className=" font-medium text-meteorite">
+														<CustomTextarea
+															inputID="cancel-notes"
+															labelID="cancel-notes"
+															labelName="Alasan Pembatalan"
+															name="notes"
+														>
+															{errors.notes && (
+																<p className="text-red-500 text-xs">
+																	silahkan isi
+																</p>
+															)}
+														</CustomTextarea>
+													</div>
+												</div>
+
+												<div className="flex w-full items-center justify-center gap-4 pt-4">
+													<CustomButton
+														text="Ya, Batalkan"
+														variant={"primary_ui"}
+														type="submit"
+														className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+													/>
+													<CustomButton
+														text="Tidak"
+														variant={"primary_ui"}
+														onClick={() => setOpenCancelContract(false)}
+														className="bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
+													/>
+												</div>
+											</div>
+										)}
+									</Form>
+								</div>
+							</DialogContent>
+						</Dialog>
 					</div>
 				</div>
 			</MobileLayout>

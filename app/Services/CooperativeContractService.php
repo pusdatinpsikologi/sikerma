@@ -9,7 +9,6 @@ use App\DTO\Request\UploadDraftContractDTO;
 use App\DTO\Response\ContractPreviewDTO;
 use App\DTO\Response\CooperativeContractReviewDTO;
 use App\DTO\Response\DetailApprovedProposalDTO;
-use App\DTO\Response\FinalContractDTO;
 use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
@@ -80,5 +79,10 @@ class CooperativeContractService
     public function uploadDraftContract(UploadDraftContractDTO $request, string $contract_id)
     {
         return $this->cooperativeContractRepository->uploadDraftContract($request, $contract_id);
+    }
+
+    public function cancelContract(string $notes, string $contract_id)
+    {
+        return $this->cooperativeContractRepository->cancelContract($notes, $contract_id);
     }
 }

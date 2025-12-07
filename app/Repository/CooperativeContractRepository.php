@@ -339,4 +339,27 @@ class CooperativeContractRepository
         $document->save();
         return $cooperativeContract;
     }
+
+    public function cancelContract(string $notes, string $contract_id)
+    {
+        $approver = auth()->guard('web')->user();
+        $cooperativeContract = CooperativeContract::whereCuid($contract_id)->first();
+
+        // create approval log
+        $approval = CooperativeContractApproval::create([
+            'approver_email' => 'venturralevel@gmail.com',
+            'status' => 'Dibatalkan',
+            'notes' => $notes,
+            'created_by' => $approver->email,
+        ]);
+        $approval->cooperativeContract()->associate($cooperativeContract->id);
+        $approval->save();
+
+        // always sync status with proposal
+        $cooperativeContract->update(['latest_status' => $approval->status, 'updated_by' => $approver->email]);
+        $cooperativeContract->documents()->delete();
+        $cooperativeContract->paymentTerms()->delete();
+        $cooperativeContract->delete();
+        return $cooperativeContract;
+    }
 }
