@@ -31,7 +31,7 @@ import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export default function CooperativeContractDetailInFinalization() {
-	const { cooperative_contract_final } = usePage<SharedInterface>().props;
+	const { cooperative_contract_final, auth } = usePage<SharedInterface>().props;
 	const [openStartContract, setOpenStartContract] = useState(false);
 	const [openEndContract, setOpenEndContract] = useState(false);
 	const [openConfirmation, setOpenConfirmation] = useState(false);
@@ -45,6 +45,8 @@ export default function CooperativeContractDetailInFinalization() {
 	const endDateWithTimezone = new Date(
 		`${cooperative_contract_final.end_contract}Z`,
 	);
+
+	const user_role = auth.user?.roles[0]?.name;
 
 	const mappedPaymentTerms = cooperative_contract_final.payment_terms.map(
 		(paymentTerm) => {
@@ -224,6 +226,7 @@ export default function CooperativeContractDetailInFinalization() {
 									</div>
 									<button
 										type="button"
+										disabled={user_role !== "approver"}
 										className="flex gap-2"
 										onClick={() => {
 											setOpenDocuments(true);
@@ -258,6 +261,7 @@ export default function CooperativeContractDetailInFinalization() {
 												inputID="contract-name"
 												labelName="Judul Kontrak Kerja sama"
 												defaultValue={data.cooperation_name}
+												disabled={user_role !== "approver"}
 												onChangeInput={(e) =>
 													setData("cooperation_name", e.target.value)
 												}
@@ -270,6 +274,7 @@ export default function CooperativeContractDetailInFinalization() {
 												labelID="reference-number"
 												inputID="reference-number"
 												labelName="Nomor MOU/PKS"
+												disabled={user_role !== "approver"}
 												onChangeInput={(e) =>
 													setData("reference_number", e.target.value)
 												}
@@ -295,6 +300,7 @@ export default function CooperativeContractDetailInFinalization() {
 												}
 												defaultValue={data.cooperation_period_in_numeric}
 												className="w-full"
+												disabled={user_role !== "approver"}
 											>
 												{errors.cooperation_period_in_numeric && (
 													<p className="text-xs text-red-500">silahkan isi</p>
@@ -305,6 +311,7 @@ export default function CooperativeContractDetailInFinalization() {
 												labelID="cooperation-period-text"
 												labelName="Periode"
 												selectID="cooperation-period-text"
+												disabled={user_role !== "approver"}
 												items={[
 													{
 														app_id: "1",
@@ -333,6 +340,7 @@ export default function CooperativeContractDetailInFinalization() {
 												setOpen={setOpenStartContract}
 												dateID="start-contract"
 												useDefaultIcon={false}
+												disabledPopover={user_role !== "approver"}
 												dateName={
 													data.start_contract
 														? typeof data.start_contract === "string"
@@ -363,6 +371,7 @@ export default function CooperativeContractDetailInFinalization() {
 												setOpen={setOpenEndContract}
 												dateID="end-contract"
 												useDefaultIcon={false}
+												disabledPopover={user_role !== "approver"}
 												dateName={
 													data.end_contract
 														? typeof data.end_contract === "string"
@@ -397,6 +406,7 @@ export default function CooperativeContractDetailInFinalization() {
 													labelID="civitas-name"
 													labelName="Yang bertanda tangan"
 													inputID="civitas-name"
+													disabled={user_role !== "approver"}
 													onChangeInput={(e) =>
 														setData(
 															"undersigned_parties_from_university",
@@ -415,6 +425,7 @@ export default function CooperativeContractDetailInFinalization() {
 													labelID="civitas-occupation-name"
 													labelName="Jabatan"
 													inputID="civitas-occupation-name"
+													disabled={user_role !== "approver"}
 													onChangeInput={(e) =>
 														setData("university_position", e.target.value)
 													}
@@ -436,6 +447,7 @@ export default function CooperativeContractDetailInFinalization() {
 													labelID="partner-name"
 													labelName="Yang bertanda tangan"
 													inputID="partner-name"
+													disabled={user_role !== "approver"}
 													onChangeInput={(e) =>
 														setData(
 															"undersigned_parties_from_partner",
@@ -452,6 +464,7 @@ export default function CooperativeContractDetailInFinalization() {
 													labelID="partner-occupation"
 													labelName="Jabatan"
 													inputID="partner-occupation"
+													disabled={user_role !== "approver"}
 													onChangeInput={(e) =>
 														setData("partner_position", e.target.value)
 													}
@@ -489,6 +502,7 @@ export default function CooperativeContractDetailInFinalization() {
 												labelID="partner-occupation"
 												labelName="PIC Pelaksana"
 												inputID="partner-occupation"
+												disabled={user_role !== "approver"}
 												onChangeInput={(e) =>
 													setData("partner_position", e.target.value)
 												}
@@ -523,6 +537,7 @@ export default function CooperativeContractDetailInFinalization() {
 															type: "fund-type",
 														},
 													]}
+													disabled={user_role !== "approver"}
 													defaultValue={data.fund_type}
 													onValueChange={(e) => {
 														setData("fund_type", e);
@@ -546,6 +561,7 @@ export default function CooperativeContractDetailInFinalization() {
 													labelID="cooperation-value"
 													labelName="Nilai Kerja Sama"
 													inputID="cooperation-value"
+													disabled={user_role !== "approver"}
 													onValueChange={(e) =>
 														setData("cooperation_value", e as string)
 													}
@@ -575,6 +591,7 @@ export default function CooperativeContractDetailInFinalization() {
 															</p>
 															<button
 																type="button"
+																disabled={user_role !== "approver"}
 																className="font-quicksand text-xs font-bold text-warm-red"
 																onClick={() =>
 																	removeDocument(paymentTerm.app_id)
@@ -588,6 +605,7 @@ export default function CooperativeContractDetailInFinalization() {
 																labelID={`amount ${index + 1}`}
 																labelName="Jumlah"
 																inputID={`amount ${index + 1}`}
+																disabled={user_role !== "approver"}
 																onValueChange={(e) => {
 																	handlePaymentTermChange(
 																		paymentTerm.app_id,
@@ -609,6 +627,7 @@ export default function CooperativeContractDetailInFinalization() {
 																labelID={`due-date ${index + 1}`}
 																labelName="Jatuh Tempo"
 																open={!!openStates[paymentTerm.app_id]}
+																disabledPopover={user_role !== "approver"}
 																setOpen={(isOpen) =>
 																	setOpenById(
 																		paymentTerm.app_id,
@@ -648,6 +667,7 @@ export default function CooperativeContractDetailInFinalization() {
 														text="+ Tambah Termin"
 														type="button"
 														onClick={addTermPayment}
+														disabled={user_role !== "approver"}
 													/>
 													{errors.payment_terms && (
 														<p className="text-xs text-red-500">
@@ -670,6 +690,7 @@ export default function CooperativeContractDetailInFinalization() {
 											variant="primary_ui"
 											type="button"
 											onClick={() => setOpenConfirmation(true)}
+											disabled={user_role !== "approver"}
 											className="bg-dallas-green hover:bg-dallas-green"
 										/>
 									</div>

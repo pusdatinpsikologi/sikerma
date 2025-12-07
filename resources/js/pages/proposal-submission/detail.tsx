@@ -441,7 +441,7 @@ export default function ProposalSubmissionDetail() {
 											<div>
 												<p className="text-sm text-soft-gray">No Ponsel</p>
 												<p className="text-sm font-medium">
-													{proposal_submission.initiator.phone_number}
+													{proposal_submission.initiator.phone_number ?? "-"}
 												</p>
 											</div>
 											<div>

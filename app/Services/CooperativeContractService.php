@@ -13,6 +13,9 @@ use App\DTO\Response\FinalizedContractDTO;
 use App\DTO\Response\ListCooperativeContractDTO;
 use App\DTO\Response\SingleCooperativeContractDTO;
 use App\DTO\Response\SingleFinalContractDTO;
+use App\Events\CancelContractEvent;
+use App\Events\FinalContractEvent;
+use App\Events\FinalizeContractEvent;
 use App\Events\ProcessToContractEvent;
 use App\Repository\CooperativeContractRepository;
 use App\Repository\ProposalSubmissionRepository;
@@ -55,6 +58,7 @@ class CooperativeContractService
     public function reviewCooperativeContract(ReviewContractDocumentDTO $request): FinalizedContractDTO
     {
         $cooperativeContract = $this->cooperativeContractRepository->reviewCooperativeContract($request);
+        event(new FinalizeContractEvent($cooperativeContract));
         return FinalizedContractDTO::fromModel($cooperativeContract);
     }
 
@@ -67,6 +71,7 @@ class CooperativeContractService
     public function finalizeCooperativeContract(FinalizeContractDocumentDTO $dto): FinalizedContractDTO
     {
         $cooperativeContract = $this->cooperativeContractRepository->finalizeCooperativeContract($dto);
+        event(new FinalContractEvent($cooperativeContract));
         return FinalizedContractDTO::fromModel($cooperativeContract);
     }
 
@@ -83,6 +88,8 @@ class CooperativeContractService
 
     public function cancelContract(string $notes, string $contract_id)
     {
-        return $this->cooperativeContractRepository->cancelContract($notes, $contract_id);
+        $canceled_contract = $this->cooperativeContractRepository->cancelContract($notes, $contract_id);
+        event(new CancelContractEvent($canceled_contract));
+        return $canceled_contract;
     }
 }
