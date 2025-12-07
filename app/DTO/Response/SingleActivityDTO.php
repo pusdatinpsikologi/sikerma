@@ -70,7 +70,7 @@ class SingleActivityDTO
                 'amount' => $payment->amount,
                 'due_date' => $payment->due_date,
                 'status' => $payment->status,
-                'proof_of_payment' => $payment->proof_of_payment,
+                'proof_of_payment' => basename($payment->proof_of_payment),
                 'paid_amount' => $payment->paid_amount,
             ];
         });
