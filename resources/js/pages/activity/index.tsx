@@ -1,13 +1,15 @@
 import CustomCard from "@/components/custom-card";
 import CustomFilter from "@/components/custom-filter";
+import CustomTab from "@/components/custom-tab";
 import CustomTabGroup from "@/components/custom-tab-group";
 import CustomTag from "@/components/custom-tag";
 import Search from "@/components/search";
+import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
 import type { Activity, Payment, SharedInterface } from "@/types";
-import { Link, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Activities() {
@@ -15,6 +17,13 @@ export default function Activities() {
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
+	const debounceSeach = useDebounce((query: string) => {
+		router.get(
+			`/activity?tab=${tab}`,
+			{ search: query || undefined },
+			{ preserveState: true, preserveScroll: true },
+		);
+	}, 300);
 
 	const getTagColor = (status: string) => {
 		if (status === "Belum Dimulai" || status === "Belum Lunas") {
@@ -278,10 +287,223 @@ export default function Activities() {
 				</div>
 			</MobileLayout>
 			<DesktopLayout>
-				<div className="flex flex-col gap-6 px-[217px] py-10">
+				<div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 						Kegiatan
 					</p>
+
+					<div className="flex justify-between">
+						<div className="flex w-full gap-16">
+							<Search
+								placeholder="Cari Kegiatan"
+								className="my-auto w-[280px]"
+								onChange={(e) => debounceSeach(e.target.value)}
+							/>
+							<CustomTab
+								tabs={[
+									{
+										id: "kegiatan",
+										value: "kegiatan",
+										name: "Kegiatan",
+									},
+									{
+										id: "pembayaran",
+										value: "pembayaran",
+										name: "Pembayaran",
+									},
+								]}
+								defaultValue={tab as string}
+								onValueChange={(e) => {
+									setTab(e);
+									router.get(
+										"/activity",
+										{ tab: e },
+										{
+											preserveScroll: true,
+											preserveState: true,
+										},
+									);
+								}}
+								className="w-full"
+								classNameTrigger="cursor-pointer"
+							/>
+							<CustomFilter
+								placeholder="Semua Status"
+								items={[
+									{
+										id: "Belum Dimulai",
+										value: "Belum Dimulai",
+										name: "Belum Dimulai",
+									},
+									{
+										id: "Berlangsung",
+										value: "Berlangsung",
+										name: "Berlangsung",
+									},
+									{
+										id: "Terlambat",
+										value: "Terlambat",
+										name: "Terlambat",
+									},
+									{
+										id: "Selesai",
+										value: "Selesai",
+										name: "Selesai",
+									},
+								]}
+								className="my-auto w-1/3"
+								onValueChange={(e) =>
+									router.get(
+										"/user",
+										{ filter: e },
+										{
+											preserveScroll: true,
+											preserveState: true,
+										},
+									)
+								}
+							/>
+						</div>
+					</div>
+
+					{tab === "kegiatan" && (
+						<div className="grid grid-cols-2">
+							{activities?.map((item) => {
+								return (
+									<Link
+										key={item.activities.app_id}
+										href={getLatesStatusActivity(item.activities)}
+										className="w-full"
+										prefetch="click"
+									>
+										<CustomCard className="w-full space-y-4 bg-transparent">
+											<div className="flex justify-between font-inter">
+												<div>
+													<p className="text-sm text-soft-gray">ID Kegiatan:</p>
+													<p className="text-sm text-soft-gray font-semibold">
+														{item.activities.code}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Mulai:</p>
+													<p className="text-sm text-soft-gray font-semibold">
+														{formatDate(item.activities.start_date, {
+															dateStyle: "medium",
+														})}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Selesai:</p>
+													<p className="text-sm text-soft-gray font-semibold">
+														{formatDate(item.activities.end_date, {
+															dateStyle: "medium",
+														})}
+													</p>
+												</div>
+											</div>
+											<p className="text-lg font-medium text-meteorite">
+												{item.activities.name}
+											</p>
+											<CustomTag
+												classNames={`uppercase py-2 px-[15px] w-fit text-center ${getTagColor(item.activities.status)}`}
+											>
+												<p className="text-xs font-semibold">
+													{item.activities.status}
+												</p>
+											</CustomTag>
+										</CustomCard>
+									</Link>
+								);
+							})}
+						</div>
+					)}
+
+					{tab === "pembayaran" && (
+						<div className="grid grid-cols-2">
+							{activities?.map((item) => {
+								return (
+									<Link
+										key={item.payments.app_id}
+										href={getLatesStatusPayment(item.payments)}
+										className="w-full"
+										prefetch="click"
+									>
+										<CustomCard className="w-full space-y-4 bg-transparent">
+											<div className="flex gap-20">
+												<div>
+													<p className="text-sm text-soft-gray">ID Kegiatan:</p>
+													<p className="text-sm text-soft-gray font-semibold">
+														{item.payments.code}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Mitra:</p>
+													<p className="text-sm text-soft-gray font-semibold">
+														{item.payments.partner_name}
+													</p>
+												</div>
+											</div>
+											<p className="text-lg font-medium text-meteorite">
+												{item.payments.name}
+											</p>
+											<div className="flex justify-between">
+												<div className="space-y-2">
+													<p className="text-sm text-soft-gray">Termin</p>
+													<div className="flex gap-3">
+														{item.payments.number_of_terms.map((term) => {
+															return (
+																<div
+																	key={term.app_id}
+																	className={`py-1.5 px-[15px] rounded-[40px] flex gap-2
+                                                                            ${term.status === "Lunas" ? "bg-complete-green text-dallas-green" : "bg-gray-smoke text-black-pending"}`}
+																>
+																	<p className="text-sm font-semibold font-inter my-auto">
+																		{term.num_index}
+																	</p>
+																	{term.status === "Lunas" && (
+																		<img
+																			src="/complete-check.svg"
+																			alt="Complete Check Icon"
+																			className="h-4 w-4"
+																		/>
+																	)}
+																</div>
+															);
+														})}
+													</div>
+												</div>
+												<div className="space-y-2">
+													<div>
+														<p className="text-sm t">
+															<span className="text-soft-gray">
+																Jatuh Tempo:
+															</span>{" "}
+															<span className="font-semibold">
+																{item.payments.due_date === null
+																	? "-"
+																	: formatDate(item.payments.due_date, {
+																			dateStyle: "short",
+																		})}
+															</span>
+														</p>
+													</div>
+													<div className="flex justify-end">
+														<CustomTag
+															classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.payments.status)}`}
+														>
+															<p className="text-xs font-semibold">
+																{item.payments.status}
+															</p>
+														</CustomTag>
+													</div>
+												</div>
+											</div>
+										</CustomCard>
+									</Link>
+								);
+							})}
+						</div>
+					)}
 				</div>
 			</DesktopLayout>
 		</div>

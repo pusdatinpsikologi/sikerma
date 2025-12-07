@@ -363,7 +363,7 @@ export default function CooperativeContract() {
 			<DesktopLayout>
 				<div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-						Pengguna
+						Kerja Sama
 					</p>
 					<div className="flex justify-between">
 						<div className="flex w-full gap-16">
