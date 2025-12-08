@@ -42,6 +42,9 @@ export default function ContractPreview() {
 		if (cooperative_contract_preview.latest_status === "Final") {
 			return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-finalize`;
 		}
+		if (cooperative_contract_preview.latest_status === "Aktif") {
+			return `/activity/${cooperative_contract_preview.activity_id}`;
+		}
 		return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-review`;
 	};
 
@@ -366,14 +369,23 @@ export default function ContractPreview() {
 				<div className="flex flex-col gap-5 px-[180px] pt-10 pb-20">
 					<div className="flex flex-col gap-8">
 						<div className="space-y-8">
-							<CustomBreadcrumbDesktop
-								text="Review Kegiatan"
-								className="text-blue-process"
-								href="/cooperative-contract?tab=kontrak"
-							/>
-							<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-								Detil Kegiatan
-							</p>
+							<div>
+								<button
+									type="button"
+									onClick={() => window.history.back()}
+									className="flex gap-4"
+								>
+									<img
+										src="/chevron-left-blue.svg"
+										alt="Chevron left blue"
+										className="my-auto"
+									/>
+									<p className="text-blue-process">Review Kegiatan</p>
+								</button>
+								<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+									Detil Kegiatan
+								</p>
+							</div>
 
 							<div className="space-y-6">
 								<div className="grid grid-cols-2 gap-x-[15px]">

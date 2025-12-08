@@ -7,6 +7,7 @@ class SingleActivityDTO
 {
     public function __construct(
         public readonly string $app_id,
+        public readonly string $contract_id,
         public readonly string $code,
         public readonly string $name,
         public readonly string $partner_name,
@@ -14,6 +15,7 @@ class SingleActivityDTO
         public readonly string $cooperative_area,
         public readonly string $cooperative_activity,
         public readonly string $cooperative_value,
+        public readonly string $cooperation_scope,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly string $status,
@@ -32,6 +34,9 @@ class SingleActivityDTO
         public readonly ?int $work_list_total,
         public readonly ?int $work_list_pending,
         public readonly ?int $work_list_done,
+        public readonly ?string $reference_number,
+        public readonly string $period_in_numeric,
+        public readonly string $period_in_text,
 
     ) {}
 
@@ -41,9 +46,11 @@ class SingleActivityDTO
 
     public static function fromModel(object $activity): ?self
     {
+        $activity->contract_id = $activity->cooperativeContract->app_id;
         $activity->partner_name = $activity->partner->name;
         $activity->partner_type = $activity->partner->category;
         $activity->cooperative_area = $activity->cooperativeContract->cooperation_area;
+        $activity->cooperation_scope = $activity->cooperativeContract->cooperation_scope;
         $activity->cooperative_activity = $activity->cooperativeContract->cooperation_activity;
         $activity->cooperative_value = $activity->cooperativeContract->cooperation_value;
         $activity->undersigned_parties_from_university = $activity->cooperativeContract->undersigned_parties_from_university;
@@ -108,8 +115,13 @@ class SingleActivityDTO
             ];
         })->all();
         $activity->implementation_results = $activity->evaluation?->implementation_results;
+        $activity->reference_number = $activity->cooperativeContract?->reference_number;
+        $activity->period_in_numeric = $activity->cooperativeContract?->cooperation_period_in_numeric;
+        $activity->period_in_text = $activity->cooperativeContract?->cooperation_period_in_text;
+
         return new self(
             $activity->app_id,
+            $activity->contract_id,
             $activity->code,
             $activity->name,
             $activity->partner_name,
@@ -117,6 +129,7 @@ class SingleActivityDTO
             $activity->cooperative_area,
             $activity->cooperative_activity,
             $activity->cooperative_value,
+            $activity->cooperation_scope,
             $activity->start_date,
             $activity->end_date,
             $activity->status,
@@ -135,6 +148,9 @@ class SingleActivityDTO
             $activity->work_list_total,
             $activity->work_list_pending,
             $activity->work_list_done,
+            $activity->reference_number,
+            $activity->period_in_numeric,
+            $activity->period_in_text
         );
     }
 }

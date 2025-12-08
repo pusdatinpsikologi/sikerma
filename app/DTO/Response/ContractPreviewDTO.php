@@ -30,6 +30,7 @@ class ContractPreviewDTO
         public readonly ?array $partners,
         public readonly ?array $documents,
         public readonly ?array $payment_terms,
+        public readonly ?string $activity_id
     ) {}
 
     /**
@@ -74,6 +75,8 @@ class ContractPreviewDTO
             ];
         })->all();
 
+        $cooperativeContract->activity_id = $cooperativeContract->activities?->first()?->app_id;
+
         return new self(
             $cooperativeContract->app_id,
             $cooperativeContract->reference_number,
@@ -98,6 +101,7 @@ class ContractPreviewDTO
             $cooperativeContract?->partners,
             $cooperativeContract?->documents,
             $cooperativeContract?->payment_terms,
+            $cooperativeContract?->activity_id,
         );
     }
 }

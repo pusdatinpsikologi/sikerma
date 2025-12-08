@@ -37,7 +37,7 @@ import type {
 	WorkItem,
 	WorkList,
 } from "@/types";
-import { router, useForm, usePage } from "@inertiajs/react";
+import { Link, router, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
@@ -70,6 +70,7 @@ export default function ActivityDetail() {
 		work_lists: activity.work_lists ?? [],
 	});
 
+	console.log(activity);
 	const {
 		data: paymentData,
 		setData: setPaymentData,
@@ -248,11 +249,19 @@ export default function ActivityDetail() {
 						<CustomHeader name="Kegiatan" path="/activity?tab=kegiatan" />
 
 						<div className="space-y-4 px-5">
-							<div>
-								<p className="text-xs text-soft-gray">ID Kegiatan</p>
-								<p className="text-sm font-medium text-meteorite">
-									{activity.code}
-								</p>
+							<div className="grid grid-cols-2">
+								<div>
+									<p className="text-xs text-soft-gray">ID Kegiatan</p>
+									<p className="text-sm font-medium text-meteorite">
+										{activity.code}
+									</p>
+								</div>
+								<div>
+									<p className="text-xs text-soft-gray">Nomor PKS</p>
+									<p className="text-sm font-medium text-meteorite">
+										{activity.reference_number}
+									</p>
+								</div>
 							</div>
 							<div className="space-y-5">
 								<div>
@@ -261,6 +270,12 @@ export default function ActivityDetail() {
 									</p>
 								</div>
 								<div className="flex justify-between">
+									<div>
+										<p className="text-xs text-soft-gray">Periode Kerja Sama</p>
+										<p className="text-sm font-medium text-meteorite">
+											{activity.period_in_numeric} {activity.period_in_text}
+										</p>
+									</div>
 									<div>
 										<p className="text-xs text-soft-gray">Mulai</p>
 										<p className="text-sm font-medium text-meteorite">
@@ -287,11 +302,26 @@ export default function ActivityDetail() {
 								</div>
 							</div>
 							<CustomCard className="space-y-4 bg-green-pale shadow-green-card">
-								<div className="space-y-1">
-									<p className="text-sm text-soft-gray">Nilai Kerja Sama</p>
-									<p className="text-lg font-medium text-dallas-green-hover">
-										{formatCurrency(activity.cooperative_value)}
-									</p>
+								<div className="flex justify-between">
+									<div className="space-y-1">
+										<p className="text-sm text-soft-gray">Nilai Kerja Sama</p>
+										<p className="text-lg font-medium text-dallas-green-hover">
+											{formatCurrency(activity.cooperative_value)}
+										</p>
+									</div>
+									<div className="my-auto">
+										<Link
+											href={`/cooperative-contract/${activity.contract_id}/preview`}
+											prefetch="click"
+										>
+											<CustomButton
+												text="Lihat Kerja Sama"
+												variant={"outline_ui"}
+												useRightIcon
+												className="border border-dallas-green-hover bg-green-pale font-semibold text-dallas-green-hover hover:bg-green-pale hover:text-dallas-green-hover"
+											/>
+										</Link>
+									</div>
 								</div>
 								<div className="grid grid-cols-2">
 									<div className="space-y-4">
@@ -308,6 +338,12 @@ export default function ActivityDetail() {
 										<div className="font-inter">
 											<p className="text-sm text-soft-gray">Mitra</p>
 											<p className="font-medium">{activity.partner_name}</p>
+										</div>
+										<div className="font-inter">
+											<p className="text-sm text-soft-gray">Ruang Lingkup</p>
+											<p className="font-medium">
+												{activity.cooperation_scope}
+											</p>
 										</div>
 									</div>
 									<div>
@@ -1201,18 +1237,41 @@ export default function ActivityDetail() {
 
 					<div className="grid grid-cols-2 gap-x-[15px]">
 						<div className="space-y-4">
-							<div>
-								<p className="text-xs text-soft-gray">ID Kegiatan</p>
-								<p className="text-sm font-medium text-meteorite">
-									{activity.code}
-								</p>
-							</div>
-							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[180px] max-h-[180px]">
-								<div className="space-y-1">
-									<p className="text-sm text-soft-gray">Nilai Kerja Sama</p>
-									<p className="text-lg font-medium text-dallas-green-hover">
-										{formatCurrency(activity.cooperative_value)}
+							<div className="grid grid-cols-2">
+								<div>
+									<p className="text-xs text-soft-gray">ID Kegiatan</p>
+									<p className="text-sm font-medium text-meteorite">
+										{activity.code}
 									</p>
+								</div>
+								<div>
+									<p className="text-xs text-soft-gray">Nomor PKS</p>
+									<p className="text-sm font-medium text-meteorite">
+										{activity.reference_number}
+									</p>
+								</div>
+							</div>
+							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[220px] max-h-[220px]">
+								<div className="flex justify-between">
+									<div className="space-y-1">
+										<p className="text-sm text-soft-gray">Nilai Kerja Sama</p>
+										<p className="text-lg font-medium text-dallas-green-hover">
+											{formatCurrency(activity.cooperative_value)}
+										</p>
+									</div>
+									<div className="my-auto">
+										<Link
+											href={`/cooperative-contract/${activity.contract_id}/preview`}
+											prefetch="click"
+										>
+											<CustomButton
+												text="Lihat Kerja Sama"
+												variant={"outline_ui"}
+												useRightIcon
+												className="border border-dallas-green-hover bg-green-pale font-semibold text-dallas-green-hover hover:bg-green-pale hover:text-dallas-green-hover"
+											/>
+										</Link>
+									</div>
 								</div>
 								<div className="space-y-4 grid grid-cols-3">
 									<div className="font-inter">
@@ -1230,10 +1289,20 @@ export default function ActivityDetail() {
 										<p className="font-medium">{activity.partner_name}</p>
 									</div>
 								</div>
+								<div className="font-inter">
+									<p className="text-sm text-soft-gray">Ruang Lingkup</p>
+									<p className="font-medium">{activity.cooperation_scope}</p>
+								</div>
 							</CustomCard>
 						</div>
 						<div className="space-y-4">
 							<div className="flex justify-between">
+								<div>
+									<p className="text-xs text-soft-gray">Periode Kerja Sama</p>
+									<p className="text-sm font-medium text-meteorite">
+										{activity.period_in_numeric} {activity.period_in_text}
+									</p>
+								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Mulai</p>
 									<p className="text-sm font-medium text-meteorite">
@@ -1258,7 +1327,7 @@ export default function ActivityDetail() {
 									</CustomTag>
 								</div>
 							</div>
-							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[180px] max-h-[180px]">
+							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[220px] max-h-[220px]">
 								<div>
 									<p className="text-sm text-soft-gray">Progress</p>
 									<div>

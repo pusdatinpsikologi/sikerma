@@ -264,6 +264,7 @@ export interface UploadDraftContract {
 
 export interface ContractPreview {
 	app_id: string;
+	activity_id: string;
 	reference_number: string;
 	created_at: Date;
 	latest_status: string;
@@ -418,9 +419,14 @@ export interface ActivityDetail {
 	app_id: string;
 	code: string;
 	name: string;
+	contract_id: string;
+	reference_number: string;
 	partner_name: string;
+	period_in_numeric: string;
+	period_in_text: string;
 	partner_type: string;
 	cooperative_area: string;
+	cooperation_scope: string;
 	cooperative_activity: string;
 	cooperative_value: number;
 	start_date: Date;
