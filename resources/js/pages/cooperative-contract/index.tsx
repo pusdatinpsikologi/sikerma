@@ -29,7 +29,7 @@ export default function CooperativeContract() {
 		router.get(
 			`/cooperative-contract?tab=${contractTab}`,
 			{ search: query || undefined },
-			{ preserveState: true, preserveScroll: true },
+			{ preserveState: true, preserveScroll: true, replace: true },
 		);
 	}, 300);
 
@@ -353,6 +353,7 @@ export default function CooperativeContract() {
 									{
 										preserveScroll: true,
 										preserveState: true,
+										replace: true,
 									},
 								);
 							}}
@@ -385,7 +386,7 @@ export default function CooperativeContract() {
 										name: "Kontrak",
 									},
 								]}
-								defaultValue="pengajuan"
+								defaultValue={contractTab}
 								onValueChange={(e) => {
 									router.get(
 										"/cooperative-contract",
@@ -393,6 +394,7 @@ export default function CooperativeContract() {
 										{
 											preserveScroll: true,
 											preserveState: true,
+											replace: true,
 										},
 									);
 								}}
@@ -436,6 +438,7 @@ export default function CooperativeContract() {
 										{
 											preserveScroll: true,
 											preserveState: true,
+											replace: true,
 										},
 									)
 								}
@@ -519,6 +522,67 @@ export default function CooperativeContract() {
 													</p>
 												</div>
 											</CustomTag>
+										</div>
+									</CustomCard>
+								</Link>
+							))}
+						</div>
+					</div>
+
+					{/* ======================================= CONTRACT CARD ======================================= */}
+					<div
+						className={`${contractTab === "kontrak" ? "block space-y-4" : "hidden"}`}
+					>
+						<div className="grid grid-cols-2 gap-10">
+							{cooperative_contracts.map((contract) => (
+								<Link
+									href={getLatesStatusContract(contract)}
+									key={contract.app_id}
+									className="w-full"
+									prefetch="click"
+								>
+									<CustomCard className="flex w-full flex-col gap-2.5 font-inter bg-transparent">
+										<div className="flex gap-10">
+											<div>
+												<p className="text-[11px] opacity-50">ID Pengajuan:</p>
+												<p className="text-xs font-semibold">{contract.code}</p>
+											</div>
+											<div>
+												<p className="text-[11px] opacity-50">No Kontrak:</p>
+												<p className="text-xs font-semibold">
+													{contract.reference_number ?? "-"}
+												</p>
+											</div>
+										</div>
+										<p className="text-lg font-medium">
+											s{contract.cooperation_name}
+										</p>
+
+										<div className="flex flex-wrap gap-2">
+											<CustomTag
+												classNames={`pr-8 w-[116px] ${getTagColorForContract(
+													contract.latest_status,
+												)}`}
+											>
+												<p className="text-[13px] font-bold text-white uppercase">
+													{contract.latest_status}
+												</p>
+											</CustomTag>
+										</div>
+
+										<div className="flex justify-between border-t border-t-gray-smooth pt-2">
+											<p className="text-[11px] opacity-50">
+												Tenggat:
+												{formatDate(contract.finalization_deadline, {
+													dateStyle: "medium",
+												})}
+											</p>
+											<p className="text-[11px] opacity-50">
+												Diperbaharui:
+												{formatDate(contract.updated_at, {
+													dateStyle: "medium",
+												})}
+											</p>
 										</div>
 									</CustomCard>
 								</Link>

@@ -41,7 +41,7 @@ class SinglePartnerDTO
                 'contract_type' => $cooperativeContract->contract_type,
                 'reference_number' => $cooperativeContract->reference_number,
                 'cooperation_name' => $cooperativeContract->cooperation_name,
-                'final_result' => (float) $activity->evaluation->final_result,
+                'final_result' => (float) $activity?->evaluation?->final_result,
                 'status' => $activity->status,
                 'start_date' => $activity->start_date,
                 'end_date' => $activity->end_date,
