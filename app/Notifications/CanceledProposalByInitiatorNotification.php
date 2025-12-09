@@ -40,8 +40,8 @@ class CanceledProposalByInitiatorNotification extends Notification
             ->format('d/m/Y H:i');
 
         return (new MailMessage)
-            ->subject('Pengajuan Usulan Telah Dibatalkan')
-            ->view('mail-template.canceled-proposal-initiator', [
+            ->subject('Pengajuan Usulan Dibatalkan Otomatis')
+            ->view('mail-template.canceled-proposal-automatically', [
                 'initiator_name' => $notifiable->name,
                 'code' => $this->proposal->code,
                 'cancel_time' => $deletedAt,

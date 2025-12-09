@@ -32,12 +32,8 @@ class RejectedProposalNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $formattedDate = Carbon::parse($this->proposal->submission_response_deadline)
-            ->setTimezone('Asia/Jakarta')
-            ->format('d/m/Y');
-
         return (new MailMessage)
-            ->subject('Subject: Usulan Kerja Sama Tidak Disetujui')
+            ->subject('Usulan Kerja Sama Tidak Disetujui')
             ->view('mail-template.rejected-proposal', [
                 'initiator_name' => $notifiable->name,
                 'code' => $this->proposal->code,
