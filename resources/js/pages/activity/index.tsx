@@ -14,6 +14,7 @@ import { useState } from "react";
 
 export default function Activities() {
 	const { activities } = usePage<SharedInterface>().props;
+	console.log(activities);
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
