@@ -555,7 +555,7 @@ export default function CooperativeContract() {
 											</div>
 										</div>
 										<p className="text-lg font-medium">
-											s{contract.cooperation_name}
+											{contract.cooperation_name}
 										</p>
 
 										<div className="flex flex-wrap gap-2">
