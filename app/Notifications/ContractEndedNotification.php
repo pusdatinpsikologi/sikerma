@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Notifications;
+
+use Carbon\Carbon;
+use Illuminate\Bus\Queueable;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
+
+class ContractEndedNotification extends Notification
+{
+    use Queueable;
+
+    /**
+     * Create a new notification instance.
+     */
+    public function __construct(protected $contract) {}
+
+    /**
+     * Get the notification's delivery channels.
+     *
+     * @return array<int, string>
+     */
+    public function via(object $notifiable): array
+    {
+        return ['mail'];
+    }
+
+    /**
+     * Get the mail representation of the notification.
+     */
+    public function toMail(object $notifiable): MailMessage
+    {
+        $formattedDate = Carbon::parse($this->contract->end_date)
+            ->setTimezone('Asia/Jakarta')
+            ->format('d/m/Y');
+
+        return (new MailMessage)
+            ->subject('Kontrak Kerja Sama Segera Berakhir')
+            ->view('mail-template.contract-ended', [
+                'executor_name' => $notifiable->name,
+                'contract_code' => $this->contract->code,
+                'cooperation_name' => $this->contract->cooperation_name,
+                'cooperation_area' => $this->contract->cooperation_area,
+                'cooperation_activity' => $this->contract->cooperation_activity,
+                'end_date' => $formattedDate,
+            ]);
+    }
+
+    /**
+     * Get the array representation of the notification.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            //
+        ];
+    }
+}
