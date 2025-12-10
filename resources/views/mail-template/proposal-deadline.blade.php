@@ -4,27 +4,34 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
-
         <title>{{ config('app.name', 'SiKerma') }}</title>
-
-        @vite(['resources/css/app.css', 'resources/js/app.tsx'])
     </head>
 
-    <body class="bg-[#edf1f7]">
-        <div class="flex flex-col items-center justify-center">
-            <div class="p-[25px]">
-                <span class="text-xl font-semibold text-gray-800">
-                    {{ config('app.name') }}
-                </span>
-            </div>
-            <div
-                class="flex w-[660px] max-w-full flex-col gap-4 rounded-md bg-white p-8 text-left text-black-ui shadow-md"
-            >
+<body style="background-color: #edf1f7; margin: 0; padding: 0;">
+    <div style="width: 100%; text-align: center;">
+        <div style="padding: 25px;">
+            <span style="
+                font-size: 20px;
+                font-weight: 600;
+                color: #2d3748; /* gray-800 */
+                font-family: Arial, sans-serif;
+            ">
+                {{ config('app.name') }}
+            </span>
+        </div>
+
+        <div style="
+            width: 660px;
+            max-width: 100%;
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 32px;
+            margin: 0 auto;
+            text-align: left;
+            color: #1a1a1a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        ">
                 <p >Halo {{$approver_name}},</p>
                 <div>
                     <p>Usulan kerja sama berikut akan dibatalkan secara otomatis oleh sistem apabila belum ditindaklanjuti <b>HARI INI</b>. <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Akses di sini</a></p>
@@ -33,21 +40,58 @@
                 <div>
                     <p>List usulan kerja sama:</p>
                 </div>
+
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+                    <thead>
+                        <tr>
+                            <th style="border: 1px solid #000; padding: 8px; text-align: left;">ID Pengajuan</th>
+                            <th style="border: 1px solid #000; padding: 8px; text-align: left;">Area Kerja Sama</th>
+                            <th style="border: 1px solid #000; padding: 8px; text-align: left;">Aktifitas</th>
+                            <th style="border: 1px solid #000; padding: 8px; text-align: left;">Perihal Kerja Sama</th>
+                            <th style="border: 1px solid #000; padding: 8px; text-align: left;">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach ($proposals as $index => $proposal)
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #000;">
+                                    {{ $proposal["code"] }}
+                                </td>
+                                <td style="padding: 8px; border: 1px solid #000;">
+                                    {{ $proposal["cooperation_area"] }}
+                                </td>
+                                <td style="padding: 8px; border: 1px solid #000;">
+                                    {{ $proposal["cooperation_activity"] }}
+                                </td>
+                                <td style="padding: 8px; border: 1px solid #000;">
+                                    {{ $proposal["cooperation_name"] }}
+                                </td>
+                                <td style="padding: 8px; border: 1px solid #000;">
+                                    {{ $proposal["latest_status"] }}
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+
                 <p>
                     Salam,<br>
                     <b>SIKERMA Notifikasi Otomatis</b>
                 </p>
-            </div>
-
-            <footer>
-                <div class="p-[25px]">
-                    <span class="text-sm text-[#B0ADC5]">
-                        &copy;
-                        {{ date('Y') }}
-                        {{ config('app.name') }}. All rights reserved.
-                    </span>
-                </div>
-            </footer>
         </div>
-    </body>
+
+        <footer>
+            <div style="padding: 25px;">
+                <span style="
+                    font-size: 14px;
+                    color: #B0ADC5;
+                    font-family: Arial, sans-serif;
+                ">
+                    &copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
+                </span>
+            </div>
+        </footer>
+    </div>
+</body>
 </html>

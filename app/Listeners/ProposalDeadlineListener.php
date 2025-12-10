@@ -18,11 +18,13 @@ class ProposalDeadlineListener
      */
     public function handle(ProposalDeadlineEvent $event): void
     {
-        $proposal = $event->proposal;
-        $approver = $proposal->approvals->where('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
-        $approver_name = User::where('email', $approver)->first();
-        if ($approver_name) {
-            $approver_name->notify(new ProposalDeadlineNotification($proposal));
+        $list_of_proposal = $event->proposal;
+        if (!empty($list_of_proposal)) {
+            $approver = $list_of_proposal[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
+            $approver_name = User::where('email', $approver)->first();
+            if ($approver_name) {
+                $approver_name->notify(new ProposalDeadlineNotification($list_of_proposal));
+            }
         }
     }
 }

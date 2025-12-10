@@ -30,7 +30,7 @@ class ProposalDeadlineNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $mappedProposals = $this->proposal->transform(function ($proposal) {
+        $mappedProposals = array_map(function ($proposal) {
             return [
                 'code' => $proposal->code,
                 'cooperation_name' => $proposal->cooperation_name,
@@ -38,7 +38,7 @@ class ProposalDeadlineNotification extends Notification
                 'cooperation_activity' => $proposal->cooperation_activity,
                 'latest_status' => $proposal->latest_status
             ];
-        });
+        }, $this->proposal);
 
         return (new MailMessage)
             ->subject('Usulan Kerja Sama Memasuki Tenggat Waktu')

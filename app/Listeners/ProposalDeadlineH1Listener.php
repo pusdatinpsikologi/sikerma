@@ -5,7 +5,6 @@ namespace App\Listeners;
 use App\Events\ProposalDeadlineH1Event;
 use App\Models\User;
 use App\Notifications\ProposalDeadlineH1Notification;
-use Illuminate\Support\Facades\Log;
 
 class ProposalDeadlineH1Listener
 {

@@ -13,8 +13,6 @@ use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
 use App\Services\UtilService;
 
-use function PHPUnit\Framework\isEmpty;
-
 class ActivityRepository
 {
     /**
