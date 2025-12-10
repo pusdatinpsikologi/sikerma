@@ -120,14 +120,28 @@ class ProposalSubmissionController extends Controller
             }
         }
         // kalo ada file, simpen dulu
-        if (array_key_exists('attachments', $validRequest) && gettype($validRequest['attachments']) !== 'array') {
+        if (array_key_exists('attachments', $validRequest)) {
             if ($validRequest['attachments']) {
-                $validRequest['attachments'] =  [
-                    'name' => $validRequest['attachments']->getClientOriginalName(),
-                    'mime_type' => $validRequest['attachments']->getClientMimeType(),
-                    'size' => $validRequest['attachments']->getSize(),
-                    'url' => $this->utilService->saveDocument($validRequest['attachments'], 'proposal-attachment')
-                ];
+                $attachments = [];
+                foreach ($validRequest['attachments'] as $attachment) {
+                    $existing_attachment = gettype($attachment['file']) === 'array';
+                    if (!$existing_attachment) {
+                        $attachments[] = [
+                            'name' => $attachment["file"]->getClientOriginalName(),
+                            'mime_type' => $attachment["file"]->getClientMimeType(),
+                            'size' => $attachment["file"]->getSize(),
+                            'url' => $this->utilService->saveDocument($attachment["file"], 'proposal-attachment')
+                        ];
+                    } else {
+                        $attachments[] = [
+                            'name' => $attachment['name'],
+                            'mime_type' => $attachment['mime_type'],
+                            'size' => $attachment['size'],
+                            'url' => $attachment['url'],
+                        ];
+                    }
+                }
+                $validRequest['attachments'] = $attachments;
             }
         }
         return $validRequest;
@@ -138,7 +152,7 @@ class ProposalSubmissionController extends Controller
         $validRequest = $this->getValidRequest($request);
         $requestPayloadDTO = SubmitProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->submit($requestPayloadDTO);
-        return to_route('cooperative-contracts', ['tab' => 'proposal']);
+        return to_route('cooperative-contracts', ['tab' => 'pengajuan']);
     }
 
     public function updateProposal(Request $request)
@@ -209,7 +223,7 @@ class ProposalSubmissionController extends Controller
 
         if (!$validRequest) return;
         $this->proposalSubmissionService->cancelProposal($request->app_id);
-        return to_route('cooperative-contracts', ['tab' => 'proposal']);
+        return to_route('cooperative-contracts', ['tab' => 'pengajuan']);
     }
 
     public function reviewProposal(Request $request)

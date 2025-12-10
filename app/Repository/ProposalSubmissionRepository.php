@@ -93,10 +93,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             foreach ($dto->attachments as $attachment) {
                 $newAttachment = ProposalSubmissionDocument::create([
-                    'name' => $dto->attachments['name'],
-                    'mime_type' => $dto->attachments['mime_type'],
-                    'size' => $dto->attachments['size'],
-                    'url' => $dto->attachments['url'],
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
                     'type' => 'cooperative attachment',
                     'created_by' => $initiator->email,
 
@@ -199,21 +199,28 @@ class ProposalSubmissionRepository
             $newDraftContract->save();
         }
 
-        // if ($dto->attachments) {
-        //     foreach ($dto->attachments as $attachment) {
-        //         $newAttachment = ProposalSubmissionDocument::create([
-        //             'name' => $dto->attachments['name'],
-        //             'mime_type' => $dto->attachments['mime_type'],
-        //             'size' => $dto->attachments['size'],
-        //             'url' => $dto->attachments['url'],
-        //             'type' => 'cooperative attachment',
-        //             'created_by' => $initiator->email,
+        if ($dto->attachments) {
+            // delete existing attachment
+            $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
+            foreach ($existingAttachment as $attachment) {
+                $attachment->delete();
+            }
 
-        //         ]);
-        //         $newAttachment->proposalSubmission()->associate($proposal->id);
-        //         $newAttachment->save();
-        //     }
-        // }
+            // then re-create
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($proposal->id);
+                $newAttachment->save();
+            }
+        }
         // finally, return updated proposal
         return $proposal;
     }
@@ -297,10 +304,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             foreach ($dto->attachments as $attachment) {
                 $newAttachment = ProposalSubmissionDocument::create([
-                    'name' => $dto->attachments['name'],
-                    'mime_type' => $dto->attachments['mime_type'],
-                    'size' => $dto->attachments['size'],
-                    'url' => $dto->attachments['url'],
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
                     'type' => 'cooperative attachment',
                     'created_by' => $initiator->email,
 
@@ -390,21 +397,28 @@ class ProposalSubmissionRepository
             $newDraftContract->save();
         }
 
-        // if ($dto->attachments) {
-        //     foreach ($dto->attachments as $attachment) {
-        //         $newAttachment = ProposalSubmissionDocument::create([
-        //             'name' => $dto->attachments['name'],
-        //             'mime_type' => $dto->attachments['mime_type'],
-        //             'size' => $dto->attachments['size'],
-        //             'url' => $dto->attachments['url'],
-        //             'type' => 'cooperative attachment',
-        //             'created_by' => $initiator->email,
+        if ($dto->attachments) {
+            // delete existing attachment
+            $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
+            foreach ($existingAttachment as $attachment) {
+                $attachment->delete();
+            }
 
-        //         ]);
-        //         $newAttachment->proposalSubmission()->associate($proposal->id);
-        //         $newAttachment->save();
-        //     }
-        // }
+            // then re-create
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($proposal->id);
+                $newAttachment->save();
+            }
+        }
         // finally, return updated proposal
         return $proposal;
     }
@@ -476,10 +490,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             foreach ($dto->attachments as $attachment) {
                 $newAttachment = ProposalSubmissionDocument::create([
-                    'name' => $dto->attachments['name'],
-                    'mime_type' => $dto->attachments['mime_type'],
-                    'size' => $dto->attachments['size'],
-                    'url' => $dto->attachments['url'],
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
                     'type' => 'cooperative attachment',
                     'created_by' => $initiator->email,
 
@@ -557,21 +571,28 @@ class ProposalSubmissionRepository
             $newDraftContract->save();
         }
 
-        // if ($dto->attachments) {
-        //     foreach ($dto->attachments as $attachment) {
-        //         $newAttachment = ProposalSubmissionDocument::create([
-        //             'name' => $dto->attachments['name'],
-        //             'mime_type' => $dto->attachments['mime_type'],
-        //             'size' => $dto->attachments['size'],
-        //             'url' => $dto->attachments['url'],
-        //             'type' => 'cooperative attachment',
-        //             'created_by' => $initiator->email,
+        if ($dto->attachments) {
+            // delete existing attachment
+            $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
+            foreach ($existingAttachment as $attachment) {
+                $attachment->delete();
+            }
 
-        //         ]);
-        //         $newAttachment->proposalSubmission()->associate($proposal->id);
-        //         $newAttachment->save();
-        //     }
-        // }
+            // then re-create
+            foreach ($dto->attachments as $attachment) {
+                $newAttachment = ProposalSubmissionDocument::create([
+                    'name' => $attachment['name'],
+                    'mime_type' => $attachment['mime_type'],
+                    'size' => $attachment['size'],
+                    'url' => $attachment['url'],
+                    'type' => 'cooperative attachment',
+                    'created_by' => $initiator->email,
+
+                ]);
+                $newAttachment->proposalSubmission()->associate($proposal->id);
+                $newAttachment->save();
+            }
+        }
         // finally, return updated proposal
         return $proposal;
     }

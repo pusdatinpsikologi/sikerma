@@ -43,7 +43,7 @@ export default function MobileNavigation() {
 					<p className="text-center text-xs font-semibold">Kegiatan</p>
 				</Link>
 				<Link
-					href="/cooperative-contract?tab=proposal"
+					href="/cooperative-contract?tab=pengajuan"
 					prefetch="click"
 					className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${(url.includes("cooperative-contract") || url.includes("/proposal-submission")) && "bg-white-hover"}`}
 				>

@@ -70,7 +70,6 @@ export default function ActivityDetail() {
 		work_lists: activity.work_lists ?? [],
 	});
 
-	console.log(activity);
 	const {
 		data: paymentData,
 		setData: setPaymentData,

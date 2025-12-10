@@ -84,7 +84,7 @@ export default function CooperativeContract() {
 						</div>
 
 						{proposal_submissions?.length === 0 &&
-							contractTab === "proposal" && (
+							contractTab === "pengajuan" && (
 								<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
 									<div>
 										<img
@@ -108,7 +108,7 @@ export default function CooperativeContract() {
 								</div>
 							)}
 
-						{proposal_submissions.length > 0 && contractTab === "proposal" && (
+						{proposal_submissions.length > 0 && contractTab === "pengajuan" && (
 							<div className="flex flex-col items-start gap-4 px-5">
 								<div className="flex w-full flex-wrap justify-between">
 									<div className="my-auto">
@@ -335,8 +335,8 @@ export default function CooperativeContract() {
 						<CustomTabGroup
 							tabs={[
 								{
-									id: "proposal",
-									value: "proposal",
+									id: "pengajuan",
+									value: "pengajuan",
 									name: "Pengajuan",
 								},
 								{

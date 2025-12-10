@@ -22,7 +22,7 @@ class DetailProposalSubmissionDTO
         public readonly ?string $cooperation_value,
         public readonly array $documents,
         public readonly ?array $draft_contract,
-        public readonly ?array $attachment,
+        public readonly ?array $attachments,
         public readonly ?string $contract_type,
         public  ?array $partners,
         public readonly array $approval_logs,
@@ -109,8 +109,12 @@ class DetailProposalSubmissionDTO
                 'url' => $document->url,
                 'type' => $document->type,
                 'created_at' => $document->created_at,
+                'file' => (object) [
+                    'name' => $document->name,
+                ]
             ];
-        })->all();
+        })->values()
+            ->all();
 
         $proposal->pending_approvals = $proposal->approvals
             ->where('status', 'Menunggu Persetujuan')
@@ -158,7 +162,7 @@ class DetailProposalSubmissionDTO
             $proposal->cooperation_value,
             $proposal->documents,
             $proposal->draft_contract,
-            $proposal->attachments === [] ? null : $proposal->attachments,
+            $proposal->attachments,
             $proposal->contract_type,
             $proposal->partners,
             $proposal->approval_logs,

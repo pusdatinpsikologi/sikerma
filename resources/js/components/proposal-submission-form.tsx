@@ -1,7 +1,11 @@
 import { useDebounce } from "@/hooks/use-debounce";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type { ProposalSubmission, SharedInterface } from "@/types";
+import type {
+	DocumentInterface,
+	ProposalSubmission,
+	SharedInterface,
+} from "@/types";
 import { Form, Link, router, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
 import CustomButton from "./custom-button";
@@ -24,6 +28,7 @@ import {
 	DialogTitle,
 } from "./ui/dialog";
 import { Label } from "./ui/label";
+import { v4 as uuidv4 } from "uuid";
 
 export default function ProposalSubmissionForm() {
 	const [open, setOpen] = useState(false);
@@ -43,7 +48,7 @@ export default function ProposalSubmissionForm() {
 		);
 	}, 300);
 
-	const { data, setData, errors, post, put } = useForm<ProposalSubmission>({
+	const { data, setData, errors, post } = useForm<ProposalSubmission>({
 		app_id: proposal_submission?.app_id ?? "",
 		cooperation_area: proposal_submission?.cooperation_area ?? "",
 		cooperation_activity: proposal_submission?.cooperation_activity ?? "",
@@ -62,7 +67,12 @@ export default function ProposalSubmissionForm() {
 		documents: proposal_submission?.documents ?? undefined,
 		draft_contract: proposal_submission?.draft_contract ?? undefined,
 		contract_type: proposal_submission?.contract_type ?? "",
-		attachments: proposal_submission?.attachment ?? undefined,
+		attachments: proposal_submission?.attachments ?? [
+			{
+				app_id: uuidv4(),
+				file: undefined,
+			},
+		],
 		partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
 		partners: proposal_submission?.partners ?? [],
 	});
@@ -150,6 +160,25 @@ export default function ProposalSubmissionForm() {
 		},
 	];
 
+	const addAttachment = () => {
+		const newDocument: DocumentInterface = {
+			app_id: uuidv4(),
+			file: undefined,
+		};
+		if (data.attachments) {
+			setData("attachments", [...data.attachments, newDocument]);
+		}
+	};
+
+	const removeAttachment = (id: string) => {
+		if (data.attachments) {
+			setData(
+				"attachments",
+				data.attachments.filter((d) => d.app_id !== id),
+			);
+		}
+	};
+
 	const getFormRoute = () => {
 		if (proposal_submission?.app_id === undefined) {
 			return "/proposal-submission/add";
@@ -165,7 +194,7 @@ export default function ProposalSubmissionForm() {
 				preserveState: true,
 			});
 		} else {
-			put("/proposal-submission/submit", {
+			post("/proposal-submission/update", {
 				preserveScroll: false,
 				preserveState: true,
 			});
@@ -179,7 +208,7 @@ export default function ProposalSubmissionForm() {
 					<div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
 						<CustomHeader
 							name="Pengajuan"
-							path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}` : "/cooperative-contract"}`}
+							path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}?tab=pengajuan` : "/cooperative-contract"}`}
 						/>
 						<form className="w-full space-y-6" onSubmit={submit}>
 							{/* COOPERATION INFORMATION ========================================================================== */}
@@ -587,21 +616,48 @@ export default function ProposalSubmissionForm() {
 										<p className="text-xs text-red-500">silahkan pilih</p>
 									)}
 								</CustomSelectbox>
-								<CustomUploader
-									text="Lampiran"
-									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-									onChange={(e) => {
-										const file = e.target?.files?.[0];
-										const maximumSize = 10485760; // 10MB
-										if (file && file.size > maximumSize) {
-											e.target.value = "";
-											return;
-										}
-										setData("attachments", file);
-									}}
-									data={data.attachments}
-								/>
+								{data.attachments?.map((attachment, index) => (
+									<div key={attachment.app_id} className="flex gap-4">
+										<CustomUploader
+											text="Lampiran"
+											info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+											accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+											onChange={(e) => {
+												const file = e.target?.files?.[0];
+												const maximumSize = 10485760; // 10MB
+												if (file && file.size > maximumSize) {
+													e.target.value = "";
+													return;
+												}
+												setData(
+													"attachments",
+													data.attachments?.map((doc) =>
+														doc.app_id === attachment.app_id
+															? { ...doc, file: file }
+															: doc,
+													),
+												);
+											}}
+											data={attachment.file}
+										/>
+										{index > 0 && (
+											<button
+												type="button"
+												onClick={() => removeAttachment(attachment.app_id)}
+											>
+												<img src="/trash.svg" alt="Trash Icon" />
+											</button>
+										)}
+									</div>
+								))}
+								<div className="flex justify-end">
+									<CustomButton
+										text="+Tambah Lampiran"
+										variant={"outline_ui"}
+										className="w-fit"
+										onClick={addAttachment}
+									/>
+								</div>
 								<div className="flex flex-col items-center justify-center gap-4 pt-4">
 									<CustomButton
 										text="Simpan Pengajuan"
@@ -609,14 +665,13 @@ export default function ProposalSubmissionForm() {
 										type="submit"
 										className="w-[230px] bg-dallas-green hover:bg-dallas-green"
 									/>
-									<Link href="/cooperative-contract">
-										<CustomButton
-											text="Batalkan"
-											variant="primary_ui"
-											type="button"
-											className="w-[230px] bg-white text-warm-red hover:bg-white"
-										/>
-									</Link>
+									<CustomButton
+										text="Batalkan"
+										variant="primary_ui"
+										type="button"
+										onClick={() => window.history.back()}
+										className="w-[230px] bg-white text-warm-red hover:bg-white"
+									/>
 								</div>
 							</div>
 						</form>

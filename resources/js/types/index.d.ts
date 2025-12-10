@@ -79,7 +79,7 @@ export interface ProposalSubmission {
 	documents: FileInterface | File | undefined;
 	draft_contract: FileInterface | File | undefined;
 	contract_type: string;
-	attachments: File | undefined;
+	attachments: FileInterface[] | undefined;
 	partner_id: string | undefined;
 	partners: PartnerList[] | undefined;
 }
@@ -140,7 +140,7 @@ export interface ProposalSubmissionDetail {
 	cooperation_value: string | number;
 	documents: File | undefined;
 	draft_contract: File | undefined;
-	attachment: array | undefined;
+	attachments: FileInterface[] | undefined;
 	contract_type: string;
 	partners: PartnerList[] | undefined;
 	initiator: InitiatorDetail;
@@ -384,10 +384,11 @@ export interface ActivityList {
 
 export interface FileInterface {
 	app_id: string;
-	name: string;
-	mime_type: string;
-	size: number;
-	url: string;
+	name?: string;
+	mime_type?: string;
+	size?: number;
+	url?: string;
+	file?: File | undefined;
 }
 
 export interface WorkItem {

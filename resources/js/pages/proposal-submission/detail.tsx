@@ -26,6 +26,7 @@ import { useState } from "react";
 
 export default function ProposalSubmissionDetail() {
 	const { proposal_submission, auth } = usePage<SharedInterface>().props;
+	console.log(proposal_submission);
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openApprovalDialog, setOpenApprovalDialog] = useState(false);
 	const user_role = auth.user.roles[0].name as string;
@@ -166,7 +167,7 @@ export default function ProposalSubmissionDetail() {
 			</MobileLayout>
 
 			<DesktopLayout>
-				<div className="flex flex-col gap-8 px-[180px] py-10">
+				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-40">
 					<div>
 						<CustomBreadcrumbDesktop
 							text="Kerja Sama"
@@ -455,7 +456,7 @@ export default function ProposalSubmissionDetail() {
 								</div>
 							</CustomCard>
 						</div>
-						<CustomCard className="h-[350px] max-h-[350px] w-full space-y-5 font-inter">
+						<CustomCard className="w-full space-y-5 font-inter">
 							<FormSection name="Rencana Pelaksanaan" className="px-0" />
 							<div className="grid grid-cols-2 gap-4">
 								<div className="space-y-8">
@@ -517,14 +518,12 @@ export default function ProposalSubmissionDetail() {
 										</CustomFilePreview>
 									)}
 
-									{proposal_submission.attachment?.map((attachment: string) => {
+									{proposal_submission.attachments?.map((attachment) => {
 										return (
-											<CustomFilePreview key={attachment}>
+											<CustomFilePreview key={attachment.app_id}>
 												<div>
 													<p className="text-sm text-soft-gray">Lampiran</p>
-													<p className="text-meteorite">
-														{/* {attachment.name} */}
-													</p>
+													<p className="text-meteorite">{attachment.name}</p>
 												</div>
 											</CustomFilePreview>
 										);

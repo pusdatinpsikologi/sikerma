@@ -246,6 +246,6 @@ class CooperativeContractController extends Controller
         ]);
 
         $this->cooperativeContractService->cancelContract($validRequest['notes'], $id);
-        return to_route('cooperative-contracts', ['tab' => 'proposal']);
+        return to_route('cooperative-contracts', ['tab' => 'pengajuan']);
     }
 }

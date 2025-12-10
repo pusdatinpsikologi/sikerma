@@ -401,12 +401,12 @@ export default function ProposalDetail({
 							</CustomFilePreview>
 						)}
 
-						{proposal.attachment?.map((attachment: string) => {
+						{proposal.attachments?.map((attachment) => {
 							return (
-								<CustomFilePreview key={attachment}>
+								<CustomFilePreview key={attachment.app_id}>
 									<div>
 										<p className="text-sm text-soft-gray">Lampiran</p>
-										<p className="text-meteorite">{/* {attachment.name} */}</p>
+										<p className="text-meteorite">{attachment.name}</p>
 									</div>
 								</CustomFilePreview>
 							);
