@@ -587,21 +587,6 @@ export default function ProposalSubmissionForm() {
 									)}
 								</CustomUploader>
 
-								<CustomUploader
-									text="Draft Kontrak"
-									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-									onChange={(e) => {
-										const file = e.target?.files?.[0];
-										const maximumSize = 10485760; // 10MB
-										if (file && file.size > maximumSize) {
-											e.target.value = "";
-											return;
-										}
-										setData("draft_contract", file);
-									}}
-									data={data.draft_contract as File}
-								/>
 								<CustomSelectbox
 									labelID="contract-type"
 									labelName="Jenis kontrak"
@@ -627,6 +612,23 @@ export default function ProposalSubmissionForm() {
 										<p className="text-xs text-red-500">silahkan pilih</p>
 									)}
 								</CustomSelectbox>
+
+								<CustomUploader
+									text="Draft Kontrak"
+									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+									onChange={(e) => {
+										const file = e.target?.files?.[0];
+										const maximumSize = 10485760; // 10MB
+										if (file && file.size > maximumSize) {
+											e.target.value = "";
+											return;
+										}
+										setData("draft_contract", file);
+									}}
+									data={data.draft_contract as File}
+								/>
+
 								{data.attachments?.map((attachment, index) => (
 									<div key={attachment.app_id} className="flex gap-4">
 										<CustomUploader
