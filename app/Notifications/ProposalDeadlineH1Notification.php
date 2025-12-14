@@ -14,7 +14,7 @@ class ProposalDeadlineH1Notification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(protected $proposal) {}
+    public function __construct(protected $proposal, protected $deadline) {}
 
     /**
      * Get the notification's delivery channels.
@@ -31,12 +31,6 @@ class ProposalDeadlineH1Notification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $oneDayBefore = Carbon::parse($this->proposal[0]->submission_response_deadline)
-            ->setTimezone('Asia/Jakarta')
-            ->subDay()
-            ->endOfDay()
-            ->format('d/m/Y');
-
         $mappedProposals = array_map(function ($proposal) {
             return [
                 'code' => $proposal->code,
@@ -51,7 +45,7 @@ class ProposalDeadlineH1Notification extends Notification
             ->subject('Reminder! Usulan Kerja Sama Mendekati Tenggat Waktu')
             ->view('mail-template.proposal-deadline-min-h1', [
                 'approver_name' => $notifiable->name,
-                'one_day_before' => $oneDayBefore,
+                'deadline' => $this->deadline,
                 'proposals' => $mappedProposals
             ]);
     }

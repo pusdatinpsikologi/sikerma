@@ -13,5 +13,5 @@ class ProposalDeadlineH1Event
     /**
      * Create a new event instance.
      */
-    public function __construct(public $proposal) {}
+    public function __construct(public $proposal, public $deadline) {}
 }

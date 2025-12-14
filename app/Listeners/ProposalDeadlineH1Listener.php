@@ -22,7 +22,7 @@ class ProposalDeadlineH1Listener
         $approver = $list_of_proposal[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
         $approver_name = User::where('email', $approver)->first();
         if ($approver_name) {
-            $approver_name->notify(new ProposalDeadlineH1Notification($list_of_proposal));
+            $approver_name->notify(new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline));
         }
     }
 }
