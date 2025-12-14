@@ -38,7 +38,6 @@
                     <p style="padding-top:8px; margin:0; padding-bottom:8px;">Usulan Anda:</p>
                 </div>
 
-                <!-- Middle list with top+bottom border -->
                 <div style="
                     border-top:1px solid #000;
                     border-bottom:1px solid #000;

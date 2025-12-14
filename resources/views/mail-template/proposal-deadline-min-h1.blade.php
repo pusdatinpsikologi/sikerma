@@ -39,7 +39,7 @@
                 </div>
 
                 <div>
-                    <p>List usulan kerja sama dengan tenggat waktu <b>{{$one_day_before}}</b></p>
+                    <p>List usulan kerja sama dengan tenggat waktu <b>{{$deadline}}</b></p>
                 </div>
 
                 <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">

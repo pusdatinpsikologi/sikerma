@@ -646,7 +646,69 @@ export interface FilterInterface {
 	value: string;
 	name: string;
 }
+interface MonthData {
+	name: string;
+	value: number;
+}
 
+interface PieChartData {
+	name: string;
+	value: number;
+	fill: string;
+}
+
+interface TooltipProps {
+	active?: boolean;
+	payload?: Array<{
+		value: number;
+		payload: MonthData;
+	}>;
+}
+
+export interface DashboardInterface {
+	year_of_income: number;
+	total_revenue_for_the_year: number;
+	one_year_revenue_chart: MonthData[];
+	upcoming_payment: {
+		app_id: string;
+		termin: string;
+		due_date: Date;
+		amount: number;
+		contract_name: string;
+		partner_name: string;
+	}[];
+	cooperations: {
+		total: number;
+		chart: PieChartData[];
+	};
+	partners: {
+		total: number;
+		chart: PieChartData[];
+	};
+	cooperation_status: {
+		total: number;
+		Menunggu_Persetujuan: number;
+		Disetujui: number;
+		Revisi: number;
+		Ditolak: number;
+		Dibatalkan: number;
+	};
+	contract_status: {
+		total: number;
+		Review: number;
+		Final: number;
+		Aktif: number;
+		Hampir_Berakhir: number;
+		Dibatalkan: number;
+	};
+	activity_status: {
+		total: number;
+		Belum_Dimulai: number;
+		Berlangsung: number;
+		Selesai: number;
+		Terlambat: number;
+	};
+}
 export interface SharedInterface {
 	partner_list: PartnerList[];
 	proposal_submissions: ProposalSubmissionList[];
@@ -670,5 +732,6 @@ export interface SharedInterface {
 	userTab: string;
 	activityTab: string;
 	contractTab: string;
+	dashboard: DashboardInterface;
 	[key: string]: unknown;
 }

@@ -16,6 +16,7 @@
 	--font-lato: "Lato", ui-sans-serif, system-ui, sans-serif;
 	--font-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
 	--font-be-vietnam-pro: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+	--font-dm-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
@@ -86,6 +87,9 @@
 	--color-complete-green: #ccffc3;
 	--color-dallas-green: #169859;
 	--color-dallas-green-hover: #008169;
+	--color-dallas-green-chart: #00baa0;
+	--color-dark-grey-900: #1b2559;
+	--color-grey-400: #e9edf7;
 	--color-green-light: #c5efc4;
 	--color-dallas-green-hover-lite: #94ffe717;
 	--color-dallas-green-hover-border: #84cfc24a;
@@ -113,6 +117,8 @@
 	--color-slate-divide-100: #f1f5f9;
 	--color-slate-divide-900: #0f172a;
 	--color-white-mist: #d5eee2;
+	--color-shadow-shallow: #00000012;
+	--color-secondary-grey-600: #a3aed0;
 	--shadow-login-card: 0px 15px 14px 0px #0000001a;
 	--shadow-search-input: 0px 5px 10px 0px #0000000f;
 	--shadow-section: 0px 4px 16px 0px #0e62cf66;

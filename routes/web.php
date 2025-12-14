@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityEvaluationController;
 use App\Http\Controllers\CooperativeContractController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -18,9 +19,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return response()->file($file_path);
     });
 
-    Route::get('/', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::controller(DashboardController::class)->group(function () {
+        Route::get('/', 'getDashboardStats')->name('dashboard');
+    });
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
