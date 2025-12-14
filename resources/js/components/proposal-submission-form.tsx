@@ -48,34 +48,35 @@ export default function ProposalSubmissionForm() {
 		);
 	}, 300);
 
-	const { data, setData, errors, post } = useForm<ProposalSubmission>({
-		app_id: proposal_submission?.app_id ?? "",
-		cooperation_area: proposal_submission?.cooperation_area ?? "",
-		cooperation_activity: proposal_submission?.cooperation_activity ?? "",
-		submission_response_deadline:
-			proposal_submission?.submission_response_deadline ?? undefined,
-		cooperation_name: proposal_submission?.cooperation_name ?? "",
-		partner_type: proposal_submission?.partners?.[0]?.partner_type ?? "",
-		partner_name: proposal_submission?.partners?.[0]?.partner_name ?? "",
-		cooperation_scope: proposal_submission?.cooperation_scope ?? "",
-		cooperation_period_in_numeric:
-			proposal_submission?.cooperation_period_in_numeric ?? "",
-		cooperation_period_in_text:
-			proposal_submission?.cooperation_period_in_text ?? "",
-		funding_type: proposal_submission?.funding_type ?? "",
-		cooperation_value: proposal_submission?.cooperation_value ?? "",
-		documents: proposal_submission?.documents ?? undefined,
-		draft_contract: proposal_submission?.draft_contract ?? undefined,
-		contract_type: proposal_submission?.contract_type ?? "",
-		attachments: proposal_submission?.attachments ?? [
-			{
-				app_id: uuidv4(),
-				file: undefined,
-			},
-		],
-		partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
-		partners: proposal_submission?.partners ?? [],
-	});
+	const { data, setData, errors, post, transform } =
+		useForm<ProposalSubmission>({
+			app_id: proposal_submission?.app_id ?? "",
+			cooperation_area: proposal_submission?.cooperation_area ?? "",
+			cooperation_activity: proposal_submission?.cooperation_activity ?? "",
+			submission_response_deadline:
+				proposal_submission?.submission_response_deadline ?? undefined,
+			cooperation_name: proposal_submission?.cooperation_name ?? "",
+			partner_type: proposal_submission?.partners?.[0]?.partner_type ?? "",
+			partner_name: proposal_submission?.partners?.[0]?.partner_name ?? "",
+			cooperation_scope: proposal_submission?.cooperation_scope ?? "",
+			cooperation_period_in_numeric:
+				proposal_submission?.cooperation_period_in_numeric ?? "",
+			cooperation_period_in_text:
+				proposal_submission?.cooperation_period_in_text ?? "",
+			funding_type: proposal_submission?.funding_type ?? "",
+			cooperation_value: proposal_submission?.cooperation_value ?? "",
+			documents: proposal_submission?.documents ?? undefined,
+			draft_contract: proposal_submission?.draft_contract ?? undefined,
+			contract_type: proposal_submission?.contract_type ?? "",
+			attachments: proposal_submission?.attachments ?? [
+				{
+					app_id: uuidv4(),
+					file: undefined,
+				},
+			],
+			partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
+			partners: proposal_submission?.partners ?? [],
+		});
 
 	const activity_lists = [
 		{
@@ -189,6 +190,16 @@ export default function ProposalSubmissionForm() {
 	function submit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		if (proposal_submission?.app_id === undefined) {
+			transform((data) => {
+				return {
+					...data,
+					attachments:
+						data.attachments?.length === 1 &&
+						data.attachments[0].file === undefined
+							? []
+							: data.attachments,
+				};
+			});
 			post("/proposal-submission/submit", {
 				preserveScroll: false,
 				preserveState: true,

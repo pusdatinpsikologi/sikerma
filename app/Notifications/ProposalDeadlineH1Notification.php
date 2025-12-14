@@ -32,13 +32,13 @@ class ProposalDeadlineH1Notification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $oneDayBefore = Carbon::parse($this->proposal->submission_response_deadline)
+        $oneDayBefore = Carbon::parse($this->proposal[0]->submission_response_deadline)
             ->setTimezone('Asia/Jakarta')
             ->subDay()
             ->endOfDay()
             ->format('d/m/Y');
 
-        $mappedProposals = $this->proposal->transform(function ($proposal) {
+        $mappedProposals = array_map(function ($proposal) {
             return [
                 'code' => $proposal->code,
                 'cooperation_name' => $proposal->cooperation_name,
@@ -46,7 +46,7 @@ class ProposalDeadlineH1Notification extends Notification
                 'cooperation_activity' => $proposal->cooperation_activity,
                 'latest_status' => $proposal->latest_status
             ];
-        });
+        }, $this->proposal);
 
         return (new MailMessage)
             ->subject('Reminder! Usulan Kerja Sama Mendekati Tenggat Waktu')
