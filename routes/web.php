@@ -8,7 +8,6 @@ use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
-use Inertia\Inertia;
 
 
 Route::view('mail-template', 'mail-template.revised-proposal-initiator');

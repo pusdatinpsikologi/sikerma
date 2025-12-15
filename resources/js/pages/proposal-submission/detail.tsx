@@ -96,7 +96,7 @@ export default function ProposalSubmissionDetail() {
 				<div className="relative z-20 flex items-center justify-center lg:hidden">
 					<ProposalDetail
 						proposal={proposal_submission}
-						path="/cooperative-contract?tab=proposal"
+						path="/cooperative-contract?tab=pengajuan"
 						user_role={user_role}
 					>
 						{user_role === "inisiator_eksekutor" &&

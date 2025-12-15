@@ -68,12 +68,7 @@ export default function ProposalSubmissionForm() {
 			documents: proposal_submission?.documents ?? undefined,
 			draft_contract: proposal_submission?.draft_contract ?? undefined,
 			contract_type: proposal_submission?.contract_type ?? "",
-			attachments: proposal_submission?.attachments ?? [
-				{
-					app_id: uuidv4(),
-					file: undefined,
-				},
-			],
+			attachments: proposal_submission?.attachments ?? [],
 			partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
 			partners: proposal_submission?.partners ?? [],
 		});
@@ -161,16 +156,6 @@ export default function ProposalSubmissionForm() {
 		},
 	];
 
-	const addAttachment = () => {
-		const newDocument: DocumentInterface = {
-			app_id: uuidv4(),
-			file: undefined,
-		};
-		if (data.attachments) {
-			setData("attachments", [...data.attachments, newDocument]);
-		}
-	};
-
 	const removeAttachment = (id: string) => {
 		if (data.attachments) {
 			setData(
@@ -219,7 +204,7 @@ export default function ProposalSubmissionForm() {
 					<div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
 						<CustomHeader
 							name="Pengajuan"
-							path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}?tab=pengajuan` : "/cooperative-contract"}`}
+							path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}?tab=pengajuan` : "/cooperative-contract?tab=pengajuan"}`}
 						/>
 						<form className="w-full space-y-6" onSubmit={submit}>
 							{/* COOPERATION INFORMATION ========================================================================== */}
@@ -629,7 +614,10 @@ export default function ProposalSubmissionForm() {
 									data={data.draft_contract as File}
 								/>
 
-								{data.attachments?.map((attachment, index) => (
+								<p className="text-meteorite font-quicksand font-bold">
+									Lampiran
+								</p>
+								{data.attachments?.map((attachment) => (
 									<div key={attachment.app_id} className="flex gap-4">
 										<CustomUploader
 											text="Lampiran"
@@ -653,24 +641,34 @@ export default function ProposalSubmissionForm() {
 											}}
 											data={attachment.file}
 										/>
-										{index > 0 && (
-											<button
-												type="button"
-												onClick={() => removeAttachment(attachment.app_id)}
-											>
-												<img src="/trash.svg" alt="Trash Icon" />
-											</button>
-										)}
+										<button
+											type="button"
+											onClick={() => removeAttachment(attachment.app_id)}
+										>
+											<img src="/trash.svg" alt="Trash Icon" />
+										</button>
 									</div>
 								))}
-								<div className="flex justify-end">
-									<CustomButton
-										text="+Tambah Lampiran"
-										variant={"outline_ui"}
-										className="w-fit"
-										onClick={addAttachment}
-									/>
-								</div>
+								<CustomUploader
+									text="Lampiran"
+									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+									onChange={(e) => {
+										const file = e.target?.files?.[0];
+										const maximumSize = 10485760; // 10MB
+										if (file && file.size > maximumSize) {
+											e.target.value = "";
+											return;
+										}
+										if (data.attachments) {
+											setData("attachments", [
+												...data.attachments,
+												{ app_id: uuidv4(), file: file },
+											]);
+										}
+									}}
+								/>
+
 								<div className="flex flex-col items-center justify-center gap-4 pt-4">
 									<CustomButton
 										text="Simpan Pengajuan"

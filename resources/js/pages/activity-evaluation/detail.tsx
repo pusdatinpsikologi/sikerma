@@ -17,6 +17,7 @@ import {
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
+	DialogTrigger,
 } from "@/components/ui/dialog";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
@@ -27,6 +28,7 @@ import type {
 	SharedInterface,
 } from "@/types";
 import { Link, router, useForm, usePage } from "@inertiajs/react";
+import { DialogClose } from "@radix-ui/react-dialog";
 import { Star } from "lucide-react";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
@@ -627,13 +629,53 @@ export default function ActivityEvaluationDetail() {
 
 						<div className="flex items-center justify-center gap-2.5">
 							<div>
-								<CustomButton
-									text="Batal"
-									className="w-[120px] bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
-									type="button"
-									variant={"primary_ui"}
-									onClick={() => router.visit("/activity-evaluation")}
-								/>
+								<Dialog>
+									<DialogTrigger asChild>
+										<CustomButton
+											text="Batal"
+											className="w-[120px] bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
+											type="button"
+											variant={"primary_ui"}
+										/>
+									</DialogTrigger>
+									<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+										<DialogHeader hidden>
+											<DialogTitle hidden />
+											<DialogDescription hidden />
+										</DialogHeader>
+										<div className="space-y-8">
+											<div className="flex flex-col items-center justify-center">
+												<img
+													src="/warning-dialog.svg"
+													alt="Warning Confirmation Icon"
+												/>
+												<p className="text-center font-medium text-meteorite">
+													Batalkan Evaluasi Kegiatan '{activity_evaluation.name}
+													' ?
+												</p>
+											</div>
+											<div className="flex w-full gap-2">
+												<DialogClose asChild>
+													<CustomButton
+														text="Ya, Batalkan"
+														variant="primary_ui"
+														type="button"
+														className="bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
+														onClick={() => router.visit("/activity-evaluation")}
+													/>
+												</DialogClose>
+												<DialogClose asChild>
+													<CustomButton
+														text="Tidak, Lanjutkan"
+														variant="primary_ui"
+														type="button"
+														className="bg-yellow-golden text-white-mist hover:bg-yellow-golden cursor-pointer"
+													/>
+												</DialogClose>
+											</div>
+										</div>
+									</DialogContent>
+								</Dialog>
 							</div>
 							<div>
 								<CustomButton
