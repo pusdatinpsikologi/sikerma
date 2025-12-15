@@ -56,7 +56,7 @@
                     </ul>
                 </div>
 
-                <p>Anda dapat membuat pengajuan baru apabila kerja sama masih akan dilanjutkan. <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Klik Disini</a></p>
+                <p>Anda dapat membuat pengajuan baru apabila kerja sama masih akan dilanjutkan. <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" style="color: #3b82f6;text-decoration: underline;">Klik Disini</a></p>
 
                 <p>
                     Salam,<br>

@@ -35,7 +35,7 @@
         ">
             <p >Halo {{$approver_name}},</p>
                 <div>
-                    <p>Mohon segera periksa usulan kerja sama yang belum ditindaklanjuti agar usulan tidak dibatalkan secara otomatis oleh sistem. <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Akses di sini</a></p>
+                    <p>Mohon segera periksa usulan kerja sama yang belum ditindaklanjuti agar usulan tidak dibatalkan secara otomatis oleh sistem. <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" style="color: #3b82f6;text-decoration: underline;">Akses di sini</a></p>
                 </div>
 
                 <div>

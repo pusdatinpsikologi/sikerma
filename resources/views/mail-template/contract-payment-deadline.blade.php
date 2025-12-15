@@ -4,34 +4,41 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
-
         <title>{{ config('app.name', 'SiKerma') }}</title>
-
-        @vite(['resources/css/app.css', 'resources/js/app.tsx'])
     </head>
 
-    <body class="bg-[#edf1f7]">
-        <div class="flex flex-col items-center justify-center">
-            <div class="p-[25px]">
-                <span class="text-xl font-semibold text-gray-800">
+    <body style="background-color: #edf1f7; margin: 0; padding: 0;">
+        <div style="width: 100%; text-align: center;">
+            <div style="padding: 25px;">
+                <span style="
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #2d3748; /* gray-800 */
+                    font-family: Arial, sans-serif;
+                ">
                     {{ config('app.name') }}
                 </span>
             </div>
             <div
-                class="flex w-[660px] max-w-full flex-col gap-4 rounded-md bg-white p-8 text-left text-black-ui shadow-md"
+                style="
+                    width: 660px;
+                    max-width: 100%;
+                    background-color: #ffffff;
+                    border-radius: 6px;
+                    padding: 32px;
+                    margin: 0 auto;
+                    text-align: left;
+                    color: #1a1a1a;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                    font-family: Arial, sans-serif;"
             >
                 <p >Halo {{ $executor_name }},</p>
                 <div>
-                    <p>Harap selesaikan pembayaran ke-{{$termin}} untuk Kegiatan {{$activity_name}} dengan kode kegiatan {{$activity_code}}. Cek status pembayaran melalui SIKERMA. <a href="{{ config('app.url') }}/activity?tab=pembayaran" class="text-blue-500 hover:underline">Klik Di sini</a></p>
+                    <p>Harap selesaikan pembayaran ke-{{$termin}} untuk Kegiatan {{$activity_name}} dengan kode kegiatan {{$activity_code}}. Cek status pembayaran melalui SIKERMA. <a href="{{ config('app.url') }}/activity?tab=pembayaran" style="color: #3b82f6;text-decoration: underline;">Klik Di sini</a></p>
                 </div>
 
-                <div class="border-t border-b py-4 border-black">
-                    <ul class="list-disc list-inside px-8 space-y-3">
+                <div style="border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 16px 0;">
+                    <ul style="list-style-type: disc; padding-left: 32px; margin: 12px 0;">
                         <li><b>Nominal:</b> {{ $nominal }}</li>
                         <li><b>Jatuh Tempo:</b> {{ $due_date }}</li>
                     </ul>
@@ -46,11 +53,13 @@
             </div>
 
             <footer>
-                <div class="p-[25px]">
-                    <span class="text-sm text-[#B0ADC5]">
-                        &copy;
-                        {{ date('Y') }}
-                        {{ config('app.name') }}. All rights reserved.
+                <div style="padding: 25px;">
+                    <span style="
+                        font-size: 14px;
+                        color: #B0ADC5;
+                        font-family: Arial, sans-serif;
+                    ">
+                        &copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
                     </span>
                 </div>
             </footer>
