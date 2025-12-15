@@ -47,7 +47,7 @@ class CooperativeContractController extends Controller
             'university_position' => 'required|string',
             'undersigned_parties_from_partner' => 'required|string',
             'partner_position' => 'required|string',
-            'draft_contract' => 'required|file',
+            'draft_contract' => 'required', // can be file or array.
             'contract_type' => 'required|string',
             'funding_type' => 'required|string',
             'cooperation_value' => 'nullable',
@@ -69,17 +69,23 @@ class CooperativeContractController extends Controller
         }
 
         $draftContract = $validRequest['draft_contract'];
-        $file_name = $draftContract->getClientOriginalName();
-        $mime_type = $draftContract->getClientMimeType();
-        $size = $draftContract->getSize();
-        $firstDraftContract = [
-            'version_name' => 'Versi 1',
-            'name' => $file_name,
-            'mime_type' => $mime_type,
-            'size' => $size,
-        ];
-        $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'cooperative-contract');
-        $firstDraftContract['url'] = $draftContractURL;
+        $firstDraftContract = [];
+        if (gettype($draftContract) !== 'array') {
+            $file_name = $draftContract->getClientOriginalName();
+            $mime_type = $draftContract->getClientMimeType();
+            $size = $draftContract->getSize();
+            $firstDraftContract = [
+                'version_name' => 'Versi 1',
+                'name' => $file_name,
+                'mime_type' => $mime_type,
+                'size' => $size,
+            ];
+            $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'cooperative-contract');
+            $firstDraftContract['url'] = $draftContractURL;
+        } else {
+            $draftContract["version_name"] = 'Versi 1';
+            $firstDraftContract = $draftContract;
+        }
 
         $mappedValidRequest = [
             'approved_proposal_id' => $validRequest['app_id'],

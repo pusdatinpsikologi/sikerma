@@ -19,6 +19,7 @@ class DetailApprovedProposalDTO
         public readonly ?string $contract_type,
         public readonly string $funding_type,
         public readonly ?string $cooperation_value,
+        public readonly ?array $draft_contract
     ) {}
 
     public static function fromModel(object $proposal): ?self
@@ -35,6 +36,21 @@ class DetailApprovedProposalDTO
         })->all();
         $proposal->initiator_name = $initiator->name;
 
+        $draft_contract = $proposal->listOfDocuments->where('type', 'cooperative draft contract');
+        if ($draft_contract) {
+            $existing_draft_contract = $draft_contract->first();
+            $draft_contract = (object)[
+                'app_id' => $existing_draft_contract->app_id,
+                'name' => $existing_draft_contract->name,
+                'mime_type' => $existing_draft_contract->mime_type,
+                'size' => $existing_draft_contract->size,
+                'url' => $existing_draft_contract->url,
+                'type' => $existing_draft_contract->type,
+                'created_at' => $existing_draft_contract->created_at,
+            ];
+        }
+        $proposal->draft_contract = $draft_contract;
+
         return new self(
             $proposal->app_id,
             $proposal->code,
@@ -50,6 +66,7 @@ class DetailApprovedProposalDTO
             $proposal->contract_type,
             $proposal->funding_type,
             $proposal->cooperation_value,
+            $proposal->draft_contract
         );
     }
 }
