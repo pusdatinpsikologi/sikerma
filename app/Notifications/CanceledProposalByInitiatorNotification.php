@@ -41,7 +41,7 @@ class CanceledProposalByInitiatorNotification extends Notification
 
         return (new MailMessage)
             ->subject('Pengajuan Usulan Dibatalkan Otomatis')
-            ->view('mail-template.canceled-proposal-automatically', [
+            ->view('mail-template.canceled-proposal-initiator', [
                 'initiator_name' => $notifiable->name,
                 'code' => $this->proposal->code,
                 'cancel_time' => $deletedAt,

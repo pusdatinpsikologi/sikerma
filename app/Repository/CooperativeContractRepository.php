@@ -11,6 +11,7 @@ use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
 use App\Models\CooperativeContractApproval;
 use App\Models\CooperativeContractDocument;
+use App\Models\Notification;
 use App\Models\ProposalSubmission;
 use App\Models\User;
 use App\Services\UtilService;
@@ -19,9 +20,17 @@ class CooperativeContractRepository
 {
     public function __construct(private readonly UtilService $utils) {}
 
-    public function insertCooperativeContract(CreateCooperativeContractDTO $dto): CooperativeContract
+    public function insertCooperativeContract(CreateCooperativeContractDTO $dto)
     {
-        $approver = auth()->guard('web')->user();
+        $loggedInUser = auth()->guard('web')->user();
+        $approvedProposal = ProposalSubmission::whereCuid($dto->approved_proposal_id)->first();
+        $userRole = $loggedInUser->roles->first()?->name;
+
+        //check if proposal already has cooperative contract, dont create if exists
+        if ($approvedProposal->cooperativeContract !== null) {
+            return;
+        }
+
         $newCooperativeContract = CooperativeContract::create([
             'code'  => $this->utils->generateUniqueCode(),
             'cooperation_area' => $dto->cooperation_area,
@@ -41,11 +50,10 @@ class CooperativeContractRepository
             'contract_type' => $dto->contract_type,
             'funding_type' => $dto->funding_type,
             'cooperation_value' => $dto->cooperation_value,
-            'created_by' => $approver->email,
+            'created_by' => $loggedInUser->email,
         ]);
 
         // linked to proposal submission
-        $approvedProposal = ProposalSubmission::whereCuid($dto->approved_proposal_id)->first();
         $newCooperativeContract->proposalSubmission()->associate($approvedProposal->id);
         $newCooperativeContract->save();
 
@@ -55,7 +63,8 @@ class CooperativeContractRepository
         $newCooperativeContract->users()->attach(
             $initiator_from_proposal->id,
             [
-                'status' => 'original initiator'
+                'status' => 'original initiator',
+                'created_by' => $loggedInUser->email,
             ]
         );
 
@@ -67,7 +76,7 @@ class CooperativeContractRepository
                     $partnerAccount->id,
                     [
                         'status' => 'executor from original initiator',
-                        'created_by' => $approver->email,
+                        'created_by' => $loggedInUser->email,
                     ]
                 );
             }
@@ -76,7 +85,7 @@ class CooperativeContractRepository
         // then create approval log
         $firstApproval = CooperativeContractApproval::create([
             'approver_email' => 'venturralevel@gmail.com',
-            'created_by' => $approver->email,
+            'created_by' => $loggedInUser->email,
         ]);
         $firstApproval->cooperativeContract()->associate($newCooperativeContract->id);
         $firstApproval->save();
@@ -88,7 +97,7 @@ class CooperativeContractRepository
             'mime_type' => $dto->draft_contract['mime_type'],
             'size' => $dto->draft_contract['size'],
             'url' => $dto->draft_contract['url'],
-            'created_by' => $approver->email,
+            'created_by' => $loggedInUser->email,
         ]);
         $firstDraftContract->cooperativeContract()->associate($newCooperativeContract->id);
         $firstDraftContract->save();
@@ -100,11 +109,36 @@ class CooperativeContractRepository
                     'name' => 'Termin ' . ($index + 1),
                     'amount' => $paymentTerm['amount'],
                     'due_date' => $paymentTerm['due_date'],
-                    'created_by' => $approver->email,
+                    'created_by' => $loggedInUser->email,
                 ]);
                 $newPaymentTerm->cooperativeContract()->associate($newCooperativeContract->id);
                 $newPaymentTerm->save();
             }
+        }
+
+        if ($userRole === 'approver') {
+            // create notification
+            $notification = Notification::create([
+                'type' => 'Proses Usulan ke Kontrak',
+                'title' => '<b>Proses Usulan ke Kontrak</b>',
+                'body' => "Kontrak kerja sama baru saja dibuat. Tim SIKERMA telah memproses kontrak untuk Usulan <b>$approvedProposal->cooperation_name</b> dengan ID Pengajuan <b>$approvedProposal->code</b>.",
+                'created_by' => $loggedInUser->email,
+            ]);
+            $notification->users()->attach([$initiator_from_proposal->id], ['created_by' => $loggedInUser->email]); // send notif to initiator
+            $notification->save();
+        }
+
+        if ($userRole === 'inisiator_eksekutor') {
+            // create notification
+            $notification = Notification::create([
+                'type' => 'Proses Usulan ke Kontrak',
+                'title' => '<b>Proses Usulan ke Kontrak</b>',
+                'body' => "Kontrak kerja sama baru saja dibuat. <b>$loggedInUser->name</b> telah memproses kontrak untuk Usulan <b>$approvedProposal->cooperation_name</b> dengan ID Pengajuan <b>$approvedProposal->code</b>.",
+                'created_by' => $loggedInUser->email,
+            ]);
+            $approver = User::where('email', $firstApproval->approver_email)->first();
+            $notification->users()->attach([$approver->id], ['created_by' => $loggedInUser->email]); // send notif to approver
+            $notification->save();
         }
 
         // finally, return the new cooperative contract

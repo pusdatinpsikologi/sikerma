@@ -37,7 +37,7 @@ class DetailApprovedProposalDTO
         $proposal->initiator_name = $initiator->name;
 
         $draft_contract = $proposal->listOfDocuments->where('type', 'cooperative draft contract');
-        if ($draft_contract) {
+        if ($draft_contract->isNotEmpty()) {
             $existing_draft_contract = $draft_contract->first();
             $draft_contract = (object)[
                 'app_id' => $existing_draft_contract->app_id,
@@ -48,6 +48,8 @@ class DetailApprovedProposalDTO
                 'type' => $existing_draft_contract->type,
                 'created_at' => $existing_draft_contract->created_at,
             ];
+        } else {
+            $draft_contract = null;
         }
         $proposal->draft_contract = $draft_contract;
 

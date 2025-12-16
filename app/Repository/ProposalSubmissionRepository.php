@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
 use App\Events\SubmitAfterRevisionEvent;
+use App\Models\Notification;
 use App\Models\ProposalSubmission;
 use App\Models\ProposalSubmissionApproval;
 use App\Models\ProposalSubmissionDocument;
@@ -107,6 +108,18 @@ class ProposalSubmissionRepository
         }
 
         $firstApproval->save();
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Usulan Baru',
+            'title' => '<b>Usulan Baru</b>',
+            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b></b>$newProposal->code</b>.",
+            'created_by' => $initiator->email,
+        ]);
+        $approver = User::where('email', $firstApproval->approver_email)->first();
+        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->save();
+
         // finally, return the new proposal
         return $newProposal;
     }
@@ -162,7 +175,19 @@ class ProposalSubmissionRepository
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
             $firstApproval->save();
-            event(new SubmitAfterRevisionEvent($proposal));
+            event(new SubmitAfterRevisionEvent($proposal)); // send email notification after revision
+
+            // create notification after update proposal
+            $initiator = User::where('email', $proposal->created_by)->first();
+            $notification = Notification::create([
+                'type' => 'Usulan Telah Direvisi',
+                'title' => '<b>Usulan Telah Direvisi</b>',
+                'body' => "Usulan <b></b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> telah direvisi. Segera periksa dan tindaklanjuti usulan.",
+                'created_by' => $initiator->email,
+            ]);
+            $approver = User::where('email', $firstApproval->approver_email)->first();
+            $notification->users()->attach([$approver->id], ['created_by' => $initiator->email]); // send notif to approver
+            $notification->save();
         }
 
         // get existing document, if data type is file then re-create the document
@@ -730,13 +755,24 @@ class ProposalSubmissionRepository
 
         // always sync status with proposal
         $proposal->update(['latest_status' => $approval->status, 'updated_by' => $initiator->email]);
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Usulan Dibatalkan Pengaju',
+            'title' => '<b>Usulan Dibatalkan Pengaju</b>',
+            'body' => "Usulan <b></b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> dibatalkan oleh <b>$initiator->name</b>.",
+            'created_by' => $initiator->email,
+        ]);
+        $approver = User::where('email', $approval->approver_email)->first();
+        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->save();
+
         $proposal->delete();
         return $proposal;
     }
 
     public function reviewProposal(ReviewProposalDTO $dto): ProposalSubmission
     {
-
         $proposal_submission_id = ProposalSubmission::whereCuid($dto->proposal_submission_id)->first();
         $proposal = ProposalSubmission::with('users.partner')->find($proposal_submission_id->id);
         $approver = auth()->guard('web')->user();
@@ -755,6 +791,44 @@ class ProposalSubmissionRepository
         $proposal->latest_status = $approval->status;
         $proposal->updated_by = $approver->email;
         $proposal->save();
+
+        $initiator = User::where('email', $proposal->created_by)->first();
+        // create notification for revision
+        if ($proposal->latest_status === 'Revisi') {
+            $notification = Notification::create([
+                'type' => 'Permintaan Revisi Usulan',
+                'title' => '<b>Permintaan Revisi Usulan</b>',
+                'body' => "Usulan <b></b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> perlu Anda revisi. Segera periksa dan lakukan revisi usulan.",
+                'created_by' => $approver->email,
+            ]);
+            $notification->users()->attach([$initiator->id], ['created_by' => $approver->email]); // send notif to initiator
+            $notification->save();
+        }
+
+        // create notification for accepted proposal
+        if ($proposal->latest_status === 'Disetujui') {
+            $notification = Notification::create([
+                'type' => 'Usulan Disetujui',
+                'title' => '<b>Usulan Disetujui</b>',
+                'body' => "Selamat! Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> telah Disetujui. Lanjutkan usulan ke tahap kontrak kerjasama",
+                'created_by' => $approver->email,
+            ]);
+            $notification->users()->attach([$initiator->id], ['created_by' => $approver->email]); // send notif to initiator
+            $notification->save();
+        }
+
+        // create notification for rejected proposal
+        if ($proposal->latest_status === 'Ditolak') {
+            $notification = Notification::create([
+                'type' => 'Usulan Ditolak',
+                'title' => '<b>Usulan Ditolak</b>',
+                'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code Ditolak</b>.Lihat usulan untuk cek catatan penolakan.",
+                'created_by' => $approver->email,
+            ]);
+            $notification->users()->attach([$initiator->id], ['created_by' => $approver->email]); // send notif to initiator
+            $notification->save();
+        }
+
         return $proposal;
     }
 

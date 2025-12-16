@@ -74,7 +74,7 @@ export default function AddCooperativeContract() {
 			university_position: "",
 			undersigned_parties_from_partner: "",
 			partner_position: "",
-			draft_contract: approved_proposal.draft_contract,
+			draft_contract: approved_proposal.draft_contract ?? undefined,
 			contract_type: approved_proposal.contract_type,
 			funding_type: approved_proposal.funding_type,
 			cooperation_value: approved_proposal.cooperation_value,

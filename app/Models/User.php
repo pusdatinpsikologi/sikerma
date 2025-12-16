@@ -122,4 +122,11 @@ class User extends Authenticatable
             ->using(ActivityAccount::class)
             ->withTimestamps();
     }
+
+    public function notifications(): BelongsToMany
+    {
+        return $this->belongsToMany(Notification::class, 'notifications_users')
+            ->using(NotificationsUser::class)
+            ->withTimestamps();
+    }
 }

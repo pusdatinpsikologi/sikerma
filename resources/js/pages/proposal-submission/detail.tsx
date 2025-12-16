@@ -280,21 +280,21 @@ export default function ProposalSubmissionDetail() {
 																		</p>
 																	))}
 															</div>
-															{((auth.user.roles[0].name === "approver" &&
+															{auth.user.roles[0].name === "approver" &&
 																index ===
 																	proposal_submission?.approval_logs?.length -
 																		1 &&
-																proposal_submission.latest_status ===
-																	"Menunggu Persetujuan") ||
-																proposal_submission.latest_status ===
-																	"Revisi") && (
-																<CustomButton
-																	text="Ubah Status"
-																	variant={"primary_ui"}
-																	onClick={() => setOpenApprovalDialog(true)}
-																	className="w-fit cursor-pointer bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
-																/>
-															)}
+																(proposal_submission.latest_status ===
+																	"Menunggu Persetujuan" ||
+																	proposal_submission.latest_status ===
+																		"Revisi") && (
+																	<CustomButton
+																		text="Ubah Status"
+																		variant={"primary_ui"}
+																		onClick={() => setOpenApprovalDialog(true)}
+																		className="w-fit cursor-pointer bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
+																	/>
+																)}
 
 															{/* ============================= APPROVAL DIALOG ============================= */}
 															<Dialog

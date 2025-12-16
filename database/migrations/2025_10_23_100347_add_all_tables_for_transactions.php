@@ -198,6 +198,7 @@ return new class extends Migration
             $table->string('created_by', length: 255)->nullable();
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
+            $table->index(['name', 'status'], 'activity_index');
         });
 
         Schema::create('activity_accounts', function (Blueprint $table) {
@@ -270,6 +271,30 @@ return new class extends Migration
             $table->string('updated_by', length: 255)->nullable();
             $table->softDeletes('deleted_at');
         });
+
+        Schema::create('notifications', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->string('type');
+            $table->string('title');
+            $table->text('body');
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+            $table->softDeletes('deleted_at');
+            $table->index(['type', 'title'], 'notification_index');
+        });
+
+        Schema::create('notifications_users', function (Blueprint $table) {
+            $table->id()->generatedAs()->always();
+            $table->string('app_id', length: 15)->unique();
+            $table->unsignedBigInteger('notification_id')->nullable();
+            $table->foreign('notification_id')->references('id')->on('notifications');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->timestamp('read_at')->nullable();
+            $table->timestamps();
+            $table->string('created_by', length: 255)->nullable();
+        });
     }
 
     /**
@@ -288,5 +313,7 @@ return new class extends Migration
         Schema::dropIfExists('activity_work_attachments');
         Schema::dropIfExists('activity_documentations');
         Schema::dropIfExists('activity_evaluations');
+        Schema::dropIfExists('notifications');
+        Schema::dropIfExists('notifications_users');
     }
 };

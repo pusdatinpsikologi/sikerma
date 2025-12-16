@@ -85,7 +85,7 @@ export default function CooperativeContract() {
 
 						{proposal_submissions?.length === 0 &&
 							contractTab === "pengajuan" && (
-								<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
+								<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter pt-20">
 									<div>
 										<img
 											src="/empty-proposal.svg"
@@ -102,7 +102,7 @@ export default function CooperativeContract() {
 											variant={"primary_ui"}
 											type="button"
 											onClick={createProposal}
-											className="w-[80%] bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+											className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
 										/>
 									)}
 								</div>
@@ -228,7 +228,7 @@ export default function CooperativeContract() {
 
 						{contractTab === "kontrak" &&
 							cooperative_contracts?.length === 0 && (
-								<div className="flex flex-col items-center justify-center gap-6 font-inter">
+								<div className="flex flex-col items-center justify-center gap-6 font-inter pt-20">
 									<div>
 										<img
 											src="/empty-contract.svg"
@@ -445,6 +445,31 @@ export default function CooperativeContract() {
 							/>
 						</div>
 					</div>
+
+					{proposal_submissions?.length === 0 &&
+						contractTab === "pengajuan" && (
+							<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter pt-20">
+								<div>
+									<img
+										src="/empty-proposal.svg"
+										alt="Empty Proposal"
+										className="w-[243px]"
+									/>
+									<p className="text-center text-soft-gray">
+										Belum ada pengajuan <br /> Kerja Sama
+									</p>
+								</div>
+								{user_role !== "supervisor" && (
+									<CustomButton
+										text="Buat Pengajuan Baru"
+										variant={"primary_ui"}
+										type="button"
+										onClick={createProposal}
+										className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+									/>
+								)}
+							</div>
+						)}
 
 					{/* ======================================= PROPOSAL CARD ======================================= */}
 					<div
