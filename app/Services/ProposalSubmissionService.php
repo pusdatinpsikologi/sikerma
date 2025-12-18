@@ -9,6 +9,7 @@ use App\DTO\Response\ListProposalSubmissionDTO;
 use App\DTO\Response\SingleProposalSubmissionDTO;
 use App\Events\ApprovedProposalEvent;
 use App\Events\CanceledProposalByInitiatorEvent;
+use App\Events\CanceledProposalFromInitiatorEvent;
 use App\Events\ProposalRevisionEvent;
 use App\Events\RejectedProposalEvent;
 use App\Events\SubmittedProposalForApproverEvent;
@@ -100,6 +101,7 @@ class ProposalSubmissionService
     {
         $proposal = $this->proposalSubmissionRepository->cancelProposal($app_id);
         event(new CanceledProposalByInitiatorEvent($proposal)); //send notification to initiator
+        event(new CanceledProposalFromInitiatorEvent($proposal)); //send notification to approver
         return DetailProposalSubmissionDTO::fromModel($proposal);
     }
 

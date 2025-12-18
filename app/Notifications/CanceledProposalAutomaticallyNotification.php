@@ -37,7 +37,7 @@ class CanceledProposalAutomaticallyNotification extends Notification
             ->format('d/m/Y');
 
         return (new MailMessage)
-            ->subject('Pengajuan Usulan Telah Dibatalkan')
+            ->subject('Pengajuan Usulan Dibatalkan Otomatis')
             ->view('mail-template.canceled-proposal-initiator', [
                 'initiator_name' => $notifiable->name,
                 'code' => $this->proposal->code,

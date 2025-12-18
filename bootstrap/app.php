@@ -8,6 +8,7 @@ use App\Jobs\SendActivityDeadline;
 use App\Jobs\SendActivityDeadlineAfter;
 use App\Jobs\SendContractDeadline;
 use App\Jobs\SendContractDeadlineAfter;
+use App\Jobs\SendContractEnded;
 use App\Jobs\SendPaymentDeadline;
 use App\Jobs\SendPaymentDeadlineAfter;
 use App\Jobs\SendProposalDeadline;
@@ -41,24 +42,27 @@ return Application::configure(basePath: dirname(__DIR__))
         // $schedule->job(new SendProposalDeadline())->daily();
 
         // send email notification for proposal deadline H++
-        $schedule->job(new CanceledProposalAutomatically())->everyThirtySeconds();
+        // $schedule->job(new CanceledProposalAutomatically())->daily();
 
-        // // send email notification for contract deadline H-3, H-2, H-1, H
+        // send email notification for contract deadline H-3, H-2, H-1, H
         // $schedule->job(new SendContractDeadline())->daily();
 
-        // // send email notification for contract deadline H++
+        // send email notification for contract deadline H++
         // $schedule->job(new SendContractDeadlineAfter())->daily();
 
-        // // send email notification for activity deadline H-3, H-2, H-1, H
+        // send email notification for contract ended H-3, H-2, H-1
+        // $schedule->job(new SendContractEnded())->daily();
+
+        // send email notification for activity deadline H-3, H-2, H-1, H
         // $schedule->job(new SendActivityDeadline())->daily();
 
-        // // send email nofication for activity deadline H++
+        // send email nofication for activity deadline H++
         // $schedule->job(new SendActivityDeadlineAfter())->daily();
 
-        // // send email notification for payment deadline H-3, H-2, H-1, H
+        // send email notification for payment deadline H-3, H-2, H-1, H
         // $schedule->job(new SendPaymentDeadline())->daily();
 
-        // // send email notification for payment deadline H++
+        //  send email notification for payment deadline H++
         // $schedule->job(new SendPaymentDeadlineAfter())->daily();
     })
     ->withExceptions(function (Exceptions $exceptions) {})->create();
