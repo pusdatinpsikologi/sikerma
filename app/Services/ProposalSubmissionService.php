@@ -11,7 +11,9 @@ use App\Events\ApprovedProposalEvent;
 use App\Events\CanceledProposalByInitiatorEvent;
 use App\Events\ProposalRevisionEvent;
 use App\Events\RejectedProposalEvent;
+use App\Events\SubmittedProposalForApproverEvent;
 use App\Events\SubmittedProposalForInitiatorEvent;
+use App\Models\ProposalSubmission;
 use App\Repository\ProposalSubmissionRepository;
 use Illuminate\Http\Request;
 
@@ -35,7 +37,9 @@ class ProposalSubmissionService
         } else { // civitas only
             $newProposal = $this->proposalSubmissionRepository->insertProposal($dto);
         }
+        $all_proposals = ProposalSubmission::with('approvals')->where('latest_status', '=', 'Menunggu Persetujuan')->get()->all();
         event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
+        event(new SubmittedProposalForApproverEvent($all_proposals)); //send notification to approver
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
