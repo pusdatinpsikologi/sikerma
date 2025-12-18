@@ -29,8 +29,9 @@ class CanceledProposalAutomatically implements ShouldQueue
     public function handle(): void
     {
         DB::transaction(function () {
+            $today = Carbon::today('Asia/Jakarta');
             $outdatedProposal = ProposalSubmission::with(['approvals', 'users'])
-                ->whereDate('submission_response_deadline', '<', now()->timezone('Asia/Jakarta')->startOfDay()->utc())
+                ->whereDate('submission_response_deadline', '<', $today)
                 ->get()
                 ->all();
 
