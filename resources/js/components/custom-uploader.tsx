@@ -11,6 +11,7 @@ export default function CustomUploader({
 	classNames,
 	name,
 	children,
+	disabled,
 }: {
 	text: string;
 	info: string;
@@ -20,6 +21,7 @@ export default function CustomUploader({
 	classNames?: string;
 	name?: string;
 	children?: React.ReactNode;
+	disabled?: boolean;
 }) {
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	return (
@@ -28,6 +30,7 @@ export default function CustomUploader({
 				<div className="space-y-2 font-inter">
 					<button
 						type="button"
+						disabled={disabled}
 						onClick={() => fileInputRef?.current?.click()}
 						className={cn(
 							"flex w-full items-center justify-center gap-4 rounded-[20px] border border-dashed border-gray-lite px-4 py-5",

@@ -11,6 +11,8 @@ use App\Models\ActivityEvaluation;
 use App\Models\ActivityWorkAttachment;
 use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
+use App\Models\Notification;
+use App\Models\User;
 use App\Services\UtilService;
 
 class ActivityRepository
@@ -97,6 +99,17 @@ class ActivityRepository
             'status' => 'Selesai',
             'updated_by' => $loggedInUser->email,
         ]);
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Kegiatan Selesai',
+            'title' => '<b>Kegiatan Selesai</b>',
+            'body' => "<b>$loggedInUser->name</b> telah menyelesaikan Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b>",
+            'created_by' => $loggedInUser->email,
+        ]);
+        $approver = User::where('email', $activity->cooperativeContract->approvals->last()->approver_email)->first();
+        $notification->users()->attach([$loggedInUser->id, $approver->id], ['created_by' => $loggedInUser->email]); // send notif to executor and staff
+        $notification->save();
 
         // then, create activity evaluation
         $evaluation = ActivityEvaluation::create([

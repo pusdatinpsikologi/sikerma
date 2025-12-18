@@ -34,6 +34,7 @@ class DashboardRepository
     {
         $upcomingPayment = ContractPaymentTerm::with('cooperativeContract:id,cooperation_name')
             ->where('due_date', '>', now())
+            ->where('status', '=', 'Belum Lunas')
             ->select('id', 'cooperative_contract_id', 'app_id', 'due_date', 'amount', 'name')
             ->orderBy('due_date', 'asc')
             ->limit(5)

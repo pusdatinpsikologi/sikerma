@@ -42,7 +42,7 @@ import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityDetail() {
-	const { activity } = usePage<SharedInterface>().props;
+	const { activity, auth } = usePage<SharedInterface>().props;
 	const [tab, setTab] = useState("detil");
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openFinishConfirmation, setOpenFinishConfirmation] = useState(false);
@@ -69,6 +69,7 @@ export default function ActivityDetail() {
 		],
 		work_lists: activity.work_lists ?? [],
 	});
+	const userRole = auth.user?.roles[0].name;
 
 	const {
 		data: paymentData,
@@ -560,7 +561,9 @@ export default function ActivityDetail() {
 											onChangeInput={(e) =>
 												setData("implementation_results", e.target.value)
 											}
-											disabled={activity.status === "Selesai"}
+											disabled={
+												activity.status === "Selesai" || userRole === "approver"
+											}
 											defaultValue={data.implementation_results}
 										/>
 										{activity.status !== "Selesai" &&
@@ -578,6 +581,7 @@ export default function ActivityDetail() {
 															);
 														}}
 														data={document.file}
+														disabled={userRole === "approver"}
 													/>
 													{index > 0 && (
 														<button
@@ -615,6 +619,7 @@ export default function ActivityDetail() {
 													variant={"outline_ui"}
 													className="w-fit"
 													onClick={addDocument}
+													disabled={userRole === "approver"}
 												/>
 											</div>
 										)}
@@ -629,6 +634,7 @@ export default function ActivityDetail() {
 											<div className="my-auto flex gap-4">
 												<button
 													type="button"
+													disabled={userRole === "approver"}
 													onClick={() => setWorkInput(true)}
 												>
 													<p className="text-sm font-medium text-blue-process">
@@ -800,7 +806,8 @@ export default function ActivityDetail() {
 										</div>
 									))}
 
-									{activity.work_lists.length > 0 &&
+									{userRole !== "approver" &&
+										activity.work_lists.length > 0 &&
 										activity.status !== "Selesai" && (
 											<CustomButton
 												text="Selesaikan Kegiatan"
