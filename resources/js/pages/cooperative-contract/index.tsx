@@ -25,6 +25,8 @@ export default function CooperativeContract() {
 		usePage<SharedInterface>().props;
 	const user_role = auth.user.roles[0].name;
 
+	console.log(proposal_submissions);
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/cooperative-contract?tab=${contractTab}`,
@@ -44,7 +46,7 @@ export default function CooperativeContract() {
 		if (status === "Menunggu Persetujuan" || status === "Revisi") {
 			return "bg-tight-blue";
 		}
-		if (status === "Ditolak") {
+		if (status === "Ditolak" || status === "Dibatalkan") {
 			return "bg-warm-red";
 		}
 		return "bg-smoke-gray";
@@ -164,17 +166,19 @@ export default function CooperativeContract() {
 
 											<div className="flex flex-wrap gap-2">
 												{/* Status: Menunggu Persetujuan */}
-												<CustomTag
-													classNames={`pr-8 uppercase ${getTagColorForProposal(
-														"Menunggu Persetujuan",
-													)}`}
-												>
-													<div className="py-1">
-														<p className="text-xs font-bold uppercase">
-															menunggu
-														</p>
-													</div>
-												</CustomTag>
+												{proposal.latest_status === "Menunggu Persetujuan" && (
+													<CustomTag
+														classNames={`pr-8 uppercase ${getTagColorForProposal(
+															"Menunggu Persetujuan",
+														)}`}
+													>
+														<div className="py-1">
+															<p className="text-xs font-bold uppercase">
+																menunggu
+															</p>
+														</div>
+													</CustomTag>
+												)}
 												{/* Status: Revisi */}
 												<CustomTag
 													classNames={`pr-3 ${getTagColorForProposal(
@@ -504,17 +508,33 @@ export default function CooperativeContract() {
 
 										<div className="grid grid-cols-3 gap-2">
 											{/* Status: Menunggu Persetujuan */}
-											<CustomTag
-												classNames={`pr-8  ${getTagColorForProposal(
-													"Menunggu Persetujuan",
-												)}`}
-											>
-												<div className="py-1">
-													<p className="text-xs font-bold uppercase">
-														menunggu
-													</p>
-												</div>
-											</CustomTag>
+											{proposal.latest_status === "Menunggu Persetujuan" && (
+												<CustomTag
+													classNames={`pr-8  ${getTagColorForProposal(
+														"Menunggu Persetujuan",
+													)}`}
+												>
+													<div className="py-1">
+														<p className="text-xs font-bold uppercase">
+															menunggu
+														</p>
+													</div>
+												</CustomTag>
+											)}
+
+											{proposal.latest_status === "Dibatalkan" && (
+												<CustomTag
+													classNames={`pr-8  ${getTagColorForProposal(
+														"Dibatalkan",
+													)}`}
+												>
+													<div className="py-1">
+														<p className="text-xs font-bold uppercase">
+															dibatalkan
+														</p>
+													</div>
+												</CustomTag>
+											)}
 
 											{/* Status: Revisi */}
 											<CustomTag

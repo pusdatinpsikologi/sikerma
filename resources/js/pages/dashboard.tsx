@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/utils";
 import PieChart from "@/components/pie-chart";
 
 export default function Dashboard() {
-	const { auth, dashboard } = usePage<SharedInterface>().props;
+	const { auth, dashboard, notifications } = usePage<SharedInterface>().props;
 	return (
 		<div>
 			<MobileLayout>
@@ -26,7 +26,7 @@ export default function Dashboard() {
 					</div>
 				</div>
 			</MobileLayout>
-			<DesktopLayout>
+			<DesktopLayout isDashboard={true} notifications={notifications}>
 				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-40">
 					<div>
 						<p className="font-inter text-sm text-blue-process">

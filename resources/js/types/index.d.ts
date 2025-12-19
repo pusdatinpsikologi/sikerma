@@ -665,6 +665,15 @@ interface TooltipProps {
 	}>;
 }
 
+export interface NotificationInterface {
+	app_id: string;
+	title: string;
+	body: string;
+	created_at: Date;
+	created_at_human: string;
+	read_at: Date;
+}
+
 export interface DashboardInterface {
 	year_of_income: number;
 	total_revenue_for_the_year: number;
@@ -733,5 +742,6 @@ export interface SharedInterface {
 	activityTab: string;
 	contractTab: string;
 	dashboard: DashboardInterface;
+	notifications: NotificationInterface[];
 	[key: string]: unknown;
 }

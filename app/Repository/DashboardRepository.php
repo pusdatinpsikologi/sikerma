@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Models\Activity;
 use App\Models\ContractPaymentTerm;
 use App\Models\CooperativeContract;
+use App\Models\Notification;
+use App\Models\NotificationsUser;
 use App\Models\Partner;
 use App\Models\ProposalSubmission;
 use Carbon\Carbon;
@@ -60,5 +62,25 @@ class DashboardRepository
     public function getTotalActivities()
     {
         return Activity::select('status')->get();
+    }
+
+    public function getAllNotifications()
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        return Notification::with('users')
+            ->whereHas('users', function ($query) use ($loggedInUser) {
+                $query->where('user_id', $loggedInUser->id);
+            })
+            ->select('id', 'app_id', 'type', 'title', 'body', 'created_at')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->all();
+    }
+
+    public function markNotificationAsRead(string $app_id)
+    {
+        $notification_user = NotificationsUser::whereCuid($app_id)->first();
+        $notification_user->update(['read_at' => now()]);
+        return $notification_user;
     }
 }

@@ -24,10 +24,15 @@ class Notification extends Model
         'created_by',
     ];
 
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
+
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'notifications_users')
             ->using(NotificationsUser::class)
+            ->withPivot('id', 'app_id', 'read_at', 'created_at')
             ->withTimestamps();
     }
 }

@@ -127,6 +127,7 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Notification::class, 'notifications_users')
             ->using(NotificationsUser::class)
+            ->withPivot('id', 'app_id', 'read_at', 'created_at')
             ->withTimestamps();
     }
 }

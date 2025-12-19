@@ -17,6 +17,7 @@ class NotificationsUser extends Pivot
 
     protected $table = 'notifications_users';
     protected $fillable = [
+        'read_at',
         'created_by',
     ];
 }

@@ -20,6 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('/', 'getDashboardStats')->name('dashboard');
+        Route::post('/notif/{id}/read', 'markNotificationAsRead');
     });
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {

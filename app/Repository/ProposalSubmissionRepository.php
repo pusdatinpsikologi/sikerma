@@ -113,7 +113,7 @@ class ProposalSubmissionRepository
         $notification = Notification::create([
             'type' => 'Usulan Baru',
             'title' => '<b>Usulan Baru</b>',
-            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b></b>$newProposal->code</b>.",
+            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
             'created_by' => $initiator->email,
         ]);
         $approver = User::where('email', $firstApproval->approver_email)->first();
@@ -634,6 +634,7 @@ class ProposalSubmissionRepository
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->guard('web')->user()->id);
             })
+            ->withTrashed()
             ->select(
                 'id',
                 'app_id',
@@ -658,6 +659,7 @@ class ProposalSubmissionRepository
             'listOfDocuments',
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
+            ->withTrashed()
             ->select(
                 'id',
                 'app_id',
@@ -686,6 +688,7 @@ class ProposalSubmissionRepository
                 $query->where('users.id', $initiatorId);
             })
             ->where('app_id', $app_id)
+            ->withTrashed()
             ->select(
                 'id',
                 'app_id',
@@ -716,6 +719,7 @@ class ProposalSubmissionRepository
             'listOfDocuments:id,app_id,name,mime_type,size,url,type,created_at,proposal_submission_id',
         ])
             ->where('app_id', $app_id)
+            ->withTrashed()
             ->select(
                 'id',
                 'app_id',
