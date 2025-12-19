@@ -17,11 +17,13 @@ class ContractDeadlineHPlusListener
      */
     public function handle(ContractDeadlineHPlusEvent $event): void
     {
-        $contract = $event->contract;
-        $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-        if ($executor) {
-            foreach ($executor as $user) {
-                $user->notify(new ContractDeadlineHPlusNotification($contract));
+        $contracts = $event->contract;
+        foreach ($contracts as $contract) {
+            $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+            if ($executor) {
+                foreach ($executor as $user) {
+                    $user->notify(new ContractDeadlineHPlusNotification($contract));
+                }
             }
         }
     }

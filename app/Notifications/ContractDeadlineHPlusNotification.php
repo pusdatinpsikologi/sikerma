@@ -37,7 +37,7 @@ class ContractDeadlineHPlusNotification extends Notification
 
         return (new MailMessage)
             ->subject('Reminder! Kontrak Kerja Sama Belum di Finalisasi')
-            ->view('mail-template.contract-deadline-min-h1', [
+            ->view('mail-template.contract-deadline-hplus', [
                 'executor_name' => $notifiable->name,
                 'contract_code' => $this->contract->code,
                 'cooperation_name' => $this->contract->cooperation_name,

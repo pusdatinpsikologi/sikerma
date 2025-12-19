@@ -4,7 +4,6 @@ namespace App\Notifications;
 
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -15,7 +14,7 @@ class ContractDeadlineH1Notification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(protected $contract) {}
+    public function __construct(protected $contract, protected $deadline) {}
 
     /**
      * Get the notification's delivery channels.
