@@ -8,13 +8,17 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type { Activity, Payment, SharedInterface } from "@/types";
+import type {
+	Activity,
+	FilterInterface,
+	Payment,
+	SharedInterface,
+} from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Activities() {
 	const { activities } = usePage<SharedInterface>().props;
-	console.log(activities);
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
@@ -41,6 +45,48 @@ export default function Activities() {
 
 	const getLatesStatusPayment = (payment: Payment) => {
 		return `/activity/${payment.app_id}`;
+	};
+
+	const getListOfStatusByTab = (tab: string) => {
+		if (tab === "kegiatan") {
+			return [
+				{
+					id: "Belum Dimulai",
+					value: "Belum Dimulai",
+					name: "Belum Dimulai",
+				},
+				{
+					id: "Berlangsung",
+					value: "Berlangsung",
+					name: "Berlangsung",
+				},
+				{
+					id: "Terlambat",
+					value: "Terlambat",
+					name: "Terlambat",
+				},
+				{
+					id: "Selesai",
+					value: "Selesai",
+					name: "Selesai",
+				},
+			];
+		}
+
+		if (tab === "pembayaran") {
+			return [
+				{
+					id: "Belum Lunas",
+					value: "Belum Lunas",
+					name: "Belum Lunas",
+				},
+				{
+					id: "Lunas",
+					value: "Lunas",
+					name: "Lunas",
+				},
+			];
+		}
 	};
 
 	return (
@@ -81,28 +127,7 @@ export default function Activities() {
 									</div>
 									<CustomFilter
 										placeholder="Semua Status"
-										items={[
-											{
-												id: "Belum Dimulai",
-												value: "Belum Dimulai",
-												name: "Belum Dimulai",
-											},
-											{
-												id: "Berlangsung",
-												value: "Berlangsung",
-												name: "Berlangsung",
-											},
-											{
-												id: "Terlambat",
-												value: "Terlambat",
-												name: "Terlambat",
-											},
-											{
-												id: "Selesai",
-												value: "Selesai",
-												name: "Selesai",
-											},
-										]}
+										items={getListOfStatusByTab(tab) as FilterInterface[]}
 									/>
 								</div>
 								{activities.map((item) => {
@@ -330,28 +355,7 @@ export default function Activities() {
 							/>
 							<CustomFilter
 								placeholder="Semua Status"
-								items={[
-									{
-										id: "Belum Dimulai",
-										value: "Belum Dimulai",
-										name: "Belum Dimulai",
-									},
-									{
-										id: "Berlangsung",
-										value: "Berlangsung",
-										name: "Berlangsung",
-									},
-									{
-										id: "Terlambat",
-										value: "Terlambat",
-										name: "Terlambat",
-									},
-									{
-										id: "Selesai",
-										value: "Selesai",
-										name: "Selesai",
-									},
-								]}
+								items={getListOfStatusByTab(tab) as FilterInterface[]}
 								className="my-auto w-1/3"
 								onValueChange={(e) =>
 									router.get(

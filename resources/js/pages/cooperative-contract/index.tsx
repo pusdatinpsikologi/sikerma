@@ -17,16 +17,17 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type { CooperativeContractList, SharedInterface } from "@/types";
+import type {
+	CooperativeContractList,
+	FilterInterface,
+	SharedInterface,
+} from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 
 export default function CooperativeContract() {
 	const { proposal_submissions, cooperative_contracts, auth, contractTab } =
 		usePage<SharedInterface>().props;
 	const user_role = auth.user.roles[0].name;
-
-	console.log(proposal_submissions);
-
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/cooperative-contract?tab=${contractTab}`,
@@ -70,6 +71,68 @@ export default function CooperativeContract() {
 			return `/cooperative-contract/${contract.app_id}/in-finalize`;
 		}
 		return `/cooperative-contract/${contract.app_id}/preview`;
+	};
+
+	const getListOfStatusByTab = (tab: string) => {
+		if (tab === "pengajuan") {
+			return [
+				{
+					id: "Menunggu Persetujuan",
+					value: "Menunggu Persetujuan",
+					name: "Menunggu Persetujuan",
+				},
+				{
+					id: "Revisi",
+					value: "Revisi",
+					name: "Revisi",
+				},
+				{
+					id: "Disetujui",
+					value: "Disetujui",
+					name: "Disetujui",
+				},
+				{
+					id: "Ditolak",
+					value: "Ditolak",
+					name: "Ditolak",
+				},
+				{
+					id: "Dibatalkan",
+					value: "Dibatalkan",
+					name: "Dibatalkan",
+				},
+			];
+		}
+
+		if (tab === "kontrak") {
+			return [
+				{
+					id: "Review",
+					value: "Review",
+					name: "Review",
+				},
+				{
+					id: "Proses Finalisasi",
+					value: "Proses Finalisasi",
+					name: "Proses Finalisasi",
+				},
+				{
+					id: "Aktif",
+					value: "Aktif",
+					name: "Aktif",
+				},
+				{
+					id: "Hampir Berakhir",
+					value: "Hampir Berakhir",
+					name: "Hampir Berakhir",
+				},
+				{
+					id: "Dibatalkan",
+					value: "Dibatalkan",
+					name: "Dibatalkan",
+				},
+			];
+		}
 	};
 
 	return (
@@ -120,23 +183,9 @@ export default function CooperativeContract() {
 									</div>
 									<CustomFilter
 										placeholder="Semua Status"
-										items={[
-											{
-												id: "menunggu",
-												value: "menunggu",
-												name: "Menunggu",
-											},
-											{
-												id: "revisi",
-												value: "revisi",
-												name: "Revisi",
-											},
-											{
-												id: "Disetujui",
-												value: "Disetujui",
-												name: "Disetujui",
-											},
-										]}
+										items={
+											getListOfStatusByTab(contractTab) as FilterInterface[]
+										}
 									/>
 								</div>
 								{proposal_submissions.map((proposal) => (
@@ -407,33 +456,7 @@ export default function CooperativeContract() {
 							/>
 							<CustomFilter
 								placeholder="Semua Status"
-								items={[
-									{
-										id: "inisiator_eksekutor",
-										value: "inisiator_eksekutor",
-										name: "Inisiator",
-									},
-									{
-										id: "eksekutor",
-										value: "eksekutor",
-										name: "Eksekutor",
-									},
-									{
-										id: "approver",
-										value: "approver",
-										name: "Approver",
-									},
-									{
-										id: "supervisor",
-										value: "supervisor",
-										name: "Supervisor",
-									},
-									{
-										id: "admin",
-										value: "admin",
-										name: "Admin",
-									},
-								]}
+								items={getListOfStatusByTab(contractTab) as FilterInterface[]}
 								className="my-auto w-1/3"
 								onValueChange={(e) =>
 									router.get(
