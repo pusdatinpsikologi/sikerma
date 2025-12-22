@@ -12,8 +12,13 @@ export default function Search({
 	onChange?: ChangeEventHandler<HTMLInputElement> | undefined;
 }) {
 	return (
-		<div className="flex gap-4 shadow-search-input rounded-[30px]">
-			<div className={cn("relative w-[350px] max-w-[350px]", className)}>
+		<div className="flex gap-4">
+			<div
+				className={cn(
+					"relative w-[350px] max-w-[350px] shadow-search-input rounded-[30px]",
+					className,
+				)}
+			>
 				<img
 					src="/search.svg"
 					alt="Search Icon"
@@ -21,7 +26,7 @@ export default function Search({
 				/>
 				<Input
 					id="search-input"
-					className="w-full rounded-[30px] border-none bg-white py-[13px] pl-10  placeholder:text-sm placeholder:text-slight-slate placeholder:opacity-50 focus-visible:ring-blue-ui"
+					className="w-full rounded-[30px] border-none bg-white py-[13px] pl-10 placeholder:text-sm placeholder:text-slight-slate placeholder:opacity-50 focus-visible:ring-blue-ui"
 					placeholder={placeholder}
 					onChange={onChange}
 				/>
