@@ -86,6 +86,7 @@ export default function CooperativeContractDetailInFinalization() {
 		payment_terms: mappedPaymentTerms,
 		latest_status: cooperative_contract_final.latest_status,
 		documents: cooperative_contract_final.documents,
+		finalization_deadline: cooperative_contract_final.finalization_deadline,
 	});
 
 	const [selectedDocument, setSelectedDocument] =
@@ -100,6 +101,22 @@ export default function CooperativeContractDetailInFinalization() {
 
 	const setOpenById = (id: string, val: boolean) =>
 		setOpenStates((prev) => ({ ...prev, [id]: val }));
+
+	function setDisabledStartDate(date: Date) {
+		if (cooperative_contract_final.finalization_deadline) {
+			const finalization_deadline = new Date(
+				cooperative_contract_final.finalization_deadline,
+			);
+			finalization_deadline.setDate(finalization_deadline.getDate() + 1);
+			return date <= finalization_deadline;
+		}
+	}
+
+	function setDisabledEndDate(date: Date) {
+		if (data.start_contract) {
+			return date <= data.start_contract;
+		}
+	}
 
 	function handlePaymentTermChange<K extends keyof Omit<PaymentTerms, "id">>(
 		id: string,
@@ -340,6 +357,9 @@ export default function CooperativeContractDetailInFinalization() {
 												setOpen={setOpenStartContract}
 												dateID="start-contract"
 												useDefaultIcon={false}
+												disabled={(date) =>
+													setDisabledStartDate(date) as boolean
+												}
 												disabledPopover={user_role !== "approver"}
 												dateName={
 													data.start_contract
@@ -371,6 +391,7 @@ export default function CooperativeContractDetailInFinalization() {
 												setOpen={setOpenEndContract}
 												dateID="end-contract"
 												useDefaultIcon={false}
+												disabled={(date) => setDisabledEndDate(date) as boolean}
 												disabledPopover={user_role !== "approver"}
 												dateName={
 													data.end_contract

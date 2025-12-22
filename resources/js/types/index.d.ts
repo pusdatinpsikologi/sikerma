@@ -314,6 +314,7 @@ export interface FinalizedContract {
 	reference_number: string;
 	cooperation_period_in_numeric: string;
 	cooperation_period_in_text: string;
+	finalization_deadline?: Date | undefined;
 	start_contract: Date | undefined;
 	end_contract: Date | undefined;
 	undersigned_parties_from_university: string;
@@ -325,30 +326,6 @@ export interface FinalizedContract {
 	cooperation_value: string;
 	payment_terms: PaymentTerms[];
 	latest_status: string;
-}
-
-export interface FinalContract {
-	app_id: string;
-	code: string;
-	created_at: string;
-	latest_status: string;
-	cooperation_area: string;
-	cooperation_activity: string;
-	cooperation_name: string;
-	cooperation_scope: string;
-	cooperation_period_in_numeric: string;
-	cooperation_period_in_text: string;
-	start_date: string;
-	end_date: string;
-	cooperation_value: string;
-	funding_type: string;
-	undersigned_parties_from_university: string;
-	university_position: string;
-	undersigned_parties_from_partner: string;
-	partner_position: string;
-	partners: PartnerDetail[];
-	documents: DocumentDetail[];
-	payment_terms: PaymentTerms[];
 }
 
 export interface Activity {
@@ -414,6 +391,15 @@ export interface PaymentTerm {
 	due_date: Date | undefined;
 	status: string;
 	proof_of_payment: string;
+}
+
+export interface ListActivityForDashboard {
+	app_id: string;
+	name: string;
+	start_date: Date | undefined;
+	end_date: Date | undefined;
+	partner_name: string;
+	percentage: number;
 }
 
 export interface ActivityDetail {
@@ -731,7 +717,6 @@ export interface SharedInterface {
 	cooperative_contract_preview: ContractPreview;
 	cooperative_contract_review: CooperativeContractReview;
 	cooperative_contract_final: FinalizedContract;
-	cooperative_contract_final: FinalContract;
 	activities: ActivityList[];
 	activity: ActivityDetail;
 	activity_evaluations: ActivityEvaluation[];
@@ -747,5 +732,6 @@ export interface SharedInterface {
 	contractTab: string;
 	dashboard: DashboardInterface;
 	notifications: NotificationInterface;
+	activity_for_dashboard: ListActivityForDashboard[];
 	[key: string]: unknown;
 }

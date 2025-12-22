@@ -292,6 +292,9 @@ export default function ProposalSubmissionForm() {
 									setOpen={setOpen}
 									dateID="submission-response-deadline"
 									useDefaultIcon={false}
+									disabled={(date) =>
+										date < new Date(new Date().setHours(0, 0, 0, 0))
+									}
 									dateName={
 										data.submission_response_deadline
 											? typeof data.submission_response_deadline === "string"

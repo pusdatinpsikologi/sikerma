@@ -73,6 +73,19 @@ class ProposalSubmissionService
         return $allProposalSubmissions;
     }
 
+    public function getAllProposalForDashboard(Request $request): array
+    {
+        $userRole = auth()->guard('web')->user()->roles->first()?->name;
+        $allProposalSubmissions = [];
+
+        if ($userRole == 'approver' || $userRole == 'supervisor' || $userRole == 'admin') {
+            $allProposalSubmissions = $this->getAllProposalExceptInitiatorForDashboard($request);
+        } else {
+            $allProposalSubmissions = $this->getAllProposalFromInitiatorForDashboard($request);
+        }
+        return $allProposalSubmissions;
+    }
+
     public function getAllProposalFromInitiator(Request $request): array
     {
         $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiator($request);
@@ -82,6 +95,18 @@ class ProposalSubmissionService
     public function getAllProposalExceptInitiator(Request $request): array
     {
         $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiator($request);
+        return ListProposalSubmissionDTO::fromCollection($allProposal);
+    }
+
+    public function getAllProposalFromInitiatorForDashboard(Request $request): array
+    {
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalFromInitiatorForDashboard($request);
+        return ListProposalSubmissionDTO::fromCollection($allProposal);
+    }
+
+    public function getAllProposalExceptInitiatorForDashboard(Request $request): array
+    {
+        $allProposal = $this->proposalSubmissionRepository->getAllProposalExceptInitiatorForDashboard($request);
         return ListProposalSubmissionDTO::fromCollection($allProposal);
     }
 

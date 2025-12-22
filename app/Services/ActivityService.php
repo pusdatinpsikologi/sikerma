@@ -6,6 +6,7 @@ use App\DTO\Request\SaveActivityDTO;
 use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
 use App\DTO\Response\ListActivityDTO;
+use App\DTO\Response\ListActivityForDashboardDTO;
 use App\DTO\Response\SingleActivityDTO;
 use App\Repository\ActivityRepository;
 
@@ -20,6 +21,12 @@ class ActivityService
     {
         $activities = $this->activityRepository->getAllActivities();
         return ListActivityDTO::fromCollection($activities);
+    }
+
+    public function getAllActivitiesForDashboard(): array
+    {
+        $activities = $this->activityRepository->getAllActivitiesForDashboard();
+        return ListActivityForDashboardDTO::fromCollection($activities);
     }
 
     public function getActivityByID(string $app_id): SingleActivityDTO

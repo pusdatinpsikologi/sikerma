@@ -4,25 +4,257 @@ import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatCurrency } from "@/lib/utils";
 import type { SharedInterface } from "@/types";
-import { usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import { formatDate } from "@/lib/utils";
 import PieChart from "@/components/pie-chart";
+import Search from "@/components/search";
+import { useDebounce } from "@/hooks/use-debounce";
+import CustomFilter from "@/components/custom-filter";
+import CustomTag from "@/components/custom-tag";
+import CustomButton from "@/components/custom-button";
 
 export default function Dashboard() {
-	const { auth, dashboard, notifications } = usePage<SharedInterface>().props;
+	const {
+		auth,
+		dashboard,
+		notifications,
+		proposal_submissions,
+		activity_for_dashboard,
+	} = usePage<SharedInterface>().props;
+	const debounceSeach = useDebounce((query: string) => {
+		router.get(
+			"/cooperative-contract}",
+			{ search: query || undefined },
+			{ preserveState: true, preserveScroll: true, replace: true },
+		);
+	}, 300);
+
+	const getTagColorForProposal = (status: string) => {
+		if (status === "Disetujui") {
+			return "bg-lime-green";
+		}
+		if (status === "Menunggu Persetujuan" || status === "Revisi") {
+			return "bg-tight-blue";
+		}
+		if (status === "Ditolak" || status === "Dibatalkan") {
+			return "bg-warm-red";
+		}
+		return "bg-smoke-gray";
+	};
+
+	const getBackgroundColor = (percentage: number) => {
+		if (percentage < 50) {
+			return "bg-red-pale border-warm-red";
+		}
+		if (percentage < 75) {
+			return "bg-[#FFFAE4] border-[#EDE0C8]";
+		}
+		if (percentage <= 100) {
+			return "bg-[##E4F9FF] border-[#D4ECFF]";
+		}
+	};
+
+	const getFontColor = (percentage: number) => {
+		if (percentage < 50) {
+			return "text-warm-red";
+		}
+		if (percentage < 75) {
+			return "text-[#FF8503]";
+		}
+		if (percentage <= 100) {
+			return "text-blue-ui";
+		}
+	};
+
 	return (
 		<div>
 			<MobileLayout>
-				<div className="absolute inset-x-0 top-20 z-20 flex items-center justify-center lg:hidden">
-					<div className="flex flex-col gap-10">
-						<div>
+				<div className="relative z-20 flex items-center justify-center lg:hidden">
+					<div className="absolute inset-x-0 top-16 gap-4 space-y-10 pb-24">
+						<div className="flex flex-col items-center justify-center space-y-10">
 							<img
 								src="/sikerma-logo-colorful.svg"
 								alt="Sikerma Logo"
 								className="w-32"
 							/>
+
+							<Search
+								placeholder="Cari Pengajuan"
+								onChange={(e) => debounceSeach(e.target.value)}
+							/>
 						</div>
-						<div>Dashboard</div>
+						<div className="flex flex-col items-start gap-4 px-5">
+							<div className="flex w-full flex-wrap justify-between">
+								<div className="my-auto">
+									<p className="text-left font-quicksand font-bold">
+										Pengajuan
+									</p>
+								</div>
+								<Link
+									href="/cooperative-contract?tab=pengajuan"
+									prefetch="click"
+									classID="flex gap-2"
+								>
+									<div className="flex gap-2">
+										<p className="text-sm text-slate-divide-900">Lihat semua</p>
+										<img
+											src="/chevron-right-slate.svg"
+											alt="Chevron Rigt Slate Icon"
+											className="w-[7px]"
+										/>
+									</div>
+								</Link>
+							</div>
+							{proposal_submissions.map((proposal) => (
+								<Link
+									href={`/proposal-submission/${proposal.app_id}`}
+									key={proposal.app_id}
+									className="w-full"
+								>
+									<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
+										<div className="flex justify-between">
+											<p className="text-[11px] opacity-50">
+												Submit:
+												{formatDate(proposal.created_at, {
+													dateStyle: "medium",
+												})}
+											</p>
+											<p className="text-[11px] opacity-50">
+												Tenggat:{" "}
+												{formatDate(proposal.submission_response_deadline, {
+													dateStyle: "medium",
+												})}
+											</p>
+										</div>
+										<p className="text-lg font-medium">
+											{proposal.cooperation_name}
+										</p>
+
+										<div className="flex flex-wrap gap-2">
+											{/* Status: Menunggu Persetujuan */}
+											{proposal.latest_status === "Menunggu Persetujuan" && (
+												<CustomTag
+													classNames={`pr-8 uppercase ${getTagColorForProposal(
+														"Menunggu Persetujuan",
+													)}`}
+												>
+													<div className="py-1">
+														<p className="text-xs font-bold uppercase">
+															menunggu
+														</p>
+													</div>
+												</CustomTag>
+											)}
+
+											{proposal.latest_status === "Dibatalkan" && (
+												<CustomTag
+													classNames={`pr-8  ${getTagColorForProposal(
+														"Dibatalkan",
+													)}`}
+												>
+													<div className="py-1">
+														<p className="text-xs font-bold uppercase">
+															dibatalkan
+														</p>
+													</div>
+												</CustomTag>
+											)}
+
+											{/* Status: Revisi */}
+											<CustomTag
+												classNames={`pr-3 ${getTagColorForProposal(
+													"Revisi",
+												)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
+											>
+												<div className="flex justify-between gap-4">
+													<div className="my-auto">
+														<p className="text-xs font-bold uppercase">
+															revisi
+														</p>
+													</div>
+													<p className="rounded-[30px] bg-white px-[7px] py-1 text-xs font-semibold text-tight-blue">
+														Ke-
+														{proposal.approval_revision_count}
+													</p>
+												</div>
+											</CustomTag>
+											{/* Status: Disetujui or Ditolak */}
+											<CustomTag
+												classNames={`pr-8 uppercase ${getTagColorForProposal(
+													proposal.latest_status,
+												)} ${proposal.latest_status === "Disetujui" || proposal.latest_status === "Ditolak" ? "block" : "hidden"}`}
+											>
+												<div className="py-1">
+													<p className="text-xs font-bold uppercase">
+														{proposal.latest_status}
+													</p>
+												</div>
+											</CustomTag>
+										</div>
+									</CustomCard>
+								</Link>
+							))}
+						</div>
+						{activity_for_dashboard?.length > 0 && (
+							<div className="px-5 space-y-4">
+								<p className="text-left font-quicksand font-bold">
+									Update Kegiatan
+								</p>
+								<div className="flex flex-col items-start gap-3 overflow-x-auto">
+									<div className="flex gap-4">
+										{activity_for_dashboard.map((activity) => (
+											<div
+												key={activity.app_id}
+												className={`rounded-[17px] w-[245px] max-w-[245px] border font-inter p-5 space-y-4 ${getBackgroundColor(activity.percentage)}`}
+											>
+												<p className={"m-0  flex flex-col"}>
+													<span
+														className={
+															"font-be-vietnam-pro font-light text-gray-500"
+														}
+													>
+														Progress
+													</span>
+													<span
+														className={`text-[80px] font-extrabold ${getFontColor(activity.percentage)}`}
+													>
+														{activity.percentage}%
+													</span>
+												</p>
+
+												<p className="text-2xl font-extrabold truncate">
+													{activity.name}
+												</p>
+
+												<div>
+													<p className="text-gray-500 text-sm">Mitra</p>
+													<p>{activity.partner_name}</p>
+												</div>
+
+												<div className="flex justify-between">
+													<div>
+														<p className="text-gray-500 text-sm">Mulai</p>
+														<p className="text-gray-500 text-sm">
+															{formatDate(activity.start_date, {
+																dateStyle: "medium",
+															})}
+														</p>
+													</div>
+													<div>
+														<p className="text-gray-500 text-sm">Selesai</p>
+														<p className="text-gray-500 text-sm">
+															{formatDate(activity.end_date, {
+																dateStyle: "medium",
+															})}
+														</p>
+													</div>
+												</div>
+											</div>
+										))}
+									</div>
+								</div>
+							</div>
+						)}
 					</div>
 				</div>
 			</MobileLayout>

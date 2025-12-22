@@ -274,7 +274,8 @@ class CooperativeContractRepository
                 'partner_position',
                 'funding_type',
                 'cooperation_value',
-                'latest_status'
+                'latest_status',
+                'finalization_deadline'
             )
             ->first();
     }

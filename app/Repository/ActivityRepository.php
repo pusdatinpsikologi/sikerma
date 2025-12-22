@@ -45,6 +45,30 @@ class ActivityRepository
             ->all();
     }
 
+    public function getAllActivitiesForDashboard(): array
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms', 'partner', 'lists'])
+            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+                $query->whereHas('users', function ($query) use ($loggedInUser) {
+                    $query->where('activity_accounts.user_id', $loggedInUser->id);
+                });
+            })
+            ->orderBy('id', 'desc')
+            ->select([
+                'id',
+                'app_id',
+                'partner_id',
+                'cooperative_contract_id',
+                'name',
+                'start_date',
+                'end_date',
+            ])
+            ->limit(5)
+            ->get()
+            ->all();
+    }
+
     public function getActivityByID(string $app_id): Activity
     {
         return Activity::with(['cooperativeContract', 'users', 'lists', 'documentations'])

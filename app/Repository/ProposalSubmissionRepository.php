@@ -623,7 +623,7 @@ class ProposalSubmissionRepository
     }
 
     // from iniator only
-    public function getAllProposalFromInitiator(Request $request): array
+    public function getAllProposalFromInitiator(): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
@@ -862,5 +862,60 @@ class ProposalSubmissionRepository
                 'latest_status',
             )
             ->first();
+    }
+
+    // from iniator only
+    public function getAllProposalFromInitiatorForDashboard(): array
+    {
+        return ProposalSubmission::with([
+            'users:id,app_id,partner_id,name,email,occupation,phone_number',
+            'personInCharges',
+            'listOfDocuments',
+            'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
+        ])
+            ->whereHas('users', function ($query) {
+                $query->where('users.id', auth()->guard('web')->user()->id);
+            })
+            ->withTrashed()
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'created_at',
+                'cooperation_name',
+                'cooperation_area',
+                'cooperation_activity',
+                'submission_response_deadline',
+                'latest_status',
+            )
+            ->limit(2)
+            ->get()
+            ->all();
+    }
+
+    // from supervisor, approver, and admin only
+    public function getAllProposalExceptInitiatorForDashboard(): array
+    {
+        return ProposalSubmission::with([
+            'users:id,app_id,partner_id,name,email,occupation,phone_number',
+            'personInCharges',
+            'listOfDocuments',
+            'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
+        ])
+            ->withTrashed()
+            ->select(
+                'id',
+                'app_id',
+                'code',
+                'created_at',
+                'cooperation_name',
+                'cooperation_area',
+                'cooperation_activity',
+                'submission_response_deadline',
+                'latest_status',
+            )
+            ->limit(2)
+            ->get()
+            ->all();
     }
 }
