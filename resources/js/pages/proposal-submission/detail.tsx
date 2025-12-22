@@ -53,7 +53,10 @@ export default function ProposalSubmissionDetail() {
 		) {
 			return "bg-blue-pale shadow-blue-card";
 		}
-		if (proposal_submission.latest_status === "Ditolak") {
+		if (
+			proposal_submission.latest_status === "Ditolak" ||
+			proposal_submission.latest_status === "Dibatalkan"
+		) {
 			return "bg-red-pale shadow-red-card";
 		}
 	};
@@ -65,7 +68,7 @@ export default function ProposalSubmissionDetail() {
 		if (status === "Menunggu Persetujuan" || status === "Revisi") {
 			return "bg-tight-blue";
 		}
-		if (status === "Ditolak") {
+		if (status === "Ditolak" || status === "Dibatalkan") {
 			return "bg-warm-red-hover";
 		}
 	};
@@ -74,7 +77,7 @@ export default function ProposalSubmissionDetail() {
 		if (status === "Disetujui") {
 			return "text-dallas-green";
 		}
-		if (status === "Ditolak") {
+		if (status === "Ditolak" || status === "Dibatalkan") {
 			return "text-warm-red";
 		}
 	};

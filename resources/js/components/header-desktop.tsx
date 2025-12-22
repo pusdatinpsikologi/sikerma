@@ -11,6 +11,7 @@ import type { NotificationInterface } from "@/types";
 import parse from "html-react-parser";
 import CustomCard from "./custom-card";
 import { router } from "@inertiajs/react";
+import CustomTag from "./custom-tag";
 
 export default function HeaderDesktop({
 	isAuthenticated,
@@ -21,21 +22,56 @@ export default function HeaderDesktop({
 	isAuthenticated: boolean;
 	classNames?: string;
 	isDashboard?: boolean;
-	notifications?: NotificationInterface[] | undefined;
+	notifications?: NotificationInterface | undefined;
 }) {
-	const getBackgroundColorCard = (notification_title: string) => {
-		if (notification_title === "Disetujui") {
+	console.log(notifications);
+	const getBackgroundColorCard = (type: string) => {
+		if (type === "Usulan Disetujui") {
 			return "bg-green-pale shadow-green-card";
 		}
-		if (
-			notification_title === "<b>Usulan Baru</b>" ||
-			notification_title === "Revisi"
-		) {
+		if (type === "Usulan Baru" || type === "Revisi") {
 			return "bg-blue-pale shadow-blue-card";
 		}
-		if (notification_title === "<b>Usulan Dibatalkan Pengaju</b>") {
+		if (
+			type === "Usulan Dibatalkan Pengaju" ||
+			type === "Usulan Masuk Tenggat Waktu"
+		) {
 			return "bg-red-pale shadow-red-card";
 		}
+
+		if (type === "Usulan akan Tenggat Waktu") {
+			return "bg-yellow-pale shadow-yellow-card";
+		}
+	};
+
+	const getIconBasedOnNotificationType = (type: string) => {
+		if (type === "Usulan akan Tenggat Waktu") {
+			return (
+				<img
+					src="/warning-dialog.svg"
+					alt="Warning Confirmation Icon"
+					className="my-auto h-[27px] w-[27px]"
+				/>
+			);
+		}
+
+		if (type === "Usulan Masuk Tenggat Waktu") {
+			return (
+				<img
+					src="/warning-red.svg"
+					alt="Warning Deadline Icon"
+					className="my-auto h-[27px] w-[27px]"
+				/>
+			);
+		}
+
+		return (
+			<img
+				src="/doc.svg"
+				alt="Doc Icon"
+				className="my-auto h-[19px] w-[19px]"
+			/>
+		);
 	};
 
 	const getRedirectPageURL = (notification_title: string) => {
@@ -44,14 +80,27 @@ export default function HeaderDesktop({
 		}
 	};
 
-	const getTabName = (notification_title: string) => {
-		if (notification_title.includes("Usulan")) {
+	const getTabName = (type: string) => {
+		if (
+			type === "Usulan Baru" ||
+			type === "Usulan akan Tenggat Waktu" ||
+			type === "Usulan Masuk Tenggat Waktu" ||
+			type === "Usulan Dibatalkan Pengaju" ||
+			type === "Usulan Dibatalkan Otomatis" ||
+			type === "Usulan Telah Direvisi" ||
+			type === "Permintaan Revisi Usulan" ||
+			type === "Usulan Disetujui" ||
+			type === "Usulan Ditolak"
+		) {
 			return "pengajuan";
+		}
+		if (type.includes("Kontrak")) {
+			return "kontrak";
 		}
 	};
 
-	const unread_notification = notifications?.filter(
-		(notification) => notification.read_at === null,
+	const unread_notification = notifications?.detail?.filter(
+		(detail) => detail.read_at === null,
 	);
 
 	return (
@@ -97,46 +146,51 @@ export default function HeaderDesktop({
 								</SheetTrigger>
 								<SheetContent className="sm:max-w-[450px] p-4">
 									<SheetHeader>
-										<SheetTitle className="font-bold text-3xl">
-											Notifikasi
-										</SheetTitle>
+										<div className="flex gap-3">
+											<SheetTitle className="font-bold text-3xl">
+												Notifikasi
+											</SheetTitle>
+
+											<CustomTag classNames="bg-[#EB0000] w-fit p-2">
+												<p className="text-[13px]">
+													{notifications?.unread_notification} belum dibaca
+												</p>
+											</CustomTag>
+										</div>
 										<SheetDescription hidden />
 									</SheetHeader>
-									{notifications?.map((notification) => (
+									{notifications?.detail?.map((detail) => (
 										<button
-											key={notification.app_id}
+											key={detail.app_id}
 											type="button"
 											className="space-y-2 focus:outline-none focus:ring-0 focus:ring-offset-0 cursor-pointer"
 											onClick={() => {
-												if (notification.read_at === null) {
-													router.post(`/notif/${notification.app_id}/read`, {
-														url: getRedirectPageURL(notification.title),
-														tab: getTabName(notification.title),
+												if (detail.read_at === null) {
+													router.post(`/notif/${detail.app_id}/read`, {
+														url: getRedirectPageURL(detail.title),
+														tab: getTabName(detail.type),
 													});
 												}
 											}}
 										>
 											<CustomCard
-												className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(notification.title)}`}
+												className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(detail.type)}`}
 											>
 												<div className="flex gap-5">
-													<img
-														src="/doc.svg"
-														alt="Doc Icon"
-														className="my-auto h-[19px] w-[19px]"
-													/>
+													{getIconBasedOnNotificationType(detail.title)}
+
 													<p className="text-[17px] font-medium">
-														{parse(notification.title)}
+														{parse(detail.title)}
 													</p>
-													{notification.read_at === null && (
+													{detail.read_at === null && (
 														<div className="w-2.5 h-2.5 bg-[#EB0000] rounded-full my-auto" />
 													)}
 												</div>
-												<p className="text-sm text-meteorite text-justify">
-													{parse(notification.body)}
+												<p className="text-sm text-meteorite text-left">
+													{parse(detail.body)}
 												</p>
 												<p className="text-right text-light-gray text-sm">
-													{notification.created_at_human}
+													{detail.created_at_human}
 												</p>
 											</CustomCard>
 										</button>

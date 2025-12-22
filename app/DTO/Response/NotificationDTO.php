@@ -32,6 +32,7 @@ class NotificationDTO
     public static function fromCollection(array $notifications): ?array
     {
         $loggedInUser = auth()->guard('web')->user();
+
         $notifications = array_map(function ($notification) use ($loggedInUser) {
             $notification_belong_to_user = $notification->users()->wherePivot('user_id', $loggedInUser->id)->first();
             $notification->app_id = $notification_belong_to_user->pivot->app_id;
@@ -40,6 +41,13 @@ class NotificationDTO
             return self::fromModel($notification);
         }, $notifications);
 
-        return $notifications;
+        $unread_notification = array_filter($notifications, function ($notification) {
+            return $notification->read_at === null;
+        });
+
+        return [
+            'unread_notification' => count($unread_notification),
+            'detail' => $notifications
+        ];
     }
 }

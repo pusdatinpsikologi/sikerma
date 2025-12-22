@@ -26,10 +26,14 @@ class SendProposalDeadline implements ShouldQueue
 
     public function createNotificationForApproverBeforeDeadline($proposal, $approver)
     {
+        $formattedDate = Carbon::parse($proposal->submission_response_deadline)
+            ->setTimezone('Asia/Jakarta')
+            ->format('d/m/Y');
+
         $notification = Notification::create([
             'type' => 'Usulan akan Tenggat Waktu',
             'title' => '<b>Usulan akan Tenggat Waktu</b>',
-            'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> akan mencapai tenggat waktu pada <b>$proposal->submission_response_deadline</b>. Mohon segera ditindaklanjuti.",
+            'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> akan mencapai tenggat waktu pada <b>$formattedDate</b>. Mohon segera ditindaklanjuti.",
             'created_by' => "system",
         ]);
         $notification->users()->attach([$approver->id], ['created_by' => "system"]);

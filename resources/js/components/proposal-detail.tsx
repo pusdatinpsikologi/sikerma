@@ -67,7 +67,10 @@ export default function ProposalDetail({
 		) {
 			return "bg-blue-pale shadow-blue-card";
 		}
-		if (proposal.latest_status === "Ditolak") {
+		if (
+			proposal.latest_status === "Ditolak" ||
+			proposal.latest_status === "Dibatalkan"
+		) {
 			return "bg-red-pale shadow-red-card";
 		}
 	};
@@ -79,7 +82,7 @@ export default function ProposalDetail({
 		if (status === "Menunggu Persetujuan" || status === "Revisi") {
 			return "bg-tight-blue";
 		}
-		if (status === "Ditolak") {
+		if (status === "Ditolak" || status === "Dibatalkan") {
 			return "bg-warm-red";
 		}
 	};
@@ -182,37 +185,62 @@ export default function ProposalDetail({
 								</div>
 							)}
 
-							<CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
-								{/* Status: Menunggu Persetujuan */}
-								<div className="space-y-2">
-									<button
-										type="button"
-										className="w-full"
-										onClick={() => {
-											if (user_role === "approver") {
-												onClickStatus(latest_pending_approval.status);
-											}
-										}}
-									>
-										<CustomTag
-											classNames={`px-2 ${getTagColor("Menunggu Persetujuan")}`}
+							{proposal.approval_logs.length >= 1 && (
+								<CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
+									{/* Status: Menunggu Persetujuan */}
+									<div className="space-y-2">
+										<button
+											type="button"
+											className="w-full"
+											onClick={() => {
+												if (user_role === "approver") {
+													onClickStatus(latest_pending_approval.status);
+												}
+											}}
 										>
-											<p className="truncate text-[10px] font-semibold">
-												<span className="uppercase">menunggu</span>{" "}
-												{proposal.pending_approvals.length > 1 && (
-													<>
-														Ke-
-														{proposal.pending_approvals?.length}
-													</>
+											<CustomTag
+												classNames={`px-2 ${getTagColor("Menunggu Persetujuan")}`}
+											>
+												<p className="truncate text-[10px] font-semibold">
+													<span className="uppercase">menunggu</span>{" "}
+													{proposal.pending_approvals.length > 1 && (
+														<>
+															Ke-
+															{proposal.pending_approvals?.length}
+														</>
+													)}
+												</p>
+											</CustomTag>
+										</button>
+										<p className="text-[10px] font-semibold text-meteorite">
+											{formatApprovalDate(latest_pending_approval?.created_at)}
+										</p>
+									</div>
+								</CustomCard>
+							)}
+
+							{proposal.approval_logs.length === 1 &&
+								proposal.latest_status === "Dibatalkan" && (
+									<CustomCard className="h-[120px] max-h-[120px] space-y-4 px-5 py-[15px]">
+										{/* Status: Dibatalkan */}
+										<div className="space-y-2">
+											<button type="button" className="w-full">
+												<CustomTag
+													classNames={`px-2 ${getTagColor("Dibatalkan")}`}
+												>
+													<p className="truncate text-[10px] font-semibold">
+														<span className="uppercase">dibatalkan</span>{" "}
+													</p>
+												</CustomTag>
+											</button>
+											<p className="text-[10px] font-semibold text-meteorite">
+												{formatApprovalDate(
+													latest_pending_approval?.created_at,
 												)}
 											</p>
-										</CustomTag>
-									</button>
-									<p className="text-[10px] font-semibold text-meteorite">
-										{formatApprovalDate(latest_pending_approval?.created_at)}
-									</p>
-								</div>
-							</CustomCard>
+										</div>
+									</CustomCard>
+								)}
 						</div>
 
 						<div

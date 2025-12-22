@@ -11,7 +11,7 @@ export default function DesktopLayout({
 	children: React.ReactNode;
 	isUseDefaultNavigation?: boolean;
 	isDashboard?: boolean;
-	notifications?: NotificationInterface[] | undefined;
+	notifications?: NotificationInterface | undefined;
 }) {
 	return (
 		<div className="hidden lg:block">

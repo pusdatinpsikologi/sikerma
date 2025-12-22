@@ -761,6 +761,9 @@ export default function AddCooperativeContract() {
 																? format(paymentTerm.due_date, "dd/MM/yyyy")
 																: "Pilih"
 														}
+														disabled={(date) =>
+															date < new Date(new Date().setHours(0, 0, 0, 0))
+														}
 														selected={paymentTerm.due_date ?? undefined}
 														onSelect={(value) => {
 															handlePaymentTermChange(

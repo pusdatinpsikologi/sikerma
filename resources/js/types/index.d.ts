@@ -666,12 +666,16 @@ interface TooltipProps {
 }
 
 export interface NotificationInterface {
-	app_id: string;
-	title: string;
-	body: string;
-	created_at: Date;
-	created_at_human: string;
-	read_at: Date;
+	unread_notification: number;
+	detail: {
+		app_id: string;
+		title: string;
+		body: string;
+		type: string;
+		created_at: Date;
+		created_at_human: string;
+		read_at: Date;
+	}[];
 }
 
 export interface DashboardInterface {
@@ -742,6 +746,6 @@ export interface SharedInterface {
 	activityTab: string;
 	contractTab: string;
 	dashboard: DashboardInterface;
-	notifications: NotificationInterface[];
+	notifications: NotificationInterface;
 	[key: string]: unknown;
 }

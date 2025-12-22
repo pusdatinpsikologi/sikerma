@@ -228,6 +228,21 @@ export default function CooperativeContract() {
 														</div>
 													</CustomTag>
 												)}
+
+												{proposal.latest_status === "Dibatalkan" && (
+													<CustomTag
+														classNames={`pr-8  ${getTagColorForProposal(
+															"Dibatalkan",
+														)}`}
+													>
+														<div className="py-1">
+															<p className="text-xs font-bold uppercase">
+																dibatalkan
+															</p>
+														</div>
+													</CustomTag>
+												)}
+
 												{/* Status: Revisi */}
 												<CustomTag
 													classNames={`pr-3 ${getTagColorForProposal(
