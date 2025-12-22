@@ -482,6 +482,7 @@ export default function AddCooperativeContract() {
 										}
 										onSelect={(date) => {
 											setData("start_contract", date);
+											setData("end_contract", undefined);
 											setOpenStartContract(false);
 										}}
 									>

@@ -39,30 +39,30 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withSchedule(function (Schedule $schedule) {
         // send email notification for proposal deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendProposalDeadline())->daily();
+        $schedule->job(new SendProposalDeadline())->daily();
 
         // send email notification for proposal deadline H++
-        // $schedule->job(new CanceledProposalAutomatically())->daily();
+        $schedule->job(new CanceledProposalAutomatically())->daily();
 
         // send email notification for contract deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendContractDeadline())->daily();
+        $schedule->job(new SendContractDeadline())->daily();
 
         // send email notification for contract deadline H++
-        // $schedule->job(new SendContractDeadlineAfter())->daily();
+        $schedule->job(new SendContractDeadlineAfter())->daily();
 
         // send email notification for contract ended H-3, H-2, H-1
-        // $schedule->job(new SendContractEnded())->daily();
+        $schedule->job(new SendContractEnded())->daily();
 
         // send email notification for activity deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendActivityDeadline())->daily();
+        $schedule->job(new SendActivityDeadline())->daily();
 
         // send email nofication for activity deadline H++
-        // $schedule->job(new SendActivityDeadlineAfter())->daily();
+        $schedule->job(new SendActivityDeadlineAfter())->daily();
 
         // send email notification for payment deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendPaymentDeadline())->daily();
+        $schedule->job(new SendPaymentDeadline())->daily();
 
         //  send email notification for payment deadline H++
-        // $schedule->job(new SendPaymentDeadlineAfter())->daily();
+        $schedule->job(new SendPaymentDeadlineAfter())->daily();
     })
     ->withExceptions(function (Exceptions $exceptions) {})->create();

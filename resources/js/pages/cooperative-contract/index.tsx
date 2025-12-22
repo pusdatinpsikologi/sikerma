@@ -203,7 +203,7 @@ export default function CooperativeContract() {
 													})}
 												</p>
 												<p className="text-[11px] opacity-50">
-													Tenggat:
+													Tenggat:{" "}
 													{formatDate(proposal.submission_response_deadline, {
 														dateStyle: "medium",
 													})}
@@ -388,7 +388,7 @@ export default function CooperativeContract() {
 													})}
 												</p>
 												<p className="text-[11px] opacity-50">
-													Diperbaharui:
+													Diperbaharui:{" "}
 													{formatDate(contract.updated_at, {
 														dateStyle: "medium",
 													})}
@@ -655,13 +655,13 @@ export default function CooperativeContract() {
 
 										<div className="flex justify-between border-t border-t-gray-smooth pt-2">
 											<p className="text-[11px] opacity-50">
-												Tenggat:
+												Tenggat:{" "}
 												{formatDate(contract.finalization_deadline, {
 													dateStyle: "medium",
 												})}
 											</p>
 											<p className="text-[11px] opacity-50">
-												Diperbaharui:
+												Diperbaharui:{" "}
 												{formatDate(contract.updated_at, {
 													dateStyle: "medium",
 												})}

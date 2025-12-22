@@ -24,7 +24,6 @@ export default function HeaderDesktop({
 	isDashboard?: boolean;
 	notifications?: NotificationInterface | undefined;
 }) {
-	console.log(notifications);
 	const getBackgroundColorCard = (type: string) => {
 		if (type === "Usulan Disetujui") {
 			return "bg-green-pale shadow-green-card";
@@ -39,13 +38,13 @@ export default function HeaderDesktop({
 			return "bg-red-pale shadow-red-card";
 		}
 
-		if (type === "Usulan akan Tenggat Waktu") {
+		if (type === "Usulan akan Tenggat Waktu" || type === "Kontrak Deadline") {
 			return "bg-yellow-pale shadow-yellow-card";
 		}
 	};
 
 	const getIconBasedOnNotificationType = (type: string) => {
-		if (type === "Usulan akan Tenggat Waktu") {
+		if (type === "Usulan akan Tenggat Waktu" || type === "Kontrak Deadline") {
 			return (
 				<img
 					src="/warning-dialog.svg"
@@ -75,8 +74,18 @@ export default function HeaderDesktop({
 	};
 
 	const getRedirectPageURL = (notification_title: string) => {
-		if (notification_title.includes("Usulan")) {
+		if (
+			notification_title.includes("Usulan") ||
+			notification_title.includes("Kontrak")
+		) {
 			return "cooperative-contracts";
+		}
+
+		if (
+			notification_title.includes("Kegiatan") ||
+			notification_title.includes("Pembayaran")
+		) {
+			return "activities";
 		}
 	};
 
@@ -96,6 +105,9 @@ export default function HeaderDesktop({
 		}
 		if (type.includes("Kontrak")) {
 			return "kontrak";
+		}
+		if (type.includes("Jatuh Tempo")) {
+			return "pembayaran";
 		}
 	};
 
@@ -144,7 +156,7 @@ export default function HeaderDesktop({
 										</div>
 									</div>
 								</SheetTrigger>
-								<SheetContent className="sm:max-w-[450px] p-4">
+								<SheetContent className="sm:max-w-[500px] p-4 overflow-y-auto">
 									<SheetHeader>
 										<div className="flex gap-3">
 											<SheetTitle className="font-bold text-3xl">
@@ -174,10 +186,10 @@ export default function HeaderDesktop({
 											}}
 										>
 											<CustomCard
-												className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(detail.type)}`}
+												className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(detail.type)} `}
 											>
 												<div className="flex gap-5">
-													{getIconBasedOnNotificationType(detail.title)}
+													{getIconBasedOnNotificationType(detail.type)}
 
 													<p className="text-[17px] font-medium">
 														{parse(detail.title)}
