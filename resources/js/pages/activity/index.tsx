@@ -372,7 +372,7 @@ export default function Activities() {
 					</div>
 
 					{tab === "kegiatan" && (
-						<div className="grid grid-cols-2">
+						<div className="grid grid-cols-2 gap-[15px]">
 							{activities?.map((item) => {
 								return (
 									<Link

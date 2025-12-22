@@ -517,7 +517,7 @@ export default function CooperativeContract() {
 					<div
 						className={`${contractTab === "pengajuan" ? "block space-y-4" : "hidden"}`}
 					>
-						<div className="grid grid-cols-2 gap-10">
+						<div className="grid grid-cols-2 gap-[15px]">
 							{proposal_submissions?.map((proposal) => (
 								<Link
 									href={`/proposal-submission/${proposal.app_id}`}
