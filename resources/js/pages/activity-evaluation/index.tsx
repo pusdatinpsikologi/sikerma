@@ -8,7 +8,7 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate, getRatingText, getTagColorByRating } from "@/lib/utils";
-import type { SharedInterface } from "@/types";
+import type { FilterInterface, SharedInterface } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 
 export default function ActivityEvaluation() {
@@ -22,19 +22,19 @@ export default function ActivityEvaluation() {
 		);
 	}, 300);
 
-	const getListOfStatusByTab = (tab: string) => {
-		if (tab === "evaluasi") {
-			return [
-				{
-					id: "Belum Dimulai",
-					value: "Belum Dimulai",
-					name: "Belum Dimulai",
-				},
-				{ id: "Berlangsung", value: "Berlangsung", name: "Berlangsung" },
-				{ id: "Terlambat", value: "Terlambat", name: "Terlambat" },
-				{ id: "Selesai", value: "Selesai", name: "Selesai" },
-			];
-		}
+	const getListOfArea = (tab: string) => {
+		return [
+			{
+				id: "Akademik",
+				value: "Akademik",
+				name: "Akademik",
+			},
+			{
+				id: "Non Akademik",
+				value: "Non Akademik",
+				name: "Non Akademik",
+			},
+		];
 	};
 
 	return (
@@ -94,34 +94,8 @@ export default function ActivityEvaluation() {
 							/>
 							{activityTab !== "mitra" && (
 								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "inisiator_eksekutor",
-											value: "inisiator_eksekutor",
-											name: "Inisiator",
-										},
-										{
-											id: "eksekutor",
-											value: "eksekutor",
-											name: "Eksekutor",
-										},
-										{
-											id: "approver",
-											value: "approver",
-											name: "Approver",
-										},
-										{
-											id: "supervisor",
-											value: "supervisor",
-											name: "Supervisor",
-										},
-										{
-											id: "admin",
-											value: "admin",
-											name: "Admin",
-										},
-									]}
+									placeholder="Semua Area"
+									items={getListOfArea(activityTab) as FilterInterface[]}
 									className="my-auto w-1/3"
 									onValueChange={(e) =>
 										router.get(
