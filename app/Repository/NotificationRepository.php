@@ -15,7 +15,9 @@ class NotificationRepository
         $loggedInUser = auth()->guard('web')->user();
         return Notification::with('users')
             ->whereHas('users', function ($query) use ($loggedInUser) {
-                $query->where('user_id', $loggedInUser->id);
+                if ($loggedInUser !== null) {
+                    $query->where('user_id', $loggedInUser->id);
+                }
             })
             ->select('id', 'app_id', 'type', 'title', 'body', 'created_at')
             ->orderBy('created_at', 'desc')

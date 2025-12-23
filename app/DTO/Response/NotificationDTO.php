@@ -33,6 +33,9 @@ class NotificationDTO
     {
         $loggedInUser = auth()->guard('web')->user();
 
+        if ($loggedInUser === null) {
+            return [];
+        }
         $notifications = array_map(function ($notification) use ($loggedInUser) {
             $notification_belong_to_user = $notification->users()->wherePivot('user_id', $loggedInUser->id)->first();
             $notification->app_id = $notification_belong_to_user->pivot->app_id;
