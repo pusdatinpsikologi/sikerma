@@ -72,6 +72,9 @@ class PartnerRepository
             ->when($request->search, function ($query) use ($request) {
                 $query->whereLike('name', '%' . $request->search . '%');
             })
+            ->when($request->filter, function ($query) use ($request) {
+                $query->where('rating->description', 'like', '%' . $request->filter . '%');
+            })
             ->select(
                 'id',
                 'app_id',

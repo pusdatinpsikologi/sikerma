@@ -10,9 +10,13 @@ import MobileLayout from "@/layouts/mobile-layout";
 import type { SharedInterface } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 import CustomPagination from "@/components/custom-pagination";
+import { Check } from "lucide-react";
+import { useState } from "react";
 
 export default function Actor() {
 	const { users, userTab } = usePage<SharedInterface>().props;
+	const [selected, setSelected] = useState("");
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/user?tab=${userTab}`,
@@ -25,6 +29,14 @@ export default function Actor() {
 		router.get(
 			`/user?tab=${userTab}`,
 			{ page: page },
+			{ preserveState: true, preserveScroll: true },
+		);
+	};
+
+	const filterPartner = (category: string) => {
+		router.get(
+			`/user?tab=${userTab}`,
+			{ filter: category },
 			{ preserveState: true, preserveScroll: true },
 		);
 	};
@@ -88,7 +100,7 @@ export default function Actor() {
 										name: "Civitas",
 									},
 								]}
-								defaultValue="staff"
+								defaultValue={userTab}
 								onValueChange={(e) => {
 									router.get(
 										"/user",
@@ -99,7 +111,7 @@ export default function Actor() {
 										},
 									);
 								}}
-								className="w-full"
+								className="w-1/2 max-w-[1/2]"
 								classNameTrigger="cursor-pointer"
 							/>
 							{userTab !== "mitra" && (
@@ -132,7 +144,7 @@ export default function Actor() {
 											name: "Admin",
 										},
 									]}
-									className="my-auto w-1/3"
+									className="my-auto w-1/3 flex justify-end gap-4"
 									onValueChange={(e) =>
 										router.get(
 											"/user",
@@ -144,6 +156,80 @@ export default function Actor() {
 										)
 									}
 								/>
+							)}
+							{userTab === "mitra" && (
+								<div className="flex items-center justify-end gap-2 w-1/3">
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Sangat Baik");
+												filterPartner("Sangat Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Sangat Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Baik");
+												filterPartner("Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Cukup");
+												filterPartner("Cukup");
+											}}
+											className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Cukup" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Kurang Baik");
+												filterPartner("Kurang Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Kurang Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Sangat Kurang");
+												filterPartner("Sangat Kurang");
+											}}
+											className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Sangat Kurang" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+								</div>
 							)}
 						</div>
 					</div>
@@ -258,8 +344,8 @@ export default function Actor() {
 										</div>
 
 										<div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
-											<CustomTag classNames="bg-lime-green w-full py-2 px-[15px]">
-												<p className="text-xs font-semibold text-white">
+											<CustomTag classNames="bg-mist-grey w-full py-2 px-[15px]">
+												<p className="text-xs font-semibold text-meteorite">
 													BELUM ADA PENILAIAN
 												</p>
 											</CustomTag>

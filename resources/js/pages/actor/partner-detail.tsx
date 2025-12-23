@@ -29,12 +29,12 @@ export default function ActorPartnerDetail() {
 				</div>
 			</MobileLayout>
 			<DesktopLayout>
-				<div className="flex flex-col gap-10 overflow-auto px-[180px] pb-44">
-					<div className="w-fit">
+				<div className="flex flex-col gap-8 px-[180px] py-10">
+					<div>
 						<CustomBreadcrumbDesktop
 							text="Daftar Mitra"
 							className="text-blue-process"
-							href="/user"
+							href="/user?tab=mitra"
 						/>
 						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 							{partner.name}
