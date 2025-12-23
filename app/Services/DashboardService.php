@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\DTO\Response\DashboardDTO;
-use App\DTO\Response\NotificationDTO;
 use App\Repository\DashboardRepository;
 
 class DashboardService
@@ -27,16 +26,5 @@ class DashboardService
             'contracts' => $contracts,
             'activities' => $activities,
         ]);
-    }
-
-    public function getAllNotifications()
-    {
-        $notifications = $this->dashboardRepository->getAllNotifications();
-        return NotificationDTO::fromCollection($notifications);
-    }
-
-    public function markNotificationAsRead(string $app_id)
-    {
-        return $this->dashboardRepository->markNotificationAsRead($app_id);
     }
 }

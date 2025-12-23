@@ -446,6 +446,8 @@ export interface ActivityEvaluation {
 	pic_name: string;
 	status: string;
 	result: number;
+	cooperation_area: string;
+	cooperation_activity: string;
 }
 
 export interface ActivityEvaluationDetail {

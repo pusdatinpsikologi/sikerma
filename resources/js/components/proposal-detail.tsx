@@ -109,7 +109,7 @@ export default function ProposalDetail({
 
 	return (
 		<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
-			<CustomHeader name="Detail Pengajuan" path={path} />
+			<CustomHeader name="Detail Pengajuan" />
 
 			<div className="space-y-[15px] px-5">
 				<div className="flex flex-wrap justify-between">

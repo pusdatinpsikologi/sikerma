@@ -105,10 +105,7 @@ export default function CooperativeContractDetailInReview() {
 			<MobileLayout>
 				<div className="relative lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
-						<CustomHeader
-							name="Review Kontrak"
-							path="/cooperative-contract?tab=kontrak"
-						/>
+						<CustomHeader name="Review Kontrak" />
 
 						<div className="space-y-4 px-5">
 							<CustomTag classNames="bg-green-light text-dallas-green">

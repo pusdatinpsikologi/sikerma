@@ -9,18 +9,12 @@ import { formatDate } from "@/lib/utils";
 import PieChart from "@/components/pie-chart";
 import Search from "@/components/search";
 import { useDebounce } from "@/hooks/use-debounce";
-import CustomFilter from "@/components/custom-filter";
 import CustomTag from "@/components/custom-tag";
-import CustomButton from "@/components/custom-button";
 
 export default function Dashboard() {
-	const {
-		auth,
-		dashboard,
-		notifications,
-		proposal_submissions,
-		activity_for_dashboard,
-	} = usePage<SharedInterface>().props;
+	const { auth, dashboard, proposal_submissions, activity_for_dashboard } =
+		usePage<SharedInterface>().props;
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			"/cooperative-contract}",
@@ -258,7 +252,7 @@ export default function Dashboard() {
 					</div>
 				</div>
 			</MobileLayout>
-			<DesktopLayout isDashboard={true} notifications={notifications}>
+			<DesktopLayout>
 				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-40">
 					<div>
 						<p className="font-inter text-sm text-blue-process">

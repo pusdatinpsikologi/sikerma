@@ -42,7 +42,7 @@ import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityDetail() {
-	const { activity, auth } = usePage<SharedInterface>().props;
+	const { activity, auth, notifications } = usePage<SharedInterface>().props;
 	const [tab, setTab] = useState("detil");
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openFinishConfirmation, setOpenFinishConfirmation] = useState(false);
@@ -246,7 +246,7 @@ export default function ActivityDetail() {
 			<MobileLayout>
 				<div className="relative lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-24 font-inter">
-						<CustomHeader name="Kegiatan" path="/activity?tab=kegiatan" />
+						<CustomHeader name="Kegiatan" />
 
 						<div className="space-y-4 px-5">
 							<div className="grid grid-cols-2">
@@ -1226,11 +1226,18 @@ export default function ActivityDetail() {
 				<div className="flex flex-col gap-5 px-[180px] py-10">
 					<div className="flex flex-col gap-8">
 						<div>
-							<CustomBreadcrumbDesktop
-								text="Kegiatan"
-								className="text-blue-process"
-								href="/activity"
-							/>
+							<button
+								type="button"
+								onClick={() => window.history.back()}
+								className="flex gap-4 cursor-pointer"
+							>
+								<img
+									src="/chevron-left-blue.svg"
+									alt="Chevron left blue"
+									className="my-auto"
+								/>
+								<p className="text-blue-process">Kegiatan</p>
+							</button>
 							<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 								Detil Kegiatan
 							</p>

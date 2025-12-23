@@ -202,10 +202,7 @@ export default function ProposalSubmissionForm() {
 			<MobileLayout>
 				<div className="relative top-10 z-20 flex items-center justify-center lg:hidden">
 					<div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
-						<CustomHeader
-							name="Pengajuan"
-							path={`${proposal_submission ? `/proposal-submission/${proposal_submission.app_id}?tab=pengajuan` : "/cooperative-contract?tab=pengajuan"}`}
-						/>
+						<CustomHeader name="Pengajuan" />
 						<form className="w-full space-y-6" onSubmit={submit}>
 							{/* COOPERATION INFORMATION ========================================================================== */}
 							<FormSection name="Informasi Kerja Sama" />

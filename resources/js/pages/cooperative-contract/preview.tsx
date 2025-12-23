@@ -38,22 +38,12 @@ export default function ContractPreview() {
 		}
 	};
 
-	const setPath = () => {
-		if (cooperative_contract_preview.latest_status === "Final") {
-			return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-finalize`;
-		}
-		if (cooperative_contract_preview.latest_status === "Aktif") {
-			return `/activity/${cooperative_contract_preview.activity_id}`;
-		}
-		return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-review`;
-	};
-
 	return (
 		<div>
 			<MobileLayout>
 				<div className="relative z-20 flex items-center justify-center lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
-						<CustomHeader name="Detil Kontrak" path={setPath()} />
+						<CustomHeader name="Detil Kontrak" />
 
 						<div className="space-y-[15px] px-5">
 							<div className="flex justify-between">

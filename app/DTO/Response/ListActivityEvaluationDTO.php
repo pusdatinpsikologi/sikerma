@@ -9,6 +9,8 @@ class ListActivityEvaluationDTO
         public readonly string $app_id,
         public readonly string $code,
         public readonly string $name,
+        public readonly string $cooperation_area,
+        public readonly string $cooperation_activity,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly string $partner_name,
@@ -26,6 +28,8 @@ class ListActivityEvaluationDTO
             $activityEvaluation->app_id,
             $activityEvaluation->code,
             $activityEvaluation->name,
+            $activityEvaluation->cooperation_area,
+            $activityEvaluation->cooperation_activity,
             $activityEvaluation->start_date,
             $activityEvaluation->end_date,
             $activityEvaluation->partner_name,
@@ -49,6 +53,8 @@ class ListActivityEvaluationDTO
             $activityEvaluation->partner_name = $executor->partner->name;
             $activityEvaluation->pic_name = $executor->name;
             $activityEvaluation->result = $finalResult;
+            $activityEvaluation->cooperation_area = $activityEvaluation->cooperativeContract->cooperation_area;
+            $activityEvaluation->cooperation_activity = $activityEvaluation->cooperativeContract->cooperation_activity;
             return self::fromModel($activityEvaluation);
         }, $activityEvaluations);
     }

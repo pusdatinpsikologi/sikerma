@@ -94,7 +94,7 @@ export default function ActivityEvaluation() {
 							/>
 							{activityTab !== "mitra" && (
 								<CustomFilter
-									placeholder="Semua Area"
+									placeholder="Semua Kerja sama"
 									items={getListOfArea(activityTab) as FilterInterface[]}
 									className="my-auto w-1/3"
 									onValueChange={(e) =>
@@ -129,6 +129,22 @@ export default function ActivityEvaluation() {
 											<div>
 												<p className="text-sm text-soft-gray">ID Kegiatan:</p>
 												<p className="text-sm font-semibold">{activity.code}</p>
+											</div>
+											<div className="grid grid-cols-2">
+												<div>
+													<p className="text-sm text-soft-gray">
+														Area Kerja sama:
+													</p>
+													<p className="text-sm font-semibold truncate">
+														{activity.cooperation_area}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Aktifitas:</p>
+													<p className="text-sm font-semibold truncate">
+														{activity.cooperation_activity}
+													</p>
+												</div>
 											</div>
 											<div className="grid grid-cols-2">
 												<div>

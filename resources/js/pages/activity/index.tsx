@@ -18,7 +18,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Activities() {
-	const { activities } = usePage<SharedInterface>().props;
+	const { activities, notifications } = usePage<SharedInterface>().props;
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
@@ -312,7 +312,7 @@ export default function Activities() {
 					</div>
 				</div>
 			</MobileLayout>
-			<DesktopLayout>
+			<DesktopLayout notifications={notifications}>
 				<div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 						Kegiatan

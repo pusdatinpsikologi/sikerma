@@ -16,12 +16,10 @@ import CustomTag from "./custom-tag";
 export default function HeaderDesktop({
 	isAuthenticated,
 	classNames,
-	isDashboard,
 	notifications,
 }: {
 	isAuthenticated: boolean;
 	classNames?: string;
-	isDashboard?: boolean;
 	notifications?: NotificationInterface | undefined;
 }) {
 	const getBackgroundColorCard = (type: string) => {
@@ -39,7 +37,7 @@ export default function HeaderDesktop({
 		}
 
 		if (type === "Usulan akan Tenggat Waktu" || type === "Kontrak Deadline") {
-			return "bg-yellow-pale shadow-yellow-card";
+			return "bg-[#FFFFED] shadow-card";
 		}
 	};
 
@@ -137,79 +135,76 @@ export default function HeaderDesktop({
 					)}
 				>
 					<div className="flex gap-8">
-						{isDashboard && (
-							<Sheet>
-								<SheetTrigger asChild>
-									<div className="pr-8 border-r border-grey-bone cursor-pointer">
-										<div className="relative">
-											{unread_notification &&
-												unread_notification?.length > 0 && (
-													<div className="w-2.5 h-2.5 bg-[#EB0000] rounded-full absolute -right-0.5 -top-0" />
-												)}
-											<div className="border-[#CADAE6] border bg-white rounded-[9px] p-2">
-												<img
-													src="/bell-icon.svg"
-													alt="Bell Icon"
-													className="w-4"
-												/>
-											</div>
+						<Sheet>
+							<SheetTrigger asChild>
+								<div className="pr-8 border-r border-grey-bone cursor-pointer">
+									<div className="relative">
+										{unread_notification && unread_notification?.length > 0 && (
+											<div className="w-2.5 h-2.5 bg-[#EB0000] rounded-full absolute -right-0.5 -top-0" />
+										)}
+										<div className="border-[#CADAE6] border bg-white rounded-[9px] p-2">
+											<img
+												src="/bell-icon.svg"
+												alt="Bell Icon"
+												className="w-4"
+											/>
 										</div>
 									</div>
-								</SheetTrigger>
-								<SheetContent className="sm:max-w-[500px] p-4 overflow-y-auto">
-									<SheetHeader>
-										<div className="flex gap-3">
-											<SheetTitle className="font-bold text-3xl">
-												Notifikasi
-											</SheetTitle>
+								</div>
+							</SheetTrigger>
+							<SheetContent className="sm:max-w-[500px] p-4 overflow-y-auto">
+								<SheetHeader>
+									<div className="flex gap-3">
+										<SheetTitle className="font-bold text-3xl">
+											Notifikasi
+										</SheetTitle>
 
-											<CustomTag classNames="bg-[#EB0000] w-fit p-2">
-												<p className="text-[13px]">
-													{notifications?.unread_notification} belum dibaca
-												</p>
-											</CustomTag>
-										</div>
-										<SheetDescription hidden />
-									</SheetHeader>
-									{notifications?.detail?.map((detail) => (
-										<button
-											key={detail.app_id}
-											type="button"
-											className="space-y-2 focus:outline-none focus:ring-0 focus:ring-offset-0 cursor-pointer"
-											onClick={() => {
-												if (detail.read_at === null) {
-													router.post(`/notif/${detail.app_id}/read`, {
-														url: getRedirectPageURL(detail.title),
-														tab: getTabName(detail.type),
-													});
-												}
-											}}
+										<CustomTag classNames="bg-[#EB0000] w-fit p-2">
+											<p className="text-[13px]">
+												{notifications?.unread_notification} belum dibaca
+											</p>
+										</CustomTag>
+									</div>
+									<SheetDescription hidden />
+								</SheetHeader>
+								{notifications?.detail?.map((detail) => (
+									<button
+										key={detail.app_id}
+										type="button"
+										className="space-y-2 focus:outline-none focus:ring-0 focus:ring-offset-0 cursor-pointer"
+										onClick={() => {
+											if (detail.read_at === null) {
+												router.post(`/notif/${detail.app_id}/read`, {
+													url: getRedirectPageURL(detail.title),
+													tab: getTabName(detail.type),
+												});
+											}
+										}}
+									>
+										<CustomCard
+											className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(detail.type)} `}
 										>
-											<CustomCard
-												className={`flex flex-col gap-2 px-4 py-2 border-none ${getBackgroundColorCard(detail.type)} `}
-											>
-												<div className="flex gap-5">
-													{getIconBasedOnNotificationType(detail.type)}
+											<div className="flex gap-5">
+												{getIconBasedOnNotificationType(detail.type)}
 
-													<p className="text-[17px] font-medium">
-														{parse(detail.title)}
-													</p>
-													{detail.read_at === null && (
-														<div className="w-2.5 h-2.5 bg-[#EB0000] rounded-full my-auto" />
-													)}
-												</div>
-												<p className="text-sm text-meteorite text-left">
-													{parse(detail.body)}
+												<p className="text-[17px] font-medium">
+													{parse(detail.title)}
 												</p>
-												<p className="text-right text-light-gray text-sm">
-													{detail.created_at_human}
-												</p>
-											</CustomCard>
-										</button>
-									))}
-								</SheetContent>
-							</Sheet>
-						)}
+												{detail.read_at === null && (
+													<div className="w-2.5 h-2.5 bg-[#EB0000] rounded-full my-auto" />
+												)}
+											</div>
+											<p className="text-sm text-meteorite text-left">
+												{parse(detail.body)}
+											</p>
+											<p className="text-right text-light-gray text-sm">
+												{detail.created_at_human}
+											</p>
+										</CustomCard>
+									</button>
+								))}
+							</SheetContent>
+						</Sheet>
 
 						<img
 							src="/sikerma-logo-desktop.svg"

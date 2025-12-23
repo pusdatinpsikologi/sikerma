@@ -35,7 +35,6 @@ import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityEvaluationDetail() {
 	const { activity_evaluation } = usePage<SharedInterface>().props;
-	console.log(activity_evaluation);
 	const [completion_accuracy_category, setCompletionAccuracyCategory] =
 		useState<string>("");
 	const [payment_accuracy_category, setPaymentAccuracyCategory] =
@@ -127,7 +126,21 @@ export default function ActivityEvaluationDetail() {
 						</p>
 					</div>
 
-					<form onSubmit={submit} className="space-y-10" id="evaluation-form">
+					<form onSubmit={submit} className="space-y-4" id="evaluation-form">
+						<div className="flex gap-20">
+							<div className="my-auto text-sm">
+								<p className="text-soft-gray">Area Kerja sama:</p>
+								<p className="font-semibold">
+									{activity_evaluation.cooperative_area}
+								</p>
+							</div>
+							<div className="my-auto text-sm">
+								<p className="text-soft-gray">Aktifitas:</p>
+								<p className="font-semibold">
+									{activity_evaluation.cooperative_activity}
+								</p>
+							</div>
+						</div>
 						<div className="grid grid-cols-2 gap-[15px]">
 							{/* ====================================== LEFT SECTION ======================================= */}
 							<div className="space-y-[15px]">
@@ -391,13 +404,27 @@ export default function ActivityEvaluationDetail() {
 							<div className="space-y-[15px]">
 								<CustomCard>
 									<CustomCard className="space-y-3 rounded-[15px] bg-blue-light px-[15px] py-2.5 shadow-none">
-										<div>
-											<p className="text-sm text-soft-gray">
-												Nilai Kerja Sama:
-											</p>
-											<p className="text-lg font-semibold">
-												{formatCurrency(activity_evaluation.cooperative_value)}
-											</p>
+										<div className="flex justify-between">
+											<div>
+												<p className="text-sm text-soft-gray">
+													Nilai Kerja Sama:
+												</p>
+												<p className="text-lg font-semibold">
+													{formatCurrency(
+														activity_evaluation.cooperative_value,
+													)}
+												</p>
+											</div>
+											<Link
+												href={`/activity/${activity_evaluation.app_id}`}
+												prefetch="click"
+											>
+												<CustomButton
+													className="float-right w-fit cursor-pointer"
+													text="Detil Kerja sama"
+													variant={"outline_ui"}
+												/>
+											</Link>
 										</div>
 										<div className="grid grid-cols-2">
 											<div>

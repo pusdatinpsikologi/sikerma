@@ -216,10 +216,7 @@ export default function AddCooperativeContract() {
 			<MobileLayout>
 				<div className="relative z-20 flex items-center justify-center lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-10 font-inter">
-						<CustomHeader
-							name="Kontrak Kerja Sama"
-							path={`/proposal-submission/${approved_proposal.app_id}`}
-						/>
+						<CustomHeader name="Kontrak Kerja Sama" />
 
 						<div className="space-y-[15px] px-5">
 							<CustomCard className="space-y-4 bg-green-pale py-[18px] shadow-green-card">
