@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityEvaluationController;
+use App\Http\Controllers\AppNotificationController;
 use App\Http\Controllers\CooperativeContractController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProposalSubmissionController;
@@ -20,6 +21,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('/', 'getDashboardStats')->name('dashboard');
+    });
+
+    Route::controller(AppNotificationController::class)->group(function () {
         Route::post('/notif/{id}/read', 'markNotificationAsRead');
     });
 
