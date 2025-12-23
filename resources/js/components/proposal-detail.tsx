@@ -283,23 +283,23 @@ export default function ProposalDetail({
 					</div>
 				</div>
 
-				{(user_role !== "approver" ||
-					proposal.latest_status === "Menunggu Persetujuan" ||
-					proposal.latest_status === "Revisi") && (
-					<div className="space-y-3">
-						<Link
-							href={`/proposal-submission/${proposal.app_id}/edit`}
-							prefetch="click"
-						>
-							<CustomButton
-								text="Edit Usulan"
-								type="button"
-								variant={"primary_ui"}
-								className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
-							/>
-						</Link>
-					</div>
-				)}
+				{user_role !== "approver" &&
+					(proposal.latest_status === "Menunggu Persetujuan" ||
+						proposal.latest_status === "Revisi") && (
+						<div className="space-y-3">
+							<Link
+								href={`/proposal-submission/${proposal.app_id}/edit`}
+								prefetch="click"
+							>
+								<CustomButton
+									text="Edit Usulan"
+									type="button"
+									variant={"primary_ui"}
+									className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale"
+								/>
+							</Link>
+						</div>
+					)}
 
 				<div className="space-y-3">
 					<p className="font-quicksand font-bold">Mitra</p>

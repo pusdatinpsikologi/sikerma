@@ -142,6 +142,16 @@ export default function AddCooperativeContract() {
 	];
 	const [activities, setActivities] = useState(activity_lists);
 
+	function setDisabledFinalizationDeadline(date: Date) {
+		return date < new Date(new Date().setHours(0, 0, 0, 0));
+	}
+
+	function setDisabledStartDate(date: Date) {
+		if (data.finalization_deadline) {
+			return date <= data.finalization_deadline;
+		}
+	}
+
 	function setDisabledEndDate(date: Date) {
 		if (data.start_contract) {
 			return date <= data.start_contract;
@@ -353,6 +363,9 @@ export default function AddCooperativeContract() {
 										setOpen={setOpenFinalizationDeadline}
 										dateID="finalization-deadline"
 										useDefaultIcon={false}
+										disabled={(date) =>
+											setDisabledFinalizationDeadline(date) as boolean
+										}
 										dateName={
 											data.finalization_deadline
 												? typeof data.finalization_deadline === "string"
@@ -371,6 +384,8 @@ export default function AddCooperativeContract() {
 										}
 										onSelect={(date) => {
 											setData("finalization_deadline", date);
+											setData("start_contract", undefined);
+											setData("end_contract", undefined);
 											setOpenFinalizationDeadline(false);
 										}}
 									>
@@ -449,6 +464,8 @@ export default function AddCooperativeContract() {
 										setOpen={setOpenStartContract}
 										dateID="start-contract"
 										useDefaultIcon={false}
+										disabled={(date) => setDisabledStartDate(date) as boolean}
+										disabledPopover={data.finalization_deadline === undefined}
 										dateName={
 											data.start_contract
 												? typeof data.start_contract === "string"

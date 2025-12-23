@@ -785,7 +785,7 @@ export default function CooperativeContractDetailInReview() {
 														<SheetContent
 															side="bottom"
 															overlayClassName="bg-transparent"
-															className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px]"
+															className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] h-[450px] max-h-[450px]"
 														>
 															<SheetHeader>
 																<SheetTitle className="text-center">

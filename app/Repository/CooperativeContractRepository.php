@@ -202,6 +202,17 @@ class CooperativeContractRepository
         $approval->cooperativeContract()->associate($updatedCooperativeContract->id);
         $approval->save();
 
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Dokumen Kontrak telah Difinalisasi',
+            'title' => '<b>Dokumen Kontrak telah Difinalisasi</b>',
+            'body' => "Kontrak <b>$cooperativeContract->cooperation_name</b> dengan ID Perjanjian <b>$cooperativeContract->code</b> telah difinalisasi oleh Tim SIKERMA.",
+            'created_by' => $loggedInUser->email,
+        ]);
+        $executor = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->first();
+        $notification->users()->attach([$executor->id], ['created_by' => $loggedInUser->email]); // send notif to executor
+        $notification->save();
+
         return $updatedCooperativeContract;
     }
 
@@ -323,6 +334,16 @@ class CooperativeContractRepository
         $firstApproval->cooperativeContract()->associate($cooperativeContract->id);
         $firstApproval->save();
 
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Dokumen Kontrak telah Aktif',
+            'title' => '<b>Dokumen Kontrak telah Aktif</b>',
+            'body' => "Kontrak <b>$cooperativeContract->cooperation_name</b> dengan ID Perjanjian <b>$cooperativeContract->code</b> telah Aktif dan berlaku untuk kedua pihak. Lanjutkan ke kegiatan kerja sama.",
+            'created_by' => $loggedInUser->email,
+        ]);
+        $executor = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->first();
+        $notification->users()->attach([$executor->id], ['created_by' => $loggedInUser->email]); // send notif to executor
+        $notification->save();
 
         // then create the activity for the cooperative contract
         $activity = Activity::create([
@@ -371,6 +392,32 @@ class CooperativeContractRepository
         ]);
         $document->cooperativeContract()->associate($cooperativeContract->id);
         $document->save();
+
+        if ($loggedInUser->roles()->first()?->name === 'approver') {
+            $executor = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->first();
+            // create notification
+            $notification = Notification::create([
+                'type' => 'Dokumen Kontrak Baru Diunggah',
+                'title' => '<b>Dokumen Kontrak Baru Diunggah</b>',
+                'body' => "Periksa dokumen baru. Tim SIKERMA telah mengunggah dokumen baru pada Kontrak <b>$cooperativeContract->cooperation_name</b> dengan ID Perjanjian <b>$cooperativeContract->code</b>.",
+                'created_by' => $loggedInUser->email,
+            ]);
+            $notification->users()->attach([$executor->id], ['created_by' => $loggedInUser->email]); // send notif to executor
+            $notification->save();
+        } else {
+            $receiver = $cooperativeContract->approvals()->first();
+            // create notification
+            $notification = Notification::create([
+                'type' => 'Dokumen Kontrak Baru Diunggah',
+                'title' => '<b>Dokumen Kontrak Baru Diunggah</b>',
+                'body' => "Periksa dokumen baru. $loggedInUser->name telah mengunggah dokumen baru pada Kontrak <b>$cooperativeContract->cooperation_name</b> dengan ID Perjanjian <b>$cooperativeContract->code</b>.",
+                'created_by' => $loggedInUser->email,
+            ]);
+            $approver = User::where('email', $receiver->approver_email)->first();
+            $notification->users()->attach([$approver->id], ['created_by' => $loggedInUser->email]); // send notif to approver
+            $notification->save();
+        }
+
         return $cooperativeContract;
     }
 
@@ -388,6 +435,17 @@ class CooperativeContractRepository
         ]);
         $approval->cooperativeContract()->associate($cooperativeContract->id);
         $approval->save();
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Dokumen Kontrak Dibatalkan',
+            'title' => '<b>Dokumen Kontrak Dibatalkan</b>',
+            'body' => "Kontrak <b>$cooperativeContract->cooperation_name</b> dengan ID Perjanjian <b>$cooperativeContract->code</b> telah dibatalkan oleh Tim SIKERMA.",
+            'created_by' => $approver->email,
+        ]);
+        $executor = $cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->first();
+        $notification->users()->attach([$executor->id], ['created_by' => $approver->email]); // send notif to executor
+        $notification->save();
 
         // always sync status with proposal
         $cooperativeContract->update(['latest_status' => $approval->status, 'updated_by' => $approver->email]);
