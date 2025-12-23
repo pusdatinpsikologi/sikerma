@@ -139,7 +139,7 @@ export default function CooperativeContract() {
 		<div>
 			<MobileLayout>
 				<div className="relative z-20 flex items-center justify-center lg:hidden">
-					<div className="absolute inset-x-0 top-16 gap-4 space-y-10">
+					<div className="absolute inset-x-0 top-16 gap-4 space-y-10 pb-32">
 						<div className="flex flex-col items-center justify-center space-y-4">
 							<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 								Kerja Sama

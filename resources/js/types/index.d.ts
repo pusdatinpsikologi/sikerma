@@ -550,6 +550,14 @@ export interface SingleActivityAfterEvaluation {
 	suggestions: string;
 }
 
+export interface ListOfUser {
+	item_per_page: number;
+	current_page: number;
+	last_page: number;
+	total: number;
+	data: StaffAndCivitas[];
+}
+
 export interface StaffAndCivitas {
 	app_id: string;
 	code: string;
@@ -576,7 +584,7 @@ export interface UserDetail {
 	occupation: string;
 	role: string;
 	gender: string;
-	birthdate: string;
+	birthdate: Date | undefined;
 }
 
 export interface PartnerPic {
@@ -710,6 +718,17 @@ export interface DashboardInterface {
 		Terlambat: number;
 	};
 }
+
+export interface UserForm {
+	app_id: string;
+	name: string;
+	email: string;
+	phone_number: string;
+	occupation: string;
+	gender: string;
+	birthdate: Date | undefined;
+	role: string;
+}
 export interface SharedInterface {
 	partner_list: PartnerList[];
 	proposal_submissions: ProposalSubmissionList[];
@@ -724,7 +743,7 @@ export interface SharedInterface {
 	activity_evaluations: ActivityEvaluation[];
 	activity_evaluation: ActivityEvaluationDetail;
 	activity_evaluation_result: SingleActivityAfterEvaluation;
-	users: StaffAndCivitas[];
+	users: ListOfUser;
 	user_detail: UserDetail;
 	partner: PartnerDetail;
 	partner_pic: PartnerList[];

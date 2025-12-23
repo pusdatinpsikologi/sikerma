@@ -42,13 +42,14 @@ class UserController extends Controller
         $validatedRequest = $request->validate([
             'app_id' => 'required|string',
             'name' => 'required|string',
-            'email' => 'required|string',
             'phone_number' => 'required|string',
             'occupation' => 'required|string',
             'gender' => 'required|string',
             'birthdate' => 'required|string',
+            'role' => 'nullable|string',
         ]);
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);
-        return $this->userService->updateUser($requestPayloadDTO);
+        $this->userService->updateUser($requestPayloadDTO);
+        return to_route('users');
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\DTO\Response;
 
+use Illuminate\Pagination\LengthAwarePaginator;
+
 class ListUserDTO
 {
     public function __construct(
@@ -30,18 +32,23 @@ class ListUserDTO
             $user->role ?? '',
         );
     }
-
     /**
      * Convert an array of models into DTOs.
      *
-     * @param array $users
+     * @param LengthAwarePaginator $users
      * @return self[]
      */
-    public static function fromCollection(array $users): ?array
+    public static function fromCollection(LengthAwarePaginator $users): ?array
     {
-        return array_map(function ($user) {
-            $user->role = $user->roles->first()?->name;
-            return self::fromModel($user);
-        }, $users);
+        return [
+            'item_per_page' => $users->perPage(),
+            'current_page' => $users->currentPage(),
+            'last_page' => $users->lastPage(),
+            'total' => $users->total(),
+            'data' => array_map(function ($user) {
+                $user->role = $user->roles->first()?->name;
+                return self::fromModel($user);
+            }, $users->items()),
+        ];
     }
 }

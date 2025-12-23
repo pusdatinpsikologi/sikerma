@@ -2,6 +2,8 @@
 
 namespace App\DTO\Response;
 
+use Illuminate\Pagination\LengthAwarePaginator;
+
 class AllPatnerDTO
 {
     public function __construct(
@@ -11,7 +13,6 @@ class AllPatnerDTO
         public readonly string $category,
         public readonly ?string $address,
         public readonly string $activity_amount,
-        // public readonly ?array $rating,
     ) {}
 
     /**
@@ -27,21 +28,26 @@ class AllPatnerDTO
             $partner->category,
             $partner->address,
             $partner->activity_amount,
-            // $partner->rating,
         );
     }
 
     /**
      * Convert an array of models into DTOs.
      *
-     * @param array $partners
+     * @param LengthAwarePaginator $partners
      * @return self[]
      */
-    public static function fromCollection(array $partners): ?array
+    public static function fromCollection(LengthAwarePaginator $partners): ?array
     {
-        return array_map(function ($partner) {
-            $partner->activity_amount = $partner->activities->count();
-            return self::fromModel($partner);
-        }, $partners);
+        return [
+            'item_per_page' => $partners->perPage(),
+            'current_page' => $partners->currentPage(),
+            'last_page' => $partners->lastPage(),
+            'total' => $partners->total(),
+            'data' => array_map(function ($partner) {
+                $partner->activity_amount = $partner->activities->count();
+                return self::fromModel($partner);
+            }, $partners->items()),
+        ];
     }
 }

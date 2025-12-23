@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\UpdateUserDTO;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 
 class UserRepository
 {
@@ -13,13 +14,13 @@ class UserRepository
      */
     public function __construct() {}
 
-    public function getStaffAndCivitas(Request $request): array
+    public function getStaffAndCivitas(Request $request)
     {
         return User::with(['partner', 'roles'])
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'staff') {
                     $query->whereHas('roles', function ($query) {
-                        return $query->whereIn('name', ['admin', 'approver', 'supervisor']);
+                        return $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
                     });
                 }
                 if ($request->tab === 'civitas') {
@@ -37,7 +38,7 @@ class UserRepository
                 }
             })
             ->whereHas('roles', function ($query) {
-                $query->whereIn('name', ['admin', 'approver', 'supervisor']);
+                $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
             })
             ->select(
                 'id',
@@ -49,8 +50,8 @@ class UserRepository
                 'phone_number',
                 'occupation',
             )
-            ->get()
-            ->all();
+            ->orderBy('id', 'desc')
+            ->paginate(10, ['*'], 'page', $request->page);
     }
 
     public function getUserByID(string $app_id): User
@@ -77,9 +78,11 @@ class UserRepository
     public function updateUserByID(UpdateUserDTO $dto)
     {
         $user = User::whereCuid($dto->app_id)->first();
+        $selected_role = Role::where('name', strtolower($dto->role))->first();
+        $user->roles()->sync([$selected_role->id]);
+
         $user->update([
             'name' => $dto->name,
-            'email' => $dto->email,
             'phone_number' => $dto->phone_number,
             'occupation' => $dto->occupation,
             'gender' => $dto->gender,

@@ -66,7 +66,7 @@ class PartnerRepository
             ->all();
     }
 
-    public function getAllPartner(Request $request): array
+    public function getAllPartner(Request $request)
     {
         return Partner::with('activities')
             ->when($request->search, function ($query) use ($request) {
@@ -80,8 +80,8 @@ class PartnerRepository
                 'category',
                 'address',
             )
-            ->get()
-            ->all();
+            ->orderBy('id', 'desc')
+            ->paginate(10, ['*'], 'page', $request->page);
     }
 
     public function getPartnerByID(string $app_id): Partner

@@ -27,6 +27,7 @@ class UserService
             return AllPatnerDTO::fromCollection($partners);
         }
         $users = $this->userRepository->getStaffAndCivitas($request);
+
         return ListUserDTO::fromCollection($users);
     }
 

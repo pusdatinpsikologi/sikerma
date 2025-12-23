@@ -40,7 +40,9 @@ class ProposalSubmissionService
         }
         $all_proposals = ProposalSubmission::with('approvals')->where('latest_status', '=', 'Menunggu Persetujuan')->get()->all();
         event(new SubmittedProposalForInitiatorEvent($newProposal)); //send notification to initiator
-        event(new SubmittedProposalForApproverEvent($all_proposals)); //send notification to approver
+        if ($user_role !== 'approver') {
+            event(new SubmittedProposalForApproverEvent($all_proposals)); //send notification to approver
+        }
         return SingleProposalSubmissionDTO::fromModel($newProposal);
     }
 
