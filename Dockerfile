@@ -11,37 +11,24 @@ RUN apt-get update && apt-get install -y \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl \
  && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/sikerma
 
-# Copy dependency files first (better cache)
-COPY composer.json composer.lock ./
-COPY package.json package-lock.json* ./
+# ✅ Copy FULL Laravel app FIRST (artisan included)
+COPY . .
 
-# Install PHP & JS dependencies
+# Install PHP dependencies
 RUN composer install \
     --no-dev \
     --no-interaction \
     --prefer-dist \
     --optimize-autoloader
 
-RUN npm ci
+# Install & build frontend
+RUN npm ci && npm run build && rm -rf node_modules
 
-# Copy full application source
-COPY . .
-
-# Build frontend (Vite / Mix)
-RUN npm run build
-
-# Remove node_modules after build
-RUN rm -rf node_modules
-
-# Optimize autoloader again after full copy
-RUN composer dump-autoload --optimize
-
-# Prepare Laravel directories
+# Prepare directories
 RUN mkdir -p \
     bootstrap/cache \
     storage/framework/cache \
