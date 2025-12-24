@@ -5,28 +5,29 @@ services:
       dockerfile: Dockerfile
     image: laravel-app
     container_name: laravel_app
-    environment:
-      - TZ=Asia/Jakarta
     restart: unless-stopped
     working_dir: /var/www/sikerma
     env_file:
       - .env
+    environment:
+      - TZ=Asia/Jakarta
     volumes:
       - laravel_storage:/var/www/sikerma/storage
-      - laravel_build:/var/www/sikerma/public/build
     networks:
       - app-net
 
   web:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    image: laravel-nginx
     container_name: laravel_web
     restart: unless-stopped
-    volumes:
-      - laravel_storage:/var/www/sikerma/storage
-      - laravel_build:/var/www/sikerma/public/build
-      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - app
+    volumes:
+      - laravel_storage:/var/www/sikerma/storage
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - proxy-net
       - app-net
@@ -70,4 +71,3 @@ networks:
 volumes:
   db_data:
   laravel_storage:
-  laravel_build:
