@@ -21,10 +21,12 @@ class ActivityDeadlineH1Listener
     public function handle(ActivityDeadlineH1Event $event): void
     {
         $activity = $event->activity;
-        $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-        if ($executor) {
-            foreach ($executor as $user) {
-                $user->notify(new ActivityDeadlineH1Notification($activity));
+        foreach ($activity as $activity) {
+            $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+            if ($executor) {
+                foreach ($executor as $user) {
+                    $user->notify(new ActivityDeadlineH1Notification($activity));
+                }
             }
         }
     }

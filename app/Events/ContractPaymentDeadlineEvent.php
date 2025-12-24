@@ -13,5 +13,5 @@ class ContractPaymentDeadlineEvent
     /**
      * Create a new event instance.
      */
-    public function __construct(public $activity) {}
+    public function __construct(public $payments) {}
 }

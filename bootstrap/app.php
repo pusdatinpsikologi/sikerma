@@ -4,8 +4,12 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HandleKeycloakRefreshToken;
 use App\Jobs\CanceledProposalAutomatically;
+use App\Jobs\SendActivityDeadline;
+use App\Jobs\SendActivityDeadlineAfter;
 use App\Jobs\SendContractDeadline;
 use App\Jobs\SendContractDeadlineAfter;
+use App\Jobs\SendPaymentDeadline;
+use App\Jobs\SendPaymentDeadlineAfter;
 use App\Jobs\SendProposalDeadline;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
@@ -34,15 +38,27 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withSchedule(function (Schedule $schedule) {
         // send email notification for proposal deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendProposalDeadline())->daily();
+        $schedule->job(new SendProposalDeadline())->daily();
 
         // send email notification for proposal deadline H++
-        // $schedule->job(new CanceledProposalAutomatically())->daily();
+        $schedule->job(new CanceledProposalAutomatically())->daily();
 
         // send email notification for contract deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendContractDeadline())->daily();
+        $schedule->job(new SendContractDeadline())->daily();
 
         // send email notification for contract deadline H++
-        $schedule->job(new SendContractDeadlineAfter())->everyThirtySeconds();
+        $schedule->job(new SendContractDeadlineAfter())->daily();
+
+        // send email notification for activity deadline H-3, H-2, H-1, H
+        $schedule->job(new SendActivityDeadline())->daily();
+
+        // send email nofication for activity deadline H++
+        $schedule->job(new SendActivityDeadlineAfter())->daily();
+
+        // send email notification for payment deadline H-3, H-2, H-1, H
+        $schedule->job(new SendPaymentDeadline())->daily();
+
+        // send email notification for payment deadline H++
+        $schedule->job(new SendPaymentDeadlineAfter())->daily();
     })
     ->withExceptions(function (Exceptions $exceptions) {})->create();

@@ -2,20 +2,24 @@
 
 namespace App\Notifications;
 
+use App\Services\UtilService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class ContractPaymentDeadlineNotification extends Notification
 {
     use Queueable;
+    private $utils;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct(protected $activity) {}
+    public function __construct(protected $payment, protected $contract, protected ?UtilService $util = null)
+    {
+        $this->util = $util ?? new UtilService();
+    }
 
     /**
      * Get the notification's delivery channels.
@@ -32,23 +36,22 @@ class ContractPaymentDeadlineNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $paymentNotPaid = $this->activity->cooperativeContract->paymentTerms->where('status', 'Belum Lunas')->first();
-        $due_date = Carbon::parse($paymentNotPaid->due_date)
+        $due_date = Carbon::parse($this->payment->due_date)
             ->setTimezone('Asia/Jakarta')
             ->format('d/m/Y');
-        $subject = 'Jatuh Tempo Pembayaran untuk Kegiatan' . $this->activity->name;
+        $subject = 'Jatuh Tempo Pembayaran untuk Kegiatan ' . $this->contract->name;
 
-        preg_match('/\d+/', $paymentNotPaid->name, $match);
+        preg_match('/\d+/', $this->payment->name, $match);
         $termin = $match[0];
 
         return (new MailMessage)
             ->subject($subject)
             ->view('mail-template.contract-payment-deadline', [
                 'executor_name' => $notifiable->name,
-                'activity_code' => $this->activity->code,
-                'activity_name' => $this->activity->name,
+                'activity_code' => $this->contract->code,
+                'activity_name' => $this->contract->name,
                 'termin' => $termin,
-                'nominal' => $paymentNotPaid->amount,
+                'nominal' => $this->util->formatCurrency($this->payment->amount),
                 'due_date' => $due_date,
             ]);
     }
