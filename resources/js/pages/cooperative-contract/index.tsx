@@ -17,11 +17,7 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type {
-	CooperativeContractList,
-	FilterInterface,
-	SharedInterface,
-} from "@/types";
+import type { CooperativeContractList, SharedInterface } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 

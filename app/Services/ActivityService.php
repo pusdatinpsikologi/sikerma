@@ -9,6 +9,7 @@ use App\DTO\Response\ListActivityDTO;
 use App\DTO\Response\ListActivityForDashboardDTO;
 use App\DTO\Response\SingleActivityDTO;
 use App\Repository\ActivityRepository;
+use Illuminate\Http\Request;
 
 class ActivityService
 {
@@ -17,9 +18,9 @@ class ActivityService
      */
     public function __construct(private readonly ActivityRepository $activityRepository) {}
 
-    public function getAllActivities(): array
+    public function getAllActivities(Request $request): array
     {
-        $activities = $this->activityRepository->getAllActivities();
+        $activities = $this->activityRepository->getAllActivities($request);
         return ListActivityDTO::fromCollection($activities);
     }
 

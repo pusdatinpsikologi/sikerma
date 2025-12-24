@@ -13,16 +13,16 @@ use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
 use App\Models\Notification;
 use App\Models\User;
-use App\Services\UtilService;
+use Illuminate\Http\Request;
 
 class ActivityRepository
 {
     /**
      * Create a new class instance.
      */
-    public function __construct(private readonly UtilService $utils) {}
+    public function __construct() {}
 
-    public function getAllActivities(): array
+    public function getAllActivities(Request $request): array
     {
         $loggedInUser = auth()->guard('web')->user();
         return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms'])
@@ -30,6 +30,27 @@ class ActivityRepository
                 $query->whereHas('users', function ($query) use ($loggedInUser) {
                     $query->where('activity_accounts.user_id', $loggedInUser->id);
                 });
+            })
+            ->when($request, function ($query) use ($request) {
+                if ($request->tab === 'kegiatan') {
+                    if ($request->search) {
+                        $query->where('name', 'like', '%' . $request->search . '%');
+                    }
+                    if ($request->filter && $request->filter !== 'Semua Status') {
+                        $query->where('status', $request->filter);
+                    }
+                }
+
+                if ($request->tab === 'pembayaran') {
+                    if ($request->search) {
+                        $query->where('name', 'like', '%' . $request->search . '%');
+                    }
+                    if ($request->filter && $request->filter !== 'Semua Status') {
+                        $query->whereHas('cooperativeContract.paymentTerms', function ($q) use ($request) {
+                            $q->where('status', $request->filter);
+                        });
+                    }
+                }
             })
             ->orderBy('id', 'desc')
             ->select([

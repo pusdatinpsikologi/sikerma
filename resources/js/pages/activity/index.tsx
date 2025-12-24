@@ -18,14 +18,17 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Activities() {
-	const { activities, notifications } = usePage<SharedInterface>().props;
+	const { activities } = usePage<SharedInterface>().props;
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
+	const [filterName, setFilterName] = useState<string>("");
+	const [searchQuery, setSearchQuery] = useState<string>("");
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/activity?tab=${tab}`,
-			{ search: query || undefined },
+			{ search: query || undefined, filter: filterName || undefined },
 			{ preserveState: true, preserveScroll: true },
 		);
 	}, 300);
@@ -47,48 +50,6 @@ export default function Activities() {
 		return `/activity/${payment.app_id}`;
 	};
 
-	const getListOfStatusByTab = (tab: string) => {
-		if (tab === "kegiatan") {
-			return [
-				{
-					id: "Belum Dimulai",
-					value: "Belum Dimulai",
-					name: "Belum Dimulai",
-				},
-				{
-					id: "Berlangsung",
-					value: "Berlangsung",
-					name: "Berlangsung",
-				},
-				{
-					id: "Terlambat",
-					value: "Terlambat",
-					name: "Terlambat",
-				},
-				{
-					id: "Selesai",
-					value: "Selesai",
-					name: "Selesai",
-				},
-			];
-		}
-
-		if (tab === "pembayaran") {
-			return [
-				{
-					id: "Belum Lunas",
-					value: "Belum Lunas",
-					name: "Belum Lunas",
-				},
-				{
-					id: "Lunas",
-					value: "Lunas",
-					name: "Lunas",
-				},
-			];
-		}
-	};
-
 	return (
 		<div>
 			<MobileLayout>
@@ -99,9 +60,70 @@ export default function Activities() {
 								Kegiatan
 							</p>
 
-							<Search placeholder="Cari Kegiatan" />
+							<Search
+								defaultValue={searchQuery || ""}
+								placeholder="Cari Kegiatan"
+								className="my-auto w-[280px]"
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
+							/>
 						</div>
 
+						{tab === "kegiatan" && (
+							<div className="flex w-full flex-wrap justify-between px-5 mb-3">
+								<div className="my-auto">
+									<p className="text-left font-quicksand font-bold">Kegiatan</p>
+								</div>
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
+										{
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
+										},
+										{
+											id: "Belum Dimulai",
+											value: "Belum Dimulai",
+											name: "Belum Dimulai",
+										},
+										{
+											id: "Berlangsung",
+											value: "Berlangsung",
+											name: "Berlangsung",
+										},
+										{
+											id: "Terlambat",
+											value: "Terlambat",
+											name: "Terlambat",
+										},
+										{
+											id: "Selesai",
+											value: "Selesai",
+											name: "Selesai",
+										},
+									]}
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity",
+											{
+												tab: tab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								/>
+							</div>
+						)}
 						{activities?.length === 0 && tab === "kegiatan" && (
 							<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
 								<div>
@@ -119,17 +141,6 @@ export default function Activities() {
 
 						{activities.length > 0 && tab === "kegiatan" && (
 							<div className="flex flex-col items-start gap-4 px-5">
-								<div className="flex w-full flex-wrap justify-between">
-									<div className="my-auto">
-										<p className="text-left font-quicksand font-bold">
-											Kegiatan
-										</p>
-									</div>
-									<CustomFilter
-										placeholder="Semua Status"
-										items={getListOfStatusByTab(tab) as FilterInterface[]}
-									/>
-								</div>
 								{activities.map((item) => {
 									return (
 										<Link
@@ -182,30 +193,54 @@ export default function Activities() {
 							</div>
 						)}
 
+						{tab === "pembayaran" && (
+							<div className="flex w-full flex-wrap justify-between px-5 mb-3">
+								<div className="my-auto">
+									<p className="text-left font-quicksand font-bold">
+										Pembayaran
+									</p>
+								</div>
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
+										{
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
+										},
+										{
+											id: "Belum Lunas",
+											value: "Belum Lunas",
+											name: "Belum Lunas",
+										},
+										{
+											id: "Lunas",
+											value: "Lunas",
+											name: "Lunas",
+										},
+									]}
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity",
+											{
+												tab: tab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								/>
+							</div>
+						)}
+
 						{activities.length > 0 && tab === "pembayaran" && (
 							<div className="flex flex-col items-start gap-4 px-5">
-								<div className="flex w-full flex-wrap justify-between">
-									<div className="my-auto">
-										<p className="text-left font-quicksand font-bold">
-											Pembayaran
-										</p>
-									</div>
-									<CustomFilter
-										placeholder="Semua Status"
-										items={[
-											{
-												id: "Belum Lunas",
-												value: "Belum Lunas",
-												name: "Belum Lunas",
-											},
-											{
-												id: "Lunas",
-												value: "Lunas",
-												name: "Lunas",
-											},
-										]}
-									/>
-								</div>
 								{activities.map((item) => {
 									return (
 										<Link
@@ -307,12 +342,16 @@ export default function Activities() {
 								},
 							]}
 							defaultValue={tab as string}
-							onValueChange={(e) => setTab(e)}
+							onValueChange={(e) => {
+								setFilterName("");
+								setSearchQuery("");
+								setTab(e);
+							}}
 						/>
 					</div>
 				</div>
 			</MobileLayout>
-			<DesktopLayout notifications={notifications}>
+			<DesktopLayout>
 				<div className="space-y-10 overflow-auto px-[190px] pt-10 pb-56">
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 						Kegiatan
@@ -321,9 +360,13 @@ export default function Activities() {
 					<div className="flex justify-between">
 						<div className="flex w-full gap-16">
 							<Search
+								defaultValue={searchQuery || ""}
 								placeholder="Cari Kegiatan"
 								className="my-auto w-[280px]"
-								onChange={(e) => debounceSeach(e.target.value)}
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
 							/>
 							<CustomTab
 								tabs={[
@@ -340,6 +383,8 @@ export default function Activities() {
 								]}
 								defaultValue={tab as string}
 								onValueChange={(e) => {
+									setFilterName("");
+									setSearchQuery("");
 									setTab(e);
 									router.get(
 										"/activity",
@@ -353,21 +398,86 @@ export default function Activities() {
 								className="w-full"
 								classNameTrigger="cursor-pointer"
 							/>
-							<CustomFilter
-								placeholder="Semua Status"
-								items={getListOfStatusByTab(tab) as FilterInterface[]}
-								className="my-auto w-1/3"
-								onValueChange={(e) =>
-									router.get(
-										"/user",
-										{ filter: e },
+
+							{tab === "kegiatan" && (
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
 										{
-											preserveScroll: true,
-											preserveState: true,
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
 										},
-									)
-								}
-							/>
+										{
+											id: "Belum Dimulai",
+											value: "Belum Dimulai",
+											name: "Belum Dimulai",
+										},
+										{
+											id: "Berlangsung",
+											value: "Berlangsung",
+											name: "Berlangsung",
+										},
+										{
+											id: "Terlambat",
+											value: "Terlambat",
+											name: "Terlambat",
+										},
+										{
+											id: "Selesai",
+											value: "Selesai",
+											name: "Selesai",
+										},
+									]}
+									className="my-auto w-1/3"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity/",
+											{ tab: tab, filter: e, search: searchQuery || undefined },
+											{
+												preserveScroll: true,
+												preserveState: true,
+											},
+										);
+									}}
+								/>
+							)}
+
+							{tab === "pembayaran" && (
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
+										{
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
+										},
+										{
+											id: "Belum Lunas",
+											value: "Belum Lunas",
+											name: "Belum Lunas",
+										},
+										{
+											id: "Lunas",
+											value: "Lunas",
+											name: "Lunas",
+										},
+									]}
+									className="my-auto w-1/3"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity/",
+											{ tab: tab, filter: e, search: searchQuery || undefined },
+											{
+												preserveScroll: true,
+												preserveState: true,
+											},
+										);
+									}}
+								/>
+							)}
 						</div>
 					</div>
 

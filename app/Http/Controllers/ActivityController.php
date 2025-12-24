@@ -17,9 +17,9 @@ class ActivityController extends Controller
         private readonly UtilService $utilService
     ) {}
 
-    public function getAllActivities()
+    public function getAllActivities(Request $request)
     {
-        $activities = $this->activityService->getAllActivities();
+        $activities = $this->activityService->getAllActivities($request);
         return Inertia::render('activity/index', ['activities' => $activities]);
     }
 
