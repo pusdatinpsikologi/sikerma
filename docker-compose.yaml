@@ -1,9 +1,9 @@
 services:
   app:
+    image: laravel-app
     build:
       context: .
       dockerfile: Dockerfile
-    image: laravel-app
     container_name: laravel_app
     restart: unless-stopped
     working_dir: /var/www/sikerma
@@ -17,10 +17,7 @@ services:
       - app-net
 
   web:
-    build:
-      context: .
-      dockerfile: docker/nginx/Dockerfile
-    image: laravel-nginx
+    image: nginx:alpine
     container_name: laravel_web
     restart: unless-stopped
     depends_on:
@@ -46,13 +43,14 @@ services:
   scheduler:
     image: laravel-app
     container_name: laravel_scheduler
+    restart: unless-stopped
     env_file:
       - .env
     environment:
       - TZ=Asia/Jakarta
     command: >
       sh -c "while true; do
-        php artisan schedule:run --verbose --no-interaction;
+        php artisan schedule:run --no-interaction;
         sleep 60;
       done"
     depends_on:

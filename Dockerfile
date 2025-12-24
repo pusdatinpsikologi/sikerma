@@ -1,5 +1,5 @@
 # ------------------------------
-# Stage 1 - Build
+# Stage 1 - PHP & Frontend Build
 # ------------------------------
 FROM php:8.4-fpm AS build
 
@@ -9,28 +9,20 @@ RUN apt-get update && apt-get install -y \
     nodejs npm \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl \
- && rm -rf /var/lib/apt/lists/*
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/sikerma
 COPY . .
 
-RUN composer install \
-    --no-dev \
-    --prefer-dist \
-    --optimize-autoloader
-
+RUN composer install --no-dev --prefer-dist --optimize-autoloader
 RUN npm ci && npm run build && rm -rf node_modules
 
-RUN mkdir -p \
-    bootstrap/cache \
-    storage/framework/cache \
-    storage/framework/sessions \
-    storage/framework/views \
- && chown -R www-data:www-data storage bootstrap/cache public \
+RUN mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} public/build \
+ && chown -R www-data:www-data storage bootstrap/cache public/build \
  && chmod -R 775 storage bootstrap/cache \
- && chmod -R 755 public
+ && chmod -R 755 public/build
 
 # ------------------------------
 # Stage 2 - Runtime
@@ -43,14 +35,9 @@ RUN apt-get update && apt-get install -y \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl \
- && rm -rf /var/lib/apt/lists/*
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /var/www/sikerma /var/www/sikerma
-
-# Fix permissions for mounted volumes
-RUN chown -R www-data:www-data storage bootstrap/cache
-
-USER www-data
 
 EXPOSE 9000
 CMD ["php-fpm"]
