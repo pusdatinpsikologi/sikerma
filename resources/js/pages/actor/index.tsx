@@ -16,11 +16,13 @@ import { useState } from "react";
 export default function Actor() {
 	const { users, userTab } = usePage<SharedInterface>().props;
 	const [selected, setSelected] = useState("");
+	const [filterName, setFilterName] = useState("");
+	const [searchQuery, setSearchQuery] = useState("");
 
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/user?tab=${userTab}`,
-			{ search: query || undefined },
+			{ search: query || undefined, filter: filterName || undefined },
 			{ preserveState: true, preserveScroll: true },
 		);
 	}, 300);
@@ -36,7 +38,7 @@ export default function Actor() {
 	const filterPartner = (category: string) => {
 		router.get(
 			`/user?tab=${userTab}`,
-			{ filter: category },
+			{ filter: category, search: searchQuery || undefined },
 			{ preserveState: true, preserveScroll: true },
 		);
 	};
@@ -78,9 +80,13 @@ export default function Actor() {
 					<div className="flex justify-between">
 						<div className="flex w-full gap-16">
 							<Search
+								defaultValue={searchQuery}
 								placeholder={getPlaceholder(userTab)}
 								className="my-auto w-[280px]"
-								onChange={(e) => debounceSeach(e.target.value)}
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
 							/>
 							<CustomTab
 								tabs={[
@@ -102,6 +108,8 @@ export default function Actor() {
 								]}
 								defaultValue={userTab}
 								onValueChange={(e) => {
+									setFilterName("");
+									setSearchQuery("");
 									router.get(
 										"/user",
 										{ tab: e },
@@ -145,16 +153,21 @@ export default function Actor() {
 										},
 									]}
 									className="my-auto w-1/3 flex justify-end gap-4"
-									onValueChange={(e) =>
+									onValueChange={(e) => {
+										setFilterName(e);
 										router.get(
 											"/user",
-											{ filter: e },
+											{
+												tab: userTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
 											{
 												preserveScroll: true,
 												preserveState: true,
 											},
-										)
-									}
+										);
+									}}
 								/>
 							)}
 							{userTab === "mitra" && (
