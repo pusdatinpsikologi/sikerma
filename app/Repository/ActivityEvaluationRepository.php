@@ -20,34 +20,37 @@ class ActivityEvaluationRepository
     {
         return Activity::with(['users', 'cooperativeContract', 'evaluation', 'lists'])
             ->when($request, function ($query) use ($request) {
-                if ($request->search !== '' && $request->tab === 'evaluasi') {
+                if ($request->tab === 'evaluasi') {
+                    if ($request->search) {
+                        $query->whereHas('evaluation', function ($query) {
+                            $query->whereNull('final_result');
+                        })->where(function ($query) use ($request) {
+                            $query->whereLike('name', '%' . $request->search . '%');
+                        });
+                    }
                     $query->whereHas('evaluation', function ($query) {
-                        return $query->whereNull('final_result');
-                    })->where(function ($query) use ($request) {
-                        return $query->whereLike('name', '%' . $request->search . '%');
+                        $query->whereNull('final_result');
                     });
-                    return;
-                }
-
-                if ($request->search !== '' && $request->tab === 'hasil') {
-                    $query->whereHas('evaluation', function ($query) {
-                        return $query->whereNotNull('final_result');
-                    })->where(function ($query) use ($request) {
-                        return $query->whereLike('name', '%' . $request->search . '%');
-                    });
-                    return;
                 }
 
                 if ($request->tab === 'hasil') {
+                    if ($request->search) {
+                        $query->whereHas('evaluation', function ($query) {
+                            $query->whereNotNull('final_result');
+                        })->where(function ($query) use ($request) {
+                            $query->whereLike('name', '%' . $request->search . '%');
+                        });
+                    }
                     $query->whereHas('evaluation', function ($query) {
-                        return $query->whereNotNull('final_result');
+                        $query->whereNotNull('final_result');
                     });
-                    return;
                 }
 
-                $query->whereHas('evaluation', function ($query) {
-                    return $query->whereNull('final_result');
-                });
+                if ($request->filter) {
+                    $query->whereHas('cooperativeContract', function ($query) use ($request) {
+                        $query->where('cooperation_area', 'like', '%' . $request->filter . '%');
+                    });
+                }
             })
             ->select([
                 'id',

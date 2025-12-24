@@ -8,34 +8,23 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate, getRatingText, getTagColorByRating } from "@/lib/utils";
-import type { FilterInterface, SharedInterface } from "@/types";
+import type { SharedInterface } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
+import { useState } from "react";
 
 export default function ActivityEvaluation() {
 	const { activity_evaluations, activityTab } =
 		usePage<SharedInterface>().props;
+	const [filterName, setFilterName] = useState<string>("");
+	const [searchQuery, setSearchQuery] = useState<string>("");
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/activity-evaluation?tab=${activityTab}`,
-			{ search: query || undefined },
+			{ search: query || undefined, filter: filterName || undefined },
 			{ preserveState: true, preserveScroll: true },
 		);
 	}, 300);
-
-	const getListOfArea = (tab: string) => {
-		return [
-			{
-				id: "Akademik",
-				value: "Akademik",
-				name: "Akademik",
-			},
-			{
-				id: "Non Akademik",
-				value: "Non Akademik",
-				name: "Non Akademik",
-			},
-		];
-	};
 
 	return (
 		<div>
@@ -49,7 +38,7 @@ export default function ActivityEvaluation() {
 								className="w-32"
 							/>
 						</div>
-						<div>yohohohohoh</div>
+						<div>Evaluasi</div>
 					</div>
 				</div>
 			</MobileLayout>
@@ -61,9 +50,13 @@ export default function ActivityEvaluation() {
 					<div className="flex justify-between">
 						<div className="flex w-full gap-16">
 							<Search
+								defaultValue={searchQuery}
 								placeholder="Cari Kegiatan"
 								className="my-auto w-[280px]"
-								onChange={(e) => debounceSeach(e.target.value)}
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
 							/>
 							<CustomTab
 								tabs={[
@@ -78,8 +71,10 @@ export default function ActivityEvaluation() {
 										name: "Hasil",
 									},
 								]}
-								defaultValue="evaluasi"
+								defaultValue={activityTab}
 								onValueChange={(e) => {
+									setFilterName("");
+									setSearchQuery("");
 									router.get(
 										"/activity-evaluation",
 										{ tab: e },
@@ -92,21 +87,72 @@ export default function ActivityEvaluation() {
 								className="w-full"
 								classNameTrigger="cursor-pointer"
 							/>
-							{activityTab !== "mitra" && (
+
+							{activityTab === "evaluasi" && (
 								<CustomFilter
 									placeholder="Semua Kerja sama"
-									items={getListOfArea(activityTab) as FilterInterface[]}
+									items={[
+										{
+											id: "Akademik",
+											value: "Akademik",
+											name: "Akademik",
+										},
+										{
+											id: "Non Akademik",
+											value: "Non Akademik",
+											name: "Non Akademik",
+										},
+									]}
 									className="my-auto w-1/3"
-									onValueChange={(e) =>
+									onValueChange={(e) => {
+										setFilterName(e);
 										router.get(
-											"/user",
-											{ filter: e },
+											"/activity-evaluation",
+											{
+												tab: activityTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
 											{
 												preserveScroll: true,
 												preserveState: true,
 											},
-										)
-									}
+										);
+									}}
+								/>
+							)}
+
+							{activityTab === "hasil" && (
+								<CustomFilter
+									placeholder="Semua Kerja sama"
+									items={[
+										{
+											id: "Akademik",
+											value: "Akademik",
+											name: "Akademik",
+										},
+										{
+											id: "Non Akademik",
+											value: "Non Akademik",
+											name: "Non Akademik",
+										},
+									]}
+									className="my-auto w-1/3"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity-evaluation",
+											{
+												tab: activityTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+											},
+										);
+									}}
 								/>
 							)}
 						</div>
