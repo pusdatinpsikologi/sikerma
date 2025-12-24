@@ -23,6 +23,7 @@ services:
     depends_on:
       - app
     volumes:
+      - .:/var/www/myapp
       - laravel_storage:/var/www/sikerma/storage
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
