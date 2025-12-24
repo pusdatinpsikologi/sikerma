@@ -13,8 +13,6 @@ services:
       - .env
     volumes:
       - laravel_storage:/var/www/sikerma/storage
-      - ./public/build:/var/www/sikerma/public/build
-      - ./php.ini:/usr/local/etc/php/conf.d/uploads.ini
     networks:
       - app-net
 
@@ -23,7 +21,7 @@ services:
     container_name: laravel_web
     restart: unless-stopped
     volumes:
-      - .:/var/www/sikerma
+      - laravel_storage:/var/www/sikerma/storage
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - app
