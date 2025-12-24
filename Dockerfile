@@ -1,7 +1,7 @@
 # ------------------------------
 # Stage 1 - PHP & Frontend Build
 # ------------------------------
-FROM php:8.4-fpm AS build
+FROM php:8.5-fpm AS build
 
 RUN apt-get update && apt-get install -y \
     git curl unzip libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
@@ -41,7 +41,7 @@ RUN mkdir -p bootstrap/cache \
 # ------------------------------
 # Stage 2 - Production Runtime
 # ------------------------------
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 WORKDIR /var/www/sikerma
 

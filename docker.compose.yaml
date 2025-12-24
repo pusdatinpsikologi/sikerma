@@ -50,6 +50,8 @@ services:
 
 networks:
   laravel_net:
+    external: true
+    name: nginx-proxy-manager_proxy-net
 
 volumes:
   db_data:
