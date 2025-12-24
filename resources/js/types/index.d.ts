@@ -399,7 +399,7 @@ export interface ListActivityForDashboard {
 	start_date: Date | undefined;
 	end_date: Date | undefined;
 	partner_name: string;
-	percentage: number;
+	percentage: string;
 }
 
 export interface ActivityDetail {

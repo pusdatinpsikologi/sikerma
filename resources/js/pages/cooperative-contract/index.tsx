@@ -23,15 +23,19 @@ import type {
 	SharedInterface,
 } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
+import { useState } from "react";
 
 export default function CooperativeContract() {
 	const { proposal_submissions, cooperative_contracts, auth, contractTab } =
 		usePage<SharedInterface>().props;
 	const user_role = auth.user.roles[0].name;
+	const [filterName, setFilterName] = useState<string>("");
+	const [searchQuery, setSearchQuery] = useState<string>("");
+
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
 			`/cooperative-contract?tab=${contractTab}`,
-			{ search: query || undefined },
+			{ search: query || undefined, filter: filterName || undefined },
 			{ preserveState: true, preserveScroll: true, replace: true },
 		);
 	}, 300);
@@ -73,68 +77,6 @@ export default function CooperativeContract() {
 		return `/cooperative-contract/${contract.app_id}/preview`;
 	};
 
-	const getListOfStatusByTab = (tab: string) => {
-		if (tab === "pengajuan") {
-			return [
-				{
-					id: "Menunggu Persetujuan",
-					value: "Menunggu Persetujuan",
-					name: "Menunggu Persetujuan",
-				},
-				{
-					id: "Revisi",
-					value: "Revisi",
-					name: "Revisi",
-				},
-				{
-					id: "Disetujui",
-					value: "Disetujui",
-					name: "Disetujui",
-				},
-				{
-					id: "Ditolak",
-					value: "Ditolak",
-					name: "Ditolak",
-				},
-				{
-					id: "Dibatalkan",
-					value: "Dibatalkan",
-					name: "Dibatalkan",
-				},
-			];
-		}
-
-		if (tab === "kontrak") {
-			return [
-				{
-					id: "Review",
-					value: "Review",
-					name: "Review",
-				},
-				{
-					id: "Proses Finalisasi",
-					value: "Proses Finalisasi",
-					name: "Proses Finalisasi",
-				},
-				{
-					id: "Aktif",
-					value: "Aktif",
-					name: "Aktif",
-				},
-				{
-					id: "Hampir Berakhir",
-					value: "Hampir Berakhir",
-					name: "Hampir Berakhir",
-				},
-				{
-					id: "Dibatalkan",
-					value: "Dibatalkan",
-					name: "Dibatalkan",
-				},
-			];
-		}
-	};
-
 	return (
 		<div>
 			<MobileLayout>
@@ -145,7 +87,14 @@ export default function CooperativeContract() {
 								Kerja Sama
 							</p>
 
-							<Search placeholder="Cari Kerja Sama" />
+							<Search
+								defaultValue={searchQuery}
+								placeholder="Cari Kerja Sama"
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
+							/>
 						</div>
 
 						{proposal_submissions?.length === 0 &&
@@ -183,9 +132,54 @@ export default function CooperativeContract() {
 									</div>
 									<CustomFilter
 										placeholder="Semua Status"
-										items={
-											getListOfStatusByTab(contractTab) as FilterInterface[]
-										}
+										items={[
+											{
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
+											},
+											{
+												id: "Menunggu Persetujuan",
+												value: "Menunggu Persetujuan",
+												name: "Menunggu Persetujuan",
+											},
+											{
+												id: "Revisi",
+												value: "Revisi",
+												name: "Revisi",
+											},
+											{
+												id: "Disetujui",
+												value: "Disetujui",
+												name: "Disetujui",
+											},
+											{
+												id: "Ditolak",
+												value: "Ditolak",
+												name: "Ditolak",
+											},
+											{
+												id: "Dibatalkan",
+												value: "Dibatalkan",
+												name: "Dibatalkan",
+											},
+										]}
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
 									/>
 								</div>
 								{proposal_submissions.map((proposal) => (
@@ -318,7 +312,24 @@ export default function CooperativeContract() {
 											Kontrak
 										</p>
 									</div>
-									<Select>
+									<Select
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									>
 										<SelectTrigger
 											className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
 											about="use-default-icon"
@@ -330,6 +341,9 @@ export default function CooperativeContract() {
 										</SelectTrigger>
 										<SelectContent>
 											<SelectGroup>
+												<SelectItem value="Semua Status">
+													Semua Status
+												</SelectItem>
 												<SelectItem value="Review">Review</SelectItem>
 												<SelectItem value="Proses Finalisasi">
 													Proses Finalisasi
@@ -365,7 +379,7 @@ export default function CooperativeContract() {
 												</div>
 											</div>
 											<p className="text-lg font-medium">
-												s{contract.cooperation_name}
+												{contract.cooperation_name}
 											</p>
 
 											<div className="flex flex-wrap gap-2">
@@ -415,6 +429,8 @@ export default function CooperativeContract() {
 							]}
 							defaultValue={contractTab}
 							onValueChange={(e) => {
+								setFilterName("");
+								setSearchQuery("");
 								router.get(
 									"/cooperative-contract",
 									{ tab: e },
@@ -439,7 +455,11 @@ export default function CooperativeContract() {
 							<Search
 								placeholder="Cari Kerja Sama"
 								className="my-auto w-[280px]"
-								onChange={(e) => debounceSeach(e.target.value)}
+								defaultValue={searchQuery}
+								onChange={(e) => {
+									setSearchQuery(e.target.value);
+									debounceSeach(e.target.value);
+								}}
 							/>
 							<CustomTab
 								tabs={[
@@ -456,6 +476,8 @@ export default function CooperativeContract() {
 								]}
 								defaultValue={contractTab}
 								onValueChange={(e) => {
+									setFilterName("");
+									setSearchQuery("");
 									router.get(
 										"/cooperative-contract",
 										{ tab: e },
@@ -469,22 +491,114 @@ export default function CooperativeContract() {
 								className="w-full"
 								classNameTrigger="cursor-pointer"
 							/>
-							<CustomFilter
-								placeholder="Semua Status"
-								items={getListOfStatusByTab(contractTab) as FilterInterface[]}
-								className="my-auto w-1/3"
-								onValueChange={(e) =>
-									router.get(
-										"/user",
-										{ filter: e },
+							{contractTab === "pengajuan" && (
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
 										{
-											preserveScroll: true,
-											preserveState: true,
-											replace: true,
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
 										},
-									)
-								}
-							/>
+										{
+											id: "Menunggu Persetujuan",
+											value: "Menunggu Persetujuan",
+											name: "Menunggu Persetujuan",
+										},
+										{
+											id: "Revisi",
+											value: "Revisi",
+											name: "Revisi",
+										},
+										{
+											id: "Disetujui",
+											value: "Disetujui",
+											name: "Disetujui",
+										},
+										{
+											id: "Ditolak",
+											value: "Ditolak",
+											name: "Ditolak",
+										},
+										{
+											id: "Dibatalkan",
+											value: "Dibatalkan",
+											name: "Dibatalkan",
+										},
+									]}
+									className="my-auto w-1/3"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/cooperative-contract",
+											{
+												tab: contractTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								/>
+							)}
+							{contractTab === "kontrak" && (
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
+										{
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
+										},
+										{
+											id: "Review",
+											value: "Review",
+											name: "Review",
+										},
+										{
+											id: "Proses Finalisasi",
+											value: "Proses Finalisasi",
+											name: "Proses Finalisasi",
+										},
+										{
+											id: "Aktif",
+											value: "Aktif",
+											name: "Aktif",
+										},
+										{
+											id: "Hampir Berakhir",
+											value: "Hampir Berakhir",
+											name: "Hampir Berakhir",
+										},
+										{
+											id: "Dibatalkan",
+											value: "Dibatalkan",
+											name: "Dibatalkan",
+										},
+									]}
+									className="my-auto w-1/3"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/cooperative-contract",
+											{
+												tab: contractTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								/>
+							)}
 						</div>
 					</div>
 

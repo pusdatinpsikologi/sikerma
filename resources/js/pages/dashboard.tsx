@@ -17,7 +17,7 @@ export default function Dashboard() {
 
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
-			"/cooperative-contract}",
+			"/",
 			{ search: query || undefined },
 			{ preserveState: true, preserveScroll: true, replace: true },
 		);
@@ -36,26 +36,28 @@ export default function Dashboard() {
 		return "bg-smoke-gray";
 	};
 
-	const getBackgroundColor = (percentage: number) => {
-		if (percentage < 50) {
+	const getBackgroundColor = (percentage: string) => {
+		const percentageValue = Number(percentage);
+		if (percentageValue < 50) {
 			return "bg-red-pale border-warm-red";
 		}
-		if (percentage < 75) {
+		if (percentageValue < 75) {
 			return "bg-[#FFFAE4] border-[#EDE0C8]";
 		}
-		if (percentage <= 100) {
-			return "bg-[##E4F9FF] border-[#D4ECFF]";
+		if (percentageValue <= 100) {
+			return "bg-[#E4F9FF] border-[#D4ECFF]";
 		}
 	};
 
-	const getFontColor = (percentage: number) => {
-		if (percentage < 50) {
+	const getFontColor = (percentage: string) => {
+		const percentageValue = Number(percentage);
+		if (percentageValue < 50) {
 			return "text-warm-red";
 		}
-		if (percentage < 75) {
+		if (percentageValue < 75) {
 			return "text-[#FF8503]";
 		}
-		if (percentage <= 100) {
+		if (percentageValue <= 100) {
 			return "text-blue-ui";
 		}
 	};
@@ -199,7 +201,7 @@ export default function Dashboard() {
 										{activity_for_dashboard.map((activity) => (
 											<div
 												key={activity.app_id}
-												className={`rounded-[17px] w-[245px] max-w-[245px] border font-inter p-5 space-y-4 ${getBackgroundColor(activity.percentage)}`}
+												className={`rounded-[17px] w-[280px] max-w-[280px] border font-inter p-5 space-y-4 ${getBackgroundColor(activity.percentage)}`}
 											>
 												<p className={"m-0  flex flex-col"}>
 													<span

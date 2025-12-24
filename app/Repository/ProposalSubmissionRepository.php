@@ -623,7 +623,7 @@ class ProposalSubmissionRepository
     }
 
     // from iniator only
-    public function getAllProposalFromInitiator(): array
+    public function getAllProposalFromInitiator(Request $request): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
@@ -633,6 +633,16 @@ class ProposalSubmissionRepository
         ])
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->guard('web')->user()->id);
+            })
+            ->when($request, function ($query) use ($request) {
+                if ($request->tab === 'pengajuan') {
+                    if ($request->search) {
+                        $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                    }
+                    if ($request->filter && $request->filter !== 'Semua Status') {
+                        $query->where('latest_status', $request->filter);
+                    }
+                }
             })
             ->withTrashed()
             ->select(
@@ -651,7 +661,7 @@ class ProposalSubmissionRepository
     }
 
     // from supervisor, approver, and admin only
-    public function getAllProposalExceptInitiator(): array
+    public function getAllProposalExceptInitiator(Request $request): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
@@ -660,6 +670,16 @@ class ProposalSubmissionRepository
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
             ->withTrashed()
+            ->when($request, function ($query) use ($request) {
+                if ($request->tab === 'pengajuan') {
+                    if ($request->search) {
+                        $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                    }
+                    if ($request->filter && $request->filter !== 'Semua Status') {
+                        $query->where('latest_status', $request->filter);
+                    }
+                }
+            })
             ->select(
                 'id',
                 'app_id',
@@ -894,14 +914,18 @@ class ProposalSubmissionRepository
     }
 
     // from supervisor, approver, and admin only
-    public function getAllProposalExceptInitiatorForDashboard(): array
+    public function getAllProposalExceptInitiatorForDashboard(Request $request): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
             'personInCharges',
             'listOfDocuments',
+            'cooperativeContract',
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
+            ->when($request, function ($query) use ($request) {
+                $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+            })
             ->withTrashed()
             ->select(
                 'id',

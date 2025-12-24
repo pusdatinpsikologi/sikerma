@@ -15,6 +15,7 @@ use App\Models\Notification;
 use App\Models\ProposalSubmission;
 use App\Models\User;
 use App\Services\UtilService;
+use Illuminate\Http\Request;
 
 class CooperativeContractRepository
 {
@@ -145,7 +146,7 @@ class CooperativeContractRepository
         return $newCooperativeContract;
     }
 
-    public function getAllCooperativeContract(): array
+    public function getAllCooperativeContract(Request $request): array
     {
         return CooperativeContract::with(['users'])
             ->select([
@@ -161,6 +162,14 @@ class CooperativeContractRepository
                 'latest_status',
                 'updated_at'
             ])
+            ->when($request, function ($query) use ($request) {
+                if ($request->search) {
+                    $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                }
+                if ($request->filter && $request->filter !== 'Semua Status') {
+                    $query->where('latest_status', $request->filter);
+                }
+            })
             ->get()
             ->all();
     }

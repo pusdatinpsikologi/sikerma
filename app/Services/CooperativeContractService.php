@@ -19,6 +19,7 @@ use App\Events\FinalizeContractEvent;
 use App\Events\ProcessToContractEvent;
 use App\Repository\CooperativeContractRepository;
 use App\Repository\ProposalSubmissionRepository;
+use Illuminate\Http\Request;
 
 class CooperativeContractService
 {
@@ -43,9 +44,9 @@ class CooperativeContractService
         return SingleCooperativeContractDTO::fromModel($cooperativeContract);
     }
 
-    public function getAllCooperativeContract(): array
+    public function getAllCooperativeContract(Request $request): array
     {
-        $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract();
+        $cooperativeContracts = $this->cooperativeContractRepository->getAllCooperativeContract($request);
         return ListCooperativeContractDTO::fromCollection($cooperativeContracts);
     }
 

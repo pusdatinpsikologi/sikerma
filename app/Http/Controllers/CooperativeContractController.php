@@ -120,7 +120,7 @@ class CooperativeContractController extends Controller
         if ($request->tab === 'pengajuan') {
             $proposal_submission = $this->proposalSubmissionService->getAllProposal($request);
         } else if ($request->tab === 'kontrak') {
-            $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request->tab);
+            $cooperativeContracts = $this->cooperativeContractService->getAllCooperativeContract($request);
         } else {
             $proposal_submission = $this->proposalSubmissionService->getAllProposal($request);
         }

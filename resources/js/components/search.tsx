@@ -6,10 +6,12 @@ export default function Search({
 	placeholder,
 	className,
 	onChange,
+	defaultValue,
 }: {
 	placeholder: string;
 	className?: string;
 	onChange?: ChangeEventHandler<HTMLInputElement> | undefined;
+	defaultValue?: string;
 }) {
 	return (
 		<div className="flex gap-4">
@@ -29,6 +31,7 @@ export default function Search({
 					className="w-full rounded-[30px] border-none bg-white py-[13px] pl-10 placeholder:text-sm placeholder:text-slight-slate placeholder:opacity-50 focus-visible:ring-blue-ui"
 					placeholder={placeholder}
 					onChange={onChange}
+					value={defaultValue}
 				/>
 			</div>
 		</div>
