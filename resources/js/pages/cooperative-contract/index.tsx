@@ -97,9 +97,70 @@ export default function CooperativeContract() {
 							/>
 						</div>
 
+						{contractTab === "pengajuan" && (
+							<div className="flex w-full flex-wrap justify-between px-5 mb-3">
+								<div className="my-auto">
+									<p className="text-left font-quicksand font-bold">
+										Pengajuan
+									</p>
+								</div>
+								<CustomFilter
+									placeholder="Semua Status"
+									items={[
+										{
+											id: "Semua Status",
+											value: "Semua Status",
+											name: "Semua Status",
+										},
+										{
+											id: "Menunggu Persetujuan",
+											value: "Menunggu Persetujuan",
+											name: "Menunggu Persetujuan",
+										},
+										{
+											id: "Revisi",
+											value: "Revisi",
+											name: "Revisi",
+										},
+										{
+											id: "Disetujui",
+											value: "Disetujui",
+											name: "Disetujui",
+										},
+										{
+											id: "Ditolak",
+											value: "Ditolak",
+											name: "Ditolak",
+										},
+										{
+											id: "Dibatalkan",
+											value: "Dibatalkan",
+											name: "Dibatalkan",
+										},
+									]}
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/cooperative-contract",
+											{
+												tab: contractTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								/>
+							</div>
+						)}
+
 						{proposal_submissions?.length === 0 &&
 							contractTab === "pengajuan" && (
-								<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter pt-20">
+								<div className="flex flex-col items-center justify-center gap-6 px-8 font-inter">
 									<div>
 										<img
 											src="/empty-proposal.svg"
@@ -124,64 +185,6 @@ export default function CooperativeContract() {
 
 						{proposal_submissions.length > 0 && contractTab === "pengajuan" && (
 							<div className="flex flex-col items-start gap-4 px-5">
-								<div className="flex w-full flex-wrap justify-between">
-									<div className="my-auto">
-										<p className="text-left font-quicksand font-bold">
-											Pengajuan
-										</p>
-									</div>
-									<CustomFilter
-										placeholder="Semua Status"
-										items={[
-											{
-												id: "Semua Status",
-												value: "Semua Status",
-												name: "Semua Status",
-											},
-											{
-												id: "Menunggu Persetujuan",
-												value: "Menunggu Persetujuan",
-												name: "Menunggu Persetujuan",
-											},
-											{
-												id: "Revisi",
-												value: "Revisi",
-												name: "Revisi",
-											},
-											{
-												id: "Disetujui",
-												value: "Disetujui",
-												name: "Disetujui",
-											},
-											{
-												id: "Ditolak",
-												value: "Ditolak",
-												name: "Ditolak",
-											},
-											{
-												id: "Dibatalkan",
-												value: "Dibatalkan",
-												name: "Dibatalkan",
-											},
-										]}
-										onValueChange={(e) => {
-											setFilterName(e);
-											router.get(
-												"/cooperative-contract",
-												{
-													tab: contractTab,
-													filter: e,
-													search: searchQuery || undefined,
-												},
-												{
-													preserveScroll: true,
-													preserveState: true,
-													replace: true,
-												},
-											);
-										}}
-									/>
-								</div>
 								{proposal_submissions.map((proposal) => (
 									<Link
 										href={`/proposal-submission/${proposal.app_id}`}
@@ -288,9 +291,56 @@ export default function CooperativeContract() {
 							</div>
 						)}
 
+						{contractTab === "kontrak" && (
+							<div className="flex w-full flex-wrap justify-between px-5 mb-3">
+								<div className="my-auto">
+									<p className="text-left font-quicksand font-bold">Kontrak</p>
+								</div>
+								<Select
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/cooperative-contract",
+											{
+												tab: contractTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+												replace: true,
+											},
+										);
+									}}
+								>
+									<SelectTrigger
+										className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
+										about="use-default-icon"
+									>
+										<SelectValue
+											placeholder="Semua Status"
+											className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
+										/>
+									</SelectTrigger>
+									<SelectContent>
+										<SelectGroup>
+											<SelectItem value="Semua Status">Semua Status</SelectItem>
+											<SelectItem value="Review">Review</SelectItem>
+											<SelectItem value="Proses Finalisasi">
+												Proses Finalisasi
+											</SelectItem>
+											<SelectItem value="Aktif">Aktif</SelectItem>
+											<SelectItem value="Dibatalkan">Dibatalkan</SelectItem>
+										</SelectGroup>
+									</SelectContent>
+								</Select>
+							</div>
+						)}
+
 						{contractTab === "kontrak" &&
 							cooperative_contracts?.length === 0 && (
-								<div className="flex flex-col items-center justify-center gap-6 font-inter pt-20">
+								<div className="flex flex-col items-center justify-center gap-6 font-inter">
 									<div>
 										<img
 											src="/empty-contract.svg"
@@ -306,54 +356,6 @@ export default function CooperativeContract() {
 
 						{contractTab === "kontrak" && cooperative_contracts?.length > 0 && (
 							<div className="flex flex-col items-start gap-4 px-5">
-								<div className="flex w-full flex-wrap justify-between">
-									<div className="my-auto">
-										<p className="text-left font-quicksand font-bold">
-											Kontrak
-										</p>
-									</div>
-									<Select
-										onValueChange={(e) => {
-											setFilterName(e);
-											router.get(
-												"/cooperative-contract",
-												{
-													tab: contractTab,
-													filter: e,
-													search: searchQuery || undefined,
-												},
-												{
-													preserveScroll: true,
-													preserveState: true,
-													replace: true,
-												},
-											);
-										}}
-									>
-										<SelectTrigger
-											className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
-											about="use-default-icon"
-										>
-											<SelectValue
-												placeholder="Semua Status"
-												className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
-											/>
-										</SelectTrigger>
-										<SelectContent>
-											<SelectGroup>
-												<SelectItem value="Semua Status">
-													Semua Status
-												</SelectItem>
-												<SelectItem value="Review">Review</SelectItem>
-												<SelectItem value="Proses Finalisasi">
-													Proses Finalisasi
-												</SelectItem>
-												<SelectItem value="Aktif">Aktif</SelectItem>
-												<SelectItem value="Dibatalkan">Dibatalkan</SelectItem>
-											</SelectGroup>
-										</SelectContent>
-									</Select>
-								</div>
 								{cooperative_contracts.map((contract) => (
 									<Link
 										href={getLatesStatusContract(contract)}
