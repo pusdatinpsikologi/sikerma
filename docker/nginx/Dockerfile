@@ -1,5 +1,9 @@
 FROM nginx:alpine
 
-COPY --from=laravel-app /var/www/sikerma/public /var/www/sikerma/public
+# Copy Laravel app (including public/build) from PHP image
+COPY --from=laravel-app /var/www/sikerma /var/www/sikerma
 
-WORKDIR /var/www/sikerma
+COPY default.conf /etc/nginx/conf.d/default.conf
+
+RUN chown -R nginx:nginx /var/www/sikerma \
+ && chmod -R 755 /var/www/sikerma
