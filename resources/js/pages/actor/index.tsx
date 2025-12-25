@@ -38,7 +38,7 @@ export default function Actor() {
 	const filterPartner = (category: string) => {
 		router.get(
 			`/user?tab=${userTab}`,
-			{ filter: category, search: searchQuery || undefined },
+			{ filter: category || undefined, search: searchQuery || undefined },
 			{ preserveState: true, preserveScroll: true },
 		);
 	};
@@ -110,6 +110,7 @@ export default function Actor() {
 								onValueChange={(e) => {
 									setFilterName("");
 									setSearchQuery("");
+									setSelected("");
 									router.get(
 										"/user",
 										{ tab: e },
@@ -176,8 +177,24 @@ export default function Actor() {
 										<button
 											type="button"
 											onClick={() => {
+												setSelected("");
+												filterPartner("");
+												setFilterName("");
+											}}
+											className="w-[23px] h-6 rounded-full bg-mist-grey flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
 												setSelected("Sangat Baik");
 												filterPartner("Sangat Baik");
+												setFilterName("Sangat Baik");
 											}}
 											className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
 										>
@@ -192,6 +209,7 @@ export default function Actor() {
 											onClick={() => {
 												setSelected("Baik");
 												filterPartner("Baik");
+												setFilterName("Baik");
 											}}
 											className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
 										>
@@ -206,6 +224,7 @@ export default function Actor() {
 											onClick={() => {
 												setSelected("Cukup");
 												filterPartner("Cukup");
+												setFilterName("Cukup");
 											}}
 											className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
 										>
@@ -220,6 +239,7 @@ export default function Actor() {
 											onClick={() => {
 												setSelected("Kurang Baik");
 												filterPartner("Kurang Baik");
+												setFilterName("Kurang Baik");
 											}}
 											className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
 										>
@@ -234,6 +254,7 @@ export default function Actor() {
 											onClick={() => {
 												setSelected("Sangat Kurang");
 												filterPartner("Sangat Kurang");
+												setFilterName("Sangat Kurang");
 											}}
 											className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
 										>
