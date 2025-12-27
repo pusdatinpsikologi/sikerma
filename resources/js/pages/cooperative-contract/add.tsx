@@ -34,6 +34,8 @@ export default function AddCooperativeContract() {
 	const [openStartContract, setOpenStartContract] = useState(false);
 	const [openEndContract, setOpenEndContract] = useState(false);
 	const [openConfirmation, setOpenConfirmation] = useState(false);
+	const [openContractConfirmation, setOpenContractConfirmation] =
+		useState(false);
 
 	const academicActivity = [
 		"Penelitian",
@@ -803,13 +805,11 @@ export default function AddCooperativeContract() {
 									kontrak Kerja sama.
 								</p>
 								<div className="flex gap-4 pt-4">
-									<Link
-										className="w-full"
-										preserveScroll={true}
-										href={`/proposal-submission/${approved_proposal.app_id}`}
-									>
-										<CustomButton text="Batal" variant="secondary_ui" />
-									</Link>
+									<CustomButton
+										text="Batal"
+										variant="secondary_ui"
+										onClick={() => setOpenContractConfirmation(true)}
+									/>
 									<CustomButton
 										text="Simpan"
 										variant="primary_ui"
@@ -820,6 +820,50 @@ export default function AddCooperativeContract() {
 								</div>
 							</div>
 						</form>
+						{/* ============================= CONTRACT CONFIRMATION DIALOG ============================= */}
+						<Dialog
+							open={openContractConfirmation}
+							onOpenChange={setOpenContractConfirmation}
+						>
+							<DialogContent className="max-h-[550px] w-[430px] overflow-y-auto rounded-2xl border-none sm:max-w-[430px] [&>button]:hidden pt-0">
+								<DialogHeader>
+									<DialogTitle hidden />
+									<DialogDescription hidden />
+								</DialogHeader>
+
+								<div className="space-y-8">
+									<div className="flex justify-center items-center flex-col gap-4">
+										<img
+											src="/warning-dialog.svg"
+											alt="Warning Confirmation Icon"
+										/>
+										<p className="text-meteorite font-medium text-center">
+											Batalkan Proses Kontrak Kerja Sama ini?
+										</p>
+									</div>
+									<div className="flex gap-4">
+										<Link
+											className="w-full"
+											preserveScroll={true}
+											href={`/proposal-submission/${approved_proposal.app_id}`}
+										>
+											<CustomButton
+												text="Ya, Batalkan"
+												className="bg-mist-grey text-soft-gray font-semibold hover:bg-mist-grey"
+												variant={"primary_ui"}
+											/>
+										</Link>
+										<CustomButton
+											text="Tidak, Lanjutkan"
+											className="bg-yellow-golden hover:bg-yellow-golden"
+											variant={"primary_ui"}
+											onClick={() => setOpenContractConfirmation(false)}
+										/>
+									</div>
+								</div>
+							</DialogContent>
+						</Dialog>
+
 						<Dialog open={openConfirmation} onOpenChange={setOpenConfirmation}>
 							<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
 								<DialogHeader hidden>

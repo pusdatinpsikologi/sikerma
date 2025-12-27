@@ -19,7 +19,6 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
 	Sheet,
-	SheetClose,
 	SheetContent,
 	SheetDescription,
 	SheetFooter,
@@ -33,7 +32,7 @@ import { formatDate } from "@/lib/utils";
 import type { SharedInterface, UploadDraftContract } from "@/types";
 import { Form, Link, router, useForm, usePage } from "@inertiajs/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Document, Page } from "react-pdf";
 
 export default function CooperativeContractDetailInReview() {
@@ -61,6 +60,10 @@ export default function CooperativeContractDetailInReview() {
 	const [open, setOpen] = useState(false);
 	const [numPages, setNumPages] = useState<number>(0);
 	const [pageNumber, setPageNumber] = useState<number>(1);
+	const [openRemoveContract, setOpenRemoveContract] = useState(false);
+	const [draftContractID, setDraftContractID] = useState<string | undefined>(
+		undefined,
+	);
 
 	const { data, setData, post, reset } = useForm<UploadDraftContract>({
 		file: undefined,
@@ -177,203 +180,73 @@ export default function CooperativeContractDetailInReview() {
 							<div className="flex flex-wrap gap-2">
 								<CustomCard className="w-[31%] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
 									<div className="flex flex-col items-center justify-center gap-2">
-										<Sheet
-											onOpenChange={setOpenUploadDraft}
-											open={openUploadDraft}
+										<button
+											type="button"
+											onClick={() => setOpenUploadDraft(true)}
+											className="flex flex-col items-center justify-center gap-2"
 										>
-											<SheetTrigger asChild>
-												<button
-													type="button"
-													className="flex flex-col items-center justify-center gap-2"
-												>
-													<img
-														src="/upload-icon.svg"
-														alt="Upload Icon"
-														className="h-8 w-8"
-													/>
-													<p className="text-xs text-meteorite">Pilih/Unggah</p>
-												</button>
-											</SheetTrigger>
-											<SheetContent
-												side="bottom"
-												className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] overflow-auto h-[450px] max-h-[450px]"
-											>
-												<SheetHeader>
-													<SheetTitle className="text-center">
-														Versi Dokumen
-													</SheetTitle>
-													<SheetDescription hidden />
-												</SheetHeader>
-												<div className="px-4 space-y-6">
-													<RadioGroup
-														onValueChange={(e) => {
-															setOpenUploadDraft(false);
-															const selectedDocument =
-																cooperative_contract_review.documents.find(
-																	(doc) => doc.app_id === e,
-																);
-															setDocumentPreview({
-																id: selectedDocument?.app_id,
-																url: selectedDocument?.url,
-																file_name: selectedDocument?.name,
-																version_name: selectedDocument?.version_name,
-																created_at: selectedDocument?.created_at,
-																notes: selectedDocument?.notes,
-															});
-														}}
-														defaultValue={documentPreview.id}
-													>
-														{cooperative_contract_review.documents.map(
-															(document) => (
-																<Label
-																	key={document.app_id}
-																	htmlFor={document.app_id}
-																	className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
-																>
-																	<RadioGroupItem
-																		id={document.app_id}
-																		value={document.app_id}
-																		hidden
-																		className="h-5 w-5 border rounded data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
-																	/>
+											<img
+												src="/upload-icon.svg"
+												alt="Upload Icon"
+												className="h-8 w-8"
+											/>
+											<p className="text-xs text-meteorite">Pilih/Unggah</p>
+										</button>
 
-																	<div className="flex w-full flex-col gap-2">
-																		<div className="space-y-3">
-																			<div className="flex justify-between">
-																				<div>
-																					<p>{document.version_name}</p>
-																				</div>
-																				<button type="button">
-																					<img
-																						src="/trash.svg"
-																						alt="Trash Icon"
-																					/>
-																				</button>
-																			</div>
-																			<div className="text-sm text-soft-gray">
-																				<p>{document.created_by}</p>
-																				<p>{document.email}</p>
-																			</div>
-																		</div>
-																		<CustomFilePreview>
-																			<div>
-																				<p className="text-sm text-meteorite font-medium">
-																					{document.name}
-																				</p>
-																			</div>
-																		</CustomFilePreview>
-																		{document.notes && (
-																			<div className="bg-yellow-pale rounded-[12px] p-2.5">
-																				<p className="text-sm text-soft-gray">
-																					Catatan:
-																				</p>
-																				<p className="text-sm text-meteorite">
-																					{document.notes}
-																				</p>
-																			</div>
-																		)}
-																	</div>
-																</Label>
-															),
-														)}
-													</RadioGroup>
-												</div>
-												<SheetFooter>
-													<Sheet
-														open={openCreateNewDocument}
-														onOpenChange={setOpenCreateNewDocument}
-													>
+										{/* ============================= REMOVE CONTRACT CONFIRMATION DIALOG ============================= */}
+										<Dialog
+											open={openRemoveContract}
+											onOpenChange={setOpenRemoveContract}
+										>
+											<DialogContent className="max-h-[550px] w-[430px] overflow-y-auto rounded-2xl border-none sm:max-w-[430px] [&>button]:hidden pt-0">
+												<DialogHeader>
+													<DialogTitle hidden />
+													<DialogDescription hidden />
+												</DialogHeader>
+
+												<div className="space-y-8">
+													<div className="flex justify-center items-center flex-col gap-4">
+														<img
+															src="/warning-dialog.svg"
+															alt="Warning Confirmation Icon"
+														/>
+														<p className="text-meteorite font-medium text-center">
+															Hapus Dokumen Kontrak ini?
+														</p>
+													</div>
+													<div className="flex gap-4">
 														<CustomButton
-															text="+ Unggah Versi Baru"
+															text="Ya, Hapus"
+															className="bg-mist-grey text-soft-gray font-semibold hover:bg-mist-grey"
 															variant={"primary_ui"}
 															onClick={() => {
-																reset();
-																setOpenCreateNewDocument(true);
+																router.post(
+																	`/cooperative-contract/${cooperative_contract_review.app_id}/upload/${draftContractID}`,
+																	{
+																		preserveScroll: false,
+																	},
+																	{
+																		onSuccess: () => {
+																			setOpenRemoveContract(false);
+																			router.reload({
+																				only: ["cooperative_contract_review"],
+																			});
+																			setDraftContractID(undefined);
+																		},
+																	},
+																);
 															}}
 														/>
-														<SheetContent
-															side="bottom"
-															overlayClassName="bg-transparent"
-															className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px]"
-														>
-															<SheetHeader>
-																<SheetTitle className="text-center">
-																	Upload Dokumen
-																</SheetTitle>
-																<SheetDescription hidden />
-															</SheetHeader>
-															<div className="grid flex-1 auto-rows-min gap-6 px-4">
-																<form
-																	id="draft-contract-form"
-																	onSubmit={uploadDraftContract}
-																	className="space-y-6"
-																>
-																	<CustomUploader
-																		text="Draft Kontrak"
-																		info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-																		accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-																		onChange={(e) => {
-																			const file = e.target?.files?.[0];
-																			const maximumSize = 10485760; // 10MB
-																			if (file && file.size > maximumSize) {
-																				e.target.value = "";
-																				return;
-																			}
-																			setData("file", file);
-																		}}
-																		data={data.file}
-																	/>
-																	<div>
-																		<CustomLabelInput
-																			labelID="version-name"
-																			inputID="version-name"
-																			labelName="Versi"
-																			onChangeInput={(e) =>
-																				setData("version_name", e.target.value)
-																			}
-																		/>
-																	</div>
-																	<div>
-																		<CustomTextarea
-																			labelID="notes"
-																			inputID="notes"
-																			labelName="Catatan"
-																			onChangeInput={(e) =>
-																				setData("notes", e.target.value)
-																			}
-																		/>
-																	</div>
-																</form>
-															</div>
-															<SheetFooter>
-																<div className="flex gap-3">
-																	<div className="w-full">
-																		<CustomButton
-																			text="Batal"
-																			variant={"primary_ui"}
-																			onClick={() => {
-																				reset();
-																				setOpenCreateNewDocument(false);
-																			}}
-																			className="bg-grey-lite text-soft-gray font-semibold hover:bg-grey-lite"
-																		/>
-																	</div>
-																	<div className="w-full">
-																		<CustomButton
-																			text="Simpan"
-																			type="submit"
-																			variant={"primary_ui"}
-																			form="draft-contract-form"
-																			className="bg-dallas-green-hover text-white-mist font-semibold hover:bg-dallas-green-hover"
-																		/>
-																	</div>
-																</div>
-															</SheetFooter>
-														</SheetContent>
-													</Sheet>
-												</SheetFooter>
-											</SheetContent>
-										</Sheet>
+														<CustomButton
+															text="Tidak"
+															className="bg-yellow-golden hover:bg-yellow-golden"
+															variant={"primary_ui"}
+															onClick={() => setOpenRemoveContract(false)}
+														/>
+													</div>
+												</div>
+											</DialogContent>
+										</Dialog>
 									</div>
 								</CustomCard>
 								<CustomCard className="w-[31%] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
@@ -665,203 +538,18 @@ export default function CooperativeContractDetailInReview() {
 							<div className="flex flex-wrap gap-2 justify-end">
 								<CustomCard className="w-[165px] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
 									<div className="flex flex-col items-center justify-center gap-2">
-										<Sheet
-											onOpenChange={setOpenUploadDraft}
-											open={openUploadDraft}
+										<button
+											type="button"
+											onClick={() => setOpenUploadDraft(true)}
+											className="flex flex-col items-center justify-center gap-2"
 										>
-											<SheetTrigger asChild>
-												<button
-													type="button"
-													className="flex flex-col items-center justify-center gap-2"
-												>
-													<img
-														src="/upload-icon.svg"
-														alt="Upload Icon"
-														className="h-8 w-8"
-													/>
-													<p className="text-xs text-meteorite">Pilih/Unggah</p>
-												</button>
-											</SheetTrigger>
-											<SheetContent
-												side="bottom"
-												className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] overflow-auto h-[450px] max-h-[450px]"
-											>
-												<SheetHeader>
-													<SheetTitle className="text-center">
-														Versi Dokumen
-													</SheetTitle>
-													<SheetDescription hidden />
-												</SheetHeader>
-												<div className="px-4 space-y-6">
-													<RadioGroup
-														onValueChange={(e) => {
-															setOpenUploadDraft(false);
-															const selectedDocument =
-																cooperative_contract_review.documents.find(
-																	(doc) => doc.app_id === e,
-																);
-															setDocumentPreview({
-																id: selectedDocument?.app_id,
-																url: selectedDocument?.url,
-																file_name: selectedDocument?.name,
-																version_name: selectedDocument?.version_name,
-																created_at: selectedDocument?.created_at,
-																notes: selectedDocument?.notes,
-															});
-														}}
-														defaultValue={documentPreview.id}
-													>
-														{cooperative_contract_review.documents.map(
-															(document) => (
-																<Label
-																	key={document.app_id}
-																	htmlFor={document.app_id}
-																	className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
-																>
-																	<RadioGroupItem
-																		id={document.app_id}
-																		value={document.app_id}
-																		hidden
-																		className="h-5 w-5 border rounded data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
-																	/>
-
-																	<div className="flex w-full flex-col gap-2">
-																		<div className="space-y-3">
-																			<div className="flex justify-between">
-																				<div>
-																					<p>{document.version_name}</p>
-																				</div>
-																				<button type="button">
-																					<img
-																						src="/trash.svg"
-																						alt="Trash Icon"
-																					/>
-																				</button>
-																			</div>
-																			<div className="text-sm text-soft-gray">
-																				<p>{document.created_by}</p>
-																				<p>{document.email}</p>
-																			</div>
-																		</div>
-																		<CustomFilePreview>
-																			<div>
-																				<p className="text-sm text-meteorite font-medium">
-																					{document.name}
-																				</p>
-																			</div>
-																		</CustomFilePreview>
-																		{document.notes && (
-																			<div className="bg-yellow-pale rounded-[12px] p-2.5">
-																				<p className="text-sm text-soft-gray">
-																					Catatan:
-																				</p>
-																				<p className="text-sm text-meteorite">
-																					{document.notes}
-																				</p>
-																			</div>
-																		)}
-																	</div>
-																</Label>
-															),
-														)}
-													</RadioGroup>
-												</div>
-												<SheetFooter>
-													<Sheet
-														open={openCreateNewDocument}
-														onOpenChange={setOpenCreateNewDocument}
-													>
-														<CustomButton
-															text="+ Unggah Versi Baru"
-															variant={"primary_ui"}
-															onClick={() => {
-																reset();
-																setOpenCreateNewDocument(true);
-															}}
-														/>
-														<SheetContent
-															side="bottom"
-															overlayClassName="bg-transparent"
-															className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] h-[450px] max-h-[450px]"
-														>
-															<SheetHeader>
-																<SheetTitle className="text-center">
-																	Upload Dokumen
-																</SheetTitle>
-																<SheetDescription hidden />
-															</SheetHeader>
-															<div className="grid flex-1 auto-rows-min gap-6 px-4">
-																<form
-																	id="draft-contract-form"
-																	onSubmit={uploadDraftContract}
-																	className="space-y-6"
-																>
-																	<CustomUploader
-																		text="Draft Kontrak"
-																		info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-																		accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-																		onChange={(e) => {
-																			const file = e.target?.files?.[0];
-																			const maximumSize = 10485760; // 10MB
-																			if (file && file.size > maximumSize) {
-																				e.target.value = "";
-																				return;
-																			}
-																			setData("file", file);
-																		}}
-																		data={data.file}
-																	/>
-																	<div>
-																		<CustomLabelInput
-																			labelID="version-name"
-																			inputID="version-name"
-																			labelName="Versi"
-																			onChangeInput={(e) =>
-																				setData("version_name", e.target.value)
-																			}
-																		/>
-																	</div>
-																	<div>
-																		<CustomTextarea
-																			labelID="notes"
-																			inputID="notes"
-																			labelName="Catatan"
-																			onChangeInput={(e) =>
-																				setData("notes", e.target.value)
-																			}
-																		/>
-																	</div>
-																</form>
-															</div>
-															<SheetFooter>
-																<div className="flex gap-3">
-																	<div className="w-full">
-																		<CustomButton
-																			text="Batal"
-																			variant={"primary_ui"}
-																			onClick={() => {
-																				reset();
-																				setOpenCreateNewDocument(false);
-																			}}
-																			className="bg-grey-lite text-soft-gray font-semibold hover:bg-grey-lite"
-																		/>
-																	</div>
-																	<div className="w-full">
-																		<CustomButton
-																			text="Simpan"
-																			type="submit"
-																			variant={"primary_ui"}
-																			form="draft-contract-form"
-																			className="bg-dallas-green-hover text-white-mist font-semibold hover:bg-dallas-green-hover"
-																		/>
-																	</div>
-																</div>
-															</SheetFooter>
-														</SheetContent>
-													</Sheet>
-												</SheetFooter>
-											</SheetContent>
-										</Sheet>
+											<img
+												src="/upload-icon.svg"
+												alt="Upload Icon"
+												className="h-8 w-8"
+											/>
+											<p className="text-xs text-meteorite">Pilih/Unggah</p>
+										</button>
 									</div>
 								</CustomCard>
 								<CustomCard className="w-[165px] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
@@ -996,6 +684,183 @@ export default function CooperativeContractDetailInReview() {
 					</div>
 				</div>
 			</DesktopLayout>
+
+			<Sheet onOpenChange={setOpenUploadDraft} open={openUploadDraft}>
+				<SheetContent
+					side="bottom"
+					className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] overflow-auto h-[450px] max-h-[450px]"
+				>
+					<SheetHeader>
+						<SheetTitle className="text-center">Versi Dokumen</SheetTitle>
+						<SheetDescription hidden />
+					</SheetHeader>
+					<div className="px-4 space-y-6">
+						<RadioGroup
+							onValueChange={(e) => {
+								setOpenUploadDraft(false);
+								const selectedDocument =
+									cooperative_contract_review.documents.find(
+										(doc) => doc.app_id === e,
+									);
+								setDocumentPreview({
+									id: selectedDocument?.app_id,
+									url: selectedDocument?.url,
+									file_name: selectedDocument?.name,
+									version_name: selectedDocument?.version_name,
+									created_at: selectedDocument?.created_at,
+									notes: selectedDocument?.notes,
+								});
+							}}
+							defaultValue={documentPreview.id}
+						>
+							{cooperative_contract_review.documents.map((document, index) => (
+								<Label
+									key={document.app_id}
+									htmlFor={document.app_id}
+									className="flex gap-3 rounded-[15px] bg-white p-3 px-[23px] py-[17px] font-inter shadow-card has-[[aria-checked=true]]:border has-[[aria-checked=true]]:border-blue-ui has-[[aria-checked=true]]:bg-blue-light"
+								>
+									<RadioGroupItem
+										id={document.app_id}
+										value={document.app_id}
+										hidden
+										className="h-5 w-5 border rounded data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
+									/>
+
+									<div className="flex w-full flex-col gap-2">
+										<div className="space-y-3">
+											<div className="flex justify-between">
+												<div>
+													<p>{document.version_name}</p>
+												</div>
+
+												{index >= 1 && (
+													<button
+														type="button"
+														onClick={() => {
+															setDraftContractID(document.app_id);
+															setOpenRemoveContract(true);
+														}}
+													>
+														<img src="/trash.svg" alt="Trash Icon" />
+													</button>
+												)}
+											</div>
+											<div className="text-sm text-soft-gray">
+												<p>{document.created_by}</p>
+												<p>{document.email}</p>
+											</div>
+										</div>
+										<CustomFilePreview>
+											<div>
+												<p className="text-sm text-meteorite font-medium">
+													{document.name}
+												</p>
+											</div>
+										</CustomFilePreview>
+										{document.notes && (
+											<div className="bg-yellow-pale rounded-[12px] p-2.5">
+												<p className="text-sm text-soft-gray">Catatan:</p>
+												<p className="text-sm text-meteorite">
+													{document.notes}
+												</p>
+											</div>
+										)}
+									</div>
+								</Label>
+							))}
+						</RadioGroup>
+					</div>
+					<SheetFooter>
+						<CustomButton
+							text="+ Unggah Versi Baru"
+							variant={"primary_ui"}
+							onClick={() => {
+								reset();
+								setOpenCreateNewDocument(true);
+							}}
+						/>
+					</SheetFooter>
+				</SheetContent>
+			</Sheet>
+
+			<Sheet
+				open={openCreateNewDocument}
+				onOpenChange={setOpenCreateNewDocument}
+			>
+				<SheetContent
+					side="bottom"
+					overlayClassName="bg-transparent"
+					className="[&>button]:hidden rounded-tl-[15px] rounded-tr-[15px] h-[450px] max-h-[450px]"
+				>
+					<SheetHeader>
+						<SheetTitle className="text-center">Upload Dokumen</SheetTitle>
+						<SheetDescription hidden />
+					</SheetHeader>
+					<div className="grid flex-1 auto-rows-min gap-6 px-4">
+						<form
+							id="draft-contract-form"
+							onSubmit={uploadDraftContract}
+							className="space-y-6"
+						>
+							<CustomUploader
+								text="Draft Kontrak"
+								info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+								accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+								onChange={(e) => {
+									const file = e.target?.files?.[0];
+									const maximumSize = 10485760; // 10MB
+									if (file && file.size > maximumSize) {
+										e.target.value = "";
+										return;
+									}
+									setData("file", file);
+								}}
+								data={data.file}
+							/>
+							<div>
+								<CustomLabelInput
+									labelID="version-name"
+									inputID="version-name"
+									labelName="Versi"
+									onChangeInput={(e) => setData("version_name", e.target.value)}
+								/>
+							</div>
+							<div>
+								<CustomTextarea
+									labelID="notes"
+									inputID="notes"
+									labelName="Catatan"
+									onChangeInput={(e) => setData("notes", e.target.value)}
+								/>
+							</div>
+						</form>
+					</div>
+					<SheetFooter>
+						<div className="flex gap-3">
+							<div className="w-full">
+								<CustomButton
+									text="Batal"
+									variant={"primary_ui"}
+									onClick={() => {
+										reset();
+										setOpenCreateNewDocument(false);
+									}}
+									className="bg-grey-lite text-soft-gray font-semibold hover:bg-grey-lite"
+								/>
+							</div>
+							<div className="w-full">
+								<CustomButton
+									text="Simpan"
+									type="submit"
+									variant={"primary_ui"}
+									form="draft-contract-form"
+									className="bg-dallas-green-hover text-white-mist font-semibold hover:bg-dallas-green-hover"
+								/>
+							</div>
+						</div>
+					</SheetFooter>
+				</SheetContent>
+			</Sheet>
 		</div>
 	);
 }

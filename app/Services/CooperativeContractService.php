@@ -87,6 +87,11 @@ class CooperativeContractService
         return $this->cooperativeContractRepository->uploadDraftContract($request, $contract_id);
     }
 
+    public function removeDraftContract(string $document_id)
+    {
+        return $this->cooperativeContractRepository->removeDraftContract($document_id);
+    }
+
     public function cancelContract(string $notes, string $contract_id)
     {
         $canceled_contract = $this->cooperativeContractRepository->cancelContract($notes, $contract_id);

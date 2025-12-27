@@ -431,6 +431,15 @@ class CooperativeContractRepository
         return $cooperativeContract;
     }
 
+    public function removeDraftContract(string $document_id)
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $cooperativeContractDocument = CooperativeContractDocument::whereCuid($document_id)->first();
+        $cooperativeContractDocument->update(['updated_by' => $loggedInUser->email]);
+        $cooperativeContractDocument->delete();
+        return $cooperativeContractDocument;
+    }
+
     public function cancelContract(string $notes, string $contract_id)
     {
         $approver = auth()->guard('web')->user();

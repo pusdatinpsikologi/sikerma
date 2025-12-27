@@ -245,6 +245,11 @@ class CooperativeContractController extends Controller
         $this->cooperativeContractService->uploadDraftContract($requestPayloadDTO, $id);
     }
 
+    public function removeDraftContract(string $_, string $document_id)
+    {
+        $this->cooperativeContractService->removeDraftContract($document_id);
+    }
+
     public function cancelContract(Request $request, string $id)
     {
         $validRequest = $request->validate([
