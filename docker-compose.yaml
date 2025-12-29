@@ -12,6 +12,7 @@ services:
     environment:
       - TZ=Asia/Jakarta
     volumes:
+      - ./.env:/var/www/siruang/.env:ro
       - laravel_storage:/var/www/sikerma/storage
       - laravel_build:/var/www/sikerma/public/build
     networks:
@@ -51,6 +52,8 @@ services:
       - .env
     environment:
       - TZ=Asia/Jakarta
+    volumes:
+      - ./.env:/var/www/siruang/.env:ro
     command: >
       sh -c "while true; do
         php artisan schedule:run --no-interaction;
