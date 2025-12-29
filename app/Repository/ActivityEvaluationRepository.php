@@ -7,6 +7,7 @@ use App\DTO\Request\SubmitActivityEvaluationDTO;
 use App\Models\Activity;
 use App\Models\ActivityEvaluation;
 use App\Models\ActivityWorkList;
+use App\Models\Partner;
 use Illuminate\Http\Request;
 
 class ActivityEvaluationRepository
@@ -52,6 +53,12 @@ class ActivityEvaluationRepository
                     });
                 }
             })
+            ->whereHas('evaluation', function ($query) use ($request) {
+                if ($request->tab === 'hasil') {
+                    return $query->whereNotNull('final_result');
+                }
+                $query->whereNull('final_result');
+            })
             ->select([
                 'id',
                 'app_id',
@@ -86,6 +93,7 @@ class ActivityEvaluationRepository
     public function saveActivityEvaluation(SubmitActivityEvaluationDTO $dto): ActivityEvaluation
     {
         $activity_evaluation = ActivityEvaluation::whereCuid($dto->app_id)->first();
+        $partner_id = $activity_evaluation->activity->partner_id;
         $activity_evaluation->update([
             'evaluator' => $dto->evaluator,
             'reviews' => $dto->reviews,
@@ -94,6 +102,22 @@ class ActivityEvaluationRepository
             'final_result' => $dto->final_results,
             'updated_by' => auth()->guard('web')->user()->email,
         ]);
+
+        $allPartnerActivity = Activity::where('partner_id', $partner_id)
+            ->whereHas('evaluation', function ($query) {
+                $query->whereNotNull('final_result');
+            })->count();
+
+        $sumAllFinalResultActivity = ActivityEvaluation::whereNotNull('final_result')
+            ->whereHas('activity', function ($query) use ($partner_id) {
+                $query->where('partner_id', $partner_id);
+            })->sum('final_result');
+
+        $partnerRating = $sumAllFinalResultActivity / $allPartnerActivity;
+
+        $partner = Partner::where('id', $partner_id)->first();
+        $partner->update(['rating' => $partnerRating, 'updated_by' => auth()->guard('web')->user()->email]);
+
         return $activity_evaluation;
     }
 }

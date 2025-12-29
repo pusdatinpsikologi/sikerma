@@ -82,6 +82,7 @@ class PartnerRepository
                 'name',
                 'category',
                 'address',
+                'rating'
             )
             ->orderBy('id', 'desc')
             ->paginate(10, ['*'], 'page', $request->page);
@@ -98,6 +99,7 @@ class PartnerRepository
                 'name',
                 'category',
                 'address',
+                'rating'
             )
             ->first();
     }

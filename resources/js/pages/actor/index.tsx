@@ -12,6 +12,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import CustomPagination from "@/components/custom-pagination";
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { getRatingText, getTagColorByRating } from "@/lib/utils";
 
 export default function Actor() {
 	const { users, userTab } = usePage<SharedInterface>().props;
@@ -378,10 +379,28 @@ export default function Actor() {
 										</div>
 
 										<div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
-											<CustomTag classNames="bg-mist-grey w-full py-2 px-[15px]">
-												<p className="text-xs font-semibold text-meteorite">
-													BELUM ADA PENILAIAN
-												</p>
+											<CustomTag
+												classNames={`uppercase flex justify-between pr-[15px] ${getTagColorByRating(
+													partner.rating,
+												)}`}
+											>
+												<div>
+													<p className="text-xs font-semibold">
+														{getRatingText(partner.rating)}
+													</p>
+												</div>
+												<div className="flex gap-2">
+													{partner.rating !== null && (
+														<img
+															src="/white-star.svg"
+															alt="White Star Icon"
+															className="h-4 w-4"
+														/>
+													)}
+													<p className="text-xs font-semibold">
+														{partner.rating}
+													</p>
+												</div>
 											</CustomTag>
 											<div className="grid grid-cols-2 space-y-2">
 												<div className="flex flex-col">

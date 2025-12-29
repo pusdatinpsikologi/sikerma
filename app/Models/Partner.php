@@ -22,6 +22,7 @@ class Partner extends Model
         'category',
         'name',
         'address',
+        'rating',
         'created_by',
         'updated_by',
     ];

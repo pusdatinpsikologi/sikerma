@@ -621,6 +621,7 @@ export interface PartnerDetail {
 	total_activity: number;
 	ongoing_activity: number;
 	completed_activity: number;
+	rating: number;
 }
 
 export interface PartnerPic {

@@ -63,7 +63,7 @@ export default function ActorPartnerDetail() {
 									/>
 								</div>
 							</CustomCard>
-							<CustomCard className="w-[80%]">
+							<CustomCard className="w-[70%]">
 								<div className="rounded-[15px] bg-blue-light px-[15px] py-2.5">
 									<p className="text-sm text-soft-gray">Alamat:</p>
 									<p>{partner.address}</p>
@@ -87,10 +87,29 @@ export default function ActorPartnerDetail() {
 											</div>
 										</div>
 										<div className="my-auto">
-											<CustomTag classNames="bg-lime-green w-full py-2 px-[15px]">
-												<p className="text-xs font-semibold text-white">
-													Belum Ada Nilai
-												</p>
+											<CustomTag
+												classNames={`uppercase flex justify-between pr-[15px] ${getTagColorByRating(
+													partner.rating,
+												)}`}
+											>
+												<div>
+													<p className="text-xs font-semibold">
+														{getRatingText(partner.rating)}
+													</p>
+												</div>
+												<div className="flex gap-2">
+													{partner.rating !== null && (
+														<img
+															src="/white-star.svg"
+															alt="White Star Icon"
+															className="h-4 w-4"
+														/>
+													)}
+
+													<p className="text-xs font-semibold">
+														{partner.rating}
+													</p>
+												</div>
 											</CustomTag>
 										</div>
 									</div>

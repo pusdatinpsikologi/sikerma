@@ -14,7 +14,8 @@ class SinglePartnerDTO
         public readonly array $activity,
         public readonly int $total_activity,
         public readonly int $ongoing_activity,
-        public readonly int $completed_activity
+        public readonly int $completed_activity,
+        public readonly ?string $rating
     ) {}
 
     /**
@@ -62,6 +63,7 @@ class SinglePartnerDTO
             $partner->activities->count(),
             $partner->activities->where('status', 'Berlangsung')->count(),
             $partner->activities->where('status', 'Selesai')->count(),
+            $partner->rating
         );
     }
 }
