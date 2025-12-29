@@ -25,7 +25,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 					<img src="/sikerma-logo.svg" alt="Sikerma Logo" className="w-32" />
 				</div>
 
-				{/* <div className="hidden lg:block">
+				<div className="hidden lg:block">
 					<div className="absolute inset-x-0 top-40 z-30 flex items-center justify-center">
 						<div className="z-10 w-[478px] rounded-[40px] lg:bg-white lg:shadow-login-card">
 							<div className="space-y-7 px-[70px] pt-[70px]">
@@ -66,9 +66,9 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 							</div>
 						</div>
 					</div>
-				</div> */}
+				</div>
 
-				<AuthLayout
+				{/* <AuthLayout
 					title="Log in to your account"
 					description="Enter your email and password below to log in"
 				>
@@ -138,7 +138,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 							{status}
 						</div>
 					)}
-				</AuthLayout>
+				</AuthLayout> */}
 
 				{/*  ============== DEKSTOP VIEW ============== */}
 				<div className="absolute top-40 left-0 z-20 hidden lg:block">
