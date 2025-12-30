@@ -12,7 +12,7 @@ services:
     environment:
       - TZ=Asia/Jakarta
     volumes:
-      - ./.env:/var/www/siruang/.env:ro
+      - ./.env:/var/www/sikerma/.env:ro
       - sikerma_storage:/var/www/sikerma/storage
       - sikerma_build:/var/www/sikerma/public/build
     networks:
@@ -51,7 +51,7 @@ services:
     environment:
       - TZ=Asia/Jakarta
     volumes:
-      - ./.env:/var/www/siruang/.env:ro
+      - ./.env:/var/www/sikerma/.env:ro
     command: >
       sh -c "while true; do
         php artisan schedule:run --no-interaction;
