@@ -19,7 +19,11 @@ COPY . .
 RUN composer install --no-dev --prefer-dist --optimize-autoloader
 RUN npm ci && npm run build && rm -rf node_modules
 
-RUN mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} public/build \
+RUN mkdir -p bootstrap/cache \
+    storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    public/build \
  && chown -R www-data:www-data storage bootstrap/cache public/build \
  && chmod -R 775 storage bootstrap/cache \
  && chmod -R 755 public/build
