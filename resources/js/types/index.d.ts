@@ -755,5 +755,6 @@ export interface SharedInterface {
 	dashboard: DashboardInterface;
 	notifications: NotificationInterface;
 	activity_for_dashboard: ListActivityForDashboard[];
+	sso_error: string;
 	[key: string]: unknown;
 }

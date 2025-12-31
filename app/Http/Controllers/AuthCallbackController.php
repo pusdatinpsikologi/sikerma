@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Laravel\Socialite\Socialite;
 
 class AuthCallbackController extends Controller
 {
@@ -64,9 +66,15 @@ class AuthCallbackController extends Controller
             ->first();
 
         if ($existing_user === null) {
-            return redirect()->route('login')->withErrors([
-                'email' => 'Akun dengan email ' . $userInfo['email'] . ' tidak ditemukan. Silakan hubungi administrator untuk pembuatan akun.',
-            ]);
+            /** @var \SocialiteProviders\Keycloak\Provider $provider */
+            $provider  = Socialite::driver('keycloak');
+            $idToken = session('keycloak_id_token');
+            $redirectUri = Config::get('app.url');
+            $request->session()->invalidate();
+            session(['sso_error' => 'Akun dengan email ' . $userInfo['email'] . ' tidak ditemukan. Silakan hubungi administrator untuk pembuatan akun.',]);
+            return redirect()->away(
+                $provider->getLogoutUrl($redirectUri, env('KEYCLOAK_CLIENT_ID'), $idToken)
+            );
         }
 
         Auth::guard('web')->login($existing_user);

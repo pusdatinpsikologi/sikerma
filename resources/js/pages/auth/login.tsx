@@ -1,10 +1,12 @@
 import HeaderDesktop from "@/components/header-desktop";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
+import type { SharedInterface } from "@/types";
 import { usePage } from "@inertiajs/react";
 
 export default function Login() {
-	const { errors } = usePage().props;
+	const { sso_error } = usePage<SharedInterface>().props;
+	console.log("sso_error", sso_error);
 
 	const loginWithSSO = () => {
 		window.location.href = "/auth/redirect";
@@ -53,9 +55,9 @@ export default function Login() {
 											/>
 											Google
 										</Button>
-										{errors.email && (
+										{sso_error && (
 											<div className="pt-2 text-center font-inter text-xs text-red-600">
-												{errors.email}
+												{sso_error}
 											</div>
 										)}
 									</div>
@@ -137,9 +139,9 @@ export default function Login() {
 								<img src="/google-icon.svg" alt="google" className="h-6 w-6" />
 								Google
 							</Button>
-							{errors.email && (
+							{sso_error && (
 								<div className="pt-2 text-center font-inter text-xs text-red-600">
-									{errors.email}
+									{sso_error}
 								</div>
 							)}
 						</div>

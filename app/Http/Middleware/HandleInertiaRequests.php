@@ -52,6 +52,7 @@ class HandleInertiaRequests extends Middleware
                     'expires_in' => Session::get('keycloak_expires_in'),
                 ],
             ],
+            'sso_error' => Session::get('sso_error'),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'notifications' => fn() => app(AppNotificationService::class)->getAllNotifications(),
         ];
