@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 
 Route::view('mail-template', 'mail-template.revised-proposal-initiator');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(function () {
     Route::get('/private/{folder}/{filename}', function ($folder, $filename) {
         $file_path = Storage::disk('local')->path($folder . '/' . $filename);
         return response()->file($file_path);

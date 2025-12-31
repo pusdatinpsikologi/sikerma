@@ -5,6 +5,10 @@ export default function DesktopNavigation() {
 	const { url } = usePage<SharedInterface>();
 	const { auth } = usePage<SharedInterface>().props;
 	const userRole = auth.user.roles[0].name;
+	const handleLogout = () => {
+		window.location.href = "/sso-logout";
+	};
+
 	return (
 		<div className="fixed bottom-5 z-20 w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%]">
 			<div className="flex w-full items-center justify-center gap-6 px-[150px]">
@@ -99,7 +103,7 @@ export default function DesktopNavigation() {
 					<button
 						type="button"
 						className="font-semibold text-blue-ui"
-						onClick={() => router.post("/logout")}
+						onClick={() => handleLogout()}
 					>
 						Profile
 					</button>

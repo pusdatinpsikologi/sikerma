@@ -1,20 +1,19 @@
-import AuthenticatedSessionController from "@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController";
 import HeaderDesktop from "@/components/header-desktop";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import AuthLayout from "@/layouts/auth-layout";
-import { Form, Head } from "@inertiajs/react";
-import { LoaderCircle } from "lucide-react";
+import { usePage } from "@inertiajs/react";
 
-interface LoginProps {
-	status?: string;
-	canResetPassword: boolean;
-}
+export default function Login() {
+	const { errors } = usePage().props;
 
-export default function Login({ status, canResetPassword }: LoginProps) {
+	const loginWithSSO = () => {
+		window.location.href = "/auth/redirect";
+	};
+
+	const loginWithGoogle = () => {
+		window.location.href = "/auth/redirect?idp_hint=google";
+	};
+
 	return (
 		<>
 			<div>
@@ -34,7 +33,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 									<Button
 										type="button"
 										className="text-meteorite pointer-events-auto mt-4 w-full bg-yellow-ui font-semibold hover:bg-yellow-400"
-										// onClick={loginWithSSO}
+										onClick={loginWithSSO}
 									>
 										Login dengan SSO
 									</Button>
@@ -45,7 +44,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 										<Button
 											type="button"
 											className="pointer-events-auto w-full border bg-white text-black hover:bg-[#E5E7EB]/30 active:bg-[#E5E7EB]"
-											// onClick={loginWithGoogle}
+											onClick={loginWithGoogle}
 										>
 											<img
 												src="/google-icon.svg"
@@ -54,6 +53,11 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 											/>
 											Google
 										</Button>
+										{errors.email && (
+											<div className="pt-2 text-center font-inter text-xs text-red-600">
+												{errors.email}
+											</div>
+										)}
 									</div>
 								</div>
 								<div className="pt-10">
@@ -67,78 +71,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 						</div>
 					</div>
 				</div>
-
-				{/* <AuthLayout
-					title="Log in to your account"
-					description="Enter your email and password below to log in"
-				>
-					<Head title="Log in" />
-
-					<Form
-						{...AuthenticatedSessionController.store.form()}
-						resetOnSuccess={["password"]}
-						className="flex flex-col gap-6"
-					>
-						{({ processing, errors }) => (
-							<>
-								<div className="grid gap-6">
-									<div className="grid gap-2">
-										<Label htmlFor="email">Email address</Label>
-										<Input
-											id="email"
-											type="email"
-											name="email"
-											required
-											autoFocus
-											tabIndex={1}
-											autoComplete="email"
-											placeholder="email@example.com"
-										/>
-									</div>
-
-									<div className="grid gap-2">
-										<div className="flex items-center">
-											<Label htmlFor="password">Password</Label>
-										</div>
-										<Input
-											id="password"
-											type="password"
-											name="password"
-											required
-											tabIndex={2}
-											autoComplete="current-password"
-											placeholder="Password"
-										/>
-									</div>
-
-									<div className="flex items-center space-x-3">
-										<Checkbox id="remember" name="remember" tabIndex={3} />
-										<Label htmlFor="remember">Remember me</Label>
-									</div>
-
-									<Button
-										type="submit"
-										className="mt-4 w-full"
-										tabIndex={4}
-										disabled={processing}
-										data-test="login-button"
-									>
-										{processing && (
-											<LoaderCircle className="h-4 w-4 animate-spin" />
-										)}
-										Log in
-									</Button>
-								</div>
-							</>
-						)}
-					</Form>
-
-					{status && (
-						<div className="mb-4 text-center text-sm font-medium text-green-600">
-							{status}
-						</div>
-					)}
-				</AuthLayout> */}
 
 				{/*  ============== DEKSTOP VIEW ============== */}
 				<div className="absolute top-40 left-0 z-20 hidden lg:block">
@@ -189,7 +121,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 						<Button
 							type="button"
 							className="text-meteorite pointer-events-auto mt-4 w-full bg-yellow-ui font-semibold hover:bg-yellow-400"
-							// onClick={loginWithSSO}
+							onClick={loginWithSSO}
 						>
 							Login dengan SSO
 						</Button>
@@ -200,11 +132,16 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 							<Button
 								type="button"
 								className="pointer-events-auto w-full border bg-white text-black hover:bg-[#E5E7EB]/30 active:bg-[#E5E7EB]"
-								// onClick={loginWithGoogle}
+								onClick={loginWithGoogle}
 							>
 								<img src="/google-icon.svg" alt="google" className="h-6 w-6" />
 								Google
 							</Button>
+							{errors.email && (
+								<div className="pt-2 text-center font-inter text-xs text-red-600">
+									{errors.email}
+								</div>
+							)}
 						</div>
 					</div>
 					<div className="flex w-full items-center justify-center pt-5">

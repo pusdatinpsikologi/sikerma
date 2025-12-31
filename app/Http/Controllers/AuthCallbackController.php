@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Services\Generator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -11,12 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class AuthCallbackController extends Controller
 {
-    private $generator;
 
-    public function __construct()
-    {
-        $this->generator = new Generator();
-    }
+    public function __construct() {}
 
     public function callback(Request $request)
     {
@@ -65,42 +60,16 @@ class AuthCallbackController extends Controller
             'keycloak_id_token'      => $tokens['id_token'],
         ]);
 
-        $new_user = null;
         $existing_user = User::where('email', $userInfo['email'])
-            ->orWhere('account_email', $userInfo['email'])
             ->first();
 
-        if ($existing_user) {
-            $existing_user->update([
-                'account_name' => $userInfo['name'],
-                'account_email' => $userInfo['email'],
-                'updated_by' => $userInfo['email'],
+        if ($existing_user === null) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun dengan email ' . $userInfo['email'] . ' tidak ditemukan. Silakan hubungi administrator untuk pembuatan akun.',
             ]);
-        } else {
-            $new_user = User::create([
-                'client_id' => $this->generator->setClientId(),
-                'name' => $userInfo['name'],
-                'account_name' => $userInfo['name'],
-                'email' => $userInfo['email'],
-                'account_email' => $userInfo['email'],
-                'email_verified_at' => now(),
-                'created_by' => $userInfo['email'],
-            ]);
-
-            if (isset($userInfo['kodeIdentitas'])) {
-                $new_user->assignRole('psychology-student');
-                $new_user->save();
-            } else {
-                $new_user->assignRole('external');
-                $new_user->save();
-            }
         }
 
-        Auth::guard('web')->login($new_user ?? $existing_user);
-
-        if ($new_user || !str_contains($existing_user->roles[0]?->name, 'staff')) {
-            // return redirect()->route('rooms'); // not staff account
-        }
-        // return redirect()->route('dashboard'); // staff account
+        Auth::guard('web')->login($existing_user);
+        return redirect()->route('dashboard');
     }
 }
