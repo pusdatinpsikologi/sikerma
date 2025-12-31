@@ -6,7 +6,6 @@ import { usePage } from "@inertiajs/react";
 
 export default function Login() {
 	const { sso_error } = usePage<SharedInterface>().props;
-	console.log("sso_error", sso_error);
 
 	const loginWithSSO = () => {
 		window.location.href = "/auth/redirect";
