@@ -18,14 +18,11 @@ services:
       - proxy-net
 
   web:
-    image: nginx:alpine
-    container_name: sikerma_web
-    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
     depends_on:
       - app
-    volumes:
-      - sikerma_storage:/var/www/sikerma/storage
-      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - proxy-net
   db:
