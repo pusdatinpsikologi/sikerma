@@ -17,8 +17,37 @@ class CreateAccounts extends Seeder
      */
     public function run(): void
     {
-        $this->createCivitasInisiator();
-        $this->createApprover();
+        $this->createCivitasInisiatorForSSO();
+        // $this->createCivitasInisiator();
+        // $this->createApprover();
+    }
+
+    public function createCivitasInisiatorForSSO()
+    {
+        $user = User::create([
+            'code' => $this->utilService->generateUniqueCode(),
+            'name' => "WAHYUNINGSIH ANDARIYANTI",
+            'email' => "wahyuningsih.andariyanti@ui.ac.id",
+            'password' => bcrypt('12345678'),
+            'email_verified_at' => now(),
+            'gender' => "Wanita",
+            'occupation' => "Civitas",
+            'birthdate' => Carbon::parse('1995-01-01')->setTimezone('Asia/Jakarta')->setTime(0, 0, 0),
+            'created_by' => 'System',
+        ]);
+
+        $role = Role::findByName('inisiator_eksekutor');
+        $permissions = [
+            Permission::findByName('edit-usulan'),
+            Permission::findByName('edit-kontrak-kerja-sama'),
+            Permission::findByName('view-detil-kontrak-kerja-sama'),
+            Permission::findByName('edit-pelaksanaan'),
+            Permission::findByName('view-pembayaran')
+        ];
+        foreach ($permissions as $permission) {
+            $role->givePermissionTo($permission);
+        }
+        $user->assignRole($role);
     }
 
     public function createCivitasInisiator()
