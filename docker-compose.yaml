@@ -14,7 +14,6 @@ services:
     volumes:
       - ./.env:/var/www/sikerma/.env:ro
       - sikerma_storage:/var/www/sikerma/storage
-      - sikerma_build:/var/www/sikerma/public/build
     networks:
       - proxy-net
 
@@ -25,9 +24,7 @@ services:
     depends_on:
       - app
     volumes:
-      - .:/var/www/sikerma
       - sikerma_storage:/var/www/sikerma/storage
-      - sikerma_build:/var/www/sikerma/public/build
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - proxy-net
@@ -70,4 +67,3 @@ networks:
 volumes:
   db_data:
   sikerma_storage:
-  sikerma_build:
