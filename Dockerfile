@@ -29,9 +29,9 @@ RUN mkdir -p bootstrap/cache \
  && chmod -R 755 public/build
 
 # ------------------------------
-# Stage 2 - Runtime
+# Stage 2 - PHP Runtime
 # ------------------------------
-FROM php:8.4-fpm
+FROM php:8.4-fpm AS php
 
 WORKDIR /var/www/sikerma
 
@@ -48,13 +48,17 @@ EXPOSE 9000
 CMD ["php-fpm"]
 
 # ------------------------------
-# Stage 3 - Nginx with static assets
+# Stage 3 - Nginx
 # ------------------------------
 FROM nginx:alpine AS web
 
 WORKDIR /var/www/sikerma
 
-# Copy only the public directory with built assets
+# Copy the entire public directory with built assets
 COPY --from=build /var/www/sikerma/public /var/www/sikerma/public
+
+# Set proper permissions for nginx user
+RUN chown -R nginx:nginx /var/www/sikerma/public \
+ && chmod -R 755 /var/www/sikerma/public
 
 EXPOSE 80
