@@ -42,8 +42,19 @@ RUN apt-get update && apt-get install -y \
  && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
-
-COPY --from=build /var/www/sikerma/public/build /var/www/sikerma/public/build
+COPY --from=build /var/www/sikerma /var/www/sikerma
 
 EXPOSE 9000
 CMD ["php-fpm"]
+
+# ------------------------------
+# Stage 3 - Nginx with static assets
+# ------------------------------
+FROM nginx:alpine AS web
+
+WORKDIR /var/www/sikerma
+
+# Copy only the public directory with built assets
+COPY --from=build /var/www/sikerma/public /var/www/sikerma/public
+
+EXPOSE 80
