@@ -88,10 +88,12 @@ export default function Login() {
 				</div>
 
 				<img
-					src="/rectangle-login.png "
+					src="/rectangle-login.avif"
 					alt="rectangle login"
 					width="100%"
-					className="hidden h-[500px] lg:block"
+					fetchPriority="high"
+					decoding="async"
+					className="h-[500px] max-sm:hidden"
 				/>
 
 				{/*  ============== MOBILE VIEW ============== */}
