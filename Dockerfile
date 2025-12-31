@@ -43,7 +43,7 @@ RUN apt-get update && apt-get install -y \
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 
-COPY --from=build /var/www/sikerma /var/www/sikerma
+COPY --from=build /var/www/sikerma/public/build /var/www/sikerma/public/build
 
 EXPOSE 9000
 CMD ["php-fpm"]
