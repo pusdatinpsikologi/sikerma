@@ -18,8 +18,8 @@ class CreateAccounts extends Seeder
     public function run(): void
     {
         $this->createCivitasInisiatorForSSO();
-        // $this->createCivitasInisiator();
-        // $this->createApprover();
+        $this->createCivitasInisiator();
+        $this->createApprover();
     }
 
     public function createCivitasInisiatorForSSO()
