@@ -33,9 +33,14 @@ class CanceledProposalAutomatically implements ShouldQueue
         DB::transaction(function () {
             $today = Carbon::today('Asia/Jakarta');
             $outdatedProposal = ProposalSubmission::with(['approvals', 'users'])
-                ->whereDate('submission_response_deadline', '<', $today)
+                ->where('submission_response_deadline', '<', $today)
                 ->get()
-                ->all();
+                ->filter(function ($submission) use ($today) {
+                    return $submission->submission_response_deadline
+                        ->setTimezone('Asia/Jakarta')
+                        ->startOfDay()
+                        ->lt($today);
+                });
 
             if (!empty($outdatedProposal)) {
                 foreach ($outdatedProposal as $proposal) {
