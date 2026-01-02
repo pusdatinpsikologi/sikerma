@@ -34,6 +34,7 @@ class CanceledProposalAutomatically implements ShouldQueue
             $today = Carbon::today('Asia/Jakarta');
             $outdatedProposal = ProposalSubmission::with(['approvals', 'users'])
                 ->where('submission_response_deadline', '<', $today)
+                ->where('latest_status', 'Menunggu Persetujuan')
                 ->get()
                 ->filter(function ($submission) use ($today) {
                     return $submission->submission_response_deadline
@@ -42,6 +43,7 @@ class CanceledProposalAutomatically implements ShouldQueue
                         ->lt($today);
                 });
 
+            dd($outdatedProposal);
             if (!empty($outdatedProposal)) {
                 foreach ($outdatedProposal as $proposal) {
                     // create approval log

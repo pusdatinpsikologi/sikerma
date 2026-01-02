@@ -55,7 +55,9 @@ class SendProposalDeadline implements ShouldQueue
      */
     public function handle(): void
     {
-        $all_proposal = ProposalSubmission::with('approvals')->get()->all();
+        $all_proposal = ProposalSubmission::with('approvals')
+            ->where('latest_status', 'Menunggu Persetujuan')
+            ->get()->all();
         $today = Carbon::today('Asia/Jakarta');
 
         foreach ($all_proposal as $proposal) {
