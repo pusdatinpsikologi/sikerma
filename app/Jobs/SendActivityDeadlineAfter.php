@@ -40,7 +40,10 @@ class SendActivityDeadlineAfter implements ShouldQueue
     {
         $today = Carbon::today('Asia/Jakarta');
         $all_activity = Activity::whereNot('status', 'Selesai')
-            ->whereDate('end_date', '<', $today)
+            ->whereRaw(
+                "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
+                [$today->toDateString()]
+            )
             ->get()
             ->all();
 

@@ -44,25 +44,33 @@ return Application::configure(basePath: dirname(__DIR__))
         // send email notification for proposal deadline H++
         $schedule->job(new CanceledProposalAutomatically())->daily();
 
-        // // send email notification for contract deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendContractDeadline())->daily();
+        // send email notification for contract deadline H-3, H-2, H-1, H
+        $schedule->job(new SendContractDeadline())->daily();
 
-        // // send email notification for contract deadline H++
-        // $schedule->job(new SendContractDeadlineAfter())->daily();
+        // send email notification for contract deadline H++
+        $schedule->job(new SendContractDeadlineAfter())->daily();
 
-        // // send email notification for contract ended H-3, H-2, H-1
-        // $schedule->job(new SendContractEnded())->daily();
+        // send email notification for contract deadline H++ weekly
+        $schedule->job(new SendContractDeadlineAfter())->weekly();
 
-        // // send email notification for activity deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendActivityDeadline())->daily();
+        // send email notification for contract ended H-3, H-2, H-1
+        $schedule->job(new SendContractEnded())->daily();
 
-        // // send email nofication for activity deadline H++
-        // $schedule->job(new SendActivityDeadlineAfter())->daily();
+        // send email notification for activity deadline H-3, H-2, H-1, H
+        $schedule->job(new SendActivityDeadline())->daily();
 
-        // // send email notification for payment deadline H-3, H-2, H-1, H
-        // $schedule->job(new SendPaymentDeadline())->daily();
+        // send email nofication for activity deadline H++
+        $schedule->job(new SendActivityDeadlineAfter())->daily();
 
-        // //  send email notification for payment deadline H++
-        // $schedule->job(new SendPaymentDeadlineAfter())->daily();
+        // send email notification for activity deadline H++ weekly
+        $schedule->job(new SendActivityDeadlineAfter())->weekly();
+
+        // send email notification for payment deadline H-3, H-2, H-1, H
+        $schedule->job(new SendPaymentDeadline())->daily();
+
+        // send email notification for payment deadline H++
+        $schedule->job(new SendPaymentDeadlineAfter())->daily();
+        // send email notification for payment deadline H++ weekly
+        $schedule->job(new SendPaymentDeadlineAfter())->weekly();
     })
     ->withExceptions(function (Exceptions $exceptions) {})->create();

@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\CanceledProposalAutomaticallyEvent;
+use App\Notifications\CanceledProposalAutomaticallyNotification;
 use App\Notifications\CanceledProposalByInitiatorNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
@@ -26,7 +27,7 @@ class CanceledProposalAutomaticallylineListener
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            $initiator->notify(new CanceledProposalByInitiatorNotification($proposal));
+            $initiator->notify(new CanceledProposalAutomaticallyNotification($proposal));
         }
     }
 }

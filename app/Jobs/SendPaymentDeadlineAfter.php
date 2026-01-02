@@ -44,7 +44,11 @@ class SendPaymentDeadlineAfter implements ShouldQueue
     {
         $today = Carbon::today('Asia/Jakarta');
         $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
-            ->whereDate('due_date', '<', $today)
+            ->where('status', 'Belum Lunas')
+            ->whereRaw(
+                "(due_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
+                [$today->toDateString()]
+            )
             ->get()
             ->all();
 
