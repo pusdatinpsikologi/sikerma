@@ -42,7 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->job(new SendProposalDeadline())->daily();
 
         // send email notification for proposal deadline H++
-        // $schedule->job(new CanceledProposalAutomatically())->daily();
+        $schedule->job(new CanceledProposalAutomatically())->daily();
 
         // // send email notification for contract deadline H-3, H-2, H-1, H
         // $schedule->job(new SendContractDeadline())->daily();
