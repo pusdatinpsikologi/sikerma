@@ -341,6 +341,18 @@ class ProposalSubmissionRepository
                 $newAttachment->save();
             }
         }
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Usulan Baru',
+            'title' => '<b>Usulan Baru</b>',
+            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
+            'created_by' => $initiator->email,
+        ]);
+        $approver = User::where('email', $firstApproval->approver_email)->first();
+        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->save();
+
         // sync status with proposal
         $newProposal->update(['latest_status' => $firstApproval->status, 'updated_by' => $initiator->email]);
         // finally, return the new proposal
@@ -484,6 +496,17 @@ class ProposalSubmissionRepository
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
         $firstApproval->save();
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Usulan Baru',
+            'title' => '<b>Usulan Baru</b>',
+            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
+            'created_by' => $initiator->email,
+        ]);
+        $approver = User::where('email', $firstApproval->approver_email)->first();
+        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->save();
 
         // also store the documents
         $newDocument = ProposalSubmissionDocument::create([
