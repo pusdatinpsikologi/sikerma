@@ -19,6 +19,7 @@ class CreateAccounts extends Seeder
     {
         $this->createCivitasInisiatorForSSO();
         $this->createCivitasInisiator();
+        $this->createPartnerInisiator();
         $this->createApprover();
     }
 
@@ -83,7 +84,7 @@ class CreateAccounts extends Seeder
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
             'name' => "Mitra Inisiator",
-            'email' => "tegarjagatgeni@gmail.com",
+            'email' => "maanagerlevel@gmail.com",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",
