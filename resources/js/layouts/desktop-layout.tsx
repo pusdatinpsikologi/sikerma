@@ -19,7 +19,7 @@ export default function DesktopLayout({
 			<HeaderDesktop isAuthenticated={true} notifications={notifications} />
 			<div
 				className="min-h-screen w-full  bg-contain bg-no-repeat"
-				style={{ backgroundImage: "url('/sikerma-bg-desktop.png')" }}
+				style={{ backgroundImage: "url('/sikerma-bg-desktop.avif')" }}
 			>
 				{children}
 				{isUseDefaultNavigation && <DesktopNavigation />}

@@ -78,13 +78,15 @@ export default function Login() {
 					<img src="/hand-white.svg" alt="white hand" className="w-[85%]" />
 				</div>
 
-				<div className="absolute right-0 max-sm:hidden">
+				<div className="absolute right-0 max-sm:hidden opacity-60 grayscale">
 					<img
 						src="/people.avif"
 						alt="crowds"
 						fetchPriority="high"
-						decoding="async"
-						className="h-[500px] w-full mask-b-from-72 mask-l-from-70% object-cover object-right mix-blend-luminosity"
+						decoding="sync"
+						width="800"
+						height="500"
+						className="h-[500px] w-full mask-b-from-72 mask-l-from-70% object-cover object-right"
 					/>
 				</div>
 
@@ -104,11 +106,15 @@ export default function Login() {
 						<img src="/small-hand.svg" alt="white hand" className="w-[80%]" />
 					</div>
 
-					<div className="absolute inset-x-0 lg:hidden">
+					<div className="absolute inset-x-0 lg:hidden opacity-60 grayscale">
 						<img
 							src="/small-people.avif"
 							alt="crowds"
-							className="h-[300px] w-full mask-b-from-80% object-cover object-center mix-blend-luminosity"
+							fetchPriority="high"
+							decoding="sync"
+							width="800"
+							height="300"
+							className="h-[300px] w-full mask-b-from-80% object-cover object-center"
 						/>
 					</div>
 
