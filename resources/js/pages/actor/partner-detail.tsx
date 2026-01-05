@@ -56,11 +56,19 @@ export default function ActorPartnerDetail() {
 						<div className="flex gap-4">
 							<CustomCard className="w-[20%]">
 								<div className="flex items-center justify-center">
-									<img
-										src="/sikerma-head-logo.svg"
-										alt="Sikerma Head Logo"
-										className="h-[70px] w-[70px]"
-									/>
+									{partner.logo ? (
+										<img
+											src={partner.logo}
+											alt="Partner Logo"
+											className="h-[70px] w-[70px] "
+										/>
+									) : (
+										<img
+											src="/sikerma-head-logo.svg"
+											alt="Sikerma Head Logo"
+											className="h-[70px] w-[70px]"
+										/>
+									)}
 								</div>
 							</CustomCard>
 							<CustomCard className="w-[70%]">

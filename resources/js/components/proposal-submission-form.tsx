@@ -37,6 +37,9 @@ export default function ProposalSubmissionForm() {
 	const [openPICList, setOpenPICList] = useState(false);
 	const [openPICForm, setOpenPICForm] = useState(false);
 	const [partnerID, setPartnerID] = useState("");
+	const [logo, setLogo] = useState<File | undefined>(undefined);
+	const [picContact, setPicContact] = useState("");
+	const [picPartnerContact, setPicPartnerContact] = useState("");
 	const { partner_list, partner_pic, auth, proposal_submission } =
 		usePage<SharedInterface>().props;
 
@@ -767,6 +770,8 @@ export default function ProposalSubmissionForm() {
 									onClick={() => {
 										setOpenPartnerDialog(false);
 										setOpenPartnerForm(true);
+										setLogo(undefined);
+										setPicPartnerContact("");
 									}}
 								>
 									+ DAFTARKAN MITRA BARU
@@ -790,6 +795,8 @@ export default function ProposalSubmissionForm() {
 									transform={(data) => ({
 										...data,
 										partner_id: partnerID,
+										partner_logo: logo,
+										pic_phone_number: picPartnerContact,
 										is_pic: false,
 									})}
 									onSuccess={() => {
@@ -798,6 +805,7 @@ export default function ProposalSubmissionForm() {
 										});
 										setOpenPartnerForm(false);
 										setOpenPartnerDialog(true);
+										setPicPartnerContact("");
 									}}
 									options={{
 										preserveScroll: true,
@@ -845,18 +853,44 @@ export default function ProposalSubmissionForm() {
 											name="pic_occupation"
 											className="w-full"
 										/>
-										<CustomLabelInput
-											labelID="partner-pic-phone-number"
-											labelName="No Kontak"
-											inputID="partner-pic-phone-number"
-											name="pic_phone_number"
-											className="w-full"
-										/>
+										<div className="flex w-full flex-col gap-2">
+											<Label
+												htmlFor="pic_phone_number"
+												className="text-xs text-soft-gray"
+											>
+												No Kontak
+											</Label>
+											<input
+												name="phone_numbe"
+												id="pic_phone_number"
+												className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+												value={picPartnerContact}
+												onChange={(e) => {
+													const phoneNumber = e.target.value.replace(
+														/[^0-9]/g,
+														"",
+													);
+													setPicPartnerContact(phoneNumber);
+												}}
+												maxLength={20}
+											/>
+										</div>
 									</div>
 									<CustomUploader
 										text="Logo Mitra"
 										info="Ukuran file maksimal 1MB, file yang dapat diupload PNG/JPG"
 										accept="image/jpg, image/jpeg, image/png"
+										name="partner_logo"
+										onChange={(e) => {
+											const file = e.target?.files?.[0];
+											const maximumSize = 10485760; // 10MB
+											if (file && file.size > maximumSize) {
+												e.target.value = "";
+												return;
+											}
+											setLogo(file);
+										}}
+										data={logo}
 									/>
 									<div className="flex gap-4 pt-4">
 										<CustomButton
@@ -865,6 +899,8 @@ export default function ProposalSubmissionForm() {
 											onClick={() => {
 												setOpenPartnerForm(false);
 												setOpenPartnerDialog(true);
+												setLogo(undefined);
+												setPicPartnerContact("");
 											}}
 										/>
 										<CustomButton
@@ -959,6 +995,7 @@ export default function ProposalSubmissionForm() {
 										onClick={() => {
 											setOpenPICList(false);
 											setOpenPICForm(true);
+											setPicContact("");
 										}}
 										variant="primary_ui"
 									/>
@@ -983,6 +1020,7 @@ export default function ProposalSubmissionForm() {
 										...data,
 										partner_id: partnerID,
 										is_pic: true,
+										phone_number: picContact,
 									})}
 									onSuccess={() => {
 										router.reload({
@@ -990,6 +1028,7 @@ export default function ProposalSubmissionForm() {
 										});
 										setOpenPICForm(false);
 										setOpenPICList(true);
+										setPicContact("");
 									}}
 									options={{
 										preserveScroll: true,
@@ -1016,12 +1055,30 @@ export default function ProposalSubmissionForm() {
 										inputID="pic-occupation"
 										name="occupation"
 									/>
-									<CustomLabelInput
-										labelID="pic-phone-number"
-										labelName="No Kontak"
-										inputID="pic-phone-number"
-										name="phone_number"
-									/>
+
+									<div className="flex w-full flex-col gap-2">
+										<Label
+											htmlFor="pic_phone_number"
+											className="text-xs text-soft-gray"
+										>
+											No Kontak
+										</Label>
+										<input
+											name="phone_number"
+											id="pic_phone_number"
+											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+											value={picContact}
+											onChange={(e) => {
+												const phoneNumber = e.target.value.replace(
+													/[^0-9]/g,
+													"",
+												);
+												setPicContact(phoneNumber);
+											}}
+											maxLength={20}
+										/>
+									</div>
+
 									<div className="flex gap-4 pt-4">
 										<CustomButton
 											text="Batal"
@@ -1029,6 +1086,7 @@ export default function ProposalSubmissionForm() {
 											onClick={() => {
 												setOpenPICForm(false);
 												setOpenPICList(true);
+												setPicContact("");
 											}}
 										/>
 										<CustomButton

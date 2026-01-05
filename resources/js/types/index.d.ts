@@ -571,6 +571,7 @@ export interface StaffAndCivitas {
 	address: string;
 	activity_amount: string;
 	rating: array | null;
+	logo: string | null;
 }
 
 export interface UserDetail {
@@ -622,6 +623,7 @@ export interface PartnerDetail {
 	ongoing_activity: number;
 	completed_activity: number;
 	rating: number;
+	logo: string | null;
 }
 
 export interface PartnerPic {

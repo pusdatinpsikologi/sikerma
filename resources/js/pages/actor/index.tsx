@@ -368,11 +368,19 @@ export default function Actor() {
 											</CustomTag>
 										</div>
 										<div>
-											<img
-												src="/sikerma-head-logo.svg"
-												alt="Sikerma Head Logo"
-												className="h-[70px] w-[70px]"
-											/>
+											{partner.logo ? (
+												<img
+													src={partner.logo}
+													alt="Partner Logo"
+													className="h-[70px] w-[70px] "
+												/>
+											) : (
+												<img
+													src="/sikerma-head-logo.svg"
+													alt="Sikerma Head Logo"
+													className="h-[70px] w-[70px]"
+												/>
+											)}
 										</div>
 										<div>
 											<p className="font-medium">{partner.name}</p>

@@ -45,7 +45,17 @@ class ProposalSubmissionController extends Controller
             'pic_occupation' => 'required',
             'email' => 'required|email|unique:users',
             'pic_phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+            'partner_logo' => 'nullable|image|max:10240',
         ]);
+
+        if (array_key_exists('partner_logo', $validRequest)) {
+            $validRequest['partner_logo'] = [
+                'name' => $validRequest['partner_logo']->getClientOriginalName(),
+                'mime_type' => $validRequest['partner_logo']->getClientMimeType(),
+                'size' => $validRequest['partner_logo']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['partner_logo'], 'partner-logo')
+            ];
+        }
 
         $requestPayloadDTO = AddPartnerDTO::fromRequest($validRequest);
         $newPartner =  $this->partnerService->addPartner($requestPayloadDTO);

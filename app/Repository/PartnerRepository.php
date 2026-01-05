@@ -24,6 +24,7 @@ class PartnerRepository
             'name' => $dto->name,
             'address' => $dto->address,
             'created_by' => $creator->email,
+            'logo' => $dto->partner_logo !== null ? $dto->partner_logo['url'] : null,
         ]);
 
         $partnerAccount = User::create([
@@ -82,7 +83,8 @@ class PartnerRepository
                 'name',
                 'category',
                 'address',
-                'rating'
+                'rating',
+                'logo'
             )
             ->orderBy('id', 'desc')
             ->paginate(10, ['*'], 'page', $request->page);
@@ -99,7 +101,8 @@ class PartnerRepository
                 'name',
                 'category',
                 'address',
-                'rating'
+                'rating',
+                'logo'
             )
             ->first();
     }

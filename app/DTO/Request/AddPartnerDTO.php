@@ -12,6 +12,7 @@ class AddPartnerDTO
         public readonly string $pic_occupation,
         public readonly string $email,
         public readonly string $pic_phone_number,
+        public readonly ?array $partner_logo = null,
     ) {}
 
     public static function fromRequest(array $request): self
@@ -24,6 +25,7 @@ class AddPartnerDTO
             $request['pic_occupation'],
             $request['email'],
             $request['pic_phone_number'],
+            $request['partner_logo'] ?? null,
         );
     }
 }

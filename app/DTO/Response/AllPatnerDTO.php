@@ -13,7 +13,8 @@ class AllPatnerDTO
         public readonly string $category,
         public readonly ?string $address,
         public readonly string $activity_amount,
-        public readonly ?string $rating
+        public readonly ?string $rating,
+        public readonly ?string $logo
     ) {}
 
     /**
@@ -29,7 +30,8 @@ class AllPatnerDTO
             $partner->category,
             $partner->address,
             $partner->activity_amount,
-            $partner->rating
+            $partner->rating,
+            $partner->logo
         );
     }
 
