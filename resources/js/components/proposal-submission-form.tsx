@@ -204,15 +204,19 @@ export default function ProposalSubmissionForm() {
 		}
 	}
 
+	const getPathLocation = () => {
+		if (proposal_submission === undefined) {
+			return "/cooperative-contract?tab=pengajuan";
+		}
+		return `/proposal-submission/${proposal_submission?.app_id}`;
+	};
+
 	return (
 		<div>
 			<MobileLayout>
 				<div className="relative top-10 z-20 flex items-center justify-center lg:hidden">
 					<div className="flex w-full flex-col items-center justify-center gap-6 overflow-y-auto pb-10">
-						<CustomHeader
-							name="Pengajuan"
-							href={`/proposal-submission/${proposal_submission?.app_id}`}
-						/>
+						<CustomHeader name="Pengajuan" href={getPathLocation()} />
 						<form className="w-full space-y-6" onSubmit={submit}>
 							{/* COOPERATION INFORMATION ========================================================================== */}
 							<FormSection name="Informasi Kerja Sama" />
