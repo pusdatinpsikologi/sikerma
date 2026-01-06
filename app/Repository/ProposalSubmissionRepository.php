@@ -191,8 +191,10 @@ class ProposalSubmissionRepository
         }
 
         // get existing document, if data type is file then re-create the document
-        if (gettype($dto->documents) !== 'array') {
-            $existingDocument = $proposal->listOfDocuments->where('app_id', $dto->documents['app_id']);
+        if ($dto->documents) {
+            $existingDocument = $proposal->listOfDocuments->where('type', 'cooperative document')
+                ->whereNull('deleted_at')
+                ->first();
             $existingDocument->delete();
             //  store the document
             $newDocument = ProposalSubmissionDocument::create([
@@ -208,9 +210,13 @@ class ProposalSubmissionRepository
             $newDocument->save();
         }
 
-        if ($dto->draft_contract != null && gettype($dto->draft_contract) !== 'array') {
-            $existingDraftContract = $proposal->listOfDocuments->where('app_id', $dto->draft_contract['app_id']);
-            $existingDraftContract->delete();
+        if ($dto->draft_contract) {
+            $existingDraftContract = $proposal->listOfDocuments->where('type', 'cooperative draft contract')
+                ->whereNull('deleted_at')
+                ->first();
+            if ($existingDraftContract) {
+                $existingDraftContract->delete();
+            }
             $newDraftContract = ProposalSubmissionDocument::create([
                 'name' => $dto->draft_contract['name'],
                 'mime_type' => $dto->draft_contract['mime_type'],
@@ -227,8 +233,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             // delete existing attachment
             $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
-            foreach ($existingAttachment as $attachment) {
-                $attachment->delete();
+            if ($existingAttachment) {
+                foreach ($existingAttachment as $attachment) {
+                    $attachment->delete();
+                }
             }
 
             // then re-create
@@ -401,8 +409,10 @@ class ProposalSubmissionRepository
         }
 
         // get existing document, if data type is file then re-create the document
-        if (gettype($dto->documents) !== 'array') {
-            $existingDocument = $proposal->listOfDocuments->where('app_id', $dto->documents['app_id']);
+        if ($dto->documents) {
+            $existingDocument = $proposal->listOfDocuments->where('type', 'cooperative document')
+                ->whereNull('deleted_at')
+                ->first();
             $existingDocument->delete();
             //  store the document
             $newDocument = ProposalSubmissionDocument::create([
@@ -418,9 +428,13 @@ class ProposalSubmissionRepository
             $newDocument->save();
         }
 
-        if ($dto->draft_contract != null && gettype($dto->draft_contract) !== 'array') {
-            $existingDraftContract = $proposal->listOfDocuments->where('app_id', $dto->draft_contract['app_id']);
-            $existingDraftContract->delete();
+        if ($dto->draft_contract) {
+            $existingDraftContract = $proposal->listOfDocuments->where('type', 'cooperative draft contract')
+                ->whereNull('deleted_at')
+                ->first();
+            if ($existingDraftContract) {
+                $existingDraftContract->delete();
+            }
             $newDraftContract = ProposalSubmissionDocument::create([
                 'name' => $dto->draft_contract['name'],
                 'mime_type' => $dto->draft_contract['mime_type'],
@@ -437,8 +451,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             // delete existing attachment
             $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
-            foreach ($existingAttachment as $attachment) {
-                $attachment->delete();
+            if ($existingAttachment) {
+                foreach ($existingAttachment as $attachment) {
+                    $attachment->delete();
+                }
             }
 
             // then re-create
@@ -586,8 +602,10 @@ class ProposalSubmissionRepository
         }
 
         // get existing document, if data type is file then re-create the document
-        if (gettype($dto->documents) !== 'array') {
-            $existingDocument = $proposal->listOfDocuments->where('app_id', $dto->documents['app_id']);
+        if ($dto->documents) {
+            $existingDocument = $proposal->listOfDocuments->where('type', 'cooperative document')
+                ->whereNull('deleted_at')
+                ->first();
             $existingDocument->delete();
             //  store the document
             $newDocument = ProposalSubmissionDocument::create([
@@ -603,9 +621,13 @@ class ProposalSubmissionRepository
             $newDocument->save();
         }
 
-        if ($dto->draft_contract != null && gettype($dto->draft_contract) !== 'array') {
-            $existingDraftContract = $proposal->listOfDocuments->where('app_id', $dto->draft_contract['app_id']);
-            $existingDraftContract->delete();
+        if ($dto->draft_contract) {
+            $existingDraftContract = $proposal->listOfDocuments->where('type', 'cooperative draft contract')
+                ->whereNull('deleted_at')
+                ->first();
+            if ($existingDraftContract) {
+                $existingDraftContract->delete();
+            }
             $newDraftContract = ProposalSubmissionDocument::create([
                 'name' => $dto->draft_contract['name'],
                 'mime_type' => $dto->draft_contract['mime_type'],
@@ -622,8 +644,10 @@ class ProposalSubmissionRepository
         if ($dto->attachments) {
             // delete existing attachment
             $existingAttachment = $proposal->listOfDocuments->where('type', 'cooperative attachment')->all();
-            foreach ($existingAttachment as $attachment) {
-                $attachment->delete();
+            if ($existingAttachment) {
+                foreach ($existingAttachment as $attachment) {
+                    $attachment->delete();
+                }
             }
 
             // then re-create

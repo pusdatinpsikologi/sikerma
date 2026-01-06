@@ -42,6 +42,10 @@ export default function ProposalSubmissionForm() {
 	const [picPartnerContact, setPicPartnerContact] = useState("");
 	const { partner_list, partner_pic, auth, proposal_submission } =
 		usePage<SharedInterface>().props;
+	const [documentExceeded, setDocumentExceeded] = useState<boolean>(false);
+	const [contractDocumentExceeded, setContractDocumentExceeded] =
+		useState<boolean>(false);
+	const [attachmentExceeded, setAttachmentExceeded] = useState<boolean>(false);
 
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
@@ -558,25 +562,42 @@ export default function ProposalSubmissionForm() {
 
 							<FormSection name="Dokumen Pendukung" />
 							<div className="space-y-6 px-8">
-								<CustomUploader
-									text="Dokumen pengajuan Kerja Sama"
-									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-									onChange={(e) => {
-										const file = e.target?.files?.[0];
-										const maximumSize = 10485760; // 10MB
-										if (file && file.size > maximumSize) {
-											e.target.value = "";
-											return;
-										}
-										setData("documents", file);
-									}}
-									data={data.documents as File}
-								>
-									{errors.documents && (
-										<p className="text-xs text-red-500">silahkan pilih</p>
+								<div className="flex gap-4">
+									<CustomUploader
+										text="Dokumen pengajuan Kerja Sama"
+										info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+										accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+										onChange={(e) => {
+											const file = e.target?.files?.[0];
+											const maximumSize = 10485760; // 10MB
+											if (file && file.size > maximumSize) {
+												e.target.value = "";
+												setDocumentExceeded(true);
+												return;
+											}
+											setDocumentExceeded(false);
+											setData("documents", file);
+										}}
+										data={data.documents as File}
+									>
+										{errors.documents && (
+											<p className="text-xs text-red-500">silahkan pilih</p>
+										)}
+										{documentExceeded && (
+											<p className="text-xs text-red-500 text-center">
+												Ukuran file tidak boleh lebih dari 10MB
+											</p>
+										)}
+									</CustomUploader>
+									{data.documents && (
+										<button
+											type="button"
+											onClick={() => setData("documents", undefined)}
+										>
+											<img src="/trash.svg" alt="Trash Icon" />
+										</button>
 									)}
-								</CustomUploader>
+								</div>
 
 								<CustomSelectbox
 									labelID="contract-type"
@@ -604,21 +625,39 @@ export default function ProposalSubmissionForm() {
 									)}
 								</CustomSelectbox>
 
-								<CustomUploader
-									text="Draft Kontrak"
-									info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-									accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-									onChange={(e) => {
-										const file = e.target?.files?.[0];
-										const maximumSize = 10485760; // 10MB
-										if (file && file.size > maximumSize) {
-											e.target.value = "";
-											return;
-										}
-										setData("draft_contract", file);
-									}}
-									data={data.draft_contract as File}
-								/>
+								<div className="flex gap-4">
+									<CustomUploader
+										text="Draft Kontrak"
+										info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+										accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+										onChange={(e) => {
+											const file = e.target?.files?.[0];
+											const maximumSize = 10485760; // 10MB
+											if (file && file.size > maximumSize) {
+												e.target.value = "";
+												setContractDocumentExceeded(true);
+												return;
+											}
+											setData("draft_contract", file);
+											setContractDocumentExceeded(false);
+										}}
+										data={data.draft_contract as File}
+									>
+										{contractDocumentExceeded && (
+											<p className="text-xs text-red-500 text-center">
+												Ukuran file tidak boleh lebih dari 10MB
+											</p>
+										)}
+									</CustomUploader>
+									{data.draft_contract && (
+										<button
+											type="button"
+											onClick={() => setData("draft_contract", undefined)}
+										>
+											<img src="/trash.svg" alt="Trash Icon" />
+										</button>
+									)}
+								</div>
 
 								<p className="text-meteorite font-quicksand font-bold">
 									Lampiran
@@ -664,6 +703,7 @@ export default function ProposalSubmissionForm() {
 										const maximumSize = 10485760; // 10MB
 										if (file && file.size > maximumSize) {
 											e.target.value = "";
+											setAttachmentExceeded(true);
 											return;
 										}
 										if (data.attachments) {
@@ -671,9 +711,16 @@ export default function ProposalSubmissionForm() {
 												...data.attachments,
 												{ app_id: uuidv4(), file: file },
 											]);
+											setAttachmentExceeded(false);
 										}
 									}}
-								/>
+								>
+									{attachmentExceeded && (
+										<p className="text-xs text-red-500 text-center">
+											Ukuran file tidak boleh lebih dari 10MB
+										</p>
+									)}
+								</CustomUploader>
 
 								<div className="flex flex-col items-center justify-center gap-4 pt-4">
 									<CustomButton

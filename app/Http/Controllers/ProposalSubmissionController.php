@@ -94,10 +94,10 @@ class ProposalSubmissionController extends Controller
             'cooperation_period_in_text' => 'required',
             'funding_type' => 'required',
             'cooperation_value' => 'nullable',
-            'documents' => 'required',
-            'contract_type' => 'required',
-            'draft_contract' => 'nullable',
-            'attachments' => 'nullable',
+            'documents' => 'required|max:10240',
+            'draft_contract' => 'nullable|max:10240',
+            'contract_type' => 'nullable',
+            'attachments' => 'nullable|array',
             'partners' => 'nullable'
         ]);
 
@@ -107,6 +107,10 @@ class ProposalSubmissionController extends Controller
 
         if ($request->get('funding_type') === 'Nominal') {
             $request->validate(['cooperation_value' => 'required|numeric']);
+        }
+
+        if ($request->file('draft_contract') !== null) {
+            $request->validate(['contract_type' => 'required']);
         }
 
         // kalo ada file, simpen dulu
