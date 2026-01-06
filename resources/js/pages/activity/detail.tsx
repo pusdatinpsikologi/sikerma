@@ -246,7 +246,7 @@ export default function ActivityDetail() {
 			<MobileLayout>
 				<div className="relative lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-24 font-inter">
-						<CustomHeader name="Kegiatan" />
+						<CustomHeader name="Kegiatan" href="/activity?tab=kegiatan" />
 
 						<div className="space-y-4 px-5">
 							<div className="grid grid-cols-2">
