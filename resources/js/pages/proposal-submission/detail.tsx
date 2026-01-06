@@ -26,7 +26,6 @@ import { useState } from "react";
 
 export default function ProposalSubmissionDetail() {
 	const { proposal_submission, auth } = usePage<SharedInterface>().props;
-	console.log(proposal_submission);
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openApprovalDialog, setOpenApprovalDialog] = useState(false);
 	const user_role = auth.user.roles[0].name as string;

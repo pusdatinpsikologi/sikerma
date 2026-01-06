@@ -107,9 +107,16 @@ export default function ProposalDetail({
 		});
 	}
 
+	const getPathLocation = () => {
+		if (path.includes("add")) {
+			return `/cooperative-contract/${proposal.app_id}/add`;
+		}
+		return "/cooperative-contract";
+	};
+
 	return (
 		<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
-			<CustomHeader name="Detail Pengajuan" />
+			<CustomHeader name="Detail Pengajuan" href={getPathLocation()} />
 
 			<div className="space-y-[15px] px-5">
 				<div className="flex flex-wrap justify-between">

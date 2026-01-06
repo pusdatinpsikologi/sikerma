@@ -38,12 +38,23 @@ export default function ContractPreview() {
 		}
 	};
 
+	const getPathLocation = () => {
+		const latestStatus = cooperative_contract_preview.latest_status;
+		if (latestStatus === "Review") {
+			return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-review`;
+		}
+		if (latestStatus === "Final") {
+			return `/cooperative-contract/${cooperative_contract_preview.app_id}/in-finalize`;
+		}
+		return "/cooperative-contract?tab=kontrak";
+	};
+
 	return (
 		<div>
 			<MobileLayout>
 				<div className="relative z-20 flex items-center justify-center lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-3 font-inter">
-						<CustomHeader name="Detil Kontrak" />
+						<CustomHeader name="Detil Kontrak" href={getPathLocation()} />
 
 						<div className="space-y-[15px] px-5">
 							<div className="flex justify-between">
