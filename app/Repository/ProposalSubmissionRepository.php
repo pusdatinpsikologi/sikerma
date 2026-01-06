@@ -59,8 +59,12 @@ class ProposalSubmissionRepository
             }
         }
         // then store proposal submission approvals
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
+
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
@@ -169,8 +173,11 @@ class ProposalSubmissionRepository
         $existingApprovals = $proposal->approvals;
         // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan) again.
         if ($existingApprovals->last()->status === 'Revisi') {
+            $approver_email = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->first()->email;
             $firstApproval = ProposalSubmissionApproval::create([
-                'approver_email' => 'venturralevel@gmail.com',
+                'approver_email' => $approver_email,
                 'created_by' => $initiator->email,
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
@@ -298,8 +305,11 @@ class ProposalSubmissionRepository
             }
         }
         // then store proposal submission approvals
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'status' => 'Disetujui',
             'notes' => 'Disetujui langsung oleh approver',
             'created_by' => $initiator->email,
@@ -506,8 +516,11 @@ class ProposalSubmissionRepository
         $newProposal->personInCharges()->attach($initiator->id);
 
         // then store proposal submission approvals
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
@@ -592,8 +605,11 @@ class ProposalSubmissionRepository
         $existingApprovals = $proposal->approvals;
         // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan) again.
         if ($existingApprovals->last()->status === 'Revisi') {
+            $approver_email = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->first()->email;
             $firstApproval = ProposalSubmissionApproval::create([
-                'approver_email' => 'venturralevel@gmail.com',
+                'approver_email' => $approver_email,
                 'created_by' => $initiator->email,
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
@@ -815,8 +831,11 @@ class ProposalSubmissionRepository
         $initiator = auth()->guard('web')->user();
 
         // create approval log
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $approval = ProposalSubmissionApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'status' => 'Dibatalkan',
             'notes' => 'Pengajuan dibatalkan oleh ' . $initiator->name,
             'created_by' => $initiator->email,

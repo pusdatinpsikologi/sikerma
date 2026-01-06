@@ -18,8 +18,8 @@ class CreateAccounts extends Seeder
      */
     public function run(): void
     {
-        $this->createSuperAdmin();
-        $this->createCivitasInisiatorForSSO();
+        // $this->createSuperAdmin();
+        // $this->createCivitasInisiatorForSSO();
         $this->createCivitasInisiator();
         $this->createPartnerInisiator();
         $this->createApprover();
@@ -91,7 +91,7 @@ class CreateAccounts extends Seeder
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
             'name' => "Civitas Inisiator",
-            'email' => "tegarjgap99@gmail.com",
+            'email' => "holidee.official@gmail.com ",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",
@@ -119,7 +119,7 @@ class CreateAccounts extends Seeder
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
             'name' => "Mitra Inisiator",
-            'email' => "maanagerlevel@gmail.com",
+            'email' => "emilia@monsterdata.asia",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",
@@ -156,7 +156,7 @@ class CreateAccounts extends Seeder
         $user = User::create([
             'code' => $this->utilService->generateUniqueCode(),
             'name' => "Approver",
-            'email' => "venturralevel@gmail.com",
+            'email' => "emiliaregar@gmail.com",
             'password' => bcrypt('12345678'),
             'email_verified_at' => now(),
             'gender' => "Laki-laki",

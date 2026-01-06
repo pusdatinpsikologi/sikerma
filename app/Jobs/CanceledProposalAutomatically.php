@@ -44,8 +44,11 @@ class CanceledProposalAutomatically implements ShouldQueue
             if (!empty($outdatedProposal)) {
                 foreach ($outdatedProposal as $proposal) {
                     // create approval log
+                    $approver_email = User::whereHas('roles', function ($query) {
+                        $query->where('name', 'approver');
+                    })->first()->email;
                     $approval = ProposalSubmissionApproval::create([
-                        'approver_email' => 'venturralevel@gmail.com',
+                        'approver_email' => $approver_email,
                         'status' => 'Dibatalkan',
                         'notes' => 'Pengajuan dibatalkan oleh otomatis oleh sistem',
                         'created_by' => 'system',

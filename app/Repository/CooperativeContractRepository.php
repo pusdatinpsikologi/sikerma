@@ -84,8 +84,11 @@ class CooperativeContractRepository
         }
 
         // then create approval log
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $firstApproval = CooperativeContractApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'created_by' => $loggedInUser->email,
         ]);
         $firstApproval->cooperativeContract()->associate($newCooperativeContract->id);
@@ -203,8 +206,11 @@ class CooperativeContractRepository
 
 
         // then create approval log
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $approval = CooperativeContractApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'status' => 'Proses Finalisasi',
             'created_by' => $loggedInUser->email,
         ]);
@@ -336,8 +342,11 @@ class CooperativeContractRepository
         }
 
         // then create approval log
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $firstApproval = CooperativeContractApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'status' => 'Active',
             'created_by' => $loggedInUser->email,
         ]);
@@ -446,8 +455,11 @@ class CooperativeContractRepository
         $cooperativeContract = CooperativeContract::whereCuid($contract_id)->first();
 
         // create approval log
+        $approver_email = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->first()->email;
         $approval = CooperativeContractApproval::create([
-            'approver_email' => 'venturralevel@gmail.com',
+            'approver_email' => $approver_email,
             'status' => 'Dibatalkan',
             'notes' => $notes,
             'created_by' => $approver->email,
