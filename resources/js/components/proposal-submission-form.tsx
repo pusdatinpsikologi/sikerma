@@ -46,6 +46,9 @@ export default function ProposalSubmissionForm() {
 	const [contractDocumentExceeded, setContractDocumentExceeded] =
 		useState<boolean>(false);
 	const [attachmentExceeded, setAttachmentExceeded] = useState<boolean>(false);
+	const [periodeInNumber, setPeriodeInNumber] = useState(
+		proposal_submission?.cooperation_period_in_numeric ?? "",
+	);
 
 	const debounceSeach = useDebounce((query: string) => {
 		router.get(
@@ -476,19 +479,35 @@ export default function ProposalSubmissionForm() {
 							<FormSection name="Rencana Pelaksanaan" />
 							<div className="space-y-6 px-8">
 								<div className="flex gap-4">
-									<CustomLabelInput
-										labelID="cooperation-period-numeric"
-										labelName="Periode"
-										inputID="cooperation-period-numeric"
-										onChangeInput={(e) =>
-											setData("cooperation_period_in_numeric", e.target.value)
-										}
-										defaultValue={data.cooperation_period_in_numeric}
-									>
+									<div className="flex w-full flex-col gap-2">
+										<Label
+											htmlFor="cooperation-period-numeric"
+											className="text-xs text-soft-gray"
+										>
+											Periode
+										</Label>
+										<input
+											name="phone_numbe"
+											id="cooperation-period-numeric"
+											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+											value={periodeInNumber}
+											onChange={(e) => {
+												const periodeInNumber = e.target.value.replace(
+													/[^0-9]/g,
+													"",
+												);
+												setPeriodeInNumber(periodeInNumber);
+												setData(
+													"cooperation_period_in_numeric",
+													periodeInNumber,
+												);
+											}}
+											maxLength={20}
+										/>
 										{errors.cooperation_period_in_numeric && (
 											<p className="text-xs text-red-500">silahkan isi</p>
 										)}
-									</CustomLabelInput>
+									</div>
 
 									<CustomSelectbox
 										labelID="cooperation-period-text"
