@@ -54,11 +54,12 @@ class PartnerRepository
         return $newPartner;
     }
 
-    public function getListofPartnerForDropdown(?string $search): array
+    public function getListofPartnerForDropdown(?string $category, ?string $search): array
     {
         return Partner::with(['users' => function ($query) {
             $query->select('id', 'app_id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
         }])
+            ->where('category', $category)
             ->when($search, function ($query) use ($search) {
                 $query->whereLike('name', '%' . $search . '%');
             })

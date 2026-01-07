@@ -50,14 +50,6 @@ export default function ProposalSubmissionForm() {
 		proposal_submission?.cooperation_period_in_numeric ?? "",
 	);
 
-	const debounceSeach = useDebounce((query: string) => {
-		router.get(
-			"/proposal-submission/add",
-			{ search: query || undefined },
-			{ preserveState: true, preserveScroll: true },
-		);
-	}, 300);
-
 	const { data, setData, errors, post, transform } =
 		useForm<ProposalSubmission>({
 			app_id: proposal_submission?.app_id ?? "",
@@ -82,6 +74,14 @@ export default function ProposalSubmissionForm() {
 			partner_id: proposal_submission?.partners?.[0]?.partner_id ?? undefined,
 			partners: proposal_submission?.partners ?? [],
 		});
+
+	const debounceSeach = useDebounce((query: string) => {
+		router.get(
+			"/proposal-submission/add",
+			{ category: data.partner_type, search: query || undefined },
+			{ preserveState: true, preserveScroll: true },
+		);
+	}, 300);
 
 	const activity_lists = [
 		{
@@ -184,7 +184,7 @@ export default function ProposalSubmissionForm() {
 
 	function submit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
-		if (proposal_submission?.app_id === undefined) {
+		if (data?.app_id === undefined) {
 			transform((data) => {
 				return {
 					...data,
@@ -367,6 +367,12 @@ export default function ProposalSubmissionForm() {
 											selectID="partner-type"
 											onValueChange={(e) => {
 												setData("partner_type", e);
+												setData("partners", []);
+												router.get(
+													"/proposal-submission/add",
+													{ category: e },
+													{ preserveState: true, preserveScroll: true },
+												);
 											}}
 											defaultValue={data.partner_type}
 											items={partner_type}
@@ -380,6 +386,7 @@ export default function ProposalSubmissionForm() {
 											</Label>
 											<button
 												type="button"
+												disabled={data.partner_type === ""}
 												onClick={() => setOpenPartnerDialog(true)}
 												className="flex justify-between border-b-2 p-2 text-left text-sm"
 											>
@@ -453,6 +460,7 @@ export default function ProposalSubmissionForm() {
 													{
 														partner_id:
 															partnerID === "" ? data.partner_id : partnerID,
+														category: data.partner_type,
 													},
 													{
 														preserveScroll: true,
@@ -460,6 +468,9 @@ export default function ProposalSubmissionForm() {
 														onSuccess: () => {
 															router.reload({
 																only: ["partner_pic"],
+																data: {
+																	category: data.partner_type,
+																},
 															});
 														},
 													},
@@ -875,6 +886,9 @@ export default function ProposalSubmissionForm() {
 									onSuccess={() => {
 										router.reload({
 											only: ["partner_list"],
+											data: {
+												category: data.partner_type,
+											},
 										});
 										setOpenPartnerForm(false);
 										setOpenPartnerDialog(true);
@@ -886,102 +900,138 @@ export default function ProposalSubmissionForm() {
 									}}
 									resetOnSuccess
 								>
-									<CustomSelectbox
-										labelID="partner-type"
-										labelName="Jenis Mitra"
-										selectID="partner-type"
-										name="category"
-										items={partner_type}
-									/>
-									<CustomLabelInput
-										labelID="partner-name"
-										labelName="Nama Mitra / Organisasi"
-										inputID="partner-name"
-										name="name"
-									/>
-									<CustomLabelInput
-										labelID="partner-address"
-										labelName="Alamat"
-										inputID="partner-address"
-										name="address"
-									/>
-									<CustomLabelInput
-										labelID="partner-pic-name"
-										labelName="Nama Mitra PIC"
-										inputID="partner-pic-name"
-										name="pic_name"
-									/>
-									<CustomLabelInput
-										labelID="partner-pic-email"
-										labelName="Email"
-										inputID="partner-pic-email"
-										name="email"
-										type="email"
-									/>
-									<div className="flex max-w-80 gap-4">
-										<CustomLabelInput
-											labelID="partner-pic-occupation"
-											labelName="Jabatan"
-											inputID="partner-pic-occupation"
-											name="pic_occupation"
-											className="w-full"
-										/>
-										<div className="flex w-full flex-col gap-2">
-											<Label
-												htmlFor="pic_phone_number"
-												className="text-xs text-soft-gray"
+									{({ errors }) => (
+										<>
+											<CustomSelectbox
+												labelID="partner-type"
+												labelName="Jenis Mitra"
+												selectID="partner-type"
+												name="category"
+												items={partner_type}
 											>
-												No Kontak
-											</Label>
-											<input
-												name="phone_numbe"
-												id="pic_phone_number"
-												className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-												value={picPartnerContact}
+												{errors.category && (
+													<p className="text-xs text-red-500">silahkan pilih</p>
+												)}
+											</CustomSelectbox>
+
+											<CustomLabelInput
+												labelID="partner-name"
+												labelName="Nama Mitra / Organisasi"
+												inputID="partner-name"
+												name="name"
+											>
+												{errors.name && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<CustomLabelInput
+												labelID="partner-address"
+												labelName="Alamat"
+												inputID="partner-address"
+												name="address"
+											>
+												{errors.address && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<CustomLabelInput
+												labelID="partner-pic-name"
+												labelName="Nama Mitra PIC"
+												inputID="partner-pic-name"
+												name="pic_name"
+											>
+												{errors.pic_name && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<CustomLabelInput
+												labelID="partner-pic-email"
+												labelName="Email"
+												inputID="partner-pic-email"
+												name="email"
+												type="email"
+											>
+												{errors.email && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<div className="flex max-w-80 gap-4">
+												<CustomLabelInput
+													labelID="partner-pic-occupation"
+													labelName="Jabatan"
+													inputID="partner-pic-occupation"
+													name="pic_occupation"
+													className="w-full"
+												>
+													{errors.pic_occupation && (
+														<p className="text-xs text-red-500">silahkan isi</p>
+													)}
+												</CustomLabelInput>
+												<div className="flex w-full flex-col gap-2">
+													<Label
+														htmlFor="pic_phone_number"
+														className="text-xs text-soft-gray"
+													>
+														No Kontak
+													</Label>
+													<input
+														name="pic_phone_number"
+														id="pic_phone_number"
+														className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+														value={picPartnerContact}
+														onChange={(e) => {
+															const phoneNumber = e.target.value.replace(
+																/[^0-9]/g,
+																"",
+															);
+															setPicPartnerContact(phoneNumber);
+														}}
+														maxLength={20}
+													/>
+													{errors.pic_phone_number && (
+														<p className="text-xs text-red-500">silahkan isi</p>
+													)}
+												</div>
+											</div>
+											<CustomUploader
+												text="Logo Mitra"
+												info="Ukuran file maksimal 1MB, file yang dapat diupload PNG/JPG"
+												accept="image/jpg, image/jpeg, image/png"
+												name="partner_logo"
 												onChange={(e) => {
-													const phoneNumber = e.target.value.replace(
-														/[^0-9]/g,
-														"",
-													);
-													setPicPartnerContact(phoneNumber);
+													const file = e.target?.files?.[0];
+													const maximumSize = 10485760; // 10MB
+													if (file && file.size > maximumSize) {
+														e.target.value = "";
+														return;
+													}
+													setLogo(file);
 												}}
-												maxLength={20}
+												data={logo}
 											/>
-										</div>
-									</div>
-									<CustomUploader
-										text="Logo Mitra"
-										info="Ukuran file maksimal 1MB, file yang dapat diupload PNG/JPG"
-										accept="image/jpg, image/jpeg, image/png"
-										name="partner_logo"
-										onChange={(e) => {
-											const file = e.target?.files?.[0];
-											const maximumSize = 10485760; // 10MB
-											if (file && file.size > maximumSize) {
-												e.target.value = "";
-												return;
-											}
-											setLogo(file);
-										}}
-										data={logo}
-									/>
-									<div className="flex gap-4 pt-4">
-										<CustomButton
-											text="Batal"
-											variant="secondary_ui"
-											onClick={() => {
-												setOpenPartnerForm(false);
-												setOpenPartnerDialog(true);
-												setLogo(undefined);
-												setPicPartnerContact("");
-											}}
-										/>
-										<CustomButton
-											text="Simpan"
-											variant="primary_ui"
-											type="submit"
-										/>
-									</div>
+											<div className="flex gap-4 pt-4">
+												<CustomButton
+													text="Batal"
+													variant="secondary_ui"
+													onClick={() => {
+														setOpenPartnerForm(false);
+														setOpenPartnerDialog(true);
+														setLogo(undefined);
+														setPicPartnerContact("");
+													}}
+												/>
+												<CustomButton
+													text="Simpan"
+													variant="primary_ui"
+													type="submit"
+												/>
+											</div>
+										</>
+									)}
 								</Form>
 							</DialogContent>
 						</Dialog>
@@ -1109,65 +1159,86 @@ export default function ProposalSubmissionForm() {
 									}}
 									resetOnSuccess
 								>
-									<CustomLabelInput
-										labelID="pic-name"
-										labelName="Nama Mitra PIC"
-										inputID="pic-name"
-										name="name"
-									/>
-									<CustomLabelInput
-										labelID="pic-email"
-										labelName="Email"
-										inputID="pic-email"
-										name="email"
-										type="email"
-									/>
-									<CustomLabelInput
-										labelID="pic-occupation"
-										labelName="Jabatan"
-										inputID="pic-occupation"
-										name="occupation"
-									/>
+									{({ errors }) => (
+										<>
+											<CustomLabelInput
+												labelID="pic-name"
+												labelName="Nama Mitra PIC"
+												inputID="pic-name"
+												name="name"
+											>
+												{errors.name && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
 
-									<div className="flex w-full flex-col gap-2">
-										<Label
-											htmlFor="pic_phone_number"
-											className="text-xs text-soft-gray"
-										>
-											No Kontak
-										</Label>
-										<input
-											name="phone_number"
-											id="pic_phone_number"
-											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-											value={picContact}
-											onChange={(e) => {
-												const phoneNumber = e.target.value.replace(
-													/[^0-9]/g,
-													"",
-												);
-												setPicContact(phoneNumber);
-											}}
-											maxLength={20}
-										/>
-									</div>
+											<CustomLabelInput
+												labelID="pic-email"
+												labelName="Email"
+												inputID="pic-email"
+												name="email"
+												type="email"
+											>
+												{errors.email && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
 
-									<div className="flex gap-4 pt-4">
-										<CustomButton
-											text="Batal"
-											variant="secondary_ui"
-											onClick={() => {
-												setOpenPICForm(false);
-												setOpenPICList(true);
-												setPicContact("");
-											}}
-										/>
-										<CustomButton
-											text="Simpan"
-											variant="primary_ui"
-											type="submit"
-										/>
-									</div>
+											<CustomLabelInput
+												labelID="pic-occupation"
+												labelName="Jabatan"
+												inputID="pic-occupation"
+												name="occupation"
+											>
+												{errors.occupation && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<div className="flex w-full flex-col gap-2">
+												<Label
+													htmlFor="pic_phone_number"
+													className="text-xs text-soft-gray"
+												>
+													No Kontak
+												</Label>
+												<input
+													name="phone_number"
+													id="pic_phone_number"
+													className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+													value={picContact}
+													onChange={(e) => {
+														const phoneNumber = e.target.value.replace(
+															/[^0-9]/g,
+															"",
+														);
+														setPicContact(phoneNumber);
+													}}
+													maxLength={20}
+												/>
+												{errors.phone_number && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</div>
+
+											<div className="flex gap-4 pt-4">
+												<CustomButton
+													text="Batal"
+													variant="secondary_ui"
+													onClick={() => {
+														setOpenPICForm(false);
+														setOpenPICList(true);
+														setPicContact("");
+													}}
+												/>
+												<CustomButton
+													text="Simpan"
+													variant="primary_ui"
+													type="submit"
+												/>
+											</div>
+										</>
+									)}
 								</Form>
 							</DialogContent>
 						</Dialog>

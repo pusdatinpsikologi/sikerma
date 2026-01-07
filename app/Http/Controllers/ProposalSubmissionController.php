@@ -23,7 +23,7 @@ class ProposalSubmissionController extends Controller
 
     public function showProposalSubmissionForm(Request $request)
     {
-        $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
+        $partner_list = $this->partnerService->getAllPartnerForDropdown($request->category, $request->search);
         $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
         return Inertia::render('proposal-submission/upsert', [
             'partner_list' =>  fn() => $partner_list ?? [],
@@ -203,7 +203,7 @@ class ProposalSubmissionController extends Controller
         } else {
             $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);
         }
-        $partner_list = $this->partnerService->getAllPartnerForDropdoown($request->search);
+        $partner_list = $this->partnerService->getAllPartnerForDropdown($request->category ?? $proposalSubmission->partners[0]->partner_type, $request->search);
         $partner_pic = $this->partnerService->getAllPIC($request->partner_id);
 
         return Inertia::render('proposal-submission/upsert', [
