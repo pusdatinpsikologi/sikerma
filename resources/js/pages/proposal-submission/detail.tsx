@@ -486,66 +486,71 @@ export default function ProposalSubmissionDetail() {
 									</div>
 								</div>
 								<div className="space-y-2.5">
-									<CustomFilePreview>
+									<div>
 										<a
 											target="_blank"
 											href={`/private/proposal-submission/${proposal_submission.documents?.name}`}
 											rel="noreferrer"
 										>
-											<div>
-												<p className="text-sm text-soft-gray">
-													Dokumen Pengajuan Kerja Sama
-												</p>
-												<p className="text-meteorite">
-													{proposal_submission.documents?.name}
-												</p>
-											</div>
+											<CustomFilePreview>
+												<div>
+													<p className="text-sm text-soft-gray">
+														Dokumen Pengajuan Kerja Sama
+													</p>
+													<p className="text-meteorite">
+														{proposal_submission.documents?.name}
+													</p>
+												</div>
+											</CustomFilePreview>
 										</a>
-									</CustomFilePreview>
+									</div>
 
 									{proposal_submission.draft_contract !== null && (
-										<CustomFilePreview>
+										<div>
 											<a
 												target="_blank"
 												href={`/private/draft-contract/${proposal_submission.draft_contract?.name}`}
 												rel="noreferrer"
 											>
-												<div className="flex flex-wrap justify-between gap-3">
-													<div>
-														<p className="text-sm text-soft-gray">
-															Draft Kontrak
-														</p>
-														<p className="text-meteorite">
-															{proposal_submission.draft_contract?.name}
-														</p>
+												<CustomFilePreview>
+													<div className="flex flex-wrap justify-between gap-3">
+														<div>
+															<p className="text-sm text-soft-gray">
+																Draft Kontrak
+															</p>
+															<p className="text-meteorite">
+																{proposal_submission.draft_contract?.name}
+															</p>
+														</div>
+														<div>
+															<p className="text-sm text-soft-gray">
+																Jenis Kontrak
+															</p>
+															<p className="w-44 truncate text-sm font-medium">
+																{proposal_submission.contract_type}
+															</p>
+														</div>
 													</div>
-													<div>
-														<p className="text-sm text-soft-gray">
-															Jenis Kontrak
-														</p>
-														<p className="w-44 truncate text-sm font-medium">
-															{proposal_submission.contract_type}
-														</p>
-													</div>
-												</div>
+												</CustomFilePreview>
 											</a>
-										</CustomFilePreview>
+										</div>
 									)}
 
 									{proposal_submission.attachments?.map((attachment) => {
 										return (
-											<CustomFilePreview key={attachment.app_id}>
-												<a
-													target="_blank"
-													href={`/private/proposal-attachment/${attachment.name}`}
-													rel="noreferrer"
-												>
+											<a
+												target="_blank"
+												href={`/private/proposal-attachment/${attachment.name}`}
+												rel="noreferrer"
+												key={attachment.app_id}
+											>
+												<CustomFilePreview>
 													<div>
 														<p className="text-sm text-soft-gray">Lampiran</p>
 														<p className="text-meteorite">{attachment.name}</p>
 													</div>
-												</a>
-											</CustomFilePreview>
+												</CustomFilePreview>
+											</a>
 										);
 									})}
 								</div>
