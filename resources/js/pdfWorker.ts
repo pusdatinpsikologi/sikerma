@@ -1,4 +1,4 @@
 import { pdfjs } from "react-pdf";
-import workerSrc from "pdfjs-dist/legacy/build/pdf.worker.min.js?url";
+import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker&url";
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
