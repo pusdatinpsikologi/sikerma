@@ -10,6 +10,7 @@ use App\Services\CooperativeContractService;
 use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 
@@ -204,11 +205,6 @@ class CooperativeContractController extends Controller
         $requestPayloadDTO = FinalizeContractDocumentDTO::fromRequest($validRequest);
         $this->cooperativeContractService->finalizeCooperativeContract($requestPayloadDTO);
         return to_route('cooperative-contracts', ['tab' => 'kontrak']);
-    }
-
-    public function downloadContract(Request $request)
-    {
-        return response()->download(storage_path('app/private/cooperative-contract/' . $request->file_name));
     }
 
     public function getContractPreview(string $app_id)

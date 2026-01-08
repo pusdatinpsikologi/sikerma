@@ -409,42 +409,65 @@ export default function ProposalDetail({
 								</p>
 							</div>
 						</div>
-						<CustomFilePreview>
-							<div>
-								<p className="text-sm text-soft-gray">
-									Dokumen Pengajuan Kerja Sama
-								</p>
-								<p className="text-meteorite">{proposal.documents?.name}</p>
-							</div>
-						</CustomFilePreview>
+						<div>
+							<a
+								target="_blank"
+								href={`/private/proposal-submission/${proposal.documents?.name}`}
+								rel="noreferrer"
+							>
+								<CustomFilePreview>
+									<div>
+										<p className="text-sm text-soft-gray">
+											Dokumen Pengajuan Kerja Sama
+										</p>
+										<p className="text-meteorite">{proposal.documents?.name}</p>
+									</div>
+								</CustomFilePreview>
+							</a>
+						</div>
 
 						{proposal.draft_contract !== null && (
-							<CustomFilePreview>
-								<div className="flex flex-wrap justify-between gap-3">
-									<div>
-										<p className="text-sm text-soft-gray">Draft Kontrak</p>
-										<p className="text-meteorite">
-											{proposal.draft_contract?.name}
-										</p>
-									</div>
-									<div>
-										<p className="text-sm text-soft-gray">Jenis Kontrak</p>
-										<p className="w-44 truncate text-sm font-medium">
-											{proposal.contract_type}
-										</p>
-									</div>
-								</div>
-							</CustomFilePreview>
+							<div>
+								<a
+									target="_blank"
+									href={`/private/draft-contract/${proposal.draft_contract?.name}`}
+									rel="noreferrer"
+								>
+									<CustomFilePreview>
+										<div className="flex flex-wrap justify-between gap-3">
+											<div>
+												<p className="text-sm text-soft-gray">Draft Kontrak</p>
+												<p className="text-meteorite">
+													{proposal.draft_contract?.name}
+												</p>
+											</div>
+											<div>
+												<p className="text-sm text-soft-gray">Jenis Kontrak</p>
+												<p className="w-44 truncate text-sm font-medium">
+													{proposal.contract_type}
+												</p>
+											</div>
+										</div>
+									</CustomFilePreview>
+								</a>
+							</div>
 						)}
 
 						{proposal.attachments?.map((attachment) => {
 							return (
-								<CustomFilePreview key={attachment.app_id}>
-									<div>
-										<p className="text-sm text-soft-gray">Lampiran</p>
-										<p className="text-meteorite">{attachment.name}</p>
-									</div>
-								</CustomFilePreview>
+								<a
+									target="_blank"
+									href={`/private/proposal-attachment/${attachment?.name}`}
+									rel="noreferrer"
+									key={attachment.app_id}
+								>
+									<CustomFilePreview>
+										<div>
+											<p className="text-sm text-soft-gray">Lampiran</p>
+											<p className="text-meteorite">{attachment.name}</p>
+										</div>
+									</CustomFilePreview>
+								</a>
 							);
 						})}
 					</CustomCard>
