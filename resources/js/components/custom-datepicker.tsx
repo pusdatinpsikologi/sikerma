@@ -19,6 +19,8 @@ export default function CustomDatepicker({
 	disabledPopover = false,
 	disabled,
 	onMonthChange,
+	startMonth,
+	endMonth,
 }: {
 	labelID: string;
 	labelName: string;
@@ -34,6 +36,8 @@ export default function CustomDatepicker({
 	disabledPopover?: boolean;
 	disabled?: (date: Date) => boolean;
 	onMonthChange?: (date: Date) => void;
+	startMonth?: Date;
+	endMonth?: Date;
 }) {
 	return (
 		<div className="flex w-full flex-col gap-2">
@@ -73,6 +77,8 @@ export default function CustomDatepicker({
 						month={month}
 						disabled={disabled}
 						onMonthChange={onMonthChange}
+						startMonth={startMonth}
+						endMonth={endMonth}
 					/>
 				</PopoverContent>
 			</Popover>

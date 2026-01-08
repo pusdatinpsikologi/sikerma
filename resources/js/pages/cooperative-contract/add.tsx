@@ -201,6 +201,11 @@ export default function AddCooperativeContract() {
 		});
 	};
 
+	const today = new Date();
+	const startMonth = new Date(today.getFullYear(), today.getMonth());
+
+	const endMonth = new Date(today.getFullYear() + 10, today.getMonth());
+
 	function submit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		post("/cooperative-contract/add", {
@@ -305,6 +310,7 @@ export default function AddCooperativeContract() {
 									</CustomLabelInput>
 									<div className="flex w-full gap-8">
 										<CustomSelectbox
+											disabled
 											labelID="cooperation-area"
 											labelName="Area Kerja Sama"
 											selectID="cooperation-area"
@@ -352,7 +358,7 @@ export default function AddCooperativeContract() {
 											}}
 											defaultValue={data.cooperation_activity}
 											items={activities}
-											disabled={data.cooperation_area === ""}
+											disabled
 										/>
 									</div>
 
@@ -388,6 +394,8 @@ export default function AddCooperativeContract() {
 											setData("end_contract", undefined);
 											setOpenFinalizationDeadline(false);
 										}}
+										startMonth={startMonth}
+										endMonth={endMonth}
 									>
 										{errors.finalization_deadline && (
 											<p className="text-xs text-red-500">silahkan isi</p>
@@ -485,6 +493,14 @@ export default function AddCooperativeContract() {
 											setData("end_contract", undefined);
 											setOpenStartContract(false);
 										}}
+										month={
+											data.start_contract === undefined
+												? new Date()
+												: new Date(data.start_contract)
+										}
+										startMonth={startMonth}
+										endMonth={endMonth}
+										onMonthChange={(data) => setData("start_contract", data)}
 									>
 										{errors.start_contract && (
 											<p className="text-xs text-red-500">silahkan isi</p>
@@ -517,6 +533,14 @@ export default function AddCooperativeContract() {
 											setData("end_contract", date);
 											setOpenEndContract(false);
 										}}
+										startMonth={startMonth}
+										endMonth={endMonth}
+										month={
+											data.end_contract === undefined
+												? new Date()
+												: new Date(data.end_contract)
+										}
+										onMonthChange={(data) => setData("end_contract", data)}
 									>
 										{errors.end_contract && (
 											<p className="text-xs text-red-500">silahkan isi</p>
