@@ -3,15 +3,12 @@ import "../css/app.css";
 import { createInertiaApp } from "@inertiajs/react";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 import { createRoot } from "react-dom/client";
-import { pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { initializeTheme } from "./hooks/use-appearance";
-import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import "./pdfWorker";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
-
-pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),
