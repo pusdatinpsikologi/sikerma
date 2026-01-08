@@ -33,6 +33,7 @@ import { Form, Link, router, useForm, usePage } from "@inertiajs/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Document, Page } from "react-pdf";
+import "../../../js/pdfWorker";
 
 export default function CooperativeContractDetailInReview() {
 	const { cooperative_contract_review, auth } =
