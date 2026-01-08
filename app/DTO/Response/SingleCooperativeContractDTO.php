@@ -23,7 +23,7 @@ class SingleCooperativeContractDTO
         public readonly ?string $draft_contract,
         public readonly ?string $contract_type,
         public readonly string $funding_type,
-        public readonly string $cooperation_value,
+        public readonly ?string $cooperation_value,
         public readonly ?array $payment_terms,
         public readonly ?string $latest_status,
         public readonly ?string $created_by,

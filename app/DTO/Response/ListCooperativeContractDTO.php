@@ -11,7 +11,7 @@ class ListCooperativeContractDTO
         public readonly string $cooperation_name,
         public readonly string $partner_name,
         public readonly string $cooperation_area,
-        public readonly string $cooperation_value,
+        public readonly ?string $cooperation_value,
         public readonly string $finalization_deadline,
         public readonly ?string $updated_by,
         public readonly string $latest_status,
