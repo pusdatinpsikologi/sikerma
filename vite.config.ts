@@ -21,4 +21,7 @@ export default defineConfig({
 		manifest: "manifest.json",
 		emptyOutDir: true,
 	},
+	optimizeDeps: {
+		include: ["pdfjs-dist"],
+	},
 });
