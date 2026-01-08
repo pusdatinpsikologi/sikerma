@@ -10,8 +10,7 @@ import { initializeTheme } from "./hooks/use-appearance";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
-pdfjs.GlobalWorkerOptions.workerSrc =
-	"//unpkg.com/pdfjs-dist@10.2.0/build/pdf.worker.min.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.mjs`;
 
 createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),
