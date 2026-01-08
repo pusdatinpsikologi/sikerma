@@ -7,11 +7,13 @@ import { pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { initializeTheme } from "./hooks/use-appearance";
-import worker from "pdfjs-dist/build/pdf.worker.min?url";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
-pdfjs.GlobalWorkerOptions.workerSrc = worker;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+	"pdfjs-dist/build/pdf.worker.min.mjs",
+	import.meta.url,
+).toString();
 
 createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),
