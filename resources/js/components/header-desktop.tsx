@@ -64,7 +64,7 @@ export default function HeaderDesktop({
 
 		return (
 			<img
-				src="/doc.svg"
+				src="/doc-icon.svg"
 				alt="Doc Icon"
 				className="my-auto h-[19px] w-[19px]"
 			/>
