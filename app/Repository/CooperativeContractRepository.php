@@ -151,6 +151,9 @@ class CooperativeContractRepository
 
     public function getAllCooperativeContract(Request $request): array
     {
+        $loggedInUser =  auth()->guard('web')->user();
+        $role = $loggedInUser->roles->first()->name;
+
         return CooperativeContract::with(['users'])
             ->select([
                 'id',
@@ -165,8 +168,12 @@ class CooperativeContractRepository
                 'latest_status',
                 'updated_at'
             ])
-            ->whereHas('users', function ($query) {
-                $query->where('users.id', auth()->guard('web')->user()->id);
+            ->when($role, function ($query) use ($role) {
+                if ($role !== 'approver') {
+                    $query->whereHas('users', function ($query) {
+                        $query->where('users.id', auth()->guard('web')->user()->id);
+                    });
+                }
             })
             ->when($request, function ($query) use ($request) {
                 if ($request->search) {
