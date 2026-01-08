@@ -165,6 +165,9 @@ class CooperativeContractRepository
                 'latest_status',
                 'updated_at'
             ])
+            ->whereHas('users', function ($query) {
+                $query->where('users.id', auth()->guard('web')->user()->id);
+            })
             ->when($request, function ($query) use ($request) {
                 if ($request->search) {
                     $query->where('cooperation_name', 'like', '%' . $request->search . '%');
