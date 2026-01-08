@@ -65,6 +65,8 @@ export default function CooperativeContractDetailInReview() {
 		undefined,
 	);
 
+	console.log(documentPreview);
+
 	const { data, setData, post, reset } = useForm<UploadDraftContract>({
 		file: undefined,
 		version_name: "",
@@ -343,6 +345,7 @@ export default function CooperativeContractDetailInReview() {
 										<Document
 											file={documentPreview.url}
 											onLoadSuccess={onDocumentLoadSuccess}
+											onLoadError={(e) => console.log(e)}
 										>
 											<Page
 												pageNumber={pageNumber}
