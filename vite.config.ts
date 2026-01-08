@@ -4,7 +4,6 @@ import laravel from "laravel-vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-	base: "/",
 	plugins: [
 		laravel({
 			input: ["resources/css/app.css", "resources/js/app.tsx"],
@@ -21,8 +20,5 @@ export default defineConfig({
 		outDir: "public/build",
 		manifest: "manifest.json",
 		emptyOutDir: true,
-	},
-	optimizeDeps: {
-		include: ["pdfjs-dist"],
 	},
 });
