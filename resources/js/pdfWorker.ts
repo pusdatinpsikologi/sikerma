@@ -1,10 +1,4 @@
 import { pdfjs } from "react-pdf";
-import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import workerSrc from "pdfjs-dist/legacy/build/pdf.worker.min.js?url";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-	workerSrc,
-	window.location.origin,
-).toString();
-
-// ⛔ Disable implicit worker auto-loading
-pdfjs.GlobalWorkerOptions.workerPort = null;
+pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
