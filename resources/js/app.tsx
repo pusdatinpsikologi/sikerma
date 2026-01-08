@@ -1,3 +1,4 @@
+import "./pdfWorker";
 import "../css/app.css";
 
 import { createInertiaApp } from "@inertiajs/react";
@@ -6,7 +7,6 @@ import { createRoot } from "react-dom/client";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { initializeTheme } from "./hooks/use-appearance";
-import "./pdfWorker";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 

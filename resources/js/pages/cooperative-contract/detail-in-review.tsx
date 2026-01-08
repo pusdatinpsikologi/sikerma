@@ -531,7 +531,7 @@ export default function CooperativeContractDetailInReview() {
 								<div>
 									<p className="text-xs text-soft-gray">Mitra</p>
 									<p className="text-sm">
-										{cooperative_contract_review.initiator_email}
+										{cooperative_contract_review.partner_name}
 									</p>
 								</div>
 							</div>
