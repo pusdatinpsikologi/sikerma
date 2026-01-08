@@ -188,7 +188,7 @@ export default function ProposalDetail({
 								proposal.latest_status === "Disetujui" ||
 								proposal.latest_status === "Ditolak") && (
 								<div className="absolute -right-5 z-20 translate-y-12">
-									<img src="/approval-arrow.svg" alt="Approval Arrow" />
+									<img src="/arrow-right.svg" alt="Approval Arrow" />
 								</div>
 							)}
 
@@ -257,7 +257,7 @@ export default function ProposalDetail({
 							{(proposal.latest_status === "Disetujui" ||
 								proposal.latest_status === "Ditolak") && (
 								<div className="absolute -right-5 z-20 translate-y-12">
-									<img src="/approval-arrow.svg" alt="Approval Arrow" />
+									<img src="/arrow-right.svg" alt="Approval Arrow" />
 								</div>
 							)}
 
