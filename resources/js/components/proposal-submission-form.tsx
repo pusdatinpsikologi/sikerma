@@ -184,7 +184,7 @@ export default function ProposalSubmissionForm() {
 
 	function submit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
-		if (data?.app_id === undefined) {
+		if (data?.app_id === undefined || data.app_id === "") {
 			transform((data) => {
 				return {
 					...data,

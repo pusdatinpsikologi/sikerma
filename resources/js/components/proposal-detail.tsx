@@ -198,6 +198,7 @@ export default function ProposalDetail({
 									<div className="space-y-2">
 										<button
 											type="button"
+											disabled={proposal.latest_status === "Disetujui"}
 											className="w-full"
 											onClick={() => {
 												if (user_role === "approver") {
