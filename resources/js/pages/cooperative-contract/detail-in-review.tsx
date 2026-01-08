@@ -256,7 +256,8 @@ export default function CooperativeContractDetailInReview() {
 									<div className="flex flex-col items-center justify-center gap-2">
 										<a
 											download
-											href={`/cooperative-contract/download?file_name=${document.name}`}
+											href={`/private/draft-contract/${document.name}`}
+											rel="noreferrer"
 											className="flex flex-col items-center justify-center gap-2"
 										>
 											<img
@@ -560,7 +561,8 @@ export default function CooperativeContractDetailInReview() {
 									<div className="flex flex-col items-center justify-center gap-2">
 										<a
 											download
-											href={`/cooperative-contract/download?file_name=${document.name}`}
+											href={`/private/draft-contract/${document.name}`}
+											rel="noreferrer"
 											className="flex flex-col items-center justify-center gap-2"
 										>
 											<img

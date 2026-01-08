@@ -37,13 +37,13 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/{id}/edit', 'showProposalSubmissionFormForEdit')->name('proposal-edit');
         Route::post('/{id}/cancel', 'cancelProposal');
         Route::post('/{id}/review', 'reviewProposal');
+        Route::get('/download', 'downloadProposalSubmission');
     });
 
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {
         Route::get('/{id}/add', 'showCooperativeContractForm');
         Route::post('/add', 'addCooperativeContract');
         Route::get('/', 'getAllCooperativeContracts')->name('cooperative-contracts');
-        Route::get('/download', 'downloadContract');
         Route::post('/{id}/cancel', 'cancelContract');
         Route::get('/{id}/preview', 'getContractPreview')->name('cooperative-contract-preview');
         Route::get('/{id}/in-review', 'showCooperativeContractInReviewForm');
