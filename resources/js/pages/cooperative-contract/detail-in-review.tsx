@@ -65,8 +65,6 @@ export default function CooperativeContractDetailInReview() {
 		undefined,
 	);
 
-	console.log(documentPreview);
-
 	const { data, setData, post, reset } = useForm<UploadDraftContract>({
 		file: undefined,
 		version_name: "",
