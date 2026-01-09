@@ -719,6 +719,7 @@ class ProposalSubmissionRepository
                 'submission_response_deadline',
                 'latest_status',
             )
+            ->orderBy('created_at', 'desc')
             ->get()
             ->all();
     }
@@ -754,6 +755,7 @@ class ProposalSubmissionRepository
                 'submission_response_deadline',
                 'latest_status',
             )
+            ->orderBy('created_at', 'desc')
             ->get()
             ->all();
     }
@@ -974,6 +976,7 @@ class ProposalSubmissionRepository
                 'submission_response_deadline',
                 'latest_status',
             )
+            ->orderBy('created_at', 'desc')
             ->limit(2)
             ->get()
             ->all();
@@ -1004,6 +1007,7 @@ class ProposalSubmissionRepository
                 'submission_response_deadline',
                 'latest_status',
             )
+            ->orderBy('created_at', 'desc')
             ->limit(2)
             ->get()
             ->all();

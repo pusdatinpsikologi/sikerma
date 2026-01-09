@@ -183,6 +183,7 @@ class CooperativeContractRepository
                     $query->where('latest_status', $request->filter);
                 }
             })
+            ->orderBy('created_at', 'desc')
             ->get()
             ->all();
     }
