@@ -23,7 +23,7 @@ class FinalizeContractDocumentDTO
         public readonly ?string $partner_position,
         public readonly array $partners,
         public readonly string $fund_type,
-        public readonly string $cooperation_value,
+        public readonly ?string $cooperation_value,
         public readonly array $payment_terms,
         public readonly ?string $latest_status,
     ) {}

@@ -18,7 +18,7 @@ class ContractPreviewDTO
         public readonly string $cooperation_period_in_numeric,
         public readonly string $cooperation_period_in_text,
         public readonly string $funding_type,
-        public readonly string $cooperation_value,
+        public readonly ?string $cooperation_value,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly string $undersigned_parties_from_university,
