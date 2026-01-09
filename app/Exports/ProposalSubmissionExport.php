@@ -24,12 +24,21 @@ class ProposalSubmissionExport implements FromQuery, WithMapping, WithHeadings, 
      */
     public function query()
     {
+        $loggedInUser = auth()->guard('web')->user();
+        $role = $loggedInUser->roles->first()?->name;
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
             'personInCharges',
             'listOfDocuments',
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
+            ->when($role, function ($query) use ($role) {
+                if ($role !== 'approver') {
+                    $query->whereHas('users', function ($query) {
+                        $query->where('users.id', auth()->guard('web')->user()->id);
+                    });
+                }
+            })
             ->withTrashed()
             ->select(
                 'id',
