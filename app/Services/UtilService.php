@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use NumberFormatter;
 
@@ -48,5 +49,12 @@ class UtilService
         $formatter = new NumberFormatter('id_ID', NumberFormatter::CURRENCY);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 0);
         return $formatter->formatCurrency($value, 'IDR');
+    }
+
+    function formatDate($date)
+    {
+        return Carbon::parse($date)
+            ->setTimezone('Asia/Jakarta')
+            ->format('d/m/Y');
     }
 }

@@ -27,6 +27,8 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::post('/notif/{id}/read', 'markNotificationAsRead');
     });
 
+    Route::get('/download-proposal', [ProposalSubmissionController::class, 'downloadProposalSubmission']);
+
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
         Route::post('/add', 'addPartnerOrPIC');
@@ -37,7 +39,6 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/{id}/edit', 'showProposalSubmissionFormForEdit')->name('proposal-edit');
         Route::post('/{id}/cancel', 'cancelProposal');
         Route::post('/{id}/review', 'reviewProposal');
-        Route::get('/download', 'downloadProposalSubmission');
     });
 
     Route::controller(CooperativeContractController::class)->prefix('cooperative-contract')->group(function () {

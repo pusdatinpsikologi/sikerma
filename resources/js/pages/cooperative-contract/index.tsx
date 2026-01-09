@@ -100,57 +100,68 @@ export default function CooperativeContract() {
 										Pengajuan
 									</p>
 								</div>
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Menunggu Persetujuan",
-											value: "Menunggu Persetujuan",
-											name: "Menunggu Persetujuan",
-										},
-										{
-											id: "Revisi",
-											value: "Revisi",
-											name: "Revisi",
-										},
-										{
-											id: "Disetujui",
-											value: "Disetujui",
-											name: "Disetujui",
-										},
-										{
-											id: "Ditolak",
-											value: "Ditolak",
-											name: "Ditolak",
-										},
-										{
-											id: "Dibatalkan",
-											value: "Dibatalkan",
-											name: "Dibatalkan",
-										},
-									]}
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/cooperative-contract",
+								<div className="flex gap-2">
+									<a href="/download-proposal" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
 											{
-												tab: contractTab,
-												filter: e,
-												search: searchQuery || undefined,
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
 											},
 											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
+												id: "Menunggu Persetujuan",
+												value: "Menunggu Persetujuan",
+												name: "Menunggu Persetujuan",
 											},
-										);
-									}}
-								/>
+											{
+												id: "Revisi",
+												value: "Revisi",
+												name: "Revisi",
+											},
+											{
+												id: "Disetujui",
+												value: "Disetujui",
+												name: "Disetujui",
+											},
+											{
+												id: "Ditolak",
+												value: "Ditolak",
+												name: "Ditolak",
+											},
+											{
+												id: "Dibatalkan",
+												value: "Dibatalkan",
+												name: "Dibatalkan",
+											},
+										]}
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								</div>
 							</div>
 						)}
 
@@ -489,6 +500,23 @@ export default function CooperativeContract() {
 								className="w-full"
 								classNameTrigger="cursor-pointer"
 							/>
+
+							{contractTab === "pengajuan" && (
+								<a href="/download-proposal" className="my-auto" download>
+									<button
+										type="button"
+										className="text-sm flex gap-2  cursor-pointer"
+									>
+										<img
+											src="/download-icon.svg"
+											alt="Download Icon"
+											className="h-4 w-4"
+										/>
+										<span className="text-dallas-green-hover">Unduh</span>
+									</button>
+								</a>
+							)}
+
 							{contractTab === "pengajuan" && (
 								<CustomFilter
 									placeholder="Semua Status"

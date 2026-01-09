@@ -6,11 +6,13 @@ use App\DTO\Request\AddPartnerDTO;
 use App\DTO\Request\AddPICDTO;
 use App\DTO\Request\ReviewProposalDTO;
 use App\DTO\Request\SubmitProposalDTO;
+use App\Exports\ProposalSubmissionExport;
 use App\Services\PartnerService;
 use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProposalSubmissionController extends Controller
 {
@@ -249,5 +251,10 @@ class ProposalSubmissionController extends Controller
         ]);
         $requestPayloadDTO = ReviewProposalDTO::fromRequest($validRequest);
         $this->proposalSubmissionService->review($requestPayloadDTO);
+    }
+
+    public function downloadProposalSubmission()
+    {
+        return Excel::download(new ProposalSubmissionExport($this->utilService), 'pengajuan-kerjasama.xlsx');
     }
 }
