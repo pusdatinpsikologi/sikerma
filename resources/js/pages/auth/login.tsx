@@ -126,7 +126,7 @@ export default function Login() {
 					/>
 				</div>
 
-				<div className="fixed bottom-4 z-20 w-full space-y-7 px-[30px] pb-14 lg:hidden">
+				<div className="fixed bottom-4 z-20 w-full space-y-7 px-[30px] lg:hidden">
 					<p className="m-2 font-quicksand text-xl font-bold">Login</p>
 					<div className="space-y-4">
 						<Button
@@ -155,7 +155,7 @@ export default function Login() {
 							)}
 						</div>
 					</div>
-					<div className="flex w-full items-center justify-center pt-5">
+					<div className="flex w-full items-center justify-center pt-10">
 						<img
 							src="/avatar-login.svg"
 							alt="Avatar Login"
@@ -164,8 +164,6 @@ export default function Login() {
 					</div>
 				</div>
 			</div>
-
-			<MobileNavigation />
 		</>
 	);
 }
