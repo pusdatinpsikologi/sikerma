@@ -556,6 +556,18 @@ export default function ProposalSubmissionDetail() {
 								</div>
 							</div>
 						</CustomCard>
+						<div className="z-50 flex items-center justify-center">
+							<Link
+								href={`/cooperative-contract/${proposal_submission.app_id}/add`}
+								prefetch="click"
+							>
+								<CustomButton
+									text="Proses Kontrak"
+									variant="primary_ui"
+									className="w-[230px] bg-dallas-green hover:bg-dallas-green"
+								/>
+							</Link>
+						</div>
 					</div>
 				</div>
 			</DesktopLayout>
