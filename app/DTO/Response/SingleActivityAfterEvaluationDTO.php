@@ -11,7 +11,7 @@ class SingleActivityAfterEvaluationDTO
         public readonly string $partner_name,
         public readonly string $cooperative_area,
         public readonly string $cooperative_activity,
-        public readonly string $cooperative_value,
+        public readonly ?string $cooperative_value,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly array $documents,
