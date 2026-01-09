@@ -64,8 +64,9 @@ export default function CooperativeContractDetailInReview() {
 	const [draftContractID, setDraftContractID] = useState<string | undefined>(
 		undefined,
 	);
+	const [documentExceeded, setDocumentExceeded] = useState<boolean>(false);
 
-	const { data, setData, post, reset } = useForm<UploadDraftContract>({
+	const { data, setData, post, reset, errors } = useForm<UploadDraftContract>({
 		file: undefined,
 		version_name: "",
 		notes: "",
@@ -817,19 +818,34 @@ export default function CooperativeContractDetailInReview() {
 									const maximumSize = 10485760; // 10MB
 									if (file && file.size > maximumSize) {
 										e.target.value = "";
+										setDocumentExceeded(true);
 										return;
 									}
+									setDocumentExceeded(false);
 									setData("file", file);
 								}}
 								data={data.file}
-							/>
+							>
+								{errors.file && (
+									<p className="text-xs text-red-500">silahkan pilih</p>
+								)}
+								{documentExceeded && (
+									<p className="text-xs text-red-500 text-center">
+										Ukuran file tidak boleh lebih dari 10MB
+									</p>
+								)}
+							</CustomUploader>
 							<div>
 								<CustomLabelInput
 									labelID="version-name"
 									inputID="version-name"
 									labelName="Versi"
 									onChangeInput={(e) => setData("version_name", e.target.value)}
-								/>
+								>
+									{errors.version_name && (
+										<p className="text-red-500 text-xs">silahkan isi</p>
+									)}
+								</CustomLabelInput>
 							</div>
 							<div>
 								<CustomTextarea
@@ -837,7 +853,11 @@ export default function CooperativeContractDetailInReview() {
 									inputID="notes"
 									labelName="Catatan"
 									onChangeInput={(e) => setData("notes", e.target.value)}
-								/>
+								>
+									{errors.notes && (
+										<p className="text-red-500 text-xs">silahkan isi</p>
+									)}
+								</CustomTextarea>
 							</div>
 						</form>
 					</div>

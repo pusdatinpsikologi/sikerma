@@ -20,7 +20,7 @@ class CooperativeContractReviewDTO
     public static function fromModel(object $proposal): ?self
     {
         $initiator = $proposal->users()->wherePivot('status', 'original initiator')->first();
-        $partner = $proposal->users()->wherePivot('status', 'executor from original initiator')->first();
+        $executor = $proposal->users()->wherePivot('status', 'executor from original initiator')->first();
         $mapped_documents = array_map(function ($document) {
             $uploader = User::whereEmail($document->created_by)->first();
             return (object)[
@@ -38,7 +38,7 @@ class CooperativeContractReviewDTO
 
         $proposal->initiator_name = $initiator->name;
         $proposal->initiator_email = $initiator->email;
-        $proposal->partner_name = $partner->name;
+        $proposal->partner_name = $executor->partner->name;
         $proposal->documents = $mapped_documents;
 
         return new self(
