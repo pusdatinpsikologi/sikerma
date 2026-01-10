@@ -25,11 +25,15 @@ class ActivityRepository
     public function getAllActivities(Request $request): array
     {
         $loggedInUser = auth()->guard('web')->user();
+        $role = $loggedInUser->roles->first()?->name;
+
         return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms'])
-            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
-                $query->whereHas('users', function ($query) use ($loggedInUser) {
-                    $query->where('activity_accounts.user_id', $loggedInUser->id);
-                });
+            ->when($role, function ($query) use ($role) {
+                if ($role !== 'approver') {
+                    $query->whereHas('users', function ($query) {
+                        $query->where('users.id', auth()->guard('web')->user()->id);
+                    });
+                }
             })
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'kegiatan') {
@@ -69,11 +73,14 @@ class ActivityRepository
     public function getAllActivitiesForDashboard(): array
     {
         $loggedInUser = auth()->guard('web')->user();
+        $role = $loggedInUser->roles->first()?->name;
         return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms', 'partner', 'lists'])
-            ->when($loggedInUser->roles()->first()?->name != 'approver', function ($query) use ($loggedInUser) {
-                $query->whereHas('users', function ($query) use ($loggedInUser) {
-                    $query->where('activity_accounts.user_id', $loggedInUser->id);
-                });
+            ->when($role, function ($query) use ($role) {
+                if ($role !== 'approver') {
+                    $query->whereHas('users', function ($query) {
+                        $query->where('users.id', auth()->guard('web')->user()->id);
+                    });
+                }
             })
             ->orderBy('id', 'desc')
             ->select([

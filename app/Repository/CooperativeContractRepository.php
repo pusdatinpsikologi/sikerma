@@ -110,6 +110,7 @@ class CooperativeContractRepository
         if ($dto->cooperation_value !== null) {
             foreach ($dto->payment_terms as $index => $paymentTerm) {
                 $newPaymentTerm = ContractPaymentTerm::create([
+                    'code' => $this->utils->generateUniqueCode(),
                     'name' => 'Termin ' . ($index + 1),
                     'amount' => $paymentTerm['amount'],
                     'due_date' => $paymentTerm['due_date'],
@@ -343,6 +344,7 @@ class CooperativeContractRepository
         $cooperativeContract->paymentTerms()->delete();
         foreach ($dto->payment_terms as $index => $paymentTerm) {
             $newPaymentTerm = ContractPaymentTerm::create([
+                'code' => $this->utils->generateUniqueCode(),
                 'name' => 'Termin ' . ($index + 1),
                 'amount' => $paymentTerm['amount'],
                 'due_date' => $paymentTerm['due_date'],
