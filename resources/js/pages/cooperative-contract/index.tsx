@@ -73,6 +73,13 @@ export default function CooperativeContract() {
 		return `/cooperative-contract/${contract.app_id}/preview`;
 	};
 
+	const getDownloadURL = () => {
+		if (contractTab === "kontrak") {
+			return "/download-contract";
+		}
+		return "/download-proposal";
+	};
+
 	return (
 		<div>
 			<MobileLayout>
@@ -502,7 +509,23 @@ export default function CooperativeContract() {
 							/>
 
 							{contractTab === "pengajuan" && (
-								<a href="/download-proposal" className="my-auto" download>
+								<a href="/download-proposal" className="my-auto">
+									<button
+										type="button"
+										className="text-sm flex gap-2  cursor-pointer"
+									>
+										<img
+											src="/download-icon.svg"
+											alt="Download Icon"
+											className="h-4 w-4"
+										/>
+										<span className="text-dallas-green-hover">Unduh</span>
+									</button>
+								</a>
+							)}
+
+							{contractTab === "kontrak" && (
+								<a href="/download-contract" className="my-auto">
 									<button
 										type="button"
 										className="text-sm flex gap-2  cursor-pointer"
@@ -571,6 +594,7 @@ export default function CooperativeContract() {
 									}}
 								/>
 							)}
+
 							{contractTab === "kontrak" && (
 								<CustomFilter
 									placeholder="Semua Status"

@@ -6,13 +6,13 @@ use App\DTO\Request\CreateCooperativeContractDTO;
 use App\DTO\Request\FinalizeContractDocumentDTO;
 use App\DTO\Request\ReviewContractDocumentDTO;
 use App\DTO\Request\UploadDraftContractDTO;
+use App\Exports\CooperativeContractExport;
 use App\Services\CooperativeContractService;
 use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-
+use Maatwebsite\Excel\Facades\Excel;
 
 class CooperativeContractController extends Controller
 {
@@ -254,5 +254,10 @@ class CooperativeContractController extends Controller
 
         $this->cooperativeContractService->cancelContract($validRequest['notes'], $id);
         return to_route('cooperative-contracts', ['tab' => 'pengajuan']);
+    }
+
+    public function downloadCooperativeContract()
+    {
+        return Excel::download(new CooperativeContractExport($this->utilService), 'perjanjian-kerjasama.xlsx');
     }
 }

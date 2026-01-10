@@ -28,6 +28,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
     });
 
     Route::get('/download-proposal', [ProposalSubmissionController::class, 'downloadProposalSubmission']);
+    Route::get('/download-contract', [CooperativeContractController::class, 'downloadCooperativeContract']);
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
