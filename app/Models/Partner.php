@@ -23,6 +23,7 @@ class Partner extends Model
         'name',
         'address',
         'rating',
+        'rating_description',
         'logo',
         'created_by',
         'updated_by',

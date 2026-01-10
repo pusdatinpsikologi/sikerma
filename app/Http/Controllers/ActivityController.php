@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\DTO\Request\SaveActivityDTO;
 use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
+use App\Exports\ActivityExport;
+use App\Exports\ActivityPaymentExport;
 use App\Services\ActivityService;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ActivityController extends Controller
 {
@@ -122,5 +125,15 @@ class ActivityController extends Controller
             'url' => $this->utilService->saveDocument($validatedRequest['attachment'], 'activity-work-attachment'),
         ];
         $this->activityService->insertWorkItemAttachment($work_item_id, $mappedDocuments);
+    }
+
+    public function downloadActivity()
+    {
+        return Excel::download(new ActivityExport($this->utilService), 'daftar-kegiatan.xlsx');
+    }
+
+    public function downloadActivityPayment()
+    {
+        return Excel::download(new ActivityPaymentExport($this->utilService), 'pembayaran-kegiatan.xlsx');
     }
 }

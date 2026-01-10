@@ -541,16 +541,23 @@ export default function ActivityDetail() {
 										useAnotherElement
 										className="px-0"
 									>
-										<div className="my-auto flex gap-4">
-											<p className="text-sm font-medium text-blue-process">
-												Unduh Format
-											</p>
-											<img
-												src="/blue-download.svg"
-												alt="Blue Download Icon"
-												className="h-5 w-5"
-											/>
-										</div>
+										<a
+											download
+											href={"/private/format-laporan-kegiatan.docx"}
+											rel="noreferrer"
+											className="my-auto"
+										>
+											<div className="flex gap-4">
+												<p className="text-sm font-medium text-blue-process">
+													Unduh Format
+												</p>
+												<img
+													src="/blue-download.svg"
+													alt="Blue Download Icon"
+													className="h-5 w-5"
+												/>
+											</div>
+										</a>
 									</FormSection>
 
 									<CustomCard className="space-y-4">
@@ -1537,16 +1544,23 @@ export default function ActivityDetail() {
 									useAnotherElement
 									className="px-0"
 								>
-									<div className="my-auto flex gap-4">
-										<p className="text-sm font-medium text-blue-process">
-											Unduh Format
-										</p>
-										<img
-											src="/blue-download.svg"
-											alt="Blue Download Icon"
-											className="h-5 w-5"
-										/>
-									</div>
+									<a
+										download
+										href={"/private/format-laporan-kegiatan.docx"}
+										rel="noreferrer"
+										className="my-auto"
+									>
+										<div className="flex gap-4">
+											<p className="text-sm font-medium text-blue-process">
+												Unduh Format
+											</p>
+											<img
+												src="/blue-download.svg"
+												alt="Blue Download Icon"
+												className="h-5 w-5"
+											/>
+										</div>
+									</a>
 								</FormSection>
 								<CustomTextarea
 									labelID="implementation-result"

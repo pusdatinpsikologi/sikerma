@@ -29,7 +29,7 @@ export default function ActorPartnerDetail() {
 				</div>
 			</MobileLayout>
 			<DesktopLayout>
-				<div className="flex flex-col gap-8 px-[180px] py-10">
+				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-32">
 					<div>
 						<CustomBreadcrumbDesktop
 							text="Daftar Mitra"
@@ -96,7 +96,7 @@ export default function ActorPartnerDetail() {
 										</div>
 										<div className="my-auto">
 											<CustomTag
-												classNames={`uppercase flex justify-between pr-[15px] ${getTagColorByRating(
+												classNames={`uppercase grid grid-cols-2 pr-[10px] ${getTagColorByRating(
 													partner.rating,
 												)}`}
 											>
@@ -105,7 +105,7 @@ export default function ActorPartnerDetail() {
 														{getRatingText(partner.rating)}
 													</p>
 												</div>
-												<div className="flex gap-2">
+												<div className="flex gap-1 justify-end">
 													{partner.rating !== null && (
 														<img
 															src="/white-star.svg"

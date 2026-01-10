@@ -508,37 +508,19 @@ export default function CooperativeContract() {
 								classNameTrigger="cursor-pointer"
 							/>
 
-							{contractTab === "pengajuan" && (
-								<a href="/download-proposal" className="my-auto">
-									<button
-										type="button"
-										className="text-sm flex gap-2  cursor-pointer"
-									>
-										<img
-											src="/download-icon.svg"
-											alt="Download Icon"
-											className="h-4 w-4"
-										/>
-										<span className="text-dallas-green-hover">Unduh</span>
-									</button>
-								</a>
-							)}
-
-							{contractTab === "kontrak" && (
-								<a href="/download-contract" className="my-auto">
-									<button
-										type="button"
-										className="text-sm flex gap-2  cursor-pointer"
-									>
-										<img
-											src="/download-icon.svg"
-											alt="Download Icon"
-											className="h-4 w-4"
-										/>
-										<span className="text-dallas-green-hover">Unduh</span>
-									</button>
-								</a>
-							)}
+							<a href={getDownloadURL()} className="my-auto">
+								<button
+									type="button"
+									className="text-sm flex gap-2  cursor-pointer"
+								>
+									<img
+										src="/download-icon.svg"
+										alt="Download Icon"
+										className="h-4 w-4"
+									/>
+									<span className="text-dallas-green-hover">Unduh</span>
+								</button>
+							</a>
 
 							{contractTab === "pengajuan" && (
 								<CustomFilter

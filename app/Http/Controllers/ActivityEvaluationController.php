@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\SubmitActivityEvaluationDTO;
+use App\Exports\ActivityEvaluationExport;
 use App\Services\ActivityEvaluationService;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ActivityEvaluationController extends Controller
 {
 
     public function __construct(
-        private readonly ActivityEvaluationService $activityEvaluationService
+        private readonly ActivityEvaluationService $activityEvaluationService,
+        private readonly UtilService $utilService
     ) {}
 
     public function getAllActivityEvaluation(Request $request)
@@ -74,5 +77,10 @@ class ActivityEvaluationController extends Controller
     {
         $activityEvaluationResult = $this->activityEvaluationService->getActivityAfterEvaluation($request->id);
         return Inertia::render('activity-evaluation/result', ['activity_evaluation_result' =>  fn() => $activityEvaluationResult]);
+    }
+
+    public function downloadActivityEvaluation()
+    {
+        return Excel::download(new ActivityEvaluationExport($this->utilService), 'hasil-evaluasi.xlsx');
     }
 }

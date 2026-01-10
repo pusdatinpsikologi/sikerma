@@ -75,7 +75,7 @@ class PartnerRepository
                 $query->whereLike('name', '%' . $request->search . '%');
             })
             ->when($request->filter, function ($query) use ($request) {
-                $query->where('rating->description', 'like', '%' . $request->filter . '%');
+                $query->where('rating_description', $request->filter);
             })
             ->select(
                 'id',

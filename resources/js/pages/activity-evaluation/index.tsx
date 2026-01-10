@@ -26,6 +26,13 @@ export default function ActivityEvaluation() {
 		);
 	}, 300);
 
+	const getDownloadURL = () => {
+		if (activityTab === "hasil") {
+			return "/download-activity-evaluation";
+		}
+		return "/download-proposal";
+	};
+
 	return (
 		<div>
 			<MobileLayout>
@@ -88,73 +95,51 @@ export default function ActivityEvaluation() {
 								classNameTrigger="cursor-pointer"
 							/>
 
-							{activityTab === "evaluasi" && (
-								<CustomFilter
-									placeholder="Semua Kerja sama"
-									items={[
-										{
-											id: "Akademik",
-											value: "Akademik",
-											name: "Akademik",
-										},
-										{
-											id: "Non Akademik",
-											value: "Non Akademik",
-											name: "Non Akademik",
-										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity-evaluation",
-											{
-												tab: activityTab,
-												filter: e,
-												search: searchQuery || undefined,
-											},
-											{
-												preserveScroll: true,
-												preserveState: true,
-											},
-										);
-									}}
-								/>
-							)}
+							<a href={getDownloadURL()} className="my-auto">
+								<button
+									type="button"
+									className="text-sm flex gap-2  cursor-pointer"
+								>
+									<img
+										src="/download-icon.svg"
+										alt="Download Icon"
+										className="h-4 w-4"
+									/>
+									<span className="text-dallas-green-hover">Unduh</span>
+								</button>
+							</a>
 
-							{activityTab === "hasil" && (
-								<CustomFilter
-									placeholder="Semua Kerja sama"
-									items={[
+							<CustomFilter
+								placeholder="Semua Kerjasama"
+								items={[
+									{
+										id: "Akademik",
+										value: "Akademik",
+										name: "Akademik",
+									},
+									{
+										id: "Non Akademik",
+										value: "Non Akademik",
+										name: "Non Akademik",
+									},
+								]}
+								className="my-auto w-1/3"
+								onValueChange={(e) => {
+									setFilterName(e);
+									router.get(
+										"/activity-evaluation",
 										{
-											id: "Akademik",
-											value: "Akademik",
-											name: "Akademik",
+											tab: activityTab,
+											filter: e,
+											search: searchQuery || undefined,
 										},
 										{
-											id: "Non Akademik",
-											value: "Non Akademik",
-											name: "Non Akademik",
+											preserveScroll: true,
+											preserveState: true,
 										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity-evaluation",
-											{
-												tab: activityTab,
-												filter: e,
-												search: searchQuery || undefined,
-											},
-											{
-												preserveScroll: true,
-												preserveState: true,
-											},
-										);
-									}}
-								/>
-							)}
+									);
+								}}
+							/>
 						</div>
 					</div>
 

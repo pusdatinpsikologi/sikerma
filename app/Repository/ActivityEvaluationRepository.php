@@ -8,6 +8,7 @@ use App\Models\Activity;
 use App\Models\ActivityEvaluation;
 use App\Models\ActivityWorkList;
 use App\Models\Partner;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 
 class ActivityEvaluationRepository
@@ -15,7 +16,9 @@ class ActivityEvaluationRepository
     /**
      * Create a new class instance.
      */
-    public function __construct() {}
+    public function __construct(
+        private readonly UtilService $util
+    ) {}
 
     public function getAllActivityEvaluation(Request $request): array
     {
@@ -116,7 +119,11 @@ class ActivityEvaluationRepository
         $partnerRating = $sumAllFinalResultActivity / $allPartnerActivity;
 
         $partner = Partner::where('id', $partner_id)->first();
-        $partner->update(['rating' => $partnerRating, 'updated_by' => auth()->guard('web')->user()->email]);
+        $partner->update([
+            'rating' => $partnerRating,
+            'rating_description' => $this->util->getRatingText($partnerRating),
+            'updated_by' => auth()->guard('web')->user()->email
+        ]);
 
         return $activity_evaluation;
     }

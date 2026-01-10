@@ -15,6 +15,7 @@ import MobileLayout from "@/layouts/mobile-layout";
 import {
 	formatCurrency,
 	formatDate,
+	getRatingText,
 	getTagColorByRating,
 	setCategory,
 } from "@/lib/utils";
@@ -64,7 +65,7 @@ export default function ActivityEvaluationResult() {
 								>
 									<div>
 										<p className="text-xs font-semibold">
-											{setCategory(activity_evaluation_result.final_result)}
+											{getRatingText(activity_evaluation_result.final_result)}
 										</p>
 									</div>
 									<div className="flex gap-2">
@@ -339,7 +340,7 @@ export default function ActivityEvaluationResult() {
 									<div className="flex items-end justify-end gap-2.5">
 										<div>
 											<CustomButton
-												text="Detl Kerja Sama"
+												text="Detil Kerja Sama"
 												variant={"outline_ui"}
 												className="cursor-pointer"
 											/>

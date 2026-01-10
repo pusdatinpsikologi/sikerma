@@ -14,10 +14,16 @@ use Illuminate\Support\Facades\Storage;
 Route::view('mail-template', 'mail-template.revised-proposal-initiator');
 
 Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(function () {
+    Route::get('/private/{filename}', function ($filename) {
+        $file_path = Storage::disk('local')->path($filename);
+        return response()->file($file_path);
+    });
+
     Route::get('/private/{folder}/{filename}', function ($folder, $filename) {
         $file_path = Storage::disk('local')->path($folder . '/' . $filename);
         return response()->file($file_path);
     });
+
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('/', 'getDashboardStats')->name('dashboard');
@@ -29,6 +35,9 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
 
     Route::get('/download-proposal', [ProposalSubmissionController::class, 'downloadProposalSubmission']);
     Route::get('/download-contract', [CooperativeContractController::class, 'downloadCooperativeContract']);
+    Route::get('/download-activity', [ActivityController::class, 'downloadActivity']);
+    Route::get('/download-activity-payment', [ActivityController::class, 'downloadActivityPayment']);
+    Route::get('/download-activity-evaluation', [ActivityEvaluationController::class, 'downloadActivityEvaluation']);
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');

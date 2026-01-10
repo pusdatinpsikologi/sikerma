@@ -50,6 +50,13 @@ export default function Activities() {
 		return `/activity/${payment.app_id}`;
 	};
 
+	const getDownloadURL = () => {
+		if (tab === "kegiatan") {
+			return "/download-activity";
+		}
+		return "/download-activity-payment";
+	};
+
 	return (
 		<div>
 			<MobileLayout>
@@ -398,6 +405,20 @@ export default function Activities() {
 								className="w-full"
 								classNameTrigger="cursor-pointer"
 							/>
+
+							<a href={getDownloadURL()} className="my-auto">
+								<button
+									type="button"
+									className="text-sm flex gap-2  cursor-pointer"
+								>
+									<img
+										src="/download-icon.svg"
+										alt="Download Icon"
+										className="h-4 w-4"
+									/>
+									<span className="text-dallas-green-hover">Unduh</span>
+								</button>
+							</a>
 
 							{tab === "kegiatan" && (
 								<CustomFilter

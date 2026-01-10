@@ -57,4 +57,24 @@ class UtilService
             ->setTimezone('Asia/Jakarta')
             ->format('d/m/Y');
     }
+
+    public function getRatingText($rating)
+    {
+        if ($rating >= 1.0 && $rating <= 1.59) {
+            return "Sangat Kurang";
+        }
+        if ($rating >= 1.6 && $rating <= 2.59) {
+            return "Kurang Baik";
+        }
+        if ($rating >= 2.6 && $rating <= 3.59) {
+            return "Cukup";
+        }
+        if ($rating >= 3.6 && $rating <= 4.59) {
+            return "Baik";
+        }
+        if ($rating >= 4.6 && $rating <= 5.0) {
+            return "Sangat Baik";
+        }
+        return "Belum Dinilai";
+    }
 }
