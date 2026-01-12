@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\UpdateUserDTO;
+use App\Exports\PartnerRatingExport;
 use App\Services\PartnerService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
@@ -51,5 +53,10 @@ class UserController extends Controller
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);
         $this->userService->updateUser($requestPayloadDTO);
         return to_route('users');
+    }
+
+    public function downloadPartnerRating()
+    {
+        return Excel::download(new PartnerRatingExport, 'nilai-mitra.xlsx');
     }
 }

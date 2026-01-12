@@ -38,6 +38,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
     Route::get('/download-activity', [ActivityController::class, 'downloadActivity']);
     Route::get('/download-activity-payment', [ActivityController::class, 'downloadActivityPayment']);
     Route::get('/download-activity-evaluation', [ActivityEvaluationController::class, 'downloadActivityEvaluation']);
+    Route::get('/download-partner-rating', [UserController::class, 'downloadPartnerRating']);
 
     Route::controller(ProposalSubmissionController::class)->prefix('proposal-submission')->group(function () {
         Route::get('/add', 'showProposalSubmissionForm');
