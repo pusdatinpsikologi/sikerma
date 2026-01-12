@@ -28,7 +28,7 @@ class ActivityExport implements FromQuery, WithMapping, WithHeadings, WithStyles
 
         return Activity::with(['users', 'cooperativeContract', 'partner'])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role === 'inisiator_eksekutor' || $role === 'eksekutor') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });

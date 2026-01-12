@@ -33,7 +33,7 @@ class ProposalSubmissionExport implements FromQuery, WithMapping, WithHeadings, 
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role === 'inisiator_eksekutor' || $role === 'eksekutor') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });

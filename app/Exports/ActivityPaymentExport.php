@@ -33,7 +33,7 @@ class ActivityPaymentExport implements FromQuery, WithMapping, WithHeadings, Wit
             'cooperativeContract.activities.partner',
         ])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role === 'inisiator_eksekutor' || $role === 'eksekutor') {
                     $query->whereHas('cooperativeContract.users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });

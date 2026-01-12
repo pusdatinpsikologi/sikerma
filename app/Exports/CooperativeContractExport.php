@@ -45,7 +45,7 @@ class CooperativeContractExport implements FromQuery, WithMapping, WithHeadings,
                 'end_date',
             ])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role === 'inisiator_eksekutor' || $role === 'eksekutor') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });
