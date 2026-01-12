@@ -718,6 +718,7 @@ class ProposalSubmissionRepository
                 'cooperation_activity',
                 'submission_response_deadline',
                 'latest_status',
+                'created_by'
             )
             ->orderBy('created_at', 'desc')
             ->get()
@@ -754,6 +755,7 @@ class ProposalSubmissionRepository
                 'cooperation_activity',
                 'submission_response_deadline',
                 'latest_status',
+                'created_by'
             )
             ->orderBy('created_at', 'desc')
             ->get()
@@ -978,6 +980,7 @@ class ProposalSubmissionRepository
                 'cooperation_activity',
                 'submission_response_deadline',
                 'latest_status',
+                'created_by'
             )
             ->orderBy('created_at', 'desc')
             ->limit(2)
@@ -1009,6 +1012,7 @@ class ProposalSubmissionRepository
                 'cooperation_activity',
                 'submission_response_deadline',
                 'latest_status',
+                'created_by'
             )
             ->orderBy('created_at', 'desc')
             ->limit(2)

@@ -97,6 +97,7 @@ export interface ProposalSubmissionList {
 	approval_pending_count: number;
 	approval_revision_count: number;
 	approvals: ApprovalLogs[];
+	initiator: string;
 }
 
 export interface PartnerDetail {

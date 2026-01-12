@@ -2,6 +2,7 @@
 
 namespace App\DTO\Response;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 
 class ListProposalSubmissionDTO
@@ -20,6 +21,7 @@ class ListProposalSubmissionDTO
         public readonly array $approvals,
         public readonly int $approval_pending_count,
         public readonly int $approval_revision_count,
+        public readonly string $initiator
     ) {}
 
     /**
@@ -42,6 +44,7 @@ class ListProposalSubmissionDTO
             $proposal->approvals,
             $proposal->approval_pending_count,
             $proposal->approval_revision_count,
+            $proposal->initiator
         );
     }
 
@@ -53,7 +56,11 @@ class ListProposalSubmissionDTO
      */
     public static function fromCollection(array $proposals): ?array
     {
+
         return array_map(function ($proposal) {
+            $user = User::with('partner')->where('email', $proposal->created_by)->first();
+            $proposal->initiator = $user->partner === null ? 'Civitas' : $user->partner->name;
+
             $partners = $proposal->personInCharges->transform(function ($pic) {
                 return (object)[
                     'app_id' => $pic->app_id,

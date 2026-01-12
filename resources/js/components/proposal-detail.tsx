@@ -206,19 +206,23 @@ export default function ProposalDetail({
 												}
 											}}
 										>
-											<CustomTag
-												classNames={`px-2 ${getTagColor("Menunggu Persetujuan")}`}
+											<div
+												className={`${user_role === "approver" && "ring-2 ring-blue-400 rounded-[40px] p-0.5"}`}
 											>
-												<p className="truncate text-[10px] font-semibold">
-													<span className="uppercase">menunggu</span>{" "}
-													{proposal.pending_approvals.length > 1 && (
-														<>
-															Ke-
-															{proposal.pending_approvals?.length}
-														</>
-													)}
-												</p>
-											</CustomTag>
+												<CustomTag
+													classNames={`px-2 ${getTagColor("Menunggu Persetujuan")}`}
+												>
+													<p className="truncate text-[10px] font-semibold">
+														<span className="uppercase">menunggu</span>{" "}
+														{proposal.pending_approvals.length > 1 && (
+															<>
+																Ke-
+																{proposal.pending_approvals?.length}
+															</>
+														)}
+													</p>
+												</CustomTag>
+											</div>
 										</button>
 										<p className="text-[10px] font-semibold text-meteorite">
 											{formatApprovalDate(latest_pending_approval?.created_at)}
@@ -283,7 +287,7 @@ export default function ProposalDetail({
 									</p>
 									<div>
 										<p className="text-[10px] text-meteorite">Catatan:</p>
-										<p className="text-[10px] text-meteorite">
+										<p className="text-[10px] text-meteorite truncate">
 											{latest_revision_approval?.notes}
 										</p>
 									</div>
