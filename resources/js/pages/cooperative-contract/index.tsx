@@ -108,15 +108,6 @@ export default function CooperativeContract() {
 									</p>
 								</div>
 								<div className="flex gap-2">
-									<a href="/download-proposal" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
 									<CustomFilter
 										placeholder="Semua Status"
 										items={[
@@ -168,6 +159,15 @@ export default function CooperativeContract() {
 											);
 										}}
 									/>
+									<a href="/download-proposal" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
 								</div>
 							</div>
 						)}
@@ -311,15 +311,6 @@ export default function CooperativeContract() {
 									<p className="text-left font-quicksand font-bold">Kontrak</p>
 								</div>
 								<div className="flex gap-2">
-									<a href="/download-contract" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
 									<Select
 										onValueChange={(e) => {
 											setFilterName(e);
@@ -361,6 +352,16 @@ export default function CooperativeContract() {
 											</SelectGroup>
 										</SelectContent>
 									</Select>
+
+									<a href="/download-contract" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
 								</div>
 							</div>
 						)}
@@ -521,129 +522,131 @@ export default function CooperativeContract() {
 								classNameTrigger="cursor-pointer"
 							/>
 
-							<a href={getDownloadURL()} className="my-auto">
-								<button
-									type="button"
-									className="text-sm flex gap-2  cursor-pointer"
-								>
-									<img
-										src="/download-icon.svg"
-										alt="Download Icon"
-										className="h-4 w-4"
+							<div className="flex gap-4 w-full justify-end">
+								{contractTab === "pengajuan" && (
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
+											{
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
+											},
+											{
+												id: "Menunggu Persetujuan",
+												value: "Menunggu Persetujuan",
+												name: "Menunggu Persetujuan",
+											},
+											{
+												id: "Revisi",
+												value: "Revisi",
+												name: "Revisi",
+											},
+											{
+												id: "Disetujui",
+												value: "Disetujui",
+												name: "Disetujui",
+											},
+											{
+												id: "Ditolak",
+												value: "Ditolak",
+												name: "Ditolak",
+											},
+											{
+												id: "Dibatalkan",
+												value: "Dibatalkan",
+												name: "Dibatalkan",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
 									/>
-									<span className="text-dallas-green-hover">Unduh</span>
-								</button>
-							</a>
+								)}
 
-							{contractTab === "pengajuan" && (
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Menunggu Persetujuan",
-											value: "Menunggu Persetujuan",
-											name: "Menunggu Persetujuan",
-										},
-										{
-											id: "Revisi",
-											value: "Revisi",
-											name: "Revisi",
-										},
-										{
-											id: "Disetujui",
-											value: "Disetujui",
-											name: "Disetujui",
-										},
-										{
-											id: "Ditolak",
-											value: "Ditolak",
-											name: "Ditolak",
-										},
-										{
-											id: "Dibatalkan",
-											value: "Dibatalkan",
-											name: "Dibatalkan",
-										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/cooperative-contract",
+								{contractTab === "kontrak" && (
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
 											{
-												tab: contractTab,
-												filter: e,
-												search: searchQuery || undefined,
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
 											},
 											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
+												id: "Review",
+												value: "Review",
+												name: "Review",
 											},
-										);
-									}}
-								/>
-							)}
+											{
+												id: "Proses Finalisasi",
+												value: "Proses Finalisasi",
+												name: "Proses Finalisasi",
+											},
+											{
+												id: "Aktif",
+												value: "Aktif",
+												name: "Aktif",
+											},
+											{
+												id: "Hampir Berakhir",
+												value: "Hampir Berakhir",
+												name: "Hampir Berakhir",
+											},
+											{
+												id: "Dibatalkan",
+												value: "Dibatalkan",
+												name: "Dibatalkan",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								)}
 
-							{contractTab === "kontrak" && (
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Review",
-											value: "Review",
-											name: "Review",
-										},
-										{
-											id: "Proses Finalisasi",
-											value: "Proses Finalisasi",
-											name: "Proses Finalisasi",
-										},
-										{
-											id: "Aktif",
-											value: "Aktif",
-											name: "Aktif",
-										},
-										{
-											id: "Hampir Berakhir",
-											value: "Hampir Berakhir",
-											name: "Hampir Berakhir",
-										},
-										{
-											id: "Dibatalkan",
-											value: "Dibatalkan",
-											name: "Dibatalkan",
-										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/cooperative-contract",
-											{
-												tab: contractTab,
-												filter: e,
-												search: searchQuery || undefined,
-											},
-											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
-											},
-										);
-									}}
-								/>
-							)}
+								<a href={getDownloadURL()} className="my-auto">
+									<button
+										type="button"
+										className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
+									>
+										<img
+											src="/download-icon-black.svg"
+											alt="Download Icon"
+											className="h-4 w-4"
+										/>
+										<span className="text-slate-divide-900">Download</span>
+									</button>
+								</a>
+							</div>
 						</div>
 					</div>
 
@@ -769,6 +772,18 @@ export default function CooperativeContract() {
 								</Link>
 							))}
 						</div>
+						{/*
+						{user_role !== "supervisor" && (
+							<div className="absolute bottom-40 ">
+								<CustomButton
+									text="Buat Pengajuan Baru"
+									variant={"primary_ui"}
+									type="button"
+									onClick={createProposal}
+									className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
+								/>
+							</div>
+						)} */}
 					</div>
 
 					{/* ======================================= CONTRACT CARD ======================================= */}

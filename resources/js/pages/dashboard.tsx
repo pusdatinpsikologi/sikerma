@@ -105,7 +105,7 @@ export default function Dashboard() {
 								<Link
 									href={`/proposal-submission/${proposal.app_id}`}
 									key={proposal.app_id}
-									className="w-full"
+									className="w-full flex"
 								>
 									<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
 										<div className="flex justify-between">
@@ -265,223 +265,421 @@ export default function Dashboard() {
 						</p>
 					</div>
 
-					<CustomCard className="shadow-none border-shadow-shallow border grid grid-cols-[1fr_1fr]">
-						<div>
-							<div>
-								<p className="font-semibold font-dm-sans text-secondary-grey-600">
-									Total Revenue
-								</p>
-								<p className="font-semibold font-dm-sans text-dark-grey-900 text-[34px]">
-									{formatCurrency(dashboard.total_revenue_for_the_year)}
-								</p>
+					{auth.user.roles[0].name !== "inisiator_eksekutor" &&
+					auth.user.roles[0].name !== "eksekutor" ? (
+						<>
+							<CustomCard className="shadow-none border-shadow-shallow border grid grid-cols-[1fr_1fr]">
+								<div>
+									<div>
+										<p className="font-semibold font-dm-sans text-secondary-grey-600">
+											Total Revenue
+										</p>
+										<p className="font-semibold font-dm-sans text-dark-grey-900 text-[34px]">
+											{formatCurrency(dashboard.total_revenue_for_the_year)}
+										</p>
+									</div>
+									<BarChartComponent data={dashboard.one_year_revenue_chart} />
+									<p className="text-light-gray text-xs text-center font-inter font-medium">
+										Tahun {dashboard.year_of_income}
+									</p>
+								</div>
+								<div className="space-y-2.5 font-inter">
+									<p className="font-bold m-0">Pembayaran Terdekat</p>
+									<div className="max-h-[350px] overflow-auto p-2 space-y-2.5">
+										{dashboard.upcoming_payment.map((payment) => (
+											<CustomCard key={payment.app_id}>
+												<div className="flex justify-between">
+													<div>
+														<p className="text-sm font-medium">
+															Pembayaran {payment.termin} -{" "}
+															{payment.contract_name}
+														</p>
+														<p className="text-sm text-light-gray">
+															{payment.partner_name}
+														</p>
+														<p className="text-sm text-light-gray">
+															{formatDate(payment.due_date, {
+																dateStyle: "medium",
+															})}
+														</p>
+													</div>
+													<div>
+														<p className="font-bold text-sm text-soft-gray">
+															{formatCurrency(payment.amount)}
+														</p>
+													</div>
+												</div>
+											</CustomCard>
+										))}
+									</div>
+								</div>
+							</CustomCard>
+
+							<div className="flex gap-[30px]">
+								<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
+									<p className="font-bold text-[23px] text-meteorite text-center">
+										Total Kerja Sama
+									</p>
+									<PieChart
+										data={dashboard.cooperations.chart}
+										totalData={dashboard.cooperations.total}
+									/>
+								</CustomCard>
+								<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
+									<p className="font-bold text-[23px] text-meteorite text-center">
+										Total Mitra
+									</p>
+									<PieChart
+										data={dashboard.partners.chart}
+										totalData={dashboard.partners.total}
+									/>
+								</CustomCard>
 							</div>
-							<BarChartComponent data={dashboard.one_year_revenue_chart} />
-							<p className="text-light-gray text-xs text-center font-inter font-medium">
-								Tahun {dashboard.year_of_income}
-							</p>
-						</div>
-						<div className="space-y-2.5 font-inter">
-							<p className="font-bold m-0">Pembayaran Terdekat</p>
-							<div className="max-h-[350px] overflow-auto p-2 space-y-2.5">
-								{dashboard.upcoming_payment.map((payment) => (
-									<CustomCard key={payment.app_id}>
-										<div className="flex justify-between">
-											<div>
-												<p className="text-sm font-medium">
-													Pembayaran {payment.termin} - {payment.contract_name}
-												</p>
-												<p className="text-sm text-light-gray">
-													{payment.partner_name}
-												</p>
-												<p className="text-sm text-light-gray">
-													{formatDate(payment.due_date, {
-														dateStyle: "medium",
-													})}
+
+							<div className="flex gap-[30px]">
+								<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
+									<div className="flex justify-between">
+										<p className="font-bold text-[23px] text-meteorite text-center my-auto">
+											Kerja Sama
+										</p>
+										<p className="font-bold text-blue-process text-[43px]">
+											{dashboard.cooperations.total}
+										</p>
+									</div>
+									<div className="space-y-2.5">
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Menunggu Persetujuan</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.cooperation_status.Menunggu_Persetujuan}
 												</p>
 											</div>
-											<div>
-												<p className="font-bold text-sm text-soft-gray">
-													{formatCurrency(payment.amount)}
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Disetujui</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.cooperation_status.Disetujui}
 												</p>
 											</div>
+										</CustomCard>
+										<CustomCard className="bg-[#F8FAFF]">
+											<div className="flex justify-between text-sm">
+												<p>Revisi</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.cooperation_status.Revisi}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard className="bg-[#F8FAFF]">
+											<div className="flex justify-between text-sm">
+												<p>Ditolak</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.cooperation_status.Ditolak}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Batal</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.cooperation_status.Dibatalkan}
+												</p>
+											</div>
+										</CustomCard>
+									</div>
+								</CustomCard>
+								<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
+									<div className="flex justify-between">
+										<p className="font-bold text-[23px] text-meteorite text-center my-auto">
+											Kontrak
+										</p>
+										<p className="font-bold text-dallas-green-chart text-[43px]">
+											{dashboard.contract_status.total}
+										</p>
+									</div>
+									<div className="space-y-2.5">
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Review</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.contract_status.Review}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard className="bg-[#F8FFFA]">
+											<div className="flex justify-between text-sm">
+												<p>Proses Finalisasi</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.contract_status.Final}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Aktif</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.contract_status.Aktif}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Hampir Berakhir</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.contract_status.Hampir_Berakhir}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Dibatalkan</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.contract_status.Dibatalkan}
+												</p>
+											</div>
+										</CustomCard>
+									</div>
+								</CustomCard>
+								<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
+									<div className="flex justify-between">
+										<p className="font-bold text-[23px] text-meteorite text-center my-auto">
+											Kegiatan
+										</p>
+										<p className="font-bold text-yellow-golden text-[43px]">
+											{dashboard.activity_status.total}
+										</p>
+									</div>
+									<div className="space-y-2.5">
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Belum Dimulai</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.activity_status.Belum_Dimulai}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Berlangsung</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.activity_status.Berlangsung}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard className="bg-[#FFFDF8]">
+											<div className="flex justify-between text-sm">
+												<p>Terlambat</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.activity_status.Terlambat}
+												</p>
+											</div>
+										</CustomCard>
+										<CustomCard>
+											<div className="flex justify-between text-sm">
+												<p>Selesai</p>
+												<p className="font-bold text-soft-gray">
+													{dashboard.activity_status.Selesai}
+												</p>
+											</div>
+										</CustomCard>
+									</div>
+								</CustomCard>
+							</div>
+						</>
+					) : (
+						<>
+							<div className="flex justify-center items-center">
+								<Search
+									placeholder="Cari Pengajuan"
+									onChange={(e) => debounceSeach(e.target.value)}
+									className="mt-4"
+								/>
+							</div>
+
+							<div className="flex flex-col items-start gap-[30px]">
+								<div className="w-full space-y-2">
+									<div className="flex w-full flex-wrap justify-between">
+										<div className="my-auto">
+											<p className="text-left font-quicksand font-bold">
+												Pengajuan
+											</p>
 										</div>
-									</CustomCard>
-								))}
-							</div>
-						</div>
-					</CustomCard>
+										<Link
+											href="/cooperative-contract?tab=pengajuan"
+											prefetch="click"
+											classID="flex gap-2"
+										>
+											<div className="flex gap-2">
+												<p className="text-sm text-slate-divide-900">
+													Lihat semua
+												</p>
+												<img
+													src="/chevron-right-slate.svg"
+													alt="Chevron Rigt Slate Icon"
+													className="w-[7px]"
+												/>
+											</div>
+										</Link>
+									</div>
+									<div className="grid grid-cols-3 w-full gap-4">
+										{proposal_submissions.map((proposal) => (
+											<Link
+												href={`/proposal-submission/${proposal.app_id}`}
+												key={proposal.app_id}
+												className="w-full"
+											>
+												<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
+													<div className="flex justify-between">
+														<p className="text-[11px] opacity-50">
+															Submit:
+															{formatDate(proposal.created_at, {
+																dateStyle: "medium",
+															})}
+														</p>
+														<p className="text-[11px] opacity-50">
+															Tenggat:{" "}
+															{formatDate(
+																proposal.submission_response_deadline,
+																{
+																	dateStyle: "medium",
+																},
+															)}
+														</p>
+													</div>
+													<p className="text-lg font-medium">
+														{proposal.cooperation_name}
+													</p>
 
-					<div className="flex gap-[30px]">
-						<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
-							<p className="font-bold text-[23px] text-meteorite text-center">
-								Total Kerja Sama
-							</p>
-							<PieChart
-								data={dashboard.cooperations.chart}
-								totalData={dashboard.cooperations.total}
-							/>
-						</CustomCard>
-						<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
-							<p className="font-bold text-[23px] text-meteorite text-center">
-								Total Mitra
-							</p>
-							<PieChart
-								data={dashboard.partners.chart}
-								totalData={dashboard.partners.total}
-							/>
-						</CustomCard>
-					</div>
+													<div className="flex flex-wrap gap-2">
+														{/* Status: Menunggu Persetujuan */}
+														{proposal.latest_status ===
+															"Menunggu Persetujuan" && (
+															<CustomTag
+																classNames={`pr-8 uppercase ${getTagColorForProposal(
+																	"Menunggu Persetujuan",
+																)}`}
+															>
+																<div className="py-1">
+																	<p className="text-[11px] font-bold uppercase">
+																		menunggu
+																	</p>
+																</div>
+															</CustomTag>
+														)}
 
-					<div className="flex gap-[30px]">
-						<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
-							<div className="flex justify-between">
-								<p className="font-bold text-[23px] text-meteorite text-center my-auto">
-									Kerja Sama
-								</p>
-								<p className="font-bold text-blue-process text-[43px]">
-									{dashboard.cooperations.total}
-								</p>
+														{proposal.latest_status === "Dibatalkan" && (
+															<CustomTag
+																classNames={`pr-8  ${getTagColorForProposal(
+																	"Dibatalkan",
+																)}`}
+															>
+																<div className="py-1">
+																	<p className="text-[11px] font-bold uppercase">
+																		dibatalkan
+																	</p>
+																</div>
+															</CustomTag>
+														)}
+
+														{/* Status: Revisi */}
+														<CustomTag
+															classNames={`pr-3 ${getTagColorForProposal(
+																"Revisi",
+															)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
+														>
+															<div className="flex justify-between gap-4">
+																<div className="my-auto">
+																	<p className="text-[11px] font-bold uppercase">
+																		revisi
+																	</p>
+																</div>
+																<p className="rounded-[30px] bg-white px-[7px] py-1 text-xs font-semibold text-tight-blue">
+																	Ke-
+																	{proposal.approval_revision_count}
+																</p>
+															</div>
+														</CustomTag>
+														{/* Status: Disetujui or Ditolak */}
+														<CustomTag
+															classNames={`pr-8 uppercase ${getTagColorForProposal(
+																proposal.latest_status,
+															)} ${proposal.latest_status === "Disetujui" || proposal.latest_status === "Ditolak" ? "block" : "hidden"}`}
+														>
+															<div className="py-1">
+																<p className="text-[11px] font-bold uppercase">
+																	{proposal.latest_status}
+																</p>
+															</div>
+														</CustomTag>
+													</div>
+												</CustomCard>
+											</Link>
+										))}
+									</div>
+								</div>
+
+								{activity_for_dashboard?.length > 0 && (
+									<div className="space-y-2 w-full">
+										<p className="text-left font-quicksand font-bold">
+											Update Kegiatan
+										</p>
+										<div className="grid grid-cols-3 w-full gap-4">
+											{activity_for_dashboard.map((activity) => (
+												<div
+													key={activity.app_id}
+													className={`rounded-[17px] w-full border font-inter p-5 space-y-4 ${getBackgroundColor(activity.percentage)}`}
+												>
+													<p className={"m-0  flex flex-col"}>
+														<span
+															className={
+																"font-be-vietnam-pro font-light text-gray-500"
+															}
+														>
+															Progress
+														</span>
+														<span
+															className={`text-[80px] font-extrabold ${getFontColor(activity.percentage)}`}
+														>
+															{activity.percentage}%
+														</span>
+													</p>
+
+													<p className="text-2xl font-extrabold truncate">
+														{activity.name}
+													</p>
+
+													<div>
+														<p className="text-gray-500 text-sm">Mitra</p>
+														<p>{activity.partner_name}</p>
+													</div>
+
+													<div className="flex justify-between">
+														<div>
+															<p className="text-gray-500 text-sm">Mulai</p>
+															<p className="text-gray-500 text-sm">
+																{formatDate(activity.start_date, {
+																	dateStyle: "medium",
+																})}
+															</p>
+														</div>
+														<div>
+															<p className="text-gray-500 text-sm">Selesai</p>
+															<p className="text-gray-500 text-sm">
+																{formatDate(activity.end_date, {
+																	dateStyle: "medium",
+																})}
+															</p>
+														</div>
+													</div>
+												</div>
+											))}
+										</div>
+									</div>
+								)}
 							</div>
-							<div className="space-y-2.5">
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Menunggu Persetujuan</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.cooperation_status.Menunggu_Persetujuan}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Disetujui</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.cooperation_status.Disetujui}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard className="bg-[#F8FAFF]">
-									<div className="flex justify-between text-sm">
-										<p>Revisi</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.cooperation_status.Revisi}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard className="bg-[#F8FAFF]">
-									<div className="flex justify-between text-sm">
-										<p>Ditolak</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.cooperation_status.Ditolak}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Batal</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.cooperation_status.Dibatalkan}
-										</p>
-									</div>
-								</CustomCard>
-							</div>
-						</CustomCard>
-						<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
-							<div className="flex justify-between">
-								<p className="font-bold text-[23px] text-meteorite text-center my-auto">
-									Kontrak
-								</p>
-								<p className="font-bold text-dallas-green-chart text-[43px]">
-									{dashboard.contract_status.total}
-								</p>
-							</div>
-							<div className="space-y-2.5">
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Review</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.contract_status.Review}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard className="bg-[#F8FFFA]">
-									<div className="flex justify-between text-sm">
-										<p>Proses Finalisasi</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.contract_status.Final}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Aktif</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.contract_status.Aktif}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Hampir Berakhir</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.contract_status.Hampir_Berakhir}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Dibatalkan</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.contract_status.Dibatalkan}
-										</p>
-									</div>
-								</CustomCard>
-							</div>
-						</CustomCard>
-						<CustomCard className="w-full py-[28px] px-[30px] space-y-[30px] font-inter shadow-none border-shadow-shallow border">
-							<div className="flex justify-between">
-								<p className="font-bold text-[23px] text-meteorite text-center my-auto">
-									Kegiatan
-								</p>
-								<p className="font-bold text-yellow-golden text-[43px]">
-									{dashboard.activity_status.total}
-								</p>
-							</div>
-							<div className="space-y-2.5">
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Belum Dimulai</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.activity_status.Belum_Dimulai}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Berlangsung</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.activity_status.Berlangsung}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard className="bg-[#FFFDF8]">
-									<div className="flex justify-between text-sm">
-										<p>Terlambat</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.activity_status.Terlambat}
-										</p>
-									</div>
-								</CustomCard>
-								<CustomCard>
-									<div className="flex justify-between text-sm">
-										<p>Selesai</p>
-										<p className="font-bold text-soft-gray">
-											{dashboard.activity_status.Selesai}
-										</p>
-									</div>
-								</CustomCard>
-							</div>
-						</CustomCard>
-					</div>
+						</>
+					)}
 				</div>
 			</DesktopLayout>
 		</div>

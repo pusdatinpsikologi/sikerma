@@ -95,51 +95,52 @@ export default function ActivityEvaluation() {
 								classNameTrigger="cursor-pointer"
 							/>
 
-							<a href={getDownloadURL()} className="my-auto">
-								<button
-									type="button"
-									className="text-sm flex gap-2  cursor-pointer"
-								>
-									<img
-										src="/download-icon.svg"
-										alt="Download Icon"
-										className="h-4 w-4"
-									/>
-									<span className="text-dallas-green-hover">Unduh</span>
-								</button>
-							</a>
-
-							<CustomFilter
-								placeholder="Semua Kerjasama"
-								items={[
-									{
-										id: "Akademik",
-										value: "Akademik",
-										name: "Akademik",
-									},
-									{
-										id: "Non Akademik",
-										value: "Non Akademik",
-										name: "Non Akademik",
-									},
-								]}
-								className="my-auto w-1/3"
-								onValueChange={(e) => {
-									setFilterName(e);
-									router.get(
-										"/activity-evaluation",
+							<div className="flex gap-4 w-full justify-end">
+								<CustomFilter
+									placeholder="Semua Kerjasama"
+									items={[
 										{
-											tab: activityTab,
-											filter: e,
-											search: searchQuery || undefined,
+											id: "Akademik",
+											value: "Akademik",
+											name: "Akademik",
 										},
 										{
-											preserveScroll: true,
-											preserveState: true,
+											id: "Non Akademik",
+											value: "Non Akademik",
+											name: "Non Akademik",
 										},
-									);
-								}}
-							/>
+									]}
+									className="my-auto w-1/2"
+									onValueChange={(e) => {
+										setFilterName(e);
+										router.get(
+											"/activity-evaluation",
+											{
+												tab: activityTab,
+												filter: e,
+												search: searchQuery || undefined,
+											},
+											{
+												preserveScroll: true,
+												preserveState: true,
+											},
+										);
+									}}
+								/>
+								<a href={getDownloadURL()} className="my-auto">
+									<button
+										type="button"
+										className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
+									>
+										<img
+											src="/download-icon-black.svg"
+											alt="Download Icon"
+											className="h-4 w-4"
+										/>
+										<span className="text-slate-divide-900">Download</span>
+									</button>
+								</a>
+							</div>
 						</div>
 					</div>
 

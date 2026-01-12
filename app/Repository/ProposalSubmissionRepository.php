@@ -953,7 +953,7 @@ class ProposalSubmissionRepository
     }
 
     // from iniator only
-    public function getAllProposalFromInitiatorForDashboard(): array
+    public function getAllProposalFromInitiatorForDashboard(Request $request): array
     {
         return ProposalSubmission::with([
             'users:id,app_id,partner_id,name,email,occupation,phone_number',
@@ -963,6 +963,9 @@ class ProposalSubmissionRepository
         ])
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->guard('web')->user()->id);
+            })
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('cooperation_name', 'like', '%' . $request->search . '%');
             })
             ->withTrashed()
             ->select(

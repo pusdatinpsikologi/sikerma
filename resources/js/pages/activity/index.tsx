@@ -79,15 +79,6 @@ export default function Activities() {
 									<p className="text-left font-quicksand font-bold">Kegiatan</p>
 								</div>
 								<div className="flex gap-2">
-									<a href="/download-activity" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
 									<CustomFilter
 										placeholder="Semua Status"
 										items={[
@@ -134,6 +125,15 @@ export default function Activities() {
 											);
 										}}
 									/>
+									<a href="/download-activity" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
 								</div>
 							</div>
 						)}
@@ -214,19 +214,6 @@ export default function Activities() {
 									</p>
 								</div>
 								<div className="flex gap-2">
-									<a
-										href="/download-activity-payment"
-										className="my-auto"
-										download
-									>
-										<button type="button">
-											<img
-												src="/download-icon.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
 									<CustomFilter
 										placeholder="Semua Status"
 										items={[
@@ -263,6 +250,19 @@ export default function Activities() {
 											);
 										}}
 									/>
+									<a
+										href="/download-activity-payment"
+										className="my-auto"
+										download
+									>
+										<button type="button">
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
 								</div>
 							</div>
 						)}
@@ -427,99 +427,109 @@ export default function Activities() {
 								classNameTrigger="cursor-pointer"
 							/>
 
-							<a href={getDownloadURL()} className="my-auto">
-								<button
-									type="button"
-									className="text-sm flex gap-2  cursor-pointer"
-								>
-									<img
-										src="/download-icon.svg"
-										alt="Download Icon"
-										className="h-4 w-4"
+							<div className="flex gap-4 w-full justify-end">
+								{tab === "kegiatan" && (
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
+											{
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
+											},
+											{
+												id: "Belum Dimulai",
+												value: "Belum Dimulai",
+												name: "Belum Dimulai",
+											},
+											{
+												id: "Berlangsung",
+												value: "Berlangsung",
+												name: "Berlangsung",
+											},
+											{
+												id: "Terlambat",
+												value: "Terlambat",
+												name: "Terlambat",
+											},
+											{
+												id: "Selesai",
+												value: "Selesai",
+												name: "Selesai",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity/",
+												{
+													tab: tab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+												},
+											);
+										}}
 									/>
-									<span className="text-dallas-green-hover">Unduh</span>
-								</button>
-							</a>
+								)}
 
-							{tab === "kegiatan" && (
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Belum Dimulai",
-											value: "Belum Dimulai",
-											name: "Belum Dimulai",
-										},
-										{
-											id: "Berlangsung",
-											value: "Berlangsung",
-											name: "Berlangsung",
-										},
-										{
-											id: "Terlambat",
-											value: "Terlambat",
-											name: "Terlambat",
-										},
-										{
-											id: "Selesai",
-											value: "Selesai",
-											name: "Selesai",
-										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity/",
-											{ tab: tab, filter: e, search: searchQuery || undefined },
+								{tab === "pembayaran" && (
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
 											{
-												preserveScroll: true,
-												preserveState: true,
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
 											},
-										);
-									}}
-								/>
-							)}
+											{
+												id: "Belum Lunas",
+												value: "Belum Lunas",
+												name: "Belum Lunas",
+											},
+											{
+												id: "Lunas",
+												value: "Lunas",
+												name: "Lunas",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity/",
+												{
+													tab: tab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+												},
+											);
+										}}
+									/>
+								)}
 
-							{tab === "pembayaran" && (
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Belum Lunas",
-											value: "Belum Lunas",
-											name: "Belum Lunas",
-										},
-										{
-											id: "Lunas",
-											value: "Lunas",
-											name: "Lunas",
-										},
-									]}
-									className="my-auto w-1/3"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity/",
-											{ tab: tab, filter: e, search: searchQuery || undefined },
-											{
-												preserveScroll: true,
-												preserveState: true,
-											},
-										);
-									}}
-								/>
-							)}
+								<a href={getDownloadURL()} className="my-auto">
+									<button
+										type="button"
+										className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
+									>
+										<img
+											src="/download-icon-black.svg"
+											alt="Download Icon"
+											className="h-4 w-4"
+										/>
+										<span className="text-slate-divide-900">Download</span>
+									</button>
+								</a>
+							</div>
 						</div>
 					</div>
 

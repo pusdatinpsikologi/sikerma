@@ -42,7 +42,7 @@ export default function DesktopNavigation() {
 						<p className="text-center font-semibold">Kegiatan</p>
 					</Link>
 					<Link
-						className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes("cooperative-contract") && "bg-white-hover"}`}
+						className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${(url.includes("cooperative-contract") || url.includes("proposal-submission")) && "bg-white-hover"}`}
 						href="/cooperative-contract"
 						prefetch="click"
 					>

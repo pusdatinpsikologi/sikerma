@@ -29,9 +29,13 @@ import {
 } from "./ui/dialog";
 import { Label } from "./ui/label";
 import { v4 as uuidv4 } from "uuid";
+import DesktopLayout from "@/layouts/desktop-layout";
+import CustomBreadcrumbDesktop from "./custom-breadcrumb-desktop";
 
 export default function ProposalSubmissionForm() {
 	const [open, setOpen] = useState(false);
+	const [openDatePickerDesktop, setOpenDatePickerDesktop] = useState(false);
+
 	const [openPartnerDialog, setOpenPartnerDialog] = useState(false);
 	const [openPartnerForm, setOpenPartnerForm] = useState(false);
 	const [openPICList, setOpenPICList] = useState(false);
@@ -1245,6 +1249,580 @@ export default function ProposalSubmissionForm() {
 					</div>
 				</div>
 			</MobileLayout>
+
+			<DesktopLayout>
+				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-40">
+					<div>
+						<CustomBreadcrumbDesktop
+							text="Kerjasama / Pengajuan"
+							className="text-blue-process"
+							href="/cooperative-contract"
+						/>
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+							Pengajuan
+						</p>
+					</div>
+
+					<form className="w-full space-y-6" onSubmit={submit}>
+						{/* COOPERATION INFORMATION ========================================================================== */}
+						<div className="space-y-6 px-5 pt-[15px] pb-8 shadow-card rounded-[15px] bg-white">
+							<FormSection name="Informasi Kerja Sama" className="px-0" />
+							<CustomLabelInput
+								labelID="cooperation-name"
+								labelName="Perihal Kerja Sama"
+								inputID="cooperation-name"
+								onChangeInput={(e) =>
+									setData("cooperation_name", e.target.value)
+								}
+								defaultValue={data.cooperation_name}
+							>
+								{errors.cooperation_name && (
+									<p className="text-xs text-red-500">silahkan isi</p>
+								)}
+							</CustomLabelInput>
+
+							<div className="flex w-full gap-8">
+								<CustomSelectbox
+									labelID="cooperation-area"
+									labelName="Area Kerja Sama"
+									selectID="cooperation-area"
+									onValueChange={(e) => {
+										setData("cooperation_area", e);
+										if (e === "Akademik") {
+											setActivities(
+												activity_lists.filter(
+													(activity) =>
+														activity.type === "academic" ||
+														activity.type === "other",
+												),
+											);
+										} else {
+											setActivities(
+												activity_lists.filter(
+													(activity) =>
+														activity.type === "non-academic" ||
+														activity.type === "other",
+												),
+											);
+										}
+									}}
+									defaultValue={data.cooperation_area}
+									items={[
+										{
+											app_id: "1",
+											name: "Non Akademik",
+											type: "cooperation-area",
+										},
+										{
+											app_id: "2",
+											name: "Akademik",
+											type: "cooperation-area",
+										},
+									]}
+								>
+									{errors.cooperation_area && (
+										<p className="text-xs text-red-500">silahkan pilih</p>
+									)}
+								</CustomSelectbox>
+
+								<CustomSelectbox
+									labelID="cooperation-activity"
+									labelName="Aktifitas"
+									selectID="cooperation-activity"
+									onValueChange={(e) => {
+										setData("cooperation_activity", e);
+									}}
+									defaultValue={data.cooperation_activity}
+									items={activities}
+									disabled={data.cooperation_area === ""}
+								>
+									{errors.cooperation_activity && (
+										<p className="text-xs text-red-500">silahkan pilih</p>
+									)}
+								</CustomSelectbox>
+							</div>
+
+							<CustomDatepicker
+								labelID="submission-response-deadline"
+								labelName="Tenggat Usulan"
+								open={openDatePickerDesktop}
+								setOpen={setOpenDatePickerDesktop}
+								dateID="submission-response-deadline"
+								useDefaultIcon={false}
+								disabled={(date) =>
+									date < new Date(new Date().setHours(0, 0, 0, 0))
+								}
+								dateName={
+									data.submission_response_deadline
+										? typeof data.submission_response_deadline === "string"
+											? formatDate(
+													data.submission_response_deadline,
+													{
+														dateStyle: "short",
+													},
+													"en-EN",
+												)
+											: (
+													data.submission_response_deadline as Date
+												).toLocaleDateString()
+										: "Pilih Tanggal"
+								}
+								selected={
+									typeof data.submission_response_deadline === "string"
+										? data.submission_response_deadline
+											? new Date(`${data.submission_response_deadline}Z`)
+											: undefined
+										: data.submission_response_deadline
+								}
+								onSelect={(date) => {
+									setData("submission_response_deadline", date);
+									setOpenDatePickerDesktop(false);
+								}}
+							>
+								{errors.submission_response_deadline && (
+									<p className="text-xs text-red-500">silahkan pilih</p>
+								)}
+							</CustomDatepicker>
+
+							<CustomTextarea
+								labelID="cooperation-scope"
+								labelName="Ruang Lingkup"
+								inputID="cooperation-scope"
+								onChangeInput={(e) =>
+									setData("cooperation_scope", e.target.value)
+								}
+								defaultValue={data.cooperation_scope}
+							>
+								{errors.cooperation_scope && (
+									<p className="text-xs text-red-500">silahkan isi</p>
+								)}
+							</CustomTextarea>
+						</div>
+
+						<div className="flex gap-4">
+							{/* PARTNER INFORMATION ========================================================================== */}
+							{auth.user.partner_id === null && (
+								<div className="space-y-6 px-5 pt-[15px] pb-8 shadow-card rounded-[15px] bg-white w-full">
+									<FormSection name="Mitra" className="px-0" />
+									<CustomSelectbox
+										labelID="partner-type"
+										labelName="Jenis Mitra"
+										selectID="partner-type"
+										onValueChange={(e) => {
+											setData("partner_type", e);
+											setData("partners", []);
+											router.get(
+												"/proposal-submission/add",
+												{ category: e },
+												{ preserveState: true, preserveScroll: true },
+											);
+										}}
+										defaultValue={data.partner_type}
+										items={partner_type}
+									/>
+									<div className="flex w-full flex-col gap-2">
+										<Label
+											htmlFor="partner-name"
+											className="text-xs text-soft-gray"
+										>
+											Nama Mitra/Organisasi
+										</Label>
+										<button
+											type="button"
+											disabled={data.partner_type === ""}
+											onClick={() => setOpenPartnerDialog(true)}
+											className="flex justify-between border-b-2 p-2 text-left text-sm"
+										>
+											<p>
+												{data.partners && data.partners.length === 0
+													? "Pilih Mitra"
+													: partner_list.find(
+															(partner) =>
+																partner.partner_id ===
+																data?.partners?.[0].partner_id,
+														)?.name}
+											</p>
+											<img
+												src="/chevron-down.svg"
+												alt="Chevron Down"
+												className="h-3 w-3"
+											/>
+										</button>
+									</div>
+									{data.partners && data?.partners?.length > 0 && (
+										<div className="flex flex-col gap-3">
+											{data.partners.map((partner) => (
+												<CustomCard key={partner.pic_id} className="font-inter">
+													<div
+														className="flex flex-col gap-2"
+														key={partner.pic_id}
+													>
+														<div>
+															<Label className="text-xs text-soft-gray">
+																Mitra PIC
+															</Label>
+															<p className="text-sm">{partner.pic_name}</p>
+														</div>
+														<div>
+															<Label className="text-xs text-soft-gray">
+																Email
+															</Label>
+															<p className="text-sm">{partner.email}</p>
+														</div>
+														<div className="flex w-full flex-wrap gap-16">
+															<div>
+																<Label className="text-xs text-soft-gray">
+																	Kontak PIC
+																</Label>
+																<p className="text-sm">
+																	{partner.pic_phone_number}
+																</p>
+															</div>
+															<div>
+																<Label className="text-xs text-soft-gray">
+																	Jabatan
+																</Label>
+																<p className="text-sm">
+																	{partner.pic_occupation}
+																</p>
+															</div>
+														</div>
+													</div>
+												</CustomCard>
+											))}
+										</div>
+									)}
+									<CustomButton
+										className="w-fit"
+										text="+ Tambah/Ganti PIC"
+										onClick={() => {
+											router.get(
+												getFormRoute(),
+												{
+													partner_id:
+														partnerID === "" ? data.partner_id : partnerID,
+													category: data.partner_type,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													onSuccess: () => {
+														router.reload({
+															only: ["partner_pic"],
+															data: {
+																category: data.partner_type,
+															},
+														});
+													},
+												},
+											);
+											setOpenPICList(true);
+										}}
+										variant="outline_ui"
+										disabled={
+											data.partners === undefined || data.partners.length === 0
+										}
+									/>
+								</div>
+							)}
+
+							<div className="space-y-6 px-5 pt-[15px] pb-8 shadow-card rounded-[15px] bg-white w-full">
+								<FormSection name="Rencana Pelaksanaan" className="px-0" />
+								<div className="flex gap-4">
+									<div className="flex w-full flex-col gap-2">
+										<Label
+											htmlFor="cooperation-period-numeric"
+											className="text-xs text-soft-gray"
+										>
+											Periode
+										</Label>
+										<input
+											name="phone_numbe"
+											id="cooperation-period-numeric"
+											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+											value={periodeInNumber}
+											onChange={(e) => {
+												const periodeInNumber = e.target.value.replace(
+													/[^0-9]/g,
+													"",
+												);
+												setPeriodeInNumber(periodeInNumber);
+												setData(
+													"cooperation_period_in_numeric",
+													periodeInNumber,
+												);
+											}}
+											maxLength={20}
+										/>
+										{errors.cooperation_period_in_numeric && (
+											<p className="text-xs text-red-500">silahkan isi</p>
+										)}
+									</div>
+
+									<CustomSelectbox
+										labelID="cooperation-period-text"
+										labelName="Periode"
+										selectID="cooperation-period-text"
+										items={[
+											{
+												app_id: "1",
+												name: "Bulan",
+												type: "cooperation-period-text",
+											},
+											{
+												app_id: "2",
+												name: "Tahun",
+												type: "cooperation-period-text",
+											},
+										]}
+										onValueChange={(e) => {
+											setData("cooperation_period_in_text", e);
+										}}
+										defaultValue={data.cooperation_period_in_text}
+										hidden
+										className="mt-[13px]"
+									>
+										{errors.cooperation_period_in_text && (
+											<p className="text-xs text-red-500">silahkan pilih</p>
+										)}
+									</CustomSelectbox>
+								</div>
+								<CustomSelectbox
+									labelID="fund-type"
+									labelName="Jenis Pendanaan"
+									selectID="fund-type"
+									items={[
+										{
+											app_id: "1",
+											name: "Nominal",
+											type: "fund-type",
+										},
+										{
+											app_id: "2",
+											name: "Non Nominal",
+											type: "fund-type",
+										},
+									]}
+									onValueChange={(e) => {
+										setData("funding_type", e);
+										if (e === "Non Nominal") {
+											setData("cooperation_value", "");
+										}
+									}}
+									defaultValue={data.funding_type as string}
+								>
+									{errors.funding_type && (
+										<p className="text-xs text-red-500">silahkan pilih</p>
+									)}
+								</CustomSelectbox>
+
+								{data.funding_type === "Nominal" && (
+									<CustomCurrencyInput
+										labelID="cooperation-value"
+										labelName="Nilai Kerja Sama"
+										inputID="cooperation-value"
+										onValueChange={(e) =>
+											setData("cooperation_value", e as string)
+										}
+										defaultValue={data.cooperation_value as string}
+									>
+										{errors.cooperation_value && (
+											<p className="text-xs text-red-500">silahkan isi</p>
+										)}
+									</CustomCurrencyInput>
+								)}
+							</div>
+						</div>
+
+						<div className="space-y-6 px-5 pt-[15px] pb-8 shadow-card rounded-[15px] bg-white">
+							<FormSection name="Dokumen Pendukung" className="px-0" />
+							<div className="flex gap-[60px]">
+								<div className="w-full space-y-8">
+									<div className="flex gap-4">
+										<CustomUploader
+											text="Dokumen pengajuan Kerja Sama"
+											info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+											accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+											onChange={(e) => {
+												const file = e.target?.files?.[0];
+												const maximumSize = 10485760; // 10MB
+												if (file && file.size > maximumSize) {
+													e.target.value = "";
+													setDocumentExceeded(true);
+													return;
+												}
+												setDocumentExceeded(false);
+												setData("documents", file);
+											}}
+											data={data.documents as File}
+										>
+											{errors.documents && (
+												<p className="text-xs text-red-500">silahkan pilih</p>
+											)}
+											{documentExceeded && (
+												<p className="text-xs text-red-500 text-center">
+													Ukuran file tidak boleh lebih dari 10MB
+												</p>
+											)}
+										</CustomUploader>
+										{data.documents && (
+											<button
+												type="button"
+												onClick={() => setData("documents", undefined)}
+											>
+												<img src="/trash.svg" alt="Trash Icon" />
+											</button>
+										)}
+									</div>
+
+									<div className="space-y-4">
+										<CustomSelectbox
+											labelID="contract-type"
+											labelName="Jenis kontrak"
+											selectID="contract-type"
+											onValueChange={(e) => {
+												setData("contract_type", e);
+											}}
+											defaultValue={data.contract_type}
+											items={[
+												{
+													app_id: "1",
+													name: "MoU",
+													type: "contract-type",
+												},
+												{
+													app_id: "2",
+													name: "PKS",
+													type: "contract-type",
+												},
+											]}
+										>
+											{errors.contract_type && (
+												<p className="text-xs text-red-500">silahkan pilih</p>
+											)}
+										</CustomSelectbox>
+
+										<div className="flex gap-4">
+											<CustomUploader
+												text="Draft Kontrak"
+												info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+												accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+												onChange={(e) => {
+													const file = e.target?.files?.[0];
+													const maximumSize = 10485760; // 10MB
+													if (file && file.size > maximumSize) {
+														e.target.value = "";
+														setContractDocumentExceeded(true);
+														return;
+													}
+													setData("draft_contract", file);
+													setContractDocumentExceeded(false);
+												}}
+												data={data.draft_contract as File}
+											>
+												{contractDocumentExceeded && (
+													<p className="text-xs text-red-500 text-center">
+														Ukuran file tidak boleh lebih dari 10MB
+													</p>
+												)}
+											</CustomUploader>
+											{data.draft_contract && (
+												<button
+													type="button"
+													onClick={() => setData("draft_contract", undefined)}
+												>
+													<img src="/trash.svg" alt="Trash Icon" />
+												</button>
+											)}
+										</div>
+									</div>
+								</div>
+
+								<div className="w-full space-y-2">
+									<p className="text-meteorite font-quicksand font-bold">
+										Lampiran
+									</p>
+									{data.attachments?.map((attachment) => (
+										<div key={attachment.app_id} className="flex gap-4">
+											<CustomUploader
+												text="Lampiran"
+												info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+												accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+												onChange={(e) => {
+													const file = e.target?.files?.[0];
+													const maximumSize = 10485760; // 10MB
+													if (file && file.size > maximumSize) {
+														e.target.value = "";
+														return;
+													}
+													setData(
+														"attachments",
+														data.attachments?.map((doc) =>
+															doc.app_id === attachment.app_id
+																? { ...doc, file: file }
+																: doc,
+														),
+													);
+												}}
+												data={attachment.file}
+											/>
+											<button
+												type="button"
+												onClick={() => removeAttachment(attachment.app_id)}
+											>
+												<img src="/trash.svg" alt="Trash Icon" />
+											</button>
+										</div>
+									))}
+									<CustomUploader
+										text="Lampiran"
+										info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+										accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+										onChange={(e) => {
+											const file = e.target?.files?.[0];
+											const maximumSize = 10485760; // 10MB
+											if (file && file.size > maximumSize) {
+												e.target.value = "";
+												setAttachmentExceeded(true);
+												return;
+											}
+											if (data.attachments) {
+												setData("attachments", [
+													...data.attachments,
+													{ app_id: uuidv4(), file: file },
+												]);
+												setAttachmentExceeded(false);
+											}
+										}}
+									>
+										{attachmentExceeded && (
+											<p className="text-xs text-red-500 text-center">
+												Ukuran file tidak boleh lebih dari 10MB
+											</p>
+										)}
+									</CustomUploader>
+								</div>
+							</div>
+						</div>
+
+						<div className="flex flex-col items-center justify-center gap-4 pt-4">
+							<CustomButton
+								text="Simpan Pengajuan"
+								variant="primary_ui"
+								type="submit"
+								className="w-[230px] bg-dallas-green hover:bg-dallas-green"
+							/>
+							<CustomButton
+								text="Batalkan"
+								variant="primary_ui"
+								type="button"
+								onClick={() => window.history.back()}
+								className="w-[230px] bg-white text-warm-red hover:bg-white"
+							/>
+						</div>
+					</form>
+				</div>
+			</DesktopLayout>
 		</div>
 	);
 }
