@@ -310,45 +310,58 @@ export default function CooperativeContract() {
 								<div className="my-auto">
 									<p className="text-left font-quicksand font-bold">Kontrak</p>
 								</div>
-								<Select
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/cooperative-contract",
-											{
-												tab: contractTab,
-												filter: e,
-												search: searchQuery || undefined,
-											},
-											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
-											},
-										);
-									}}
-								>
-									<SelectTrigger
-										className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
-										about="use-default-icon"
+								<div className="flex gap-2">
+									<a href="/download-contract" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
+									<Select
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/cooperative-contract",
+												{
+													tab: contractTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
 									>
-										<SelectValue
-											placeholder="Semua Status"
-											className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
-										/>
-									</SelectTrigger>
-									<SelectContent>
-										<SelectGroup>
-											<SelectItem value="Semua Status">Semua Status</SelectItem>
-											<SelectItem value="Review">Review</SelectItem>
-											<SelectItem value="Proses Finalisasi">
-												Proses Finalisasi
-											</SelectItem>
-											<SelectItem value="Aktif">Aktif</SelectItem>
-											<SelectItem value="Dibatalkan">Dibatalkan</SelectItem>
-										</SelectGroup>
-									</SelectContent>
-								</Select>
+										<SelectTrigger
+											className="w-[140px] border-0 bg-transparent shadow-none outline-0 focus:ring-0"
+											about="use-default-icon"
+										>
+											<SelectValue
+												placeholder="Semua Status"
+												className="text-black data-[placeholder]:font-inter data-[placeholder]:text-slate-divide-900"
+											/>
+										</SelectTrigger>
+										<SelectContent>
+											<SelectGroup>
+												<SelectItem value="Semua Status">
+													Semua Status
+												</SelectItem>
+												<SelectItem value="Review">Review</SelectItem>
+												<SelectItem value="Proses Finalisasi">
+													Proses Finalisasi
+												</SelectItem>
+												<SelectItem value="Aktif">Aktif</SelectItem>
+												<SelectItem value="Dibatalkan">Dibatalkan</SelectItem>
+											</SelectGroup>
+										</SelectContent>
+									</Select>
+								</div>
 							</div>
 						)}
 

@@ -8,12 +8,7 @@ import { useDebounce } from "@/hooks/use-debounce";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type {
-	Activity,
-	FilterInterface,
-	Payment,
-	SharedInterface,
-} from "@/types";
+import type { Activity, Payment, SharedInterface } from "@/types";
 import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
@@ -83,52 +78,63 @@ export default function Activities() {
 								<div className="my-auto">
 									<p className="text-left font-quicksand font-bold">Kegiatan</p>
 								</div>
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Belum Dimulai",
-											value: "Belum Dimulai",
-											name: "Belum Dimulai",
-										},
-										{
-											id: "Berlangsung",
-											value: "Berlangsung",
-											name: "Berlangsung",
-										},
-										{
-											id: "Terlambat",
-											value: "Terlambat",
-											name: "Terlambat",
-										},
-										{
-											id: "Selesai",
-											value: "Selesai",
-											name: "Selesai",
-										},
-									]}
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity",
+								<div className="flex gap-2">
+									<a href="/download-activity" className="my-auto" download>
+										<button type="button">
+											<img
+												src="/download-icon.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
 											{
-												tab: tab,
-												filter: e,
-												search: searchQuery || undefined,
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
 											},
 											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
+												id: "Belum Dimulai",
+												value: "Belum Dimulai",
+												name: "Belum Dimulai",
 											},
-										);
-									}}
-								/>
+											{
+												id: "Berlangsung",
+												value: "Berlangsung",
+												name: "Berlangsung",
+											},
+											{
+												id: "Terlambat",
+												value: "Terlambat",
+												name: "Terlambat",
+											},
+											{
+												id: "Selesai",
+												value: "Selesai",
+												name: "Selesai",
+											},
+										]}
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity",
+												{
+													tab: tab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								</div>
 							</div>
 						)}
 						{activities?.length === 0 && tab === "kegiatan" && (
@@ -207,42 +213,57 @@ export default function Activities() {
 										Pembayaran
 									</p>
 								</div>
-								<CustomFilter
-									placeholder="Semua Status"
-									items={[
-										{
-											id: "Semua Status",
-											value: "Semua Status",
-											name: "Semua Status",
-										},
-										{
-											id: "Belum Lunas",
-											value: "Belum Lunas",
-											name: "Belum Lunas",
-										},
-										{
-											id: "Lunas",
-											value: "Lunas",
-											name: "Lunas",
-										},
-									]}
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity",
+								<div className="flex gap-2">
+									<a
+										href="/download-activity-payment"
+										className="my-auto"
+										download
+									>
+										<button type="button">
+											<img
+												src="/download-icon.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+										</button>
+									</a>
+									<CustomFilter
+										placeholder="Semua Status"
+										items={[
 											{
-												tab: tab,
-												filter: e,
-												search: searchQuery || undefined,
+												id: "Semua Status",
+												value: "Semua Status",
+												name: "Semua Status",
 											},
 											{
-												preserveScroll: true,
-												preserveState: true,
-												replace: true,
+												id: "Belum Lunas",
+												value: "Belum Lunas",
+												name: "Belum Lunas",
 											},
-										);
-									}}
-								/>
+											{
+												id: "Lunas",
+												value: "Lunas",
+												name: "Lunas",
+											},
+										]}
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity",
+												{
+													tab: tab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								</div>
 							</div>
 						)}
 
