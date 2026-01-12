@@ -556,18 +556,21 @@ export default function ProposalSubmissionDetail() {
 								</div>
 							</div>
 						</CustomCard>
-						<div className="z-50 flex items-center justify-center">
-							<Link
-								href={`/cooperative-contract/${proposal_submission.app_id}/add`}
-								prefetch="click"
-							>
-								<CustomButton
-									text="Proses Kontrak"
-									variant="primary_ui"
-									className="w-[230px] bg-dallas-green hover:bg-dallas-green"
-								/>
-							</Link>
-						</div>
+						{proposal_submission.latest_status === "Disetujui" &&
+							!proposal_submission.is_have_contract && (
+								<div className="z-50 flex items-center justify-center">
+									<Link
+										href={`/cooperative-contract/${proposal_submission.app_id}/add`}
+										prefetch="click"
+									>
+										<CustomButton
+											text="Proses Kontrak"
+											variant="primary_ui"
+											className="w-[230px] bg-dallas-green hover:bg-dallas-green cursor-pointer"
+										/>
+									</Link>
+								</div>
+							)}
 					</div>
 				</div>
 			</DesktopLayout>
