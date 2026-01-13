@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-WORKDIR /var/www/myapp
+WORKDIR /var/www/sikerma
 
 # ---- Composer cache layer
 COPY composer.json composer.lock ./
@@ -44,7 +44,7 @@ RUN mkdir -p bootstrap/cache \
 # ------------------------------
 FROM php:8.4-fpm AS php
 
-WORKDIR /var/www/myapp
+WORKDIR /var/www/sikerma
 
 RUN apt-get update && apt-get install -y \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
@@ -56,7 +56,7 @@ COPY --from=build /usr/local/lib/php/extensions /usr/local/lib/php/extensions
 COPY --from=build /usr/local/etc/php/conf.d /usr/local/etc/php/conf.d
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
-COPY --from=build /var/www/myapp /var/www/myapp
+COPY --from=build /var/www/sikerma /var/www/sikerma
 
 EXPOSE 9000
 CMD ["php-fpm"]
@@ -66,13 +66,13 @@ CMD ["php-fpm"]
 # ------------------------------
 FROM nginx:alpine AS web
 
-WORKDIR /var/www/myapp
+WORKDIR /var/www/sikerma
 
 # Copy the entire public directory with built assets
-COPY --from=build /var/www/myapp/public /var/www/myapp/public
+COPY --from=build /var/www/sikerma/public /var/www/sikerma/public
 
 # Set proper permissions for nginx user
-RUN chown -R nginx:nginx /var/www/myapp/public \
- && chmod -R 755 /var/www/myapp/public
+RUN chown -R nginx:nginx /var/www/sikerma/public \
+ && chmod -R 755 /var/www/sikerma/public
 
 EXPOSE 80
