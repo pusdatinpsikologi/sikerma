@@ -20,7 +20,7 @@ return [
     | Here you may specify the disk to use for storing the converted files.
     |
     */
-    'output_disk' => 'preview',
+    'output_disk' => 'local',
 
     /*
     |--------------------------------------------------------------------------
