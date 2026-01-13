@@ -35,27 +35,15 @@ FROM php:8.4-fpm AS php
 
 WORKDIR /var/www/sikerma
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
-    libreoffice-writer \
-    libreoffice-core \
-    default-jre-headless \
-    imagemagick \
-    ghostscript \
-    potrace \
+    libreoffice imagemagick ghostscript potrace \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \
- && apt-get purge -y --auto-remove \
- && apt-get clean \
- && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-
-RUN mkdir -p /tmp/libreoffice-profile && chmod -R 777 /tmp/libreoffice-profile
-ENV HOME=/tmp/libreoffice-profile
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 COPY --from=build /var/www/sikerma /var/www/sikerma
-
-RUN chown -R www-data:www-data /var/www/sikerma
 
 EXPOSE 9000
 CMD ["php-fpm"]
