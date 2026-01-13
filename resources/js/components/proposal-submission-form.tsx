@@ -54,7 +54,7 @@ export default function ProposalSubmissionForm() {
 		proposal_submission?.cooperation_period_in_numeric ?? "",
 	);
 
-	const { data, setData, errors, post, transform } =
+	const { data, setData, errors, post, transform, processing } =
 		useForm<ProposalSubmission>({
 			app_id: proposal_submission?.app_id ?? "",
 			cooperation_area: proposal_submission?.cooperation_area ?? "",
@@ -765,6 +765,7 @@ export default function ProposalSubmissionForm() {
 										text="Simpan Pengajuan"
 										variant="primary_ui"
 										type="submit"
+										disabled={processing}
 										className="w-[230px] bg-dallas-green hover:bg-dallas-green"
 									/>
 									<CustomButton
@@ -1810,14 +1811,15 @@ export default function ProposalSubmissionForm() {
 								text="Simpan Pengajuan"
 								variant="primary_ui"
 								type="submit"
-								className="w-[230px] bg-dallas-green hover:bg-dallas-green"
+								disabled={processing}
+								className="w-[230px] bg-dallas-green hover:bg-dallas-green cursor-pointer"
 							/>
 							<CustomButton
 								text="Batalkan"
 								variant="primary_ui"
 								type="button"
 								onClick={() => window.history.back()}
-								className="w-[230px] bg-white text-warm-red hover:bg-white"
+								className="w-[230px] bg-white text-warm-red hover:bg-white cursor-pointer"
 							/>
 						</div>
 					</form>

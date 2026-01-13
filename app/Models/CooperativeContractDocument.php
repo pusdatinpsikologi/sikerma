@@ -31,6 +31,7 @@ class CooperativeContractDocument extends Model
     protected $fillable = [
         'version_name',
         'url',
+        'url_preview',
         'notes',
         'name',
         'mime_type',

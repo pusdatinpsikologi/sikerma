@@ -54,7 +54,7 @@ export default function AddCooperativeContract() {
 
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
-	const { data, setData, errors, post, reset } =
+	const { data, setData, errors, post, reset, processing } =
 		useForm<CooperativeContractForm>({
 			app_id: approved_proposal.app_id,
 			code: approved_proposal.code,
@@ -972,15 +972,19 @@ export default function AddCooperativeContract() {
 											text="Tidak"
 											variant="primary_ui"
 											type="button"
+											disabled={processing}
 											onClick={() => setOpenConfirmation(false)}
 											className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
 										/>
 										<CustomButton
-											text="Ya, Simpan"
+											text={
+												processing ? "Kontrak sedang dibuat.." : "Ya, Simpan"
+											}
 											variant="primary_ui"
 											type="submit"
 											onClick={() => submit}
 											form="contract-form"
+											disabled={processing}
 											className="bg-dallas-green-hover hover:bg-dallas-green-hover"
 										/>
 									</div>

@@ -51,7 +51,7 @@ export default function CooperativeContractDetailInReview() {
 		notes: string | undefined;
 	}>({
 		id: document.app_id,
-		url: document.url,
+		url: document.url_preview,
 		file_name: document.name,
 		version_name: document.version_name,
 		created_at: document.created_at,
@@ -66,11 +66,12 @@ export default function CooperativeContractDetailInReview() {
 	);
 	const [documentExceeded, setDocumentExceeded] = useState<boolean>(false);
 
-	const { data, setData, post, reset, errors } = useForm<UploadDraftContract>({
-		file: undefined,
-		version_name: "",
-		notes: "",
-	});
+	const { data, setData, post, reset, errors, processing } =
+		useForm<UploadDraftContract>({
+			file: undefined,
+			version_name: "",
+			notes: "",
+		});
 	const user_role = auth.user?.roles[0]?.name;
 
 	const uploadDraftContract = (e: React.FormEvent<HTMLFormElement>) => {
@@ -711,7 +712,7 @@ export default function CooperativeContractDetailInReview() {
 									);
 								setDocumentPreview({
 									id: selectedDocument?.app_id,
-									url: selectedDocument?.url,
+									url: selectedDocument?.url_preview,
 									file_name: selectedDocument?.name,
 									version_name: selectedDocument?.version_name,
 									created_at: selectedDocument?.created_at,
@@ -866,6 +867,7 @@ export default function CooperativeContractDetailInReview() {
 							<div className="w-full">
 								<CustomButton
 									text="Batal"
+									disabled={processing}
 									variant={"primary_ui"}
 									onClick={() => {
 										reset();
@@ -876,7 +878,8 @@ export default function CooperativeContractDetailInReview() {
 							</div>
 							<div className="w-full">
 								<CustomButton
-									text="Simpan"
+									text={processing ? "Menyimpan file..." : "Simpan"}
+									disabled={processing}
 									type="submit"
 									variant={"primary_ui"}
 									form="draft-contract-form"

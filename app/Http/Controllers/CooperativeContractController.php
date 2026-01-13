@@ -10,6 +10,7 @@ use App\Exports\CooperativeContractExport;
 use App\Services\CooperativeContractService;
 use App\Services\ProposalSubmissionService;
 use App\Services\UtilService;
+use Blaspsoft\Doxswap\Facades\Doxswap;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
@@ -81,8 +82,17 @@ class CooperativeContractController extends Controller
                 'mime_type' => $mime_type,
                 'size' => $size,
             ];
+
             $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'cooperative-contract');
             $firstDraftContract['url'] = $draftContractURL;
+
+            if ($mime_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                /** @var \Blaspsoft\Doxswap\ConversionResult $pdfFile */
+                $pdfFile = Doxswap::convert('/cooperative-contract/' . $file_name, 'pdf');
+                $firstDraftContract['url_preview'] = '/private/preview/' . $pdfFile->outputFilename;
+            } else {
+                $firstDraftContract['url_preview'] = $draftContractURL;
+            }
         } else {
             $draftContract["version_name"] = 'Versi 1';
             $firstDraftContract = $draftContract;
@@ -235,6 +245,14 @@ class CooperativeContractController extends Controller
         ];
         $draftContractURL = $this->utilService->saveDocument($validRequest['file'], 'draft-contract');
         $firstDraftContract['url'] = $draftContractURL;
+
+        if ($mime_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+            /** @var \Blaspsoft\Doxswap\ConversionResult $pdfFile */
+            $pdfFile = Doxswap::convert('/draft-contract/' . $file_name, 'pdf');
+            $firstDraftContract['url_preview'] = '/private/preview/' . $pdfFile->outputFilename;
+        } else {
+            $firstDraftContract['url_preview'] = $draftContractURL;
+        }
         $validRequest['file'] = $firstDraftContract;
 
         $requestPayloadDTO = UploadDraftContractDTO::fromRequest($validRequest);

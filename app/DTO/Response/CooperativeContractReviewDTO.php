@@ -29,6 +29,7 @@ class CooperativeContractReviewDTO
                 'name' => $document->name,
                 'version_name' => $document->version_name,
                 'url' => $document->url,
+                'url_preview' => $document->url_preview,
                 'notes' => $document->notes,
                 'created_at' => $document->created_at,
                 'created_by' => $uploader?->name,

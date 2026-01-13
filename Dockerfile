@@ -5,7 +5,7 @@ FROM php:8.4-fpm AS build
 
 RUN apt-get update && apt-get install -y \
     git curl unzip \
-    libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
+    libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev libreoffice imagemagick ghostscript potrace \
     nodejs npm \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \

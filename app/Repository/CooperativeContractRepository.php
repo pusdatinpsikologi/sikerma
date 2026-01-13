@@ -101,6 +101,7 @@ class CooperativeContractRepository
             'mime_type' => $dto->draft_contract['mime_type'],
             'size' => $dto->draft_contract['size'],
             'url' => $dto->draft_contract['url'],
+            'url_preview' => $dto->draft_contract['url_preview'],
             'created_by' => $loggedInUser->email,
         ]);
         $firstDraftContract->cooperativeContract()->associate($newCooperativeContract->id);
@@ -419,6 +420,7 @@ class CooperativeContractRepository
             'mime_type' => $dto->file['mime_type'],
             'size' => $dto->file['size'],
             'url' => $dto->file['url'],
+            'url_preview' => $dto->file['url_preview'],
             'notes' => $dto->notes,
             'created_by' => $loggedInUser->email,
         ]);

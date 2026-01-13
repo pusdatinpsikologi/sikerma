@@ -251,6 +251,7 @@ export interface DocumentDetail {
 	name: string;
 	version_name: string;
 	url: string;
+	url_preview: string;
 	notes: string;
 	created_at: string;
 	created_by?: string;
