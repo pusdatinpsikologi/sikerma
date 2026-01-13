@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
     libreoffice-writer \
     libreoffice-core \
-    openjdk-17-jre-headless \
+    default-jre-headless \
     imagemagick ghostscript potrace \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \
