@@ -48,6 +48,7 @@ WORKDIR /var/www/myapp
 
 RUN apt-get update && apt-get install -y \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
+    libreoffice imagemagick ghostscript potrace \
  && rm -rf /var/lib/apt/lists/*
 
 # Copy PHP extensions from build stage
