@@ -96,5 +96,13 @@ return [
     */
     'drivers' => [
         'libreoffice_path' => env('LIBRE_OFFICE_PATH', '/usr/bin/soffice'),
+
+        'env' => [
+            'HOME' => '/opt/libreoffice-profile',
+        ],
+
+        'args' => [
+            '-env:UserInstallation=file:///opt/libreoffice-profile',
+        ],
     ],
 ];

@@ -35,15 +35,29 @@ FROM php:8.4-fpm AS php
 
 WORKDIR /var/www/sikerma
 
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
-    libreoffice imagemagick ghostscript potrace \
+    libreoffice-writer \
+    libreoffice-core \
+    openjdk-17-jre-headless \
+    imagemagick ghostscript potrace \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \
- && apt-get clean && rm -rf /var/lib/apt/lists/*
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /opt/libreoffice-profile \
+ && chown -R www-data:www-data /opt/libreoffice-profile \
+ && chmod -R 700 /opt/libreoffice-profile
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 COPY --from=build /var/www/sikerma /var/www/sikerma
+
+RUN chown -R www-data:www-data /var/www/sikerma/storage \
+ && chmod -R 775 /var/www/sikerma/storage
+
+# Set HOME so LibreOffice stops using /var/www
+ENV HOME=/opt/libreoffice-profile
 
 EXPOSE 9000
 CMD ["php-fpm"]
