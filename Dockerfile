@@ -10,24 +10,15 @@ RUN apt-get update && apt-get install -y \
     nodejs npm \
  && docker-php-ext-install \
     pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \
- && rm -rf /var/lib/apt/lists/*
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/sikerma
-
-# ---- Composer cache layer
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --prefer-dist --optimize-autoloader
-
-# ---- NPM cache layer
-COPY package.json package-lock.json ./
-RUN npm ci
-
-# ---- App source last
 COPY . .
 
-RUN npm run build && rm -rf node_modules
+RUN composer install --no-dev --prefer-dist --optimize-autoloader
+RUN npm ci && npm run build && rm -rf node_modules
 
 RUN mkdir -p bootstrap/cache \
     storage/framework/cache \
@@ -38,7 +29,6 @@ RUN mkdir -p bootstrap/cache \
  && chmod -R 775 storage bootstrap/cache \
  && chmod -R 755 public/build
 
-
 # ------------------------------
 # Stage 2 - PHP Runtime
 # ------------------------------
@@ -48,12 +38,9 @@ WORKDIR /var/www/sikerma
 
 RUN apt-get update && apt-get install -y \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
-    libreoffice imagemagick ghostscript potrace \
- && rm -rf /var/lib/apt/lists/*
-
-# Copy PHP extensions from build stage
-COPY --from=build /usr/local/lib/php/extensions /usr/local/lib/php/extensions
-COPY --from=build /usr/local/etc/php/conf.d /usr/local/etc/php/conf.d
+ && docker-php-ext-install \
+    pdo_pgsql pgsql mbstring bcmath exif pcntl gd zip intl opcache \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 COPY --from=build /var/www/sikerma /var/www/sikerma
