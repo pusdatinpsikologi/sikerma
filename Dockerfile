@@ -58,6 +58,10 @@ RUN chown -R www-data:www-data /var/www/sikerma/storage \
 
 # Set HOME so LibreOffice stops using /var/www
 ENV HOME=/opt/libreoffice-profile
+ENV USERPROFILE=/opt/libreoffice-profile
+ENV SAL_USE_VCLPLUGIN=gen
+
+USER www-data
 
 EXPOSE 9000
 CMD ["php-fpm"]
