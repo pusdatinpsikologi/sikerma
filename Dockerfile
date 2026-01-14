@@ -39,6 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
     libreoffice-writer \
     libreoffice-core \
+    libreoffice-core-nogui \
     default-jre-headless \
     imagemagick ghostscript potrace \
  && docker-php-ext-install \
@@ -63,6 +64,7 @@ RUN chown -R www-data:www-data /var/www/sikerma/storage \
 ENV XDG_CACHE_HOME=/opt/libreoffice-profile/.cache
 ENV USERPROFILE=/opt/libreoffice-profile
 ENV SAL_USE_VCLPLUGIN=gen
+ENV DISPLAY=
 
 USER www-data
 
