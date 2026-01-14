@@ -106,8 +106,13 @@ return [
         'args' => [
             '--headless',
             '--nologo',
+            '--nolockcheck',
             '--nofirststartwizard',
+            '--nodefault',
+            '--norestore',
+            '--invisible',
             '-env:UserInstallation=file:///opt/libreoffice-profile',
         ],
     ],
+
 ];
