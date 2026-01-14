@@ -37,7 +37,8 @@ WORKDIR /var/www/sikerma
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev libicu-dev \
-    libreoffice \
+    libreoffice-core-nogui \
+    libreoffice-writer \
     default-jre-headless \
     imagemagick ghostscript potrace \
  && docker-php-ext-install \
