@@ -207,7 +207,7 @@ export default function ProposalDetail({
 											}}
 										>
 											<div
-												className={`${user_role === "approver" && proposal.latest_status === "Menunggu Persetujuan" && "ring-2 ring-blue-400 rounded-[40px] p-0.5"}`}
+												className={`${user_role === "approver" && (proposal.latest_status === "Menunggu Persetujuan" || proposal.latest_status === "Revisi") && "ring-2 ring-blue-400 rounded-[40px] p-0.5"}`}
 											>
 												<CustomTag
 													classNames={`px-2 ${getTagColor("Menunggu Persetujuan")}`}
