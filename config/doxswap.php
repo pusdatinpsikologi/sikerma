@@ -10,7 +10,7 @@ return [
     | Here you may specify the disk to use for storing the converted files.
     |
     */
-    'input_disk' => 'local',
+    'input_disk' => 'draft-contract',
 
     /*
     |--------------------------------------------------------------------------
@@ -20,7 +20,7 @@ return [
     | Here you may specify the disk to use for storing the converted files.
     |
     */
-    'output_disk' => 'local',
+    'output_disk' => 'draft-contract',
 
     /*
     |--------------------------------------------------------------------------

@@ -83,13 +83,13 @@ class CooperativeContractController extends Controller
                 'size' => $size,
             ];
 
-            $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'cooperative-contract');
+            $draftContractURL = $this->utilService->saveDocument($validRequest['draft_contract'], 'draft-contract');
             $firstDraftContract['url'] = $draftContractURL;
 
             if ($mime_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
                 /** @var \Blaspsoft\Doxswap\ConversionResult $pdfFile */
-                $pdfFile = Doxswap::convert('cooperative-contract/' . $file_name, 'pdf');
-                $firstDraftContract['url_preview'] = '/private/cooperative-contract/' . $pdfFile->outputFilename;
+                $pdfFile = Doxswap::convert('draft-contract/' . $file_name, 'pdf');
+                $firstDraftContract['url_preview'] = '/private/draft-contract/' . $pdfFile->outputFilename;
             } else {
                 $firstDraftContract['url_preview'] = $draftContractURL;
             }
