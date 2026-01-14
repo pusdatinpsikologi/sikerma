@@ -46,11 +46,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /opt/libreoffice-profile/.cache/dconf \
+RUN mkdir -p /opt/libreoffice-profile/.cache \
+             /opt/libreoffice-profile/.config \
  && chown -R www-data:www-data /opt/libreoffice-profile \
  && chmod -R 775 /opt/libreoffice-profile
-
-COPY docker/php-fpm/zz-env.conf /usr/local/etc/php-fpm.d/zz-env.conf
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 
@@ -60,8 +59,9 @@ RUN chown -R www-data:www-data /var/www/sikerma/storage \
  && chmod -R 775 /var/www/sikerma/storage
 
 # Set HOME so LibreOffice stops using /var/www
+ENV HOME=/opt/libreoffice-profile
+ENV XDG_CONFIG_HOME=/opt/libreoffice-profile/.config
 ENV XDG_CACHE_HOME=/opt/libreoffice-profile/.cache
-ENV USERPROFILE=/opt/libreoffice-profile
 ENV SAL_USE_VCLPLUGIN=gen
 ENV DISPLAY=
 
