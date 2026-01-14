@@ -99,6 +99,7 @@ return [
 
         'env' => [
             'HOME' => '/opt/libreoffice-profile',
+            'XDG_CACHE_HOME' => '/opt/libreoffice-profile/.cache',
         ],
 
         'args' => [
