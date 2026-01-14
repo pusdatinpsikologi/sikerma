@@ -50,7 +50,10 @@ RUN mkdir -p /opt/libreoffice-profile/.cache/dconf \
  && chown -R www-data:www-data /opt/libreoffice-profile \
  && chmod -R 775 /opt/libreoffice-profile
 
+COPY docker/php-fpm/zz-env.conf /usr/local/etc/php-fpm.d/zz-env.conf
+
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
+
 COPY --from=build /var/www/sikerma /var/www/sikerma
 
 RUN chown -R www-data:www-data /var/www/sikerma/storage \
