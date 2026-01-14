@@ -71,6 +71,7 @@ class CooperativeContractController extends Controller
         }
 
         $draftContract = $validRequest['draft_contract'];
+
         $firstDraftContract = [];
         if (gettype($draftContract) !== 'array') {
             $file_name = $draftContract->getClientOriginalName();
@@ -96,6 +97,7 @@ class CooperativeContractController extends Controller
         } else {
             $draftContract["version_name"] = 'Versi 1';
             $firstDraftContract = $draftContract;
+            $firstDraftContract['url_preview'] = $draftContract['url'];
         }
 
         $mappedValidRequest = [
