@@ -275,7 +275,7 @@ export default function ProposalDetail({
 											onClickStatus(latest_revision_approval?.status);
 										}}
 									>
-										<CustomTag classNames={`px-2 ${getTagColor("Revisi")}`}>
+										<CustomTag classNames="px-2 bg-gray-smoke text-soft-gray">
 											<p className="truncate text-[10px] font-semibold">
 												<span className="uppercase">revisi</span> Ke-
 												{proposal.revision_approvals?.length}
