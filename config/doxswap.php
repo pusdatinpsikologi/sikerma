@@ -101,7 +101,6 @@ return [
             'HOME' => '/opt/libreoffice-profile',
             'XDG_CACHE_HOME' => '/opt/libreoffice-profile/.cache',
             'SAL_USE_VCLPLUGIN' => 'gen',
-            'DISPLAY' => '',
         ],
 
         'args' => [
