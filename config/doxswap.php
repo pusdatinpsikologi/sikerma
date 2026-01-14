@@ -100,9 +100,13 @@ return [
         'env' => [
             'HOME' => '/opt/libreoffice-profile',
             'XDG_CACHE_HOME' => '/opt/libreoffice-profile/.cache',
+            'DISPLAY' => '',
         ],
 
         'args' => [
+            '--headless',
+            '--nologo',
+            '--nofirststartwizard',
             '-env:UserInstallation=file:///opt/libreoffice-profile',
         ],
     ],

@@ -60,6 +60,7 @@ RUN chown -R www-data:www-data /var/www/sikerma/storage \
 ENV XDG_CACHE_HOME=/opt/libreoffice-profile/.cache
 ENV USERPROFILE=/opt/libreoffice-profile
 ENV SAL_USE_VCLPLUGIN=gen
+ENV DISPLAY=
 
 USER www-data
 
