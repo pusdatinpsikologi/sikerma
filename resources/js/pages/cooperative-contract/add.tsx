@@ -165,8 +165,20 @@ export default function AddCooperativeContract() {
 		}, {}),
 	);
 
+	const [openStatesDesktop, setOpenStatesDesktop] = useState<
+		Record<string, boolean>
+	>(() =>
+		data.payment_terms.reduce<Record<string, boolean>>((acc, d) => {
+			acc[d.app_id] = false;
+			return acc;
+		}, {}),
+	);
+
 	const setOpenById = (id: string, val: boolean) =>
 		setOpenStates((prev) => ({ ...prev, [id]: val }));
+
+	const setOpenByIdDesktop = (id: string, val: boolean) =>
+		setOpenStatesDesktop((prev) => ({ ...prev, [id]: val }));
 
 	function handlePaymentTermChange<K extends keyof Omit<PaymentTerms, "id">>(
 		id: string,
@@ -189,12 +201,37 @@ export default function AddCooperativeContract() {
 		setOpenStates((prev) => ({ ...prev, [newPaymentTerm.app_id]: false }));
 	};
 
+	const addTermPaymentDesktop = () => {
+		const newPaymentTerm: PaymentTerms = {
+			app_id: uuidv4(),
+			amount: "",
+			due_date: undefined,
+		};
+		setData("payment_terms", [...data.payment_terms, newPaymentTerm]);
+		setOpenStatesDesktop((prev) => ({
+			...prev,
+			[newPaymentTerm.app_id]: false,
+		}));
+	};
+
 	const removeDocument = (id: string) => {
 		setData(
 			"payment_terms",
 			data.payment_terms.filter((d) => d.app_id !== id),
 		);
 		setOpenStates((prev) => {
+			const copy = { ...prev };
+			delete copy[id];
+			return copy;
+		});
+	};
+
+	const removeDocumentDesktop = (id: string) => {
+		setData(
+			"payment_terms",
+			data.payment_terms.filter((d) => d.app_id !== id),
+		);
+		setOpenStatesDesktop((prev) => {
 			const copy = { ...prev };
 			delete copy[id];
 			return copy;
@@ -1587,7 +1624,9 @@ export default function AddCooperativeContract() {
 												<button
 													type="button"
 													className="font-quicksand text-xs font-bold text-warm-red"
-													onClick={() => removeDocument(paymentTerm.app_id)}
+													onClick={() =>
+														removeDocumentDesktop(paymentTerm.app_id)
+													}
 												>
 													Hapus
 												</button>
@@ -1614,9 +1653,12 @@ export default function AddCooperativeContract() {
 												<CustomDatepicker
 													labelID={`due-date ${index + 1}`}
 													labelName="Jatuh Tempo"
-													open={!!openStates[paymentTerm.app_id]}
+													open={!!openStatesDesktop[paymentTerm.app_id]}
 													setOpen={(isOpen) =>
-														setOpenById(paymentTerm.app_id, isOpen as boolean)
+														setOpenByIdDesktop(
+															paymentTerm.app_id,
+															isOpen as boolean,
+														)
 													}
 													dateID={`due-date ${index + 1}`}
 													useDefaultIcon={false}
@@ -1635,7 +1677,7 @@ export default function AddCooperativeContract() {
 															"due_date",
 															value ?? undefined,
 														);
-														setOpenById(paymentTerm.app_id, false);
+														setOpenByIdDesktop(paymentTerm.app_id, false);
 													}}
 												>
 													{errors[`payment_terms.${index}.due_date`] && (
@@ -1652,7 +1694,7 @@ export default function AddCooperativeContract() {
 										variant="outline_ui"
 										text="+ Tambah Termin"
 										type="button"
-										onClick={addTermPayment}
+										onClick={addTermPaymentDesktop}
 									/>
 									{errors.payment_terms && (
 										<p className="text-xs text-red-500">
