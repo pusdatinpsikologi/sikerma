@@ -15,6 +15,7 @@ use App\Models\Notification;
 use App\Models\ProposalSubmission;
 use App\Models\User;
 use App\Services\UtilService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class CooperativeContractRepository
@@ -379,11 +380,14 @@ class CooperativeContractRepository
         $notification->save();
 
         // then create the activity for the cooperative contract
+        $startContractDate = Carbon::parse($dto->start_contract)
+            ->setTimezone('Asia/Jakarta');
         $activity = Activity::create([
             'code' => $this->utils->generateUniqueCode(),
             'name' => 'Kegiatan ' . $cooperativeContract->cooperation_name,
             'start_date' => $cooperativeContract->start_date,
             'end_date' => $cooperativeContract->end_date,
+            'status' => $startContractDate->isToday() ? 'Berlangsung' : 'Belum Dimulai',
             'created_by' => $loggedInUser->email,
         ]);
         $activity->cooperativeContract()->associate($cooperativeContract->id);
