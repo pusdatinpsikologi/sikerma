@@ -381,10 +381,10 @@ export default function ContractPreview() {
 										alt="Chevron left blue"
 										className="my-auto"
 									/>
-									<p className="text-blue-process">Review Kegiatan</p>
+									<p className="text-blue-process">Review Kontrak</p>
 								</button>
 								<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-									Detil Kegiatan
+									Detil Kontrak
 								</p>
 							</div>
 
