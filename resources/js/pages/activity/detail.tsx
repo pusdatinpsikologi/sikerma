@@ -60,7 +60,7 @@ export default function ActivityDetail() {
 	const [openWorkItemRemoveConfirmation, setOpenWorkItemRemoveConfirmation] =
 		useState(false);
 
-	const { data, setData, errors, post, transform } = useForm<ActivityForm>({
+	const { data, setData, post, transform, processing } = useForm<ActivityForm>({
 		app_id: activity.app_id,
 		implementation_results: activity.implementation_results ?? "",
 		documents: [],
@@ -959,6 +959,7 @@ export default function ActivityDetail() {
 														<CustomButton
 															text="Tidak"
 															variant="primary_ui"
+															disabled={processing}
 															type="button"
 															className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
 															onClick={() => setOpenFinishConfirmation(false)}
@@ -967,6 +968,7 @@ export default function ActivityDetail() {
 															text="Ya, Selesaikan"
 															variant="primary_ui"
 															type="submit"
+															disabled={processing}
 															form="finish-activity"
 															className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover"
 														/>
@@ -1026,36 +1028,34 @@ export default function ActivityDetail() {
 												<DialogTitle hidden />
 												<DialogDescription hidden />
 											</DialogHeader>
-											<form onSubmit={finishActivity} id="finish-activity">
-												<div className="space-y-8">
-													<div className="flex flex-col items-center justify-center">
-														<img
-															src="/warning-dialog.svg"
-															alt="Warning Confirmation Icon"
-														/>
-														<div className="space-y-3">
-															<p className="text-center font-medium text-meteorite">
-																Pembayaran
-															</p>
-															<p className="text-center text-sm text-meteorite">
-																Pembayaran belum lunas, harap selesaikan
-																pembayaran untuk menyelesaikan kegiatan.
-															</p>
-														</div>
-													</div>
-
-													<CustomButton
-														text="Cek Kembali"
-														variant="primary_ui"
-														type="button"
-														className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-														onClick={() => {
-															setOpenPaymentConfirmation(false);
-															setOpenFinishConfirmation(false);
-														}}
+											<div className="space-y-8">
+												<div className="flex flex-col items-center justify-center">
+													<img
+														src="/warning-dialog.svg"
+														alt="Warning Confirmation Icon"
 													/>
+													<div className="space-y-3">
+														<p className="text-center font-medium text-meteorite">
+															Pembayaran
+														</p>
+														<p className="text-center text-sm text-meteorite">
+															Pembayaran belum lunas, harap selesaikan
+															pembayaran untuk menyelesaikan kegiatan.
+														</p>
+													</div>
 												</div>
-											</form>
+
+												<CustomButton
+													text="Cek Kembali"
+													variant="primary_ui"
+													type="button"
+													className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+													onClick={() => {
+														setOpenPaymentConfirmation(false);
+														setOpenFinishConfirmation(false);
+													}}
+												/>
+											</div>
 										</DialogContent>
 									</Dialog>
 								</div>
@@ -2000,6 +2000,7 @@ export default function ActivityDetail() {
 													<CustomButton
 														text="Tidak"
 														variant="primary_ui"
+														disabled={processing}
 														type="button"
 														className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
 														onClick={() => {
@@ -2012,6 +2013,7 @@ export default function ActivityDetail() {
 														text="Ya, Selesaikan"
 														variant="primary_ui"
 														type="submit"
+														disabled={processing}
 														form="finish-activity"
 														className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover"
 													/>

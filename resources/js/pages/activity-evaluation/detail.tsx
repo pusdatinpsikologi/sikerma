@@ -50,7 +50,7 @@ export default function ActivityEvaluationDetail() {
 	const [openReviewerForm, setOpenReviewerForm] = useState(false);
 	const [openSaveConfirmation, setOpenSaveConfirmation] = useState(false);
 
-	const { data, setData, errors, post } = useForm<ActivityEvaluationForm>({
+	const { data, setData, post, processing } = useForm<ActivityEvaluationForm>({
 		app_id: activity_evaluation.evaluation_id,
 		implementation_result: "",
 		evaluator_approver: [],
@@ -735,6 +735,7 @@ export default function ActivityEvaluationDetail() {
 											text="Tidak"
 											variant="primary_ui"
 											type="button"
+											disabled={processing}
 											onClick={() => setOpenSaveConfirmation(false)}
 											className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
 										/>
@@ -742,6 +743,7 @@ export default function ActivityEvaluationDetail() {
 											text="Ya, Simpan"
 											variant="primary_ui"
 											type="submit"
+											disabled={processing}
 											form="evaluation-form"
 											className="bg-dallas-green-hover hover:bg-dallas-green-hover"
 										/>
