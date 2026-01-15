@@ -78,7 +78,7 @@ export default function Actor() {
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 						Pengguna
 					</p>
-					<div className="flex justify-between">
+					<div className="flex justify-between w-full">
 						<div className="flex w-full gap-16">
 							<Search
 								defaultValue={searchQuery}
@@ -173,97 +173,105 @@ export default function Actor() {
 								/>
 							)}
 							{userTab === "mitra" && (
-								<div className="flex items-center justify-end gap-2 w-1/3">
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("");
-												filterPartner("");
-												setFilterName("");
-											}}
-											className="w-[23px] h-6 rounded-full bg-mist-grey flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
+								<div className="flex items-center gap-4 w-1/3 justify-end">
+									<div className="flex gap-2">
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("");
+													filterPartner("");
+													setFilterName("");
+												}}
+												className="w-[23px] h-6 rounded-full bg-mist-grey flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("Sangat Baik");
+													filterPartner("Sangat Baik");
+													setFilterName("Sangat Baik");
+												}}
+												className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "Sangat Baik" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("Baik");
+													filterPartner("Baik");
+													setFilterName("Baik");
+												}}
+												className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "Baik" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("Cukup");
+													filterPartner("Cukup");
+													setFilterName("Cukup");
+												}}
+												className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "Cukup" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("Kurang Baik");
+													filterPartner("Kurang Baik");
+													setFilterName("Kurang Baik");
+												}}
+												className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "Kurang Baik" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
+										<div className="flex items-center gap-3">
+											<button
+												type="button"
+												onClick={() => {
+													setSelected("Sangat Kurang");
+													filterPartner("Sangat Kurang");
+													setFilterName("Sangat Kurang");
+												}}
+												className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
+											>
+												{selected === "Sangat Kurang" && (
+													<Check className="w-3 h-3 text-white stroke-[3]" />
+												)}
+											</button>
+										</div>
 									</div>
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("Sangat Baik");
-												filterPartner("Sangat Baik");
-												setFilterName("Sangat Baik");
-											}}
-											className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "Sangat Baik" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
-									</div>
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("Baik");
-												filterPartner("Baik");
-												setFilterName("Baik");
-											}}
-											className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "Baik" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
-									</div>
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("Cukup");
-												filterPartner("Cukup");
-												setFilterName("Cukup");
-											}}
-											className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "Cukup" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
-									</div>
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("Kurang Baik");
-												filterPartner("Kurang Baik");
-												setFilterName("Kurang Baik");
-											}}
-											className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "Kurang Baik" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
-									</div>
-									<div className="flex items-center gap-3">
-										<button
-											type="button"
-											onClick={() => {
-												setSelected("Sangat Kurang");
-												filterPartner("Sangat Kurang");
-												setFilterName("Sangat Kurang");
-											}}
-											className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
-										>
-											{selected === "Sangat Kurang" && (
-												<Check className="w-3 h-3 text-white stroke-[3]" />
-											)}
-										</button>
-									</div>
+									<CustomButton
+										type="button"
+										variant={"outline_ui"}
+										text="Tambah Mitra"
+										className="w-fit border-blue-ui bg-blue-light text-blue-process"
+									/>
 								</div>
 							)}
 						</div>
@@ -352,7 +360,7 @@ export default function Actor() {
 					<div
 						className={`${userTab === "mitra" ? "block space-y-4" : "hidden"}`}
 					>
-						<div className="grid grid-cols-4 gap-10">
+						<div className="grid grid-cols-4 gap-4">
 							{users.data.map((partner) => (
 								<Link
 									href={`/user/partner/${partner.app_id}`}
@@ -413,7 +421,7 @@ export default function Actor() {
 											<div className="grid grid-cols-2 space-y-2">
 												<div className="flex flex-col">
 													<p className="text-sm text-soft-gray">Jenis:</p>
-													<p className="text-sm font-semibold">
+													<p className="text-sm font-semibold truncate">
 														{partner.category}
 													</p>
 												</div>
@@ -426,7 +434,9 @@ export default function Actor() {
 											</div>
 											<div className="flex flex-col">
 												<p className="text-sm text-soft-gray">Alamat:</p>
-												<p className="text-sm text-black">{partner.address}</p>
+												<p className="text-sm text-black truncate">
+													{partner.address}
+												</p>
 											</div>
 										</div>
 									</CustomCard>
