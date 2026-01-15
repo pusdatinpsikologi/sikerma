@@ -80,6 +80,10 @@ export default function CooperativeContract() {
 		return "/download-proposal";
 	};
 
+	const hasLongTitle = cooperative_contracts.some(
+		(contract) => contract.cooperation_name.length > 50,
+	);
+
 	return (
 		<div>
 			<MobileLayout>
@@ -404,11 +408,11 @@ export default function CooperativeContract() {
 									<Link
 										href={getLatesStatusContract(contract)}
 										key={contract.app_id}
-										className="w-full"
+										className="w-full flex"
 										prefetch="click"
 									>
-										<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
-											<div className="flex gap-10">
+										<CustomCard className="flex w-full h-full flex-col font-inter bg-transparent">
+											<div className="flex gap-10 mb-5">
 												<div>
 													<p className="text-[11px] opacity-50">
 														ID Pengajuan:
@@ -424,11 +428,16 @@ export default function CooperativeContract() {
 													</p>
 												</div>
 											</div>
-											<p className="text-lg font-medium truncate">
+
+											<p
+												className={`text-lg font-medium line-clamp-2 mb-5 ${
+													hasLongTitle && "min-h-[56px]"
+												}`}
+											>
 												{contract.cooperation_name}
 											</p>
 
-											<div className="flex flex-wrap gap-2">
+											<div className="flex flex-wrap gap-2 mb-5">
 												<CustomTag
 													classNames={`pr-8 w-[116px] ${getTagColorForContract(
 														contract.latest_status,
@@ -440,9 +449,9 @@ export default function CooperativeContract() {
 												</CustomTag>
 											</div>
 
-											<div className="flex justify-between border-t border-t-gray-smooth pt-2">
+											<div className="flex justify-between border-t border-t-gray-smooth pt-2 mt-auto">
 												<p className="text-[11px] opacity-50">
-													Tenggat:
+													Tenggat:{" "}
 													{formatDate(contract.finalization_deadline, {
 														dateStyle: "medium",
 													})}
@@ -700,7 +709,7 @@ export default function CooperativeContract() {
 								<Link
 									href={`/proposal-submission/${proposal.app_id}`}
 									key={proposal.app_id}
-									className="w-full flex" // Add 'flex' here
+									className="w-full flex"
 									prefetch="click"
 								>
 									<CustomCard className="flex w-full flex-col gap-5 bg-transparent font-inter flex-1">
@@ -829,11 +838,11 @@ export default function CooperativeContract() {
 								<Link
 									href={getLatesStatusContract(contract)}
 									key={contract.app_id}
-									className="w-full"
+									className="w-full flex"
 									prefetch="click"
 								>
-									<CustomCard className="flex w-full flex-col gap-2.5 font-inter bg-transparent">
-										<div className="flex gap-10">
+									<CustomCard className="flex w-full h-full flex-col font-inter bg-transparent">
+										<div className="flex gap-10 mb-5">
 											<div>
 												<p className="text-[11px] opacity-50">ID Pengajuan:</p>
 												<p className="text-xs font-semibold">{contract.code}</p>
@@ -845,11 +854,16 @@ export default function CooperativeContract() {
 												</p>
 											</div>
 										</div>
-										<p className="text-lg font-medium truncate">
+
+										<p
+											className={`text-lg font-medium line-clamp-2 mb-5 ${
+												hasLongTitle && "min-h-[56px]"
+											}`}
+										>
 											{contract.cooperation_name}
 										</p>
 
-										<div className="flex flex-wrap gap-2">
+										<div className="flex flex-wrap gap-2 mb-5">
 											<CustomTag
 												classNames={`pr-8 w-[116px] ${getTagColorForContract(
 													contract.latest_status,
@@ -861,7 +875,7 @@ export default function CooperativeContract() {
 											</CustomTag>
 										</div>
 
-										<div className="flex justify-between border-t border-t-gray-smooth pt-2">
+										<div className="flex justify-between border-t border-t-gray-smooth pt-2 mt-auto">
 											<p className="text-[11px] opacity-50">
 												Tenggat:{" "}
 												{formatDate(contract.finalization_deadline, {

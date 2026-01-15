@@ -42,7 +42,7 @@ import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityDetail() {
-	const { activity, auth, notifications } = usePage<SharedInterface>().props;
+	const { activity, auth } = usePage<SharedInterface>().props;
 	const [tab, setTab] = useState("detil");
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openFinishConfirmation, setOpenFinishConfirmation] = useState(false);
@@ -61,12 +61,7 @@ export default function ActivityDetail() {
 	const { data, setData, errors, post, transform } = useForm<ActivityForm>({
 		app_id: activity.app_id,
 		implementation_results: activity.implementation_results ?? "",
-		documents: [
-			{
-				app_id: uuidv4(),
-				file: undefined,
-			},
-		],
+		documents: [],
 		work_lists: activity.work_lists ?? [],
 	});
 	const userRole = auth.user?.roles[0].name;
@@ -339,12 +334,6 @@ export default function ActivityDetail() {
 											<p className="text-sm text-soft-gray">Mitra</p>
 											<p className="font-medium">{activity.partner_name}</p>
 										</div>
-										<div className="font-inter">
-											<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-											<p className="font-medium">
-												{activity.cooperation_scope}
-											</p>
-										</div>
 									</div>
 									<div>
 										<p className="text-sm text-soft-gray">Progress</p>
@@ -416,6 +405,12 @@ export default function ActivityDetail() {
 											</div>
 										</div>
 									</div>
+								</div>
+								<div className="font-inter">
+									<p className="text-sm text-soft-gray">Ruang Lingkup</p>
+									<p className="font-medium text-justify hyphens-auto break-words">
+										{activity.cooperation_scope}
+									</p>
 								</div>
 							</CustomCard>
 
@@ -590,7 +585,7 @@ export default function ActivityDetail() {
 														data={document.file}
 														disabled={userRole === "approver"}
 													/>
-													{index > 0 && (
+													{document.file && (
 														<button
 															type="button"
 															onClick={() => removeDocument(document.app_id)}
@@ -1230,7 +1225,7 @@ export default function ActivityDetail() {
 			</MobileLayout>
 
 			<DesktopLayout isUseDefaultNavigation={false}>
-				<div className="flex flex-col gap-5 px-[180px] py-10">
+				<div className="flex flex-col gap-5 px-[180px] pt-10 pb-20">
 					<div className="flex flex-col gap-8">
 						<div>
 							<button
@@ -1255,8 +1250,8 @@ export default function ActivityDetail() {
 						</p>
 					</div>
 
-					<div className="grid grid-cols-2 gap-x-[15px]">
-						<div className="space-y-4">
+					<div className="grid grid-cols-2 gap-x-[15px] items-stretch">
+						<div className="space-y-4 flex flex-col">
 							<div className="grid grid-cols-2">
 								<div>
 									<p className="text-xs text-soft-gray">ID Kegiatan</p>
@@ -1271,7 +1266,7 @@ export default function ActivityDetail() {
 									</p>
 								</div>
 							</div>
-							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[220px] max-h-[220px]">
+							<CustomCard className="space-y-4 bg-green-pale shadow-green-card flex-1">
 								<div className="flex justify-between">
 									<div className="space-y-1">
 										<p className="text-sm text-soft-gray">Nilai Kerja Sama</p>
@@ -1311,11 +1306,13 @@ export default function ActivityDetail() {
 								</div>
 								<div className="font-inter">
 									<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-									<p className="font-medium">{activity.cooperation_scope}</p>
+									<p className="font-medium text-justify hyphens-auto break-words">
+										{activity.cooperation_scope}
+									</p>
 								</div>
 							</CustomCard>
 						</div>
-						<div className="space-y-4">
+						<div className="space-y-4 flex flex-col">
 							<div className="flex justify-between">
 								<div>
 									<p className="text-xs text-soft-gray">Periode Kerja Sama</p>
@@ -1347,11 +1344,11 @@ export default function ActivityDetail() {
 									</CustomTag>
 								</div>
 							</div>
-							<CustomCard className="space-y-4 bg-green-pale shadow-green-card h-[220px] max-h-[220px]">
+							<CustomCard className="space-y-4 bg-green-pale shadow-green-card flex-1">
 								<div>
 									<p className="text-sm text-soft-gray">Progress</p>
 									<div>
-										<div className="flex w-full gap-2 border-b py-2">
+										<div className="flex w-full gap-2 border-b py-3">
 											<div className="my-auto">
 												{(activity.work_list_done / activity.work_list_total) *
 													100 ===
@@ -1373,7 +1370,7 @@ export default function ActivityDetail() {
 												<p className="font-medium">Pekerjaan</p>
 											</div>
 										</div>
-										<div className="flex w-full gap-2 border-b py-2">
+										<div className="flex w-full gap-2 border-b py-3">
 											<div className="my-auto">
 												{activity.status === "Selesai" ? (
 													<img
@@ -1393,7 +1390,7 @@ export default function ActivityDetail() {
 												<p className="font-medium">Laporan Kegiatan</p>
 											</div>
 										</div>
-										<div className="flex w-full gap-2 py-2">
+										<div className="flex w-full gap-2 py-3">
 											<div className="my-auto">
 												{activity.paymentTerms.find(
 													(payment) => payment.status === "Belum Lunas",
@@ -1588,7 +1585,7 @@ export default function ActivityDetail() {
 												}}
 												data={document.file}
 											/>
-											{index > 0 && (
+											{document.file && (
 												<button
 													type="button"
 													onClick={() => removeDocument(document.app_id)}

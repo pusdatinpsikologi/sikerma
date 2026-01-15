@@ -182,7 +182,9 @@ export default function CooperativeContractDetailInReview() {
 							<p className="font-quicksand font-bold text-meteorite">
 								Dokumen Kontrak
 							</p>
-							<div className="flex flex-wrap gap-2">
+							<div
+								className={`${user_role !== "approver" ? "flex justify-center items-center gap-2" : "flex flex-wrap gap-2"}`}
+							>
 								<CustomCard className="w-[31%] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
 									<div className="flex flex-col items-center justify-center gap-2">
 										<button
@@ -258,7 +260,7 @@ export default function CooperativeContractDetailInReview() {
 									<div className="flex flex-col items-center justify-center gap-2">
 										<a
 											download
-											href={`/private/draft-contract/${document.name}`}
+											href={`/private/draft-contract/${documentPreview.file_name}`}
 											rel="noreferrer"
 											className="flex flex-col items-center justify-center gap-2"
 										>
@@ -271,65 +273,68 @@ export default function CooperativeContractDetailInReview() {
 										</a>
 									</div>
 								</CustomCard>
-								<CustomCard className="w-[31%] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
-									<div className="flex flex-col items-center justify-center gap-2">
-										<Dialog open={open} onOpenChange={setOpen}>
-											<DialogTrigger asChild>
-												<button
-													type="button"
-													disabled={user_role !== "approver"}
-													className="flex flex-col items-center justify-center gap-2"
-												>
-													<img
-														src="/final-icon.svg"
-														alt="Final Icon"
-														className="h-8 w-8"
-													/>
-													<p className="text-xs text-meteorite">
-														Jadikan Versi Final
-													</p>
-												</button>
-											</DialogTrigger>
-											<DialogContent className="w-[350px] rounded-2xl border-none p-0 sm:max-w-[350px] [&>button]:hidden">
-												<DialogHeader className="hidden">
-													<DialogTitle />
-													<DialogDescription />
-												</DialogHeader>
-												<div className="flex flex-col items-center justify-center gap-4 px-[23px] py-[17px] font-inter">
-													<img
-														src="/circle-check.svg"
-														alt="Circle Check Icon"
-													/>
-													<div className="space-y-4 text-center">
-														<p className="font-medium">Finalisasi Dokumen</p>
-														<p className="text-sm">
-															Pastikan Anda memilih versi dokumen kontrak final
-															yang telah selesai ditandatangani oleh kedua pihak
+								{user_role === "approver" && (
+									<CustomCard className="w-[31%] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
+										<div className="flex flex-col items-center justify-center gap-2">
+											<Dialog open={open} onOpenChange={setOpen}>
+												<DialogTrigger asChild>
+													<button
+														type="button"
+														disabled={user_role !== "approver"}
+														className="flex flex-col items-center justify-center gap-2"
+													>
+														<img
+															src="/final-icon.svg"
+															alt="Final Icon"
+															className="h-8 w-8"
+														/>
+														<p className="text-xs text-meteorite">
+															Jadikan Versi Final
 														</p>
-														<div className="text-center font-medium text-meteorite">
-															<p>{documentPreview.file_name}</p>
-															<p>({documentPreview.version_name})</p>
+													</button>
+												</DialogTrigger>
+												<DialogContent className="w-[350px] rounded-2xl border-none p-0 sm:max-w-[350px] [&>button]:hidden">
+													<DialogHeader className="hidden">
+														<DialogTitle />
+														<DialogDescription />
+													</DialogHeader>
+													<div className="flex flex-col items-center justify-center gap-4 px-[23px] py-[17px] font-inter">
+														<img
+															src="/circle-check.svg"
+															alt="Circle Check Icon"
+														/>
+														<div className="space-y-4 text-center">
+															<p className="font-medium">Finalisasi Dokumen</p>
+															<p className="text-sm">
+																Pastikan Anda memilih versi dokumen kontrak
+																final yang telah selesai ditandatangani oleh
+																kedua pihak
+															</p>
+															<div className="text-center font-medium text-meteorite">
+																<p>{documentPreview.file_name}</p>
+																<p>({documentPreview.version_name})</p>
+															</div>
+														</div>
+														<div className="flex w-full items-center justify-center gap-4 pt-4">
+															<CustomButton
+																text="Tidak"
+																variant={"primary_ui"}
+																onClick={() => setOpen(false)}
+																className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+															/>
+															<CustomButton
+																text="Ya, Finalisasi"
+																variant={"primary_ui"}
+																onClick={setToFinalDocument}
+																className="bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
+															/>
 														</div>
 													</div>
-													<div className="flex w-full items-center justify-center gap-4 pt-4">
-														<CustomButton
-															text="Tidak"
-															variant={"primary_ui"}
-															onClick={() => setOpen(false)}
-															className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-														/>
-														<CustomButton
-															text="Ya, Finalisasi"
-															variant={"primary_ui"}
-															onClick={setToFinalDocument}
-															className="bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
-														/>
-													</div>
-												</div>
-											</DialogContent>
-										</Dialog>
-									</div>
-								</CustomCard>
+												</DialogContent>
+											</Dialog>
+										</div>
+									</CustomCard>
+								)}
 							</div>
 						</div>
 
@@ -563,7 +568,7 @@ export default function CooperativeContractDetailInReview() {
 									<div className="flex flex-col items-center justify-center gap-2">
 										<a
 											download
-											href={`/private/draft-contract/${document.name}`}
+											href={`/private/draft-contract/${documentPreview.file_name}`}
 											rel="noreferrer"
 											className="flex flex-col items-center justify-center gap-2"
 										>
@@ -576,65 +581,68 @@ export default function CooperativeContractDetailInReview() {
 										</a>
 									</div>
 								</CustomCard>
-								<CustomCard className="w-[165px] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
-									<div className="flex flex-col items-center justify-center gap-2">
-										<Dialog open={open} onOpenChange={setOpen}>
-											<DialogTrigger asChild>
-												<button
-													type="button"
-													disabled={user_role !== "approver"}
-													className="flex flex-col items-center justify-center gap-2"
-												>
-													<img
-														src="/final-icon.svg"
-														alt="Final Icon"
-														className="h-8 w-8"
-													/>
-													<p className="text-xs text-meteorite">
-														Jadikan Versi Final
-													</p>
-												</button>
-											</DialogTrigger>
-											<DialogContent className="w-[350px] rounded-2xl border-none p-0 sm:max-w-[350px] [&>button]:hidden">
-												<DialogHeader className="hidden">
-													<DialogTitle />
-													<DialogDescription />
-												</DialogHeader>
-												<div className="flex flex-col items-center justify-center gap-4 px-[23px] py-[17px] font-inter">
-													<img
-														src="/circle-check.svg"
-														alt="Circle Check Icon"
-													/>
-													<div className="space-y-4 text-center">
-														<p className="font-medium">Finalisasi Dokumen</p>
-														<p className="text-sm">
-															Pastikan Anda memilih versi dokumen kontrak final
-															yang telah selesai ditandatangani oleh kedua pihak
+								{user_role === "approver" && (
+									<CustomCard className="w-[165px] border border-dallas-green-hover-border bg-dallas-green-hover-lite p-[15px] shadow-none">
+										<div className="flex flex-col items-center justify-center gap-2">
+											<Dialog open={open} onOpenChange={setOpen}>
+												<DialogTrigger asChild>
+													<button
+														type="button"
+														disabled={user_role !== "approver"}
+														className="flex flex-col items-center justify-center gap-2"
+													>
+														<img
+															src="/final-icon.svg"
+															alt="Final Icon"
+															className="h-8 w-8"
+														/>
+														<p className="text-xs text-meteorite">
+															Jadikan Versi Final
 														</p>
-														<div className="text-center font-medium text-meteorite">
-															<p>{documentPreview.file_name}</p>
-															<p>({documentPreview.version_name})</p>
+													</button>
+												</DialogTrigger>
+												<DialogContent className="w-[350px] rounded-2xl border-none p-0 sm:max-w-[350px] [&>button]:hidden">
+													<DialogHeader className="hidden">
+														<DialogTitle />
+														<DialogDescription />
+													</DialogHeader>
+													<div className="flex flex-col items-center justify-center gap-4 px-[23px] py-[17px] font-inter">
+														<img
+															src="/circle-check.svg"
+															alt="Circle Check Icon"
+														/>
+														<div className="space-y-4 text-center">
+															<p className="font-medium">Finalisasi Dokumen</p>
+															<p className="text-sm">
+																Pastikan Anda memilih versi dokumen kontrak
+																final yang telah selesai ditandatangani oleh
+																kedua pihak
+															</p>
+															<div className="text-center font-medium text-meteorite">
+																<p>{documentPreview.file_name}</p>
+																<p>({documentPreview.version_name})</p>
+															</div>
+														</div>
+														<div className="flex w-full items-center justify-center gap-4 pt-4">
+															<CustomButton
+																text="Tidak"
+																variant={"primary_ui"}
+																onClick={() => setOpen(false)}
+																className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+															/>
+															<CustomButton
+																text="Ya, Finalisasi"
+																variant={"primary_ui"}
+																onClick={setToFinalDocument}
+																className="bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
+															/>
 														</div>
 													</div>
-													<div className="flex w-full items-center justify-center gap-4 pt-4">
-														<CustomButton
-															text="Tidak"
-															variant={"primary_ui"}
-															onClick={() => setOpen(false)}
-															className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-														/>
-														<CustomButton
-															text="Ya, Finalisasi"
-															variant={"primary_ui"}
-															onClick={setToFinalDocument}
-															className="bg-dallas-green-hover text-white hover:bg-dallas-green-hover"
-														/>
-													</div>
-												</div>
-											</DialogContent>
-										</Dialog>
-									</div>
-								</CustomCard>
+												</DialogContent>
+											</Dialog>
+										</div>
+									</CustomCard>
+								)}
 							</div>
 							<p className="font-quicksand font-bold text-meteorite">
 								Dokumen Kontrak
