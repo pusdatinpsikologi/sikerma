@@ -29,11 +29,19 @@ export default function Activities() {
 	}, 300);
 
 	const getTagColor = (status: string) => {
-		if (status === "Belum Dimulai" || status === "Belum Lunas") {
+		if (
+			status === "Belum Dimulai" ||
+			status === "Belum Lunas" ||
+			status === "Terlambat"
+		) {
 			return "bg-smoke-gray text-soft-gray";
 		}
 		if (status === "Selesai" || status === "Lunas") {
 			return "bg-lime-green text-white";
+		}
+
+		if (status === "Berlangsung") {
+			return "bg-tight-blue text-white";
 		}
 	};
 

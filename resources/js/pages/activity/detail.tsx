@@ -1065,6 +1065,12 @@ export default function ActivityDetail() {
 								<div className="space-y-4">
 									<FormSection name="Term Pembayaran" className="px-0" />
 
+									{activity.paymentTerms.length === 0 && (
+										<p className="text-center py-4 text-soft-gray">
+											Tidak ada Term Pembayaran
+										</p>
+									)}
+
 									{activity.paymentTerms?.map((paymentTerm) => (
 										<CustomCard key={paymentTerm.app_id}>
 											<div
