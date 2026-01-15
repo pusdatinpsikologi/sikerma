@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\Activity;
+use Carbon\Carbon;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class ChangeActivityStatusToLate implements ShouldQueue
+{
+    use Queueable;
+
+    /**
+     * Create a new job instance.
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        DB::transaction(function () {
+            $today = Carbon::today('Asia/Jakarta')->toDateString();
+            $outdatedActivity = Activity::where('status', 'Berlangsung')
+                ->whereRaw(
+                    "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
+                    [$today]
+                )
+                ->get()
+                ->all();
+
+            if (!empty($outdatedActivity)) {
+                foreach ($outdatedActivity as $activity) {
+                    $activity->update(['status' => 'Terlambat', 'updated_by' => 'system']);
+                    Log::info('Activity was late!');
+                }
+            }
+        });
+    }
+}

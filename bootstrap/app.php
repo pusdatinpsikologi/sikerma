@@ -4,6 +4,8 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HandleKeycloakRefreshToken;
 use App\Jobs\CanceledProposalAutomatically;
+use App\Jobs\ChangeActivityStatusToLate;
+use App\Jobs\ChangeActivityStatusToOngoing;
 use App\Jobs\SendActivityDeadline;
 use App\Jobs\SendActivityDeadlineAfter;
 use App\Jobs\SendContractDeadline;
@@ -68,8 +70,15 @@ return Application::configure(basePath: dirname(__DIR__))
         // send email notification for payment deadline H-3, H-2, H-1, H
         $schedule->job(new SendPaymentDeadline())->daily();
 
+        //  change activity status to be ongoing
+        $schedule->job(new ChangeActivityStatusToOngoing())->daily();
+
+        // change activity status to be late
+        $schedule->job(new ChangeActivityStatusToLate())->daily();
+
         // send email notification for payment deadline H++
         $schedule->job(new SendPaymentDeadlineAfter())->daily();
+
         // send email notification for payment deadline H++ weekly
         $schedule->job(new SendPaymentDeadlineAfter())->weekly();
     })
