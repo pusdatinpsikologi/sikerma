@@ -565,18 +565,31 @@ export default function ActivityDetail() {
 									</FormSection>
 
 									<CustomCard className="space-y-4">
-										<CustomTextarea
-											labelID="implementation-result"
-											inputID="implementation-result"
-											labelName="Hasil Pelaksanaan"
-											onChangeInput={(e) =>
-												setData("implementation_results", e.target.value)
-											}
-											disabled={
-												activity.status === "Selesai" || userRole === "approver"
-											}
-											defaultValue={data.implementation_results}
-										/>
+										{activity.status === "Belum Dimulai" ||
+										activity.status === "Berlangsung" ? (
+											<CustomTextarea
+												labelID="implementation-result"
+												inputID="implementation-result"
+												labelName="Hasil Pelaksanaan"
+												onChangeInput={(e) =>
+													setData("implementation_results", e.target.value)
+												}
+												disabled={userRole === "approver"}
+											/>
+										) : (
+											<>
+												<label
+													htmlFor="implementation-result-label"
+													className="text-xs text-soft-gray"
+												>
+													Hasil Pelaksanaan
+												</label>
+												<p className=" text-soft-gray text-sm">
+													{data.implementation_results}
+												</p>
+											</>
+										)}
+
 										{activity.status !== "Selesai" &&
 											data.documents.map((document, index) => (
 												<div key={document.app_id} className="flex gap-4">
@@ -609,16 +622,22 @@ export default function ActivityDetail() {
 											<div className="space-y-3">
 												{activity.documents.map((document) => (
 													<div key={document.app_id}>
-														<CustomFilePreview>
-															<div>
-																<p className="text-sm text-soft-gray">
-																	Dokumen Kegiatan
-																</p>
-																<p className="text-sm text-meteorite">
-																	{document.name}
-																</p>
-															</div>
-														</CustomFilePreview>
+														<a
+															target="_blank"
+															href={`/private/activity-document/${document.name}`}
+															rel="noreferrer"
+														>
+															<CustomFilePreview>
+																<div>
+																	<p className="text-sm text-soft-gray">
+																		Dokumen Kegiatan
+																	</p>
+																	<p className="text-sm text-meteorite">
+																		{document.name}
+																	</p>
+																</div>
+															</CustomFilePreview>
+														</a>
 													</div>
 												))}
 											</div>
@@ -787,13 +806,19 @@ export default function ActivityDetail() {
 																<div className="space-y-3">
 																	{workItem.attachments.map((attachment) => (
 																		<div key={attachment.app_id}>
-																			<CustomFilePreview>
-																				<div>
-																					<p className="text-sm text-meteorite">
-																						{attachment.name}
-																					</p>
-																				</div>
-																			</CustomFilePreview>
+																			<a
+																				target="_blank"
+																				href={`/private/activity-work-attachment/${attachment.name}`}
+																				rel="noreferrer"
+																			>
+																				<CustomFilePreview>
+																					<div>
+																						<p className="text-sm text-meteorite">
+																							{attachment.name}
+																						</p>
+																					</div>
+																				</CustomFilePreview>
+																			</a>
 																		</div>
 																	))}
 																</div>
@@ -1614,18 +1639,31 @@ export default function ActivityDetail() {
 										</div>
 									</a>
 								</FormSection>
-								<CustomTextarea
-									labelID="implementation-result"
-									inputID="implementation-result"
-									labelName="Hasil Pelaksanaan"
-									onChangeInput={(e) =>
-										setData("implementation_results", e.target.value)
-									}
-									disabled={
-										activity.status === "Selesai" || userRole === "approver"
-									}
-									defaultValue={data.implementation_results}
-								/>
+								{activity.status === "Belum Dimulai" ||
+								activity.status === "Berlangsung" ? (
+									<CustomTextarea
+										labelID="implementation-result"
+										inputID="implementation-result"
+										labelName="Hasil Pelaksanaan"
+										onChangeInput={(e) =>
+											setData("implementation_results", e.target.value)
+										}
+										disabled={userRole === "approver"}
+									/>
+								) : (
+									<>
+										<label
+											htmlFor="implementation-result-label"
+											className="text-xs text-soft-gray"
+										>
+											Hasil Pelaksanaan
+										</label>
+										<p className=" text-soft-gray text-sm">
+											{data.implementation_results}
+										</p>
+									</>
+								)}
+
 								{activity.status !== "Selesai" &&
 									data.documents.map((document, index) => (
 										<div key={document.app_id} className="flex gap-4">
@@ -1657,16 +1695,22 @@ export default function ActivityDetail() {
 									<div className="space-y-3">
 										{activity.documents.map((document) => (
 											<div key={document.app_id}>
-												<CustomFilePreview>
-													<div>
-														<p className="text-sm text-soft-gray">
-															Dokumen Kegiatan
-														</p>
-														<p className="text-sm text-meteorite">
-															{document.name}
-														</p>
-													</div>
-												</CustomFilePreview>
+												<a
+													target="_blank"
+													href={`/private/activity-document/${document.name}`}
+													rel="noreferrer"
+												>
+													<CustomFilePreview>
+														<div>
+															<p className="text-sm text-soft-gray">
+																Dokumen Kegiatan
+															</p>
+															<p className="text-sm text-meteorite">
+																{document.name}
+															</p>
+														</div>
+													</CustomFilePreview>
+												</a>
 											</div>
 										))}
 									</div>
@@ -1834,13 +1878,19 @@ export default function ActivityDetail() {
 															<div className="space-y-3">
 																{workItem.attachments.map((attachment) => (
 																	<div key={attachment.app_id}>
-																		<CustomFilePreview>
-																			<div>
-																				<p className="text-sm text-meteorite">
-																					{attachment.name}
-																				</p>
-																			</div>
-																		</CustomFilePreview>
+																		<a
+																			target="_blank"
+																			href={`/private/activity-work-attachment/${attachment.name}`}
+																			rel="noreferrer"
+																		>
+																			<CustomFilePreview>
+																				<div>
+																					<p className="text-sm text-meteorite">
+																						{attachment.name}
+																					</p>
+																				</div>
+																			</CustomFilePreview>
+																		</a>
 																	</div>
 																))}
 															</div>

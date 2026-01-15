@@ -172,14 +172,21 @@ export default function ActivityEvaluationDetail() {
 									<div className="space-y-6">
 										<FormSection name="Laporan Kegiatan" className="px-0" />
 										{activity_evaluation.documents.map((activity) => (
-											<CustomFilePreview key={activity.app_id}>
-												<div className="flex flex-col">
-													<p className="text-xs text-soft-gray">
-														Dokumen Laporan
-													</p>
-													<p>{activity.name}</p>
-												</div>
-											</CustomFilePreview>
+											<a
+												key={activity.app_id}
+												target="_blank"
+												href={`/private/activity-document/${activity.name}`}
+												rel="noreferrer"
+											>
+												<CustomFilePreview>
+													<div className="flex flex-col">
+														<p className="text-xs text-soft-gray">
+															Dokumen Laporan
+														</p>
+														<p>{activity.name}</p>
+													</div>
+												</CustomFilePreview>
+											</a>
 										))}
 									</div>
 									<div className="space-y-6">
@@ -475,12 +482,16 @@ export default function ActivityEvaluationDetail() {
 															</div>
 														</div>
 														{work.attachments?.map((attachment) => (
-															<CustomFilePreview
-																classNames="w-full"
+															<a
+																target="_blank"
+																href={`/private/activity-work-attachment/${attachment.name}`}
+																rel="noreferrer"
 																key={attachment.app_id}
 															>
-																<p>{attachment.name}</p>
-															</CustomFilePreview>
+																<CustomFilePreview classNames="w-full">
+																	<p>{attachment.name}</p>
+																</CustomFilePreview>
+															</a>
 														))}
 													</AccordionContent>
 												</AccordionItem>
