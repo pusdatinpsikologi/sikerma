@@ -43,13 +43,13 @@ export default function ActivityEvaluationResult() {
 			</MobileLayout>
 			<DesktopLayout>
 				<div className="flex flex-col gap-8 px-[180px] py-10 pb-44">
-					<div>
+					<div className="w-[750px]">
 						<CustomBreadcrumbDesktop
 							text="Daftar Evaluasi"
 							className="text-blue-process"
 							href="/activity-evaluation?tab=hasil"
 						/>
-						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
 							{activity_evaluation_result.name}
 						</p>
 					</div>

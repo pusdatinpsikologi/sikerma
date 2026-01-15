@@ -51,13 +51,13 @@ export default function ActorDetail() {
 			</MobileLayout>
 			<DesktopLayout>
 				<div className="flex flex-col gap-8 px-[180px] py-10">
-					<div>
+					<div className="w-[750px]">
 						<CustomBreadcrumbDesktop
 							text="Daftar Staff"
 							className="text-blue-process"
 							href="/user"
 						/>
-						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
 							{user_detail.name}
 						</p>
 					</div>

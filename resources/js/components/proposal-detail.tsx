@@ -155,7 +155,7 @@ export default function ProposalDetail({
 						<div className="space-y-4">
 							<div>
 								<p className="text-sm text-soft-gray">Kerja Sama</p>
-								<p className="border-b border-blue-mist pb-2 text-lg font-medium text-blue-process">
+								<p className="border-b border-blue-mist pb-2 text-lg font-medium text-blue-process text-justify hyphens-auto break-words">
 									{proposal.cooperation_name}
 								</p>
 							</div>

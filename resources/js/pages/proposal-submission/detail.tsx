@@ -170,13 +170,13 @@ export default function ProposalSubmissionDetail() {
 
 			<DesktopLayout>
 				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-40">
-					<div>
+					<div className="w-[750px]">
 						<CustomBreadcrumbDesktop
 							text="Kerja Sama"
 							className="text-blue-process"
 							href="/cooperative-contract"
 						/>
-						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
 							{proposal_submission.cooperation_name}
 						</p>
 					</div>
@@ -222,7 +222,7 @@ export default function ProposalSubmissionDetail() {
 								<div className="space-y-4">
 									<div>
 										<p className="text-sm text-soft-gray">Kerja Sama</p>
-										<p className="border-b border-blue-mist pb-2 text-lg font-medium text-blue-process">
+										<p className="border-b border-blue-mist pb-2 text-lg font-medium text-blue-process text-justify hyphens-auto break-words">
 											{proposal_submission.cooperation_name}
 										</p>
 									</div>

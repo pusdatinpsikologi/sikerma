@@ -475,13 +475,13 @@ export default function CooperativeContractDetailInReview() {
 
 			<DesktopLayout>
 				<div className="flex flex-col gap-8 px-[180px] pt-10 pb-32">
-					<div>
+					<div className="w-[750px]">
 						<CustomBreadcrumbDesktop
 							text="Kerja Sama"
 							className="text-blue-process"
 							href="/cooperative-contract?tab=kontrak"
 						/>
-						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
 							{cooperative_contract_review.cooperation_name}
 						</p>
 					</div>
