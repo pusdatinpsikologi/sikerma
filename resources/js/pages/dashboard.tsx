@@ -106,31 +106,50 @@ export default function Dashboard() {
 									href={`/proposal-submission/${proposal.app_id}`}
 									key={proposal.app_id}
 									className="w-full flex"
+									prefetch="click"
 								>
-									<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
-										<div className="flex justify-between">
-											<p className="text-[11px] opacity-50">
-												Submit:
-												{formatDate(proposal.created_at, {
-													dateStyle: "medium",
-												})}
-											</p>
-											<p className="text-[11px] opacity-50">
-												Tenggat:{" "}
-												{formatDate(proposal.submission_response_deadline, {
-													dateStyle: "medium",
-												})}
-											</p>
+									<CustomCard className="flex w-full flex-col gap-5 bg-transparent font-inter flex-1">
+										<div className="grid grid-cols-4">
+											<div className="text-[11px]">
+												<p className="opacity-50">Submit:</p>
+												<p className="text-soft-gray font-semibold">
+													{formatDate(proposal.created_at, {
+														dateStyle: "medium",
+													})}
+												</p>
+											</div>
+											<div className="text-[11px]">
+												<p className="opacity-50">Tenggat:</p>
+												<p className="text-soft-gray font-semibold">
+													{formatDate(proposal.submission_response_deadline, {
+														dateStyle: "medium",
+													})}
+												</p>
+											</div>
+											<div className="text-[11px]">
+												<p className="text-[11px] opacity-50">Kategori:</p>
+												<p className="text-soft-gray font-semibold">
+													{proposal.cooperation_area}
+												</p>
+											</div>
+											<div className="text-[11px]">
+												<p className="text-[11px] opacity-50">Inisiator:</p>
+												<p className="text-soft-gray font-semibold truncate">
+													{proposal.initiator}
+												</p>
+											</div>
 										</div>
-										<p className="text-lg font-medium">
+
+										<p className="text-lg font-medium line-clamp-2">
 											{proposal.cooperation_name}
 										</p>
 
-										<div className="flex flex-wrap gap-2">
+										{/* Add mt-auto here to push tags to bottom */}
+										<div className="grid grid-cols-3 gap-2 mt-auto">
 											{/* Status: Menunggu Persetujuan */}
 											{proposal.latest_status === "Menunggu Persetujuan" && (
 												<CustomTag
-													classNames={`pr-8 uppercase ${getTagColorForProposal(
+													classNames={`pr-8  ${getTagColorForProposal(
 														"Menunggu Persetujuan",
 													)}`}
 												>
@@ -162,7 +181,7 @@ export default function Dashboard() {
 													"Revisi",
 												)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
 											>
-												<div className="flex justify-between gap-4">
+												<div className="flex justify-between">
 													<div className="my-auto">
 														<p className="text-xs font-bold uppercase">
 															revisi
@@ -174,9 +193,10 @@ export default function Dashboard() {
 													</p>
 												</div>
 											</CustomTag>
+
 											{/* Status: Disetujui or Ditolak */}
 											<CustomTag
-												classNames={`pr-8 uppercase ${getTagColorForProposal(
+												classNames={`pr-8  ${getTagColorForProposal(
 													proposal.latest_status,
 												)} ${proposal.latest_status === "Disetujui" || proposal.latest_status === "Ditolak" ? "block" : "hidden"}`}
 											>
@@ -527,41 +547,64 @@ export default function Dashboard() {
 											<Link
 												href={`/proposal-submission/${proposal.app_id}`}
 												key={proposal.app_id}
-												className="w-full"
+												className="w-full flex"
+												prefetch="click"
 											>
-												<CustomCard className="flex w-full flex-col gap-2.5 font-inter">
-													<div className="flex justify-between">
-														<p className="text-[11px] opacity-50">
-															Submit:
-															{formatDate(proposal.created_at, {
-																dateStyle: "medium",
-															})}
-														</p>
-														<p className="text-[11px] opacity-50">
-															Tenggat:{" "}
-															{formatDate(
-																proposal.submission_response_deadline,
-																{
+												<CustomCard className="flex w-full flex-col gap-5 bg-transparent font-inter flex-1">
+													<div className="grid grid-cols-4">
+														<div className="text-[11px]">
+															<p className="opacity-50">Submit:</p>
+															<p className="text-soft-gray font-semibold">
+																{formatDate(proposal.created_at, {
 																	dateStyle: "medium",
-																},
-															)}
-														</p>
+																})}
+															</p>
+														</div>
+														<div className="text-[11px]">
+															<p className="opacity-50">Tenggat:</p>
+															<p className="text-soft-gray font-semibold">
+																{formatDate(
+																	proposal.submission_response_deadline,
+																	{
+																		dateStyle: "medium",
+																	},
+																)}
+															</p>
+														</div>
+														<div className="text-[11px]">
+															<p className="text-[11px] opacity-50">
+																Kategori:
+															</p>
+															<p className="text-soft-gray font-semibold truncate">
+																{proposal.cooperation_area}
+															</p>
+														</div>
+														<div className="text-[11px]">
+															<p className="text-[11px] opacity-50">
+																Inisiator:
+															</p>
+															<p className="text-soft-gray font-semibold truncate">
+																{proposal.initiator}
+															</p>
+														</div>
 													</div>
-													<p className="text-lg font-medium">
+
+													<p className="text-lg font-medium line-clamp-2">
 														{proposal.cooperation_name}
 													</p>
 
-													<div className="flex flex-wrap gap-2">
+													{/* Add mt-auto here to push tags to bottom */}
+													<div className="grid grid-cols-3 gap-2 mt-auto">
 														{/* Status: Menunggu Persetujuan */}
 														{proposal.latest_status ===
 															"Menunggu Persetujuan" && (
 															<CustomTag
-																classNames={`pr-8 uppercase ${getTagColorForProposal(
+																classNames={`pr-8  ${getTagColorForProposal(
 																	"Menunggu Persetujuan",
 																)}`}
 															>
 																<div className="py-1">
-																	<p className="text-[11px] font-bold uppercase">
+																	<p className="text-xs font-bold uppercase">
 																		menunggu
 																	</p>
 																</div>
@@ -575,7 +618,7 @@ export default function Dashboard() {
 																)}`}
 															>
 																<div className="py-1">
-																	<p className="text-[11px] font-bold uppercase">
+																	<p className="text-xs font-bold uppercase">
 																		dibatalkan
 																	</p>
 																</div>
@@ -588,9 +631,9 @@ export default function Dashboard() {
 																"Revisi",
 															)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
 														>
-															<div className="flex justify-between gap-4">
+															<div className="flex justify-between">
 																<div className="my-auto">
-																	<p className="text-[11px] font-bold uppercase">
+																	<p className="text-xs font-bold uppercase">
 																		revisi
 																	</p>
 																</div>
@@ -600,14 +643,15 @@ export default function Dashboard() {
 																</p>
 															</div>
 														</CustomTag>
+
 														{/* Status: Disetujui or Ditolak */}
 														<CustomTag
-															classNames={`pr-8 uppercase ${getTagColorForProposal(
+															classNames={`pr-8  ${getTagColorForProposal(
 																proposal.latest_status,
 															)} ${proposal.latest_status === "Disetujui" || proposal.latest_status === "Ditolak" ? "block" : "hidden"}`}
 														>
 															<div className="py-1">
-																<p className="text-[11px] font-bold uppercase">
+																<p className="text-xs font-bold uppercase">
 																	{proposal.latest_status}
 																</p>
 															</div>

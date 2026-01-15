@@ -55,6 +55,8 @@ export default function ActivityDetail() {
 	>();
 	const [openWorkAttachment, setOpenWorkAttachment] = useState(false);
 	const [openPaymentConfirmation, setOpenPaymentConfirmation] = useState(false);
+	const [openActivityReportConfirmation, setOpenActivityReportConfirmation] =
+		useState(false);
 	const [openWorkItemRemoveConfirmation, setOpenWorkItemRemoveConfirmation] =
 		useState(false);
 
@@ -193,6 +195,13 @@ export default function ActivityDetail() {
 
 	function finishActivity(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
+
+		if (data.implementation_results === "" || data.documents.length === 0) {
+			setOpenFinishConfirmation(false);
+			setOpenActivityReportConfirmation(true);
+			return;
+		}
+
 		const notCompletePayment = activity.paymentTerms.find(
 			(payment) => payment.status === "Belum Lunas",
 		);
@@ -967,6 +976,46 @@ export default function ActivityDetail() {
 										</DialogContent>
 									</Dialog>
 
+									{/*  ==================== NOT COMPLETE REPORT ACTIVITY CONFIRMATION DIALOG ====================  */}
+									<Dialog
+										open={openActivityReportConfirmation}
+										onOpenChange={setOpenActivityReportConfirmation}
+									>
+										<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+											<DialogHeader hidden>
+												<DialogTitle hidden />
+												<DialogDescription hidden />
+											</DialogHeader>
+											<div className="space-y-8">
+												<div className="flex flex-col items-center justify-center">
+													<img
+														src="/warning-dialog.svg"
+														alt="Warning Confirmation Icon"
+													/>
+													<div className="space-y-3">
+														<p className="text-center font-medium text-meteorite">
+															Laporan Kegiatan
+														</p>
+														<p className="text-center text-sm text-meteorite">
+															Laporan Kegiatan belum lengkap, harap lengkapi
+														</p>
+													</div>
+												</div>
+
+												<CustomButton
+													text="Cek Kembali"
+													variant="primary_ui"
+													type="button"
+													className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+													onClick={() => {
+														setOpenActivityReportConfirmation(false);
+														setOpenFinishConfirmation(false);
+													}}
+												/>
+											</div>
+										</DialogContent>
+									</Dialog>
+
 									{/*  ==================== NOT COMPLETE PAYMENT CONFIRMATION DIALOG ====================  */}
 									<Dialog
 										open={openPaymentConfirmation}
@@ -1002,7 +1051,7 @@ export default function ActivityDetail() {
 														className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
 														onClick={() => {
 															setOpenPaymentConfirmation(false);
-															setOpenFinishConfirmation(true);
+															setOpenFinishConfirmation(false);
 														}}
 													/>
 												</div>
@@ -1566,7 +1615,9 @@ export default function ActivityDetail() {
 									onChangeInput={(e) =>
 										setData("implementation_results", e.target.value)
 									}
-									disabled={activity.status === "Selesai"}
+									disabled={
+										activity.status === "Selesai" || userRole === "approver"
+									}
 									defaultValue={data.implementation_results}
 								/>
 								{activity.status !== "Selesai" &&
@@ -1621,6 +1672,7 @@ export default function ActivityDetail() {
 											variant={"outline_ui"}
 											className="w-fit"
 											onClick={addDocument}
+											disabled={userRole === "approver"}
 										/>
 									</div>
 								)}
@@ -1634,7 +1686,11 @@ export default function ActivityDetail() {
 								>
 									{activity.status !== "Selesai" && (
 										<div className="my-auto flex gap-4">
-											<button type="button" onClick={() => setWorkInput(true)}>
+											<button
+												type="button"
+												onClick={() => setWorkInput(true)}
+												disabled={userRole === "approver"}
+											>
 												<p className="text-sm font-medium text-blue-process">
 													+ Tambah Pekerjaan
 												</p>
@@ -1802,7 +1858,8 @@ export default function ActivityDetail() {
 									</div>
 								))}
 
-								{activity.work_lists.length > 0 &&
+								{userRole !== "approver" &&
+									activity.work_lists.length > 0 &&
 									activity.status !== "Selesai" && (
 										<CustomButton
 											text="Selesaikan Kegiatan"
@@ -1945,7 +2002,11 @@ export default function ActivityDetail() {
 														variant="primary_ui"
 														type="button"
 														className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-														onClick={() => setOpenFinishConfirmation(false)}
+														onClick={() => {
+															setOpenActivityReportConfirmation(false);
+															setOpenPaymentConfirmation(false);
+															setOpenFinishConfirmation(false);
+														}}
 													/>
 													<CustomButton
 														text="Ya, Selesaikan"
@@ -1959,49 +2020,6 @@ export default function ActivityDetail() {
 										</form>
 									</DialogContent>
 								</Dialog>
-
-								{/*  ==================== NOT COMPLETE PAYMENT CONFIRMATION DIALOG ====================  */}
-								<Dialog
-									open={openPaymentConfirmation}
-									onOpenChange={setOpenPaymentConfirmation}
-								>
-									<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
-										<DialogHeader hidden>
-											<DialogTitle hidden />
-											<DialogDescription hidden />
-										</DialogHeader>
-										<form onSubmit={finishActivity} id="finish-activity">
-											<div className="space-y-8">
-												<div className="flex flex-col items-center justify-center">
-													<img
-														src="/warning-dialog.svg"
-														alt="Warning Confirmation Icon"
-													/>
-													<div className="space-y-3">
-														<p className="text-center font-medium text-meteorite">
-															Pembayaran
-														</p>
-														<p className="text-center text-sm text-meteorite">
-															Pembayaran belum lunas, harap selesaikan
-															pembayaran untuk menyelesaikan kegiatan.
-														</p>
-													</div>
-												</div>
-
-												<CustomButton
-													text="Cek Kembali"
-													variant="primary_ui"
-													type="button"
-													className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
-													onClick={() => {
-														setOpenPaymentConfirmation(false);
-														setOpenFinishConfirmation(true);
-													}}
-												/>
-											</div>
-										</form>
-									</DialogContent>
-								</Dialog>
 							</CustomCard>
 						</div>
 					)}
@@ -2009,6 +2027,12 @@ export default function ActivityDetail() {
 					{tab === "pembayaran" && (
 						<CustomCard className="space-y-4">
 							<FormSection name="Term Pembayaran" className="px-0" />
+
+							{activity.paymentTerms.length === 0 && (
+								<p className="text-center py-4 text-soft-gray">
+									Tidak ada Term Pembayaran
+								</p>
+							)}
 
 							<div className="grid grid-cols-2 gap-x-[25px]">
 								{activity.paymentTerms?.map((paymentTerm) => (
