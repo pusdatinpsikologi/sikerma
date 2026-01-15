@@ -57,37 +57,38 @@ export default function CooperativeContractDetailInFinalization() {
 		},
 	);
 
-	const { data, setData, errors, post, reset } = useForm<FinalizedContract>({
-		app_id: cooperative_contract_final.app_id,
-		code: cooperative_contract_final.code,
-		initiator_name: cooperative_contract_final.initiator_name,
-		initiator_email: cooperative_contract_final.initiator_email,
-		implementer: cooperative_contract_final.implementer,
-		pic_implementer: cooperative_contract_final.pic_implementer,
-		cooperation_name: cooperative_contract_final.cooperation_name,
-		partner_name: cooperative_contract_final.partner_name,
-		final_document_version: cooperative_contract_final.final_document_version,
-		reference_number: cooperative_contract_final.reference_number,
-		cooperation_period_in_numeric:
-			cooperative_contract_final.cooperation_period_in_numeric,
-		cooperation_period_in_text:
-			cooperative_contract_final.cooperation_period_in_text,
-		start_contract: startDateWithTimezone,
-		end_contract: endDateWithTimezone,
-		undersigned_parties_from_university:
-			cooperative_contract_final.undersigned_parties_from_university,
-		university_position: cooperative_contract_final.university_position,
-		undersigned_parties_from_partner:
-			cooperative_contract_final.undersigned_parties_from_partner,
-		partner_position: cooperative_contract_final.partner_position,
-		partners: cooperative_contract_final.partners,
-		fund_type: cooperative_contract_final.fund_type,
-		cooperation_value: cooperative_contract_final.cooperation_value,
-		payment_terms: mappedPaymentTerms,
-		latest_status: cooperative_contract_final.latest_status,
-		documents: cooperative_contract_final.documents,
-		finalization_deadline: cooperative_contract_final.finalization_deadline,
-	});
+	const { data, setData, errors, post, reset, processing } =
+		useForm<FinalizedContract>({
+			app_id: cooperative_contract_final.app_id,
+			code: cooperative_contract_final.code,
+			initiator_name: cooperative_contract_final.initiator_name,
+			initiator_email: cooperative_contract_final.initiator_email,
+			implementer: cooperative_contract_final.implementer,
+			pic_implementer: cooperative_contract_final.pic_implementer,
+			cooperation_name: cooperative_contract_final.cooperation_name,
+			partner_name: cooperative_contract_final.partner_name,
+			final_document_version: cooperative_contract_final.final_document_version,
+			reference_number: cooperative_contract_final.reference_number,
+			cooperation_period_in_numeric:
+				cooperative_contract_final.cooperation_period_in_numeric,
+			cooperation_period_in_text:
+				cooperative_contract_final.cooperation_period_in_text,
+			start_contract: startDateWithTimezone,
+			end_contract: endDateWithTimezone,
+			undersigned_parties_from_university:
+				cooperative_contract_final.undersigned_parties_from_university,
+			university_position: cooperative_contract_final.university_position,
+			undersigned_parties_from_partner:
+				cooperative_contract_final.undersigned_parties_from_partner,
+			partner_position: cooperative_contract_final.partner_position,
+			partners: cooperative_contract_final.partners,
+			fund_type: cooperative_contract_final.fund_type,
+			cooperation_value: cooperative_contract_final.cooperation_value,
+			payment_terms: mappedPaymentTerms,
+			latest_status: cooperative_contract_final.latest_status,
+			documents: cooperative_contract_final.documents,
+			finalization_deadline: cooperative_contract_final.finalization_deadline,
+		});
 
 	const [selectedDocument, setSelectedDocument] =
 		useState<DocumentDetail | null>(data.final_document_version);
@@ -751,6 +752,7 @@ export default function CooperativeContractDetailInFinalization() {
 												variant="primary_ui"
 												type="submit"
 												onClick={() => submit}
+												disabled={processing}
 												form="contract-form"
 												className="bg-dallas-green-hover hover:bg-dallas-green-hover"
 											/>
