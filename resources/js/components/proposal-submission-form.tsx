@@ -762,7 +762,11 @@ export default function ProposalSubmissionForm() {
 
 								<div className="flex flex-col items-center justify-center gap-4 pt-4">
 									<CustomButton
-										text="Simpan Pengajuan"
+										text={
+											processing
+												? "Simpan Pengajuan"
+												: "Pengajuan sedang disimpan..."
+										}
 										variant="primary_ui"
 										type="submit"
 										disabled={processing}
@@ -772,6 +776,7 @@ export default function ProposalSubmissionForm() {
 										text="Batalkan"
 										variant="primary_ui"
 										type="button"
+										disabled={processing}
 										onClick={() => window.history.back()}
 										className="w-[230px] bg-white text-warm-red hover:bg-white"
 									/>
@@ -1808,7 +1813,11 @@ export default function ProposalSubmissionForm() {
 
 						<div className="flex flex-col items-center justify-center gap-4 pt-4">
 							<CustomButton
-								text="Simpan Pengajuan"
+								text={
+									processing
+										? "Simpan Pengajuan"
+										: "Pengajuan sedang disimpan..."
+								}
 								variant="primary_ui"
 								type="submit"
 								disabled={processing}
@@ -1818,6 +1827,7 @@ export default function ProposalSubmissionForm() {
 								text="Batalkan"
 								variant="primary_ui"
 								type="button"
+								disabled={processing}
 								onClick={() => window.history.back()}
 								className="w-[230px] bg-white text-warm-red hover:bg-white cursor-pointer"
 							/>
