@@ -30,7 +30,10 @@ class ChangeActivityStatusToOngoing implements ShouldQueue
             $today = Carbon::today('Asia/Jakarta')->toDateString();
             $activityIsActive = Activity::where('status', 'Belum Dimulai')
                 ->whereRaw(
-                    "(start_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date <= ?",
+                    "? BETWEEN
+                        (start_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date
+                        AND
+                        (end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date",
                     [$today]
                 )
                 ->get()
