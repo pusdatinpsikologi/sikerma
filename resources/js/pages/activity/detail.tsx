@@ -575,6 +575,7 @@ export default function ActivityDetail() {
 													setData("implementation_results", e.target.value)
 												}
 												disabled={userRole === "approver"}
+												defaultValue={data.implementation_results}
 											/>
 										) : (
 											<>
@@ -1655,6 +1656,7 @@ export default function ActivityDetail() {
 											setData("implementation_results", e.target.value)
 										}
 										disabled={userRole === "approver"}
+										defaultValue={data.implementation_results}
 									/>
 								) : (
 									<>
