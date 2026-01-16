@@ -164,14 +164,14 @@ export default function CooperativeContractDetailInReview() {
 									</div>
 									<div>
 										<p className="text-xs text-soft-gray">Email</p>
-										<p className="text-sm">
+										<p className="text-sm truncate">
 											{cooperative_contract_review.initiator_email}
 										</p>
 									</div>
 								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Mitra</p>
-									<p className="text-sm">
+									<p className="text-sm truncate">
 										{cooperative_contract_review.partner_name}
 									</p>
 								</div>
@@ -533,13 +533,13 @@ export default function CooperativeContractDetailInReview() {
 								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Email</p>
-									<p className="text-sm">
+									<p className="text-sm truncate">
 										{cooperative_contract_review.initiator_email}
 									</p>
 								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Mitra</p>
-									<p className="text-sm">
+									<p className="text-sm truncate">
 										{cooperative_contract_review.partner_name}
 									</p>
 								</div>

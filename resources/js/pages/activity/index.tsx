@@ -302,7 +302,7 @@ export default function Activities() {
 														</p>
 													</div>
 												</div>
-												<p className="text-lg font-medium text-meteorite">
+												<p className="text-lg font-medium text-meteorite line-clamp-2">
 													{item.payments.name}
 												</p>
 												<div className="flex justify-between">
@@ -618,7 +618,7 @@ export default function Activities() {
 													</p>
 												</div>
 											</div>
-											<p className="text-lg font-medium text-meteorite">
+											<p className="text-lg font-medium text-meteorite line-clamp-2">
 												{item.payments.name}
 											</p>
 											<div className="flex justify-between">

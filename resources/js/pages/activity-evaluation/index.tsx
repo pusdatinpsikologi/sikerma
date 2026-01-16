@@ -148,82 +148,96 @@ export default function ActivityEvaluation() {
 
 					{/* ======================================= EVALUATION CARD ======================================= */}
 					{activityTab === "evaluasi" && (
-						<div className="grid grid-cols-3 gap-[15px]">
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[15px] items-stretch">
 							{activity_evaluations.length > 0 &&
 								activity_evaluations.map((activity) => (
-									<CustomCard
-										key={activity.app_id}
-										className="space-y-5 font-inter"
-									>
-										<p className="text-lg font-medium text-meteorite capitalize">
-											{activity.name}
-										</p>
-
-										<CustomCard className="space-y-3 rounded-[15px] bg-blue-light px-[15px] py-2.5 shadow-none">
-											<div>
-												<p className="text-sm text-soft-gray">ID Kegiatan:</p>
-												<p className="text-sm font-semibold">{activity.code}</p>
-											</div>
-											<div className="grid grid-cols-2">
-												<div>
-													<p className="text-sm text-soft-gray">
-														Area Kerja sama:
-													</p>
-													<p className="text-sm font-semibold truncate">
-														{activity.cooperation_area}
-													</p>
-												</div>
-												<div>
-													<p className="text-sm text-soft-gray">Aktifitas:</p>
-													<p className="text-sm font-semibold truncate">
-														{activity.cooperation_activity}
-													</p>
-												</div>
-											</div>
-											<div className="grid grid-cols-2">
-												<div>
-													<p className="text-sm text-soft-gray">Mitra:</p>
-													<p className="text-sm font-semibold">
-														{activity.partner_name}
-													</p>
-												</div>
-												<div>
-													<p className="text-sm text-soft-gray">Pelaksana:</p>
-													<p className="text-sm font-semibold">
-														{activity.pic_name}
-													</p>
-												</div>
-											</div>
-											<div className="grid grid-cols-2">
-												<div>
-													<p className="text-sm text-soft-gray">Mulai:</p>
-													<p className="text-sm font-semibold">
-														{formatDate(activity.start_date, {
-															dateStyle: "medium",
-														})}
-													</p>
-												</div>
-												<div>
-													<p className="text-sm text-soft-gray">Selesai:</p>
-													<p className="text-sm font-semibold">
-														{formatDate(activity.end_date, {
-															dateStyle: "medium",
-														})}
-													</p>
-												</div>
-											</div>
-										</CustomCard>
-										<Link
-											href={`/activity-evaluation/${activity.app_id}`}
-											prefetch="click"
+									<div className="flex flex-col h-full" key={activity.app_id}>
+										<CustomCard
+											key={activity.app_id}
+											className="font-inter w-full flex flex-col h-full"
 										>
-											<CustomButton
-												className="float-right w-fit"
-												text="Evaluasi"
-												variant={"outline_ui"}
-											/>
-										</Link>
-									</CustomCard>
+											<p className="text-lg font-medium text-meteorite capitalize line-clamp-2 mb-5">
+												{activity.name}
+											</p>
+
+											<div className="rounded-[15px] bg-blue-light px-[15px] py-2.5 mb-5 flex-1 flex flex-col">
+												<div className="space-y-3 flex-1">
+													<div>
+														<p className="text-sm text-soft-gray">
+															ID Kegiatan:
+														</p>
+														<p className="text-sm font-semibold">
+															{activity.code}
+														</p>
+													</div>
+													<div className="grid grid-cols-2 gap-x-4">
+														<div>
+															<p className="text-sm text-soft-gray">
+																Area Kerja sama:
+															</p>
+															<p className="text-sm font-semibold break-words">
+																{activity.cooperation_area}
+															</p>
+														</div>
+														<div>
+															<p className="text-sm text-soft-gray">
+																Aktifitas:
+															</p>
+															<p className="text-sm font-semibold break-words">
+																{activity.cooperation_activity}
+															</p>
+														</div>
+													</div>
+													<div className="grid grid-cols-2 gap-x-4">
+														<div>
+															<p className="text-sm text-soft-gray">Mitra:</p>
+															<p className="text-sm font-semibold break-words">
+																{activity.partner_name}
+															</p>
+														</div>
+														<div>
+															<p className="text-sm text-soft-gray">
+																Pelaksana:
+															</p>
+															<p className="text-sm font-semibold break-words">
+																{activity.pic_name}
+															</p>
+														</div>
+													</div>
+													<div className="grid grid-cols-2 gap-x-4">
+														<div>
+															<p className="text-sm text-soft-gray">Mulai:</p>
+															<p className="text-sm font-semibold">
+																{formatDate(activity.start_date, {
+																	dateStyle: "medium",
+																})}
+															</p>
+														</div>
+														<div>
+															<p className="text-sm text-soft-gray">Selesai:</p>
+															<p className="text-sm font-semibold">
+																{formatDate(activity.end_date, {
+																	dateStyle: "medium",
+																})}
+															</p>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<Link
+												href={`/activity-evaluation/${activity.app_id}`}
+												prefetch="click"
+												className="mt-auto"
+											>
+												<CustomButton
+													className="float-right w-fit"
+													text="Evaluasi"
+													variant={"outline_ui"}
+												/>
+											</Link>
+										</CustomCard>
+									</div>
 								))}
 						</div>
 					)}
@@ -236,7 +250,7 @@ export default function ActivityEvaluation() {
 										key={activity.app_id}
 										className="space-y-5 font-inter"
 									>
-										<p className="text-lg font-medium text-meteorite capitalize">
+										<p className="text-lg font-medium text-meteorite capitalize line-clamp-2">
 											{activity.name}
 										</p>
 
