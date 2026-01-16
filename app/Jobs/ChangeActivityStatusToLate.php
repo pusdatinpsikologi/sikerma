@@ -28,7 +28,7 @@ class ChangeActivityStatusToLate implements ShouldQueue
     {
         DB::transaction(function () {
             $today = Carbon::today('Asia/Jakarta')->toDateString();
-            $outdatedActivity = Activity::where('status', 'Berlangsung')
+            $outdatedActivity = Activity::whereIn('status', ['Berlangsung', 'Belum Dimulai'])
                 ->whereRaw(
                     "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
                     [$today]
