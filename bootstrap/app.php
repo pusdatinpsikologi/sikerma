@@ -71,7 +71,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->job(new SendPaymentDeadline())->daily();
 
         //  change activity status to be ongoing
-        $schedule->job(new ChangeActivityStatusToOngoing())->daily();
+        $schedule->job(new ChangeActivityStatusToOngoing())->everyThirtySeconds();
 
         // change activity status to be late
         $schedule->job(new ChangeActivityStatusToLate())->daily();
