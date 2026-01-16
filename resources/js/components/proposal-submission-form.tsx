@@ -763,7 +763,7 @@ export default function ProposalSubmissionForm() {
 								<div className="flex flex-col items-center justify-center gap-4 pt-4">
 									<CustomButton
 										text={
-											processing
+											!processing
 												? "Simpan Pengajuan"
 												: "Pengajuan sedang disimpan..."
 										}
@@ -1814,7 +1814,7 @@ export default function ProposalSubmissionForm() {
 						<div className="flex flex-col items-center justify-center gap-4 pt-4">
 							<CustomButton
 								text={
-									processing
+									!processing
 										? "Simpan Pengajuan"
 										: "Pengajuan sedang disimpan..."
 								}

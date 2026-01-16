@@ -1261,16 +1261,22 @@ export default function ActivityDetail() {
 												)}
 
 												{paymentTerm.status === "Lunas" && (
-													<CustomFilePreview>
-														<div>
-															<p className="text-sm text-soft-gray">
-																Bukti Bayar
-															</p>
-															<p className="text-sm font-medium text-meteorite">
-																{paymentTerm.proof_of_payment}
-															</p>
-														</div>
-													</CustomFilePreview>
+													<a
+														target="_blank"
+														href={`/private/payment-term/${paymentTerm.proof_of_payment}`}
+														rel="noreferrer"
+													>
+														<CustomFilePreview>
+															<div>
+																<p className="text-sm text-soft-gray">
+																	Bukti Bayar
+																</p>
+																<p className="text-sm font-medium text-meteorite">
+																	{paymentTerm.proof_of_payment}
+																</p>
+															</div>
+														</CustomFilePreview>
+													</a>
 												)}
 											</div>
 										</CustomCard>
@@ -2253,16 +2259,22 @@ export default function ActivityDetail() {
 												</div>
 											)}
 											{paymentTerm.status === "Lunas" && (
-												<CustomFilePreview>
-													<div>
-														<p className="text-sm text-soft-gray">
-															Bukti Bayar
-														</p>
-														<p className="text-sm font-medium text-meteorite">
-															{paymentTerm.proof_of_payment}
-														</p>
-													</div>
-												</CustomFilePreview>
+												<a
+													target="_blank"
+													href={`/private/payment-term/${paymentTerm.proof_of_payment}`}
+													rel="noreferrer"
+												>
+													<CustomFilePreview>
+														<div>
+															<p className="text-sm text-soft-gray">
+																Bukti Bayar
+															</p>
+															<p className="text-sm font-medium text-meteorite">
+																{paymentTerm.proof_of_payment}
+															</p>
+														</div>
+													</CustomFilePreview>
+												</a>
 											)}
 										</div>
 									</CustomCard>
