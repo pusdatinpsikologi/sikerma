@@ -53,7 +53,7 @@ class SendActivityDeadline implements ShouldQueue
      */
     public function handle(): void
     {
-        $all_activity = Activity::with('cooperativeContract')->whereNot('status', 'Selesai')->get()->all();
+        $all_activity = Activity::with('cooperativeContract.approvals')->whereNot('status', 'Selesai')->get()->all();
         $today = Carbon::today('Asia/Jakarta');
 
         $activityWithThreeDayBeforeDeadline = [];

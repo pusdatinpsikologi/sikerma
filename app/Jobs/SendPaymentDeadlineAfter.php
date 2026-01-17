@@ -84,7 +84,7 @@ class SendPaymentDeadlineAfter implements ShouldQueue
             $daysUntilDeadline = (int) $deadline->diffInDays($today, false);
             $activity = $payment->cooperativeContract->activities->first();
 
-            if ($activity === null) {
+            if ($activity !== null) {
                 switch ($daysUntilDeadline) {
                     case 1:
                         $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);

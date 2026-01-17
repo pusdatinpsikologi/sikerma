@@ -50,7 +50,7 @@ class SendActivityDeadlineAfter implements ShouldQueue
     public function handle(): void
     {
         $today = Carbon::today('Asia/Jakarta');
-        $all_activity = Activity::with('cooperativeContract')->whereNot('status', 'Selesai')
+        $all_activity = Activity::with('cooperativeContract.approvals')->whereNot('status', 'Selesai')
             ->whereRaw(
                 "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
                 [$today->toDateString()]
