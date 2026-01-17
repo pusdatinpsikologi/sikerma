@@ -36,7 +36,6 @@ class SinglePartnerDTO
         })->all();
 
         $partner->activity = $partner->activities->transform(function ($activity) {
-            $activity->loadMissing('cooperativeContract');
             $cooperativeContract = $activity->cooperativeContract;
             return (object)[
                 'app_id' => $activity->app_id,
