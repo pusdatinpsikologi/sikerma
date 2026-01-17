@@ -53,7 +53,7 @@ class SendPaymentDeadline implements ShouldQueue
      */
     public function handle(): void
     {
-        $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
+        $all_payment = ContractPaymentTerm::with(['cooperativeContract.activities', 'cooperativeContract.approvals'])
             ->whereNull('paid_amount')
             ->whereNull('deleted_at')
             ->get();
