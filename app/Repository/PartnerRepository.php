@@ -93,7 +93,7 @@ class PartnerRepository
 
     public function getPartnerByID(string $app_id): Partner
     {
-        return Partner::with(['activities.cooperativeContract', 'activities.list', 'activities.evaluation'])
+        return Partner::with(['activities.cooperativeContract', 'activities.lists', 'activities.evaluation'])
             ->where('app_id', $app_id)
             ->select(
                 'id',
