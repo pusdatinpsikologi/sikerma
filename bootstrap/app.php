@@ -59,10 +59,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->job(new SendContractEnded())->daily();
 
         // send email notification for activity deadline H-3, H-2, H-1, H
-        $schedule->job(new SendActivityDeadline())->everyThirtySeconds();
+        $schedule->job(new SendActivityDeadline())->everyTwoMinutes();
 
         // send email nofication for activity deadline H++
-        $schedule->job(new SendActivityDeadlineAfter())->everyThirtySeconds();
+        $schedule->job(new SendActivityDeadlineAfter())->everyTwoMinutes();
 
         // send email notification for activity deadline H++ weekly
         $schedule->job(new SendActivityDeadlineAfter())->weekly();
@@ -74,10 +74,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->job(new ChangeActivityStatusToLate())->daily();
 
         // send email notification for payment deadline H-3, H-2, H-1, H
-        $schedule->job(new SendPaymentDeadline())->everyThirtySeconds();
+        $schedule->job(new SendPaymentDeadline())->everyTwoMinutes();
 
         // send email notification for payment deadline H++
-        $schedule->job(new SendPaymentDeadlineAfter())->everyThirtySeconds();
+        $schedule->job(new SendPaymentDeadlineAfter())->everyTwoMinutes();
 
         // send email notification for payment deadline H++ weekly
         $schedule->job(new SendPaymentDeadlineAfter())->weekly();
