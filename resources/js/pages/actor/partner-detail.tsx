@@ -12,6 +12,7 @@ import { usePage } from "@inertiajs/react";
 
 export default function ActorPartnerDetail() {
 	const { partner } = usePage<SharedInterface>().props;
+	console.log(partner);
 	return (
 		<div>
 			<MobileLayout>
@@ -175,7 +176,7 @@ export default function ActorPartnerDetail() {
 										key={activity.app_id}
 										className="space-y-5 font-inter"
 									>
-										<p className="text-lg font-medium text-meteorite capitalize">
+										<p className="text-lg font-medium text-meteorite capitalize truncate">
 											{activity.cooperation_name}
 										</p>
 
@@ -183,9 +184,11 @@ export default function ActorPartnerDetail() {
 											<div className="relative w-full">
 												<Progress
 													value={
-														(activity.work_list_done /
-															activity.work_list_total) *
-														100
+														activity.work_list_total !== 0
+															? (activity.work_list_done /
+																	activity.work_list_total) *
+																100
+															: 0
 													}
 													className="h-[23px] bg-progress-bar [&>div]:bg-blue-process"
 												/>
@@ -193,11 +196,13 @@ export default function ActorPartnerDetail() {
 												<span
 													className={`absolute inset-1 flex items-end justify-end pr-2 text-xs font-medium ${activity.work_list_pending === 0 ? "text-white" : "text-meteorite"}`}
 												>
-													{(
-														(activity.work_list_done /
-															activity.work_list_total) *
-														100
-													).toFixed(0)}
+													{activity.work_list_total !== 0
+														? (
+																(activity.work_list_done /
+																	activity.work_list_total) *
+																100
+															).toFixed(0)
+														: 0}
 													%
 												</span>
 											</div>
