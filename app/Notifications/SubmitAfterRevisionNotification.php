@@ -6,10 +6,11 @@ use App\Models\User;
 use App\Services\UtilService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class SubmitAfterRevisionNotification extends Notification
+class SubmitAfterRevisionNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 

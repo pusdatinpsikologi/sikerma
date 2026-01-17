@@ -9,6 +9,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\RateLimited;
 
 class SendPaymentDeadlineAfter implements ShouldQueue
 {
@@ -20,6 +21,16 @@ class SendPaymentDeadlineAfter implements ShouldQueue
     public function __construct()
     {
         //
+    }
+
+    /**
+     * Get the middleware the job should pass through.
+     *
+     * @return array<int, object>
+     */
+    public function middleware(): array
+    {
+        return [new RateLimited('resend-mail')];
     }
 
     public function createNotificationForExecutorAndApprover($activity, $actor_ids, $payment_due_date)
@@ -44,6 +55,7 @@ class SendPaymentDeadlineAfter implements ShouldQueue
     {
         $today = Carbon::today('Asia/Jakarta');
         $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
+            ->whereNull('deleted_at')
             ->where('status', 'Belum Lunas')
             ->whereRaw(
                 "(due_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
@@ -70,20 +82,23 @@ class SendPaymentDeadlineAfter implements ShouldQueue
             array_push($actor_ids, $approver->id);
 
             $daysUntilDeadline = (int) $deadline->diffInDays($today, false);
+            $activity = $payment->cooperativeContract->activities->first();
 
-            switch ($daysUntilDeadline) {
-                case 1:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithOneDayAfterDeadline[] = $payment;
-                    break;
-                case 2:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithTwoDayAfterDeadline[] = $payment;
-                    break;
-                case 3:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithThreeDayAfterDeadline[] = $payment;
-                    break;
+            if ($activity === null) {
+                switch ($daysUntilDeadline) {
+                    case 1:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithOneDayAfterDeadline[] = $payment;
+                        break;
+                    case 2:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithTwoDayAfterDeadline[] = $payment;
+                        break;
+                    case 3:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithThreeDayAfterDeadline[] = $payment;
+                        break;
+                }
             }
         }
 

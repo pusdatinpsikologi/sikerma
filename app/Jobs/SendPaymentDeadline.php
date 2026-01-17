@@ -9,6 +9,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\RateLimited;
 
 class SendPaymentDeadline implements ShouldQueue
 {
@@ -20,6 +21,16 @@ class SendPaymentDeadline implements ShouldQueue
     public function __construct()
     {
         //
+    }
+
+    /**
+     * Get the middleware the job should pass through.
+     *
+     * @return array<int, object>
+     */
+    public function middleware(): array
+    {
+        return [new RateLimited('resend-mail')];
     }
 
     public function createNotificationForExecutorAndApprover($activity, $actor_ids, $payment_due_date)
@@ -43,7 +54,9 @@ class SendPaymentDeadline implements ShouldQueue
     public function handle(): void
     {
         $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
-            ->where('paid_amount', '=', null)->get();
+            ->whereNull('paid_amount')
+            ->whereNul('deleted_at')
+            ->get();
         $today = Carbon::today('Asia/Jakarta');
 
         $paymentWithThreeDayBeforeDeadline = [];
@@ -65,36 +78,37 @@ class SendPaymentDeadline implements ShouldQueue
             array_push($actor_ids, $approver->id);
 
             $daysUntilDeadline = $today->diffInDays($deadline, false);
+            $activity = $payment->cooperativeContract->activities->first();
 
-            switch ($daysUntilDeadline) {
-                case 3:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithThreeDayBeforeDeadline[] = $payment;
-                    break;
-                case 2:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithTwoDayBeforeDeadline[] = $payment;
-                    break;
-                case 1:
-                    $this->createNotificationForExecutorAndApprover($payment->cooperativeContract->activities->first(), $actor_ids, $payment->due_date);
-                    $paymentWithOneDayBeforeDeadline[] = $payment;
-                    break;
-                case 0:
-                    $due_date = Carbon::parse($payment->due_date)
-                        ->setTimezone('Asia/Jakarta')
-                        ->format('d/m/Y');
+            if ($activity !== null) {
+                switch ($daysUntilDeadline) {
+                    case 3:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithThreeDayBeforeDeadline[] = $payment;
+                        break;
+                    case 2:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithTwoDayBeforeDeadline[] = $payment;
+                        break;
+                    case 1:
+                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $paymentWithOneDayBeforeDeadline[] = $payment;
+                        break;
+                    case 0:
+                        $due_date = Carbon::parse($payment->due_date)
+                            ->setTimezone('Asia/Jakarta')
+                            ->format('d/m/Y');
 
-                    $activity = $payment->cooperativeContract->activities->first();
-
-                    $notification = Notification::create([
-                        'type' => 'Jatuh Tempo Pembayaran',
-                        'title' => '<b>Jatuh Tempo Pembayaran</b>',
-                        'body' => "Jatuh Tempo Pembayaran untuk Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b> pada $due_date. Segera selesaikan pembayaran",
-                        'created_by' => "system",
-                    ]);
-                    $notification->users()->attach($actor_ids, ['created_by' => "system"]);
-                    $paymentWithDeadlineToday[] = $payment;
-                    break;
+                        $notification = Notification::create([
+                            'type' => 'Jatuh Tempo Pembayaran',
+                            'title' => '<b>Jatuh Tempo Pembayaran</b>',
+                            'body' => "Jatuh Tempo Pembayaran untuk Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b> pada $due_date. Segera selesaikan pembayaran",
+                            'created_by' => "system",
+                        ]);
+                        $notification->users()->attach($actor_ids, ['created_by' => "system"]);
+                        $paymentWithDeadlineToday[] = $payment;
+                        break;
+                }
             }
         }
 

@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class InviteStaffNotification extends Notification
+class InviteStaffNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 

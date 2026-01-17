@@ -9,6 +9,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\RateLimited;
 
 class SendActivityDeadline implements ShouldQueue
 {
@@ -20,6 +21,16 @@ class SendActivityDeadline implements ShouldQueue
     public function __construct()
     {
         //
+    }
+
+    /**
+     * Get the middleware the job should pass through.
+     *
+     * @return array<int, object>
+     */
+    public function middleware(): array
+    {
+        return [new RateLimited('resend-mail')];
     }
 
     public function createNotificationForExecutorAndApprover($activity, $actor_ids)
@@ -42,7 +53,7 @@ class SendActivityDeadline implements ShouldQueue
      */
     public function handle(): void
     {
-        $all_activity = Activity::whereNot('status', 'Selesai')->get()->all();
+        $all_activity = Activity::with('cooperativeContract')->whereNot('status', 'Selesai')->get()->all();
         $today = Carbon::today('Asia/Jakarta');
 
         $activityWithThreeDayBeforeDeadline = [];

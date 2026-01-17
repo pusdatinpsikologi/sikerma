@@ -5,10 +5,11 @@ namespace App\Notifications;
 use App\Services\UtilService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class CanceledProposalFromInitiatorNotification extends Notification
+class CanceledProposalFromInitiatorNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
