@@ -206,16 +206,16 @@ export default function CooperativeContractDetailInFinalization() {
 											{cooperative_contract_final.initiator_name}
 										</p>
 									</div>
-									<div>
+									<div className="flex flex-col">
 										<p className="text-xs text-soft-gray">Email</p>
-										<p className="text-sm">
+										<p className="text-sm break-all overflow-hidden line-clamp-2">
 											{cooperative_contract_final.initiator_email}
 										</p>
 									</div>
 								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Mitra</p>
-									<p className="text-sm">
+									<p className="text-sm break-all overflow-hidden line-clamp-2">
 										{cooperative_contract_final.initiator_email}
 									</p>
 								</div>

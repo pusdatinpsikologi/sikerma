@@ -304,16 +304,16 @@ export default function AddCooperativeContract() {
 										</p>
 									</div>
 								</div>
-								<div className="grid grid-cols-2">
+								<div className="grid grid-cols-2 gap-4">
 									<div>
 										<p className="text-xs text-soft-gray">Inisiator</p>
 										<p className="text-sm">
 											{approved_proposal.initiator_name}
 										</p>
 									</div>
-									<div>
+									<div className="flex flex-col">
 										<p className="text-xs text-soft-gray">Email</p>
-										<p className="w-44 truncate text-sm">
+										<p className="text-sm break-all overflow-hidden line-clamp-2">
 											{approved_proposal.partners?.[0].email}
 										</p>
 									</div>
@@ -1092,7 +1092,7 @@ export default function AddCooperativeContract() {
 								</div>
 								<div>
 									<p className="text-xs text-soft-gray">Email</p>
-									<p className="w-44 truncate text-sm">
+									<p className="truncate text-sm">
 										{approved_proposal.partners?.[0].email}
 									</p>
 								</div>

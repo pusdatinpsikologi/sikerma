@@ -43,7 +43,10 @@ import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityDetail() {
 	const { activity, auth } = usePage<SharedInterface>().props;
-	const [tab, setTab] = useState("detil");
+	const page = usePage();
+	const params = new URLSearchParams(page.url.split("?")[1]);
+
+	const [tab, setTab] = useState(params.get("tab") ?? "detil");
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 	const [openFinishConfirmation, setOpenFinishConfirmation] = useState(false);
 	const [paymentDetail, setPaymentDetail] = useState<PaymentTerm>();

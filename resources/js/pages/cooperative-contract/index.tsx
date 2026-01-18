@@ -229,7 +229,7 @@ export default function CooperativeContract() {
 												</div>
 												<div className="text-[11px]">
 													<p className="text-[11px] opacity-50">Kategori:</p>
-													<p className="text-soft-gray font-semibold">
+													<p className="text-soft-gray font-semibold truncate">
 														{proposal.cooperation_area}
 													</p>
 												</div>
@@ -732,7 +732,7 @@ export default function CooperativeContract() {
 											</div>
 											<div className="text-[11px]">
 												<p className="text-[11px] opacity-50">Kategori:</p>
-												<p className="text-soft-gray font-semibold">
+												<p className="text-soft-gray font-semibold truncate">
 													{proposal.cooperation_area}
 												</p>
 											</div>

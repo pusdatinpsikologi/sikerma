@@ -6,7 +6,7 @@ class ListActivityDTO
 {
     public function __construct(
         public readonly array $activities,
-        public readonly array $payments,
+        public readonly ?array $payments,
 
     ) {}
 
@@ -54,16 +54,23 @@ class ListActivityDTO
                 ];
             })->all();
 
-            $activity->payments = [
-                'app_id' => $activity->app_id,
-                'code' => $activity->code,
-                'name' => $activity->name,
-                'partner_name' => $executor->partner->name,
-                'number_of_terms' => $number_of_terms,
-                'next_term' => $paymentNotPaid?->name,
-                'due_date' => $paymentNotPaid?->due_date,
-                'status' => $paymentNotPaid?->status ?? 'Lunas',
-            ];
+            $funding_type = $activity->cooperativeContract->funding_type;
+
+            if ($funding_type === 'Non Nominal') {
+                $activity->payments = null;
+            } else {
+                $activity->payments = [
+                    'app_id' => $activity->app_id,
+                    'code' => $activity->code,
+                    'name' => $activity->name,
+                    'partner_name' => $executor->partner->name,
+                    'number_of_terms' => $number_of_terms,
+                    'next_term' => $paymentNotPaid?->name,
+                    'due_date' => $paymentNotPaid?->due_date,
+                    'status' => $paymentNotPaid?->status ?? 'Lunas',
+                ];
+            }
+
             return self::fromModel($activity);
         }, $activities);
     }

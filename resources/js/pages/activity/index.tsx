@@ -50,7 +50,7 @@ export default function Activities() {
 	};
 
 	const getLatesStatusPayment = (payment: Payment) => {
-		return `/activity/${payment.app_id}`;
+		return `/activity/${payment?.app_id}?tab=pembayaran`;
 	};
 
 	const getDownloadURL = () => {
@@ -170,7 +170,7 @@ export default function Activities() {
 											className="w-full"
 											prefetch="click"
 										>
-											<CustomCard className="w-full space-y-4">
+											<CustomCard className="w-full space-y-4 h-full">
 												<div className="flex justify-between">
 													<div>
 														<p className="text-sm text-soft-gray">
@@ -197,7 +197,7 @@ export default function Activities() {
 														</p>
 													</div>
 												</div>
-												<p className="text-lg font-medium text-meteorite">
+												<p className="text-lg font-medium text-meteorite line-clamp-2">
 													{item.activities.name}
 												</p>
 												<CustomTag
@@ -278,88 +278,90 @@ export default function Activities() {
 						{activities.length > 0 && tab === "pembayaran" && (
 							<div className="flex flex-col items-start gap-4 px-5">
 								{activities.map((item) => {
-									return (
-										<Link
-											key={item.payments.app_id}
-											href={getLatesStatusPayment(item.payments)}
-											className="w-full"
-											prefetch="click"
-										>
-											<CustomCard className="w-full space-y-4">
-												<div className="grid grid-cols-2 gap-2">
-													<div>
-														<p className="text-sm text-soft-gray">
-															ID Kegiatan:
-														</p>
-														<p className="text-sm font-semibold">
-															{item.payments.code}
-														</p>
-													</div>
-													<div>
-														<p className="text-sm text-soft-gray">Mitra:</p>
-														<p className="text-sm font-semibold">
-															{item.payments.partner_name}
-														</p>
-													</div>
-												</div>
-												<p className="text-lg font-medium text-meteorite line-clamp-2">
-													{item.payments.name}
-												</p>
-												<div className="flex justify-between">
-													<div className="space-y-2">
-														<p className="text-sm text-soft-gray">Termin</p>
-														<div className="flex gap-3">
-															{item.payments.number_of_terms.map((term) => {
-																return (
-																	<div
-																		key={term.app_id}
-																		className={`py-1.5 px-[15px] rounded-[40px] flex gap-2
-                                                                            ${term.status === "Lunas" ? "bg-complete-green text-dallas-green" : "bg-gray-smoke text-black-pending"}`}
-																	>
-																		<p className="text-sm font-semibold font-inter my-auto">
-																			{term.num_index}
-																		</p>
-																		{term.status === "Lunas" && (
-																			<img
-																				src="/complete-check.svg"
-																				alt="Complete Check Icon"
-																				className="h-4 w-4"
-																			/>
-																		)}
-																	</div>
-																);
-															})}
-														</div>
-													</div>
-													<div className="space-y-2">
+									if (item.payments !== null) {
+										return (
+											<Link
+												key={item.payments?.app_id}
+												href={getLatesStatusPayment(item.payments)}
+												className="w-full"
+												prefetch="click"
+											>
+												<CustomCard className="w-full space-y-4 h-full">
+													<div className="grid grid-cols-2 gap-2">
 														<div>
-															<p className="text-sm t">
-																<span className="text-soft-gray">
-																	Jatuh Tempo:
-																</span>{" "}
-																<span className="font-semibold">
-																	{item.payments.due_date === null
-																		? "-"
-																		: formatDate(item.payments.due_date, {
-																				dateStyle: "short",
-																			})}
-																</span>
+															<p className="text-sm text-soft-gray">
+																ID Kegiatan:
+															</p>
+															<p className="text-sm font-semibold">
+																{item.payments?.code}
 															</p>
 														</div>
-														<div className="flex justify-end">
-															<CustomTag
-																classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.payments.status)}`}
-															>
-																<p className="text-xs font-semibold">
-																	{item.payments.status}
-																</p>
-															</CustomTag>
+														<div>
+															<p className="text-sm text-soft-gray">Mitra:</p>
+															<p className="text-sm font-semibold">
+																{item.payments?.partner_name}
+															</p>
 														</div>
 													</div>
-												</div>
-											</CustomCard>
-										</Link>
-									);
+													<p className="text-lg font-medium text-meteorite line-clamp-2">
+														{item.payments?.name}
+													</p>
+													<div className="flex justify-between">
+														<div className="space-y-2">
+															<p className="text-sm text-soft-gray">Termin</p>
+															<div className="flex gap-3">
+																{item.payments?.number_of_terms?.map((term) => {
+																	return (
+																		<div
+																			key={term.app_id}
+																			className={`py-1.5 px-[15px] rounded-[40px] flex gap-2
+                                                                            ${term.status === "Lunas" ? "bg-complete-green text-dallas-green" : "bg-gray-smoke text-black-pending"}`}
+																		>
+																			<p className="text-sm font-semibold font-inter my-auto">
+																				{term.num_index}
+																			</p>
+																			{term.status === "Lunas" && (
+																				<img
+																					src="/complete-check.svg"
+																					alt="Complete Check Icon"
+																					className="h-4 w-4"
+																				/>
+																			)}
+																		</div>
+																	);
+																})}
+															</div>
+														</div>
+														<div className="space-y-2">
+															<div>
+																<p className="text-sm t">
+																	<span className="text-soft-gray">
+																		Jatuh Tempo:
+																	</span>{" "}
+																	<span className="font-semibold">
+																		{item.payments?.due_date === null
+																			? "-"
+																			: formatDate(item.payments?.due_date, {
+																					dateStyle: "short",
+																				})}
+																	</span>
+																</p>
+															</div>
+															<div className="flex justify-end">
+																<CustomTag
+																	classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.payments?.status)}`}
+																>
+																	<p className="text-xs font-semibold">
+																		{item.payments?.status}
+																	</p>
+																</CustomTag>
+															</div>
+														</div>
+													</div>
+												</CustomCard>
+											</Link>
+										);
+									}
 								})}
 							</div>
 						)}
@@ -551,7 +553,7 @@ export default function Activities() {
 										className="w-full"
 										prefetch="click"
 									>
-										<CustomCard className="w-full space-y-4 bg-transparent">
+										<CustomCard className="w-full space-y-4 bg-transparent h-full">
 											<div className="flex justify-between font-inter">
 												<div>
 													<p className="text-sm text-soft-gray">ID Kegiatan:</p>
@@ -576,7 +578,7 @@ export default function Activities() {
 													</p>
 												</div>
 											</div>
-											<p className="text-lg font-medium text-meteorite">
+											<p className="text-lg font-medium text-meteorite line-clamp-2">
 												{item.activities.name}
 											</p>
 											<CustomTag
@@ -596,86 +598,90 @@ export default function Activities() {
 					{tab === "pembayaran" && (
 						<div className="grid grid-cols-2 gap-[15px]">
 							{activities?.map((item) => {
-								return (
-									<Link
-										key={item.payments.app_id}
-										href={getLatesStatusPayment(item.payments)}
-										className="w-full"
-										prefetch="click"
-									>
-										<CustomCard className="w-full space-y-4 bg-transparent">
-											<div className="flex gap-20">
-												<div>
-													<p className="text-sm text-soft-gray">ID Kegiatan:</p>
-													<p className="text-sm text-soft-gray font-semibold">
-														{item.payments.code}
-													</p>
-												</div>
-												<div>
-													<p className="text-sm text-soft-gray">Mitra:</p>
-													<p className="text-sm text-soft-gray font-semibold">
-														{item.payments.partner_name}
-													</p>
-												</div>
-											</div>
-											<p className="text-lg font-medium text-meteorite line-clamp-2">
-												{item.payments.name}
-											</p>
-											<div className="flex justify-between">
-												<div className="space-y-2">
-													<p className="text-sm text-soft-gray">Termin</p>
-													<div className="flex gap-3">
-														{item.payments.number_of_terms.map((term) => {
-															return (
-																<div
-																	key={term.app_id}
-																	className={`py-1.5 px-[15px] rounded-[40px] flex gap-2
-                                                                            ${term.status === "Lunas" ? "bg-complete-green text-dallas-green" : "bg-gray-smoke text-black-pending"}`}
-																>
-																	<p className="text-sm font-semibold font-inter my-auto">
-																		{term.num_index}
-																	</p>
-																	{term.status === "Lunas" && (
-																		<img
-																			src="/complete-check.svg"
-																			alt="Complete Check Icon"
-																			className="h-4 w-4"
-																		/>
-																	)}
-																</div>
-															);
-														})}
-													</div>
-												</div>
-												<div className="space-y-2">
+								if (item.payments !== null) {
+									return (
+										<Link
+											key={item.payments?.app_id}
+											href={getLatesStatusPayment(item.payments)}
+											className="w-full"
+											prefetch="click"
+										>
+											<CustomCard className="w-full space-y-4 bg-transparent h-full">
+												<div className="flex gap-20">
 													<div>
-														<p className="text-sm t">
-															<span className="text-soft-gray">
-																Jatuh Tempo:
-															</span>{" "}
-															<span className="font-semibold">
-																{item.payments.due_date === null
-																	? "-"
-																	: formatDate(item.payments.due_date, {
-																			dateStyle: "short",
-																		})}
-															</span>
+														<p className="text-sm text-soft-gray">
+															ID Kegiatan:
+														</p>
+														<p className="text-sm text-soft-gray font-semibold">
+															{item.payments?.code}
 														</p>
 													</div>
-													<div className="flex justify-end">
-														<CustomTag
-															classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.payments.status)}`}
-														>
-															<p className="text-xs font-semibold">
-																{item.payments.status}
-															</p>
-														</CustomTag>
+													<div>
+														<p className="text-sm text-soft-gray">Mitra:</p>
+														<p className="text-sm text-soft-gray font-semibold">
+															{item.payments?.partner_name}
+														</p>
 													</div>
 												</div>
-											</div>
-										</CustomCard>
-									</Link>
-								);
+												<p className="text-lg font-medium text-meteorite line-clamp-2">
+													{item.payments?.name}
+												</p>
+												<div className="flex justify-between">
+													<div className="space-y-2">
+														<p className="text-sm text-soft-gray">Termin</p>
+														<div className="flex gap-3">
+															{item.payments?.number_of_terms?.map((term) => {
+																return (
+																	<div
+																		key={term.app_id}
+																		className={`py-1.5 px-[15px] rounded-[40px] flex gap-2
+                                                                            ${term.status === "Lunas" ? "bg-complete-green text-dallas-green" : "bg-gray-smoke text-black-pending"}`}
+																	>
+																		<p className="text-sm font-semibold font-inter my-auto">
+																			{term.num_index}
+																		</p>
+																		{term.status === "Lunas" && (
+																			<img
+																				src="/complete-check.svg"
+																				alt="Complete Check Icon"
+																				className="h-4 w-4"
+																			/>
+																		)}
+																	</div>
+																);
+															})}
+														</div>
+													</div>
+													<div className="space-y-2">
+														<div>
+															<p className="text-sm t">
+																<span className="text-soft-gray">
+																	Jatuh Tempo:
+																</span>{" "}
+																<span className="font-semibold">
+																	{item.payments?.due_date === null
+																		? "-"
+																		: formatDate(item.payments?.due_date, {
+																				dateStyle: "short",
+																			})}
+																</span>
+															</p>
+														</div>
+														<div className="flex justify-end">
+															<CustomTag
+																classNames={`uppercase py-2 px-[15px] w-[130px] text-center ${getTagColor(item.payments?.status)}`}
+															>
+																<p className="text-xs font-semibold">
+																	{item.payments?.status}
+																</p>
+															</CustomTag>
+														</div>
+													</div>
+												</div>
+											</CustomCard>
+										</Link>
+									);
+								}
 							})}
 						</div>
 					)}
