@@ -248,12 +248,19 @@ export default function ActivityDetail() {
 		});
 	};
 
+	const getPathLocation = () => {
+		if (params.get("from") === "eval") {
+			return `/activity-evaluation/${activity.app_id}/eval`;
+		}
+		return "/activity?tab=kegiatan";
+	};
+
 	return (
 		<div>
 			<MobileLayout>
 				<div className="relative lg:hidden">
 					<div className="absolute inset-x-0 top-10 gap-4 space-y-6 overflow-auto pb-24 font-inter">
-						<CustomHeader name="Kegiatan" href="/activity?tab=kegiatan" />
+						<CustomHeader name="Kegiatan" href={getPathLocation()} />
 
 						<div className="space-y-4 px-5">
 							<div className="grid grid-cols-2">
@@ -1316,26 +1323,13 @@ export default function ActivityDetail() {
 
 			<DesktopLayout isUseDefaultNavigation={false}>
 				<div className="flex flex-col gap-5 px-[180px] pt-10 pb-20">
-					<div className="flex flex-col gap-8">
-						<div>
-							<button
-								type="button"
-								onClick={() => window.history.back()}
-								className="flex gap-4 cursor-pointer"
-							>
-								<img
-									src="/chevron-left-blue.svg"
-									alt="Chevron left blue"
-									className="my-auto"
-								/>
-								<p className="text-blue-process">Kegiatan</p>
-							</button>
-							<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
-								Detil Kegiatan
-							</p>
-						</div>
-
-						<p className="text-dallas-green text-4xl font-medium">
+					<div className="w-[750px]">
+						<CustomBreadcrumbDesktop
+							text="Kerja Sama"
+							className="text-blue-process"
+							href={getPathLocation()}
+						/>
+						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
 							{activity.name}
 						</p>
 					</div>

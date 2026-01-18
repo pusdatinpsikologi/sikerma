@@ -58,7 +58,7 @@ export default function ActivityEvaluation() {
 						<div className="flex w-full gap-16">
 							<Search
 								defaultValue={searchQuery}
-								placeholder="Cari Kegiatan"
+								placeholder="Cari Evaluasi"
 								className="my-auto w-[280px]"
 								onChange={(e) => {
 									setSearchQuery(e.target.value);

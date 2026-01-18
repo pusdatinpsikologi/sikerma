@@ -20,7 +20,7 @@ import {
 	setCategory,
 } from "@/lib/utils";
 import type { SharedInterface } from "@/types";
-import { usePage } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { Star } from "lucide-react";
 
 export default function ActivityEvaluationResult() {
@@ -113,14 +113,21 @@ export default function ActivityEvaluationResult() {
 								<div className="space-y-6">
 									<FormSection name="Laporan Kegiatan" className="px-0" />
 									{activity_evaluation_result.documents.map((activity) => (
-										<CustomFilePreview key={activity.app_id}>
-											<div className="flex flex-col">
-												<p className="text-xs text-soft-gray">
-													Dokumen Laporan:
-												</p>
-												<p>{activity.name}</p>
-											</div>
-										</CustomFilePreview>
+										<a
+											key={activity.app_id}
+											target="_blank"
+											href={`/private/activity-document/${activity.name}`}
+											rel="noreferrer"
+										>
+											<CustomFilePreview key={activity.app_id}>
+												<div className="flex flex-col">
+													<p className="text-xs text-soft-gray">
+														Dokumen Laporan:
+													</p>
+													<p>{activity.name}</p>
+												</div>
+											</CustomFilePreview>
+										</a>
 									))}
 								</div>
 								<div className="space-y-6">
@@ -338,13 +345,15 @@ export default function ActivityEvaluationResult() {
 							<CustomCard className="h-[200px] max-h-[200px]">
 								<CustomCard className="space-y-3 rounded-[15px] bg-blue-light px-[15px] py-2.5 shadow-none">
 									<div className="flex items-end justify-end gap-2.5">
-										<div>
+										<Link
+											href={`/activity/${activity_evaluation_result.app_id}?from=eval`}
+										>
 											<CustomButton
 												text="Detil Kerja Sama"
 												variant={"outline_ui"}
 												className="cursor-pointer"
 											/>
-										</div>
+										</Link>
 										<div>
 											<a href="/" download>
 												<CustomButton
@@ -413,12 +422,19 @@ export default function ActivityEvaluationResult() {
 														</div>
 													</div>
 													{work.attachments?.map((attachment) => (
-														<CustomFilePreview
-															classNames="w-full"
+														<a
+															target="_blank"
+															href={`/private/activity-work-attachment/${attachment.name}`}
+															rel="noreferrer"
 															key={attachment.app_id}
 														>
-															<p>{attachment.name}</p>
-														</CustomFilePreview>
+															<CustomFilePreview
+																classNames="w-full"
+																key={attachment.app_id}
+															>
+																<p>{attachment.name}</p>
+															</CustomFilePreview>
+														</a>
 													))}
 												</AccordionContent>
 											</AccordionItem>
