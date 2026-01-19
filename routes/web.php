@@ -82,6 +82,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/{id}', 'getActivityEvaluationByID');
         Route::post('/{id}', 'saveActivityEvaluation');
         Route::get('/{id}/eval', 'getEvaluationByID');
+        Route::get('/{id}/report', 'generateActivityAfterEvaluationReport');
     });
 
     Route::controller(UserController::class)->prefix('user')->group(function () {

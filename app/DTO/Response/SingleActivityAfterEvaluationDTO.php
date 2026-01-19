@@ -12,6 +12,9 @@ class SingleActivityAfterEvaluationDTO
         public readonly string $cooperative_area,
         public readonly string $cooperative_activity,
         public readonly ?string $cooperative_value,
+        public readonly string $cooperation_type,
+        public readonly string $cooperation_number,
+        public readonly ?string $coopearation_scope,
         public readonly string $start_date,
         public readonly string $end_date,
         public readonly array $documents,
@@ -29,7 +32,12 @@ class SingleActivityAfterEvaluationDTO
         public readonly string $suggestions,
         public readonly string $implementer,
         public readonly array $work_lists,
-        public readonly array $pic
+        public readonly array $pic,
+        public readonly string $created_at,
+        public readonly string $undersigned_parties_from_university,
+        public readonly string $university_position,
+        public readonly string $undersigned_parties_from_partner,
+        public readonly string $partner_position,
     ) {}
 
     /**
@@ -43,6 +51,9 @@ class SingleActivityAfterEvaluationDTO
         $activityEvaluation->cooperative_area = $activityEvaluation->cooperativeContract->cooperation_area;
         $activityEvaluation->cooperative_activity = $activityEvaluation->cooperativeContract->cooperation_activity;
         $activityEvaluation->cooperative_value = $activityEvaluation->cooperativeContract->cooperation_value;
+        $activityEvaluation->cooperation_type = $activityEvaluation->cooperativeContract->contract_type;
+        $activityEvaluation->cooperation_number = $activityEvaluation->cooperativeContract->reference_number;
+        $activityEvaluation->coopearation_scope = $activityEvaluation->cooperativeContract->cooperation_scope;
         $activityEvaluation->documents = $activityEvaluation->documentations->transform(function ($document) {
             return (object)[
                 'app_id' => $document->app_id,
@@ -92,6 +103,12 @@ class SingleActivityAfterEvaluationDTO
             ];
         })->all();
 
+        $activityEvaluation->created_at = $activityEvaluation->evaluation->created_at;
+        $activityEvaluation->undersigned_parties_from_university = $activityEvaluation->cooperativeContract->undersigned_parties_from_university;
+        $activityEvaluation->university_position = $activityEvaluation->cooperativeContract->university_position;
+        $activityEvaluation->undersigned_parties_from_partner = $activityEvaluation->cooperativeContract->undersigned_parties_from_partner;
+        $activityEvaluation->partner_position = $activityEvaluation->cooperativeContract->partner_position;
+
         return new self(
             $activityEvaluation->app_id,
             $activityEvaluation->code,
@@ -100,6 +117,9 @@ class SingleActivityAfterEvaluationDTO
             $activityEvaluation->cooperative_area,
             $activityEvaluation->cooperative_activity,
             $activityEvaluation->cooperative_value,
+            $activityEvaluation->cooperation_type,
+            $activityEvaluation->cooperation_number,
+            $activityEvaluation->coopearation_scope,
             $activityEvaluation->start_date,
             $activityEvaluation->end_date,
             $activityEvaluation->documents,
@@ -117,7 +137,12 @@ class SingleActivityAfterEvaluationDTO
             $activityEvaluation->suggestions,
             $activityEvaluation->implementer,
             $activityEvaluation->work_lists,
-            $activityEvaluation->pic
+            $activityEvaluation->pic,
+            $activityEvaluation->created_at,
+            $activityEvaluation->undersigned_parties_from_university,
+            $activityEvaluation->university_position,
+            $activityEvaluation->undersigned_parties_from_partner,
+            $activityEvaluation->partner_position
         );
     }
 }

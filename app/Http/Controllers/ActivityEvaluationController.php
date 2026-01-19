@@ -83,4 +83,9 @@ class ActivityEvaluationController extends Controller
     {
         return Excel::download(new ActivityEvaluationExport($this->utilService), 'hasil-evaluasi.xlsx');
     }
+
+    public function generateActivityAfterEvaluationReport(string $app_id)
+    {
+        return $this->activityEvaluationService->generateActivityAfterEvaluationReport($app_id);
+    }
 }

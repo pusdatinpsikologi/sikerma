@@ -355,7 +355,9 @@ export default function ActivityEvaluationResult() {
 											/>
 										</Link>
 										<div>
-											<a href="/" download>
+											<a
+												href={`/activity-evaluation/${activity_evaluation_result.app_id}/report`}
+											>
 												<CustomButton
 													className="cursor-pointer"
 													text="Unduh Laporan"
