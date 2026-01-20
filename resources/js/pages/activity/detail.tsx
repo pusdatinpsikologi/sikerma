@@ -575,8 +575,7 @@ export default function ActivityDetail() {
 									</FormSection>
 
 									<CustomCard className="space-y-4">
-										{activity.status === "Belum Dimulai" ||
-										activity.status === "Berlangsung" ? (
+										{activity.status !== "Selesai" ? (
 											<CustomTextarea
 												labelID="implementation-result"
 												inputID="implementation-result"
@@ -1643,8 +1642,7 @@ export default function ActivityDetail() {
 										</div>
 									</a>
 								</FormSection>
-								{activity.status === "Belum Dimulai" ||
-								activity.status === "Berlangsung" ? (
+								{activity.status !== "Selesai" ? (
 									<CustomTextarea
 										labelID="implementation-result"
 										inputID="implementation-result"
