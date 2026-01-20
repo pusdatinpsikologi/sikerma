@@ -443,7 +443,7 @@ export default function ContractPreview() {
 										</CustomCard>
 									</div>
 									<div className="space-y-6">
-										<div className="grid grid-cols-2">
+										<div className="grid grid-cols-3">
 											<div>
 												<p className="text-sm text-soft-gray">Dibuat:</p>
 												<p className="text-sm font-semibold">
@@ -457,6 +457,27 @@ export default function ContractPreview() {
 												<p className="text-sm font-semibold">
 													{cooperative_contract_preview.latest_status}
 												</p>
+											</div>
+											<div
+												className={
+													cooperative_contract_preview.latest_status === "Aktif"
+														? "block"
+														: "hidden"
+												}
+											>
+												<a
+													href={finale_document?.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="flex justify-end"
+												>
+													<CustomButton
+														text="Dokumen"
+														variant={"outline_ui"}
+														useRightIcon
+														className="border border-dallas-green-hover bg-green-pale font-semibold text-dallas-green-hover hover:bg-green-pale hover:text-dallas-green-hover w-[fit] cursor-pointer"
+													/>
+												</a>
 											</div>
 										</div>
 
