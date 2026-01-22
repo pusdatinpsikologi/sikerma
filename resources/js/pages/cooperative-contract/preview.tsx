@@ -121,7 +121,7 @@ export default function ContractPreview() {
 								<div className="space-y-4">
 									<div>
 										<p className="text-sm text-soft-gray">Kerja Sama</p>
-										<p className="text-lg font-medium text-dallas-green-hover">
+										<p className="text-lg font-medium text-dallas-green-hover text-justify break-words hyphens-auto">
 											{cooperative_contract_preview.cooperation_name}
 										</p>
 									</div>
@@ -141,7 +141,7 @@ export default function ContractPreview() {
 									</div>
 									<div>
 										<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-										<p className="text-meteorite">
+										<p className="text-meteorite text-justify hyphens-auto break-words">
 											{cooperative_contract_preview.cooperation_scope}
 										</p>
 									</div>
@@ -389,8 +389,8 @@ export default function ContractPreview() {
 							</div>
 
 							<div className="space-y-6">
-								<div className="grid grid-cols-2 gap-x-[15px]">
-									<div className="space-y-6">
+								<div className="grid grid-cols-2 gap-x-[15px] items-stretch">
+									<div className="space-y-6 flex flex-col">
 										<div className="flex flex-col">
 											<p className="text-sm text-soft-gray">No Kontrak</p>
 											<p className="text-sm font-semibold">
@@ -399,7 +399,7 @@ export default function ContractPreview() {
 										</div>
 
 										<CustomCard
-											className={`space-y-5 font-inter ${getBackgroundColorCard()} h-[193px] max-h-[193px]`}
+											className={`space-y-5 font-inter ${getBackgroundColorCard()} flex-1`}
 										>
 											{cooperative_contract_preview.latest_status ===
 												"Aktif" && (
@@ -417,7 +417,7 @@ export default function ContractPreview() {
 											<div className="space-y-4">
 												<div>
 													<p className="text-sm text-soft-gray">Kerja Sama</p>
-													<p className="text-lg font-medium text-dallas-green-hover">
+													<p className="text-lg font-medium text-dallas-green-hover text-justify break-words hyphens-auto">
 														{cooperative_contract_preview.cooperation_name}
 													</p>
 												</div>
@@ -442,7 +442,7 @@ export default function ContractPreview() {
 											</div>
 										</CustomCard>
 									</div>
-									<div className="space-y-6">
+									<div className="space-y-6 flex flex-col">
 										<div className="grid grid-cols-3">
 											<div>
 												<p className="text-sm text-soft-gray">Dibuat:</p>
@@ -482,11 +482,11 @@ export default function ContractPreview() {
 										</div>
 
 										<CustomCard
-											className={`space-y-5 font-inter ${getBackgroundColorCard()} h-[193px] max-h-[193px]`}
+											className={`space-y-5 font-inter ${getBackgroundColorCard()} flex-1`}
 										>
 											<div>
 												<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-												<p className="text-meteorite">
+												<p className="text-meteorite text-justify hyphens-auto break-words">
 													{cooperative_contract_preview.cooperation_scope}
 												</p>
 											</div>
