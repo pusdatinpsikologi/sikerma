@@ -22,8 +22,16 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function CooperativeContract() {
-	const { proposal_submissions, cooperative_contracts, auth, contractTab } =
-		usePage<SharedInterface>().props;
+	const {
+		proposal_submissions,
+		cooperative_contracts,
+		auth,
+		contractTab,
+		total_proposal,
+		ongoing_proposal,
+		completed_proposal,
+		rejected_proposal,
+	} = usePage<SharedInterface>().props;
 	const user_role = auth.user.roles[0].name;
 	const [filterName, setFilterName] = useState<string>("");
 	const [searchQuery, setSearchQuery] = useState<string>("");
@@ -708,17 +716,51 @@ export default function CooperativeContract() {
 
 					{/* ======================================= PROPOSAL CARD ======================================= */}
 					<div
-						className={`${contractTab === "pengajuan" && proposal_submissions.length > 0 ? "block space-y-4" : "hidden"}`}
+						className={`${contractTab === "pengajuan" && proposal_submissions.length > 0 ? "block space-y-6" : "hidden"}`}
 					>
-						{user_role !== "supervisor" && (
-							<CustomButton
-								text="Buat Pengajuan Baru"
-								variant={"primary_ui"}
-								type="button"
-								onClick={createProposal}
-								className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui cursor-pointer"
-							/>
-						)}
+						<div className="grid grid-cols-5  border-t-[1px] pt-4">
+							<div className="flex gap-3">
+								<p className="font-semibold text-[25px] my-auto">
+									{total_proposal}
+								</p>
+								<span className="text-[13px]">
+									Total <br />
+									Kerjasama
+								</span>
+							</div>
+							<div className="flex gap-3">
+								<p className="font-semibold text-[25px] my-auto">
+									{ongoing_proposal}
+								</p>
+								<span className="text-[13px]">
+									Menunggu <br />
+									Persetujuan
+								</span>
+							</div>
+							<div className="flex gap-3">
+								<p className="font-semibold text-[25px] my-auto">
+									{completed_proposal}
+								</p>
+								<span className="text-[13px] my-auto">Disetujui</span>
+							</div>
+							<div className="flex gap-3">
+								<p className="font-semibold text-[25px] my-auto">
+									{rejected_proposal}
+								</p>
+								<span className="text-[13px] my-auto">Ditolak</span>
+							</div>
+
+							{user_role !== "supervisor" && (
+								<CustomButton
+									text="Buat Pengajuan Baru"
+									variant={"primary_ui"}
+									type="button"
+									onClick={createProposal}
+									className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui cursor-pointer"
+								/>
+							)}
+						</div>
+
 						<div className="grid grid-cols-2 gap-[15px]">
 							{proposal_submissions?.map((proposal) => (
 								<Link

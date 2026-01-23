@@ -144,7 +144,18 @@ class CooperativeContractController extends Controller
         } else {
             $proposal_submission = $this->proposalSubmissionService->getAllProposal($request);
         }
+
         return Inertia::render('cooperative-contract/index', [
+            'total_proposal' =>  count(isset($proposal_submission) ? $proposal_submission : []),
+            'ongoing_proposal' => count(isset($proposal_submission) ? array_filter($proposal_submission, function ($proposal) {
+                return $proposal->latest_status === 'Menunggu Persetujuan' || $proposal->latest_status === 'Revisi';
+            }) : []),
+            'completed_proposal' => count(isset($proposal_submission) ? array_filter($proposal_submission, function ($proposal) {
+                return $proposal->latest_status === 'Disetujui';
+            }) : []),
+            'rejected_proposal' => count(isset($proposal_submission) ? array_filter($proposal_submission, function ($proposal) {
+                return $proposal->latest_status === 'Ditolak';
+            }) : []),
             'proposal_submissions' => fn() => $proposal_submission ?? [],
             'cooperative_contracts' => fn() => $cooperativeContracts ?? [],
             'contractTab' => $request->tab ?? 'pengajuan',
