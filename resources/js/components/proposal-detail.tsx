@@ -175,7 +175,9 @@ export default function ProposalDetail({
 							</div>
 							<div>
 								<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-								<p className="text-meteorite">{proposal.cooperation_scope}</p>
+								<p className="text-meteorite text-justify hyphens-auto break-words">
+									{proposal.cooperation_scope}
+								</p>
 							</div>
 						</div>
 					</CustomCard>

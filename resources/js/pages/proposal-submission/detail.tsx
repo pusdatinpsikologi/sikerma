@@ -210,7 +210,7 @@ export default function ProposalSubmissionDetail() {
 
 						<div className="flex gap-4">
 							<CustomCard
-								className={`h-[350px] max-h-[350px] w-full space-y-5 font-inter ${getBackgroundColorCard()}`}
+								className={`flex-1 w-full space-y-5 font-inter ${getBackgroundColorCard()}`}
 							>
 								<CustomTag
 									classNames={`uppercase ${getTagColor(proposal_submission.latest_status)}`}
@@ -242,13 +242,13 @@ export default function ProposalSubmissionDetail() {
 									</div>
 									<div>
 										<p className="text-sm text-soft-gray">Ruang Lingkup</p>
-										<p className="text-sm text-meteorite">
+										<p className="text-sm text-meteorite text-justify hyphens-auto break-words">
 											{proposal_submission.cooperation_scope}
 										</p>
 									</div>
 								</div>
 							</CustomCard>
-							<CustomCard className="h-[350px] max-h-[350px] w-full space-y-5 font-inter">
+							<CustomCard className="flex-1 w-full space-y-5 font-inter">
 								<FormSection name="Status" className="px-0" />
 
 								<div
