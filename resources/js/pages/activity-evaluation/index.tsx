@@ -13,8 +13,10 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function ActivityEvaluation() {
-	const { activity_evaluations, activityTab } =
+	const { activity_evaluations, activityTab, auth } =
 		usePage<SharedInterface>().props;
+
+	const user_roles = auth.user.roles[0].name;
 	const [filterName, setFilterName] = useState<string>("");
 	const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -127,7 +129,7 @@ export default function ActivityEvaluation() {
 										);
 									}}
 								/>
-								{activityTab === "hasil" && (
+								{user_roles === "approver" && activityTab === "hasil" && (
 									<a href={getDownloadURL()} className="my-auto">
 										<button
 											type="button"

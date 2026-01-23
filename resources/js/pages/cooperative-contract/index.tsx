@@ -163,15 +163,17 @@ export default function CooperativeContract() {
 											);
 										}}
 									/>
-									<a href="/download-proposal" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon-black.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
+									{user_role === "approver" && (
+										<a href="/download-proposal" className="my-auto" download>
+											<button type="button">
+												<img
+													src="/download-icon-black.svg"
+													alt="Download Icon"
+													className="h-4 w-4"
+												/>
+											</button>
+										</a>
+									)}
 								</div>
 							</div>
 						)}
@@ -373,15 +375,17 @@ export default function CooperativeContract() {
 										</SelectContent>
 									</Select>
 
-									<a href="/download-contract" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon-black.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
+									{user_role === "approver" && (
+										<a href="/download-contract" className="my-auto" download>
+											<button type="button">
+												<img
+													src="/download-icon-black.svg"
+													alt="Download Icon"
+													className="h-4 w-4"
+												/>
+											</button>
+										</a>
+									)}
 								</div>
 							</div>
 						)}
@@ -658,19 +662,21 @@ export default function CooperativeContract() {
 									/>
 								)}
 
-								<a href={getDownloadURL()} className="my-auto">
-									<button
-										type="button"
-										className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
-									>
-										<img
-											src="/download-icon-black.svg"
-											alt="Download Icon"
-											className="h-4 w-4"
-										/>
-										<span className="text-slate-divide-900">Download</span>
-									</button>
-								</a>
+								{user_role === "approver" && (
+									<a href={getDownloadURL()} className="my-auto">
+										<button
+											type="button"
+											className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
+										>
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+											<span className="text-slate-divide-900">Download</span>
+										</button>
+									</a>
+								)}
 							</div>
 						</div>
 					</div>
@@ -702,8 +708,17 @@ export default function CooperativeContract() {
 
 					{/* ======================================= PROPOSAL CARD ======================================= */}
 					<div
-						className={`${contractTab === "pengajuan" ? "block space-y-4" : "hidden"}`}
+						className={`${contractTab === "pengajuan" && proposal_submissions.length > 0 ? "block space-y-4" : "hidden"}`}
 					>
+						{user_role !== "supervisor" && (
+							<CustomButton
+								text="Buat Pengajuan Baru"
+								variant={"primary_ui"}
+								type="button"
+								onClick={createProposal}
+								className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui cursor-pointer"
+							/>
+						)}
 						<div className="grid grid-cols-2 gap-[15px]">
 							{proposal_submissions?.map((proposal) => (
 								<Link
@@ -815,18 +830,6 @@ export default function CooperativeContract() {
 								</Link>
 							))}
 						</div>
-						{/*
-						{user_role !== "supervisor" && (
-							<div className="absolute bottom-40 ">
-								<CustomButton
-									text="Buat Pengajuan Baru"
-									variant={"primary_ui"}
-									type="button"
-									onClick={createProposal}
-									className="w-fit bg-yellow-ui px-10 py-5 font-semibold text-meteorite hover:bg-yellow-ui"
-								/>
-							</div>
-						)} */}
 					</div>
 
 					{/* ======================================= CONTRACT CARD ======================================= */}

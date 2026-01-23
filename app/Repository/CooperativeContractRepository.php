@@ -180,7 +180,7 @@ class CooperativeContractRepository
             })
             ->when($request, function ($query) use ($request) {
                 if ($request->search) {
-                    $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                    $query->where('cooperation_name', 'ILIKE', '%' . $request->search . '%');
                 }
                 if ($request->filter && $request->filter !== 'Semua Status') {
                     $query->where('latest_status', $request->filter);

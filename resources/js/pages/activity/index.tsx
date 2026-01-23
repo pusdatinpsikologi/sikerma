@@ -13,7 +13,8 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Activities() {
-	const { activities } = usePage<SharedInterface>().props;
+	const { activities, auth } = usePage<SharedInterface>().props;
+	const user_roles = auth.user.roles[0].name;
 	const page = usePage();
 	const params = new URLSearchParams(page.url.split("?")[1]);
 	const [tab, setTab] = useState(params.get("tab") ?? "kegiatan");
@@ -133,15 +134,17 @@ export default function Activities() {
 											);
 										}}
 									/>
-									<a href="/download-activity" className="my-auto" download>
-										<button type="button">
-											<img
-												src="/download-icon-black.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
+									{user_roles === "approver" && (
+										<a href="/download-activity" className="my-auto" download>
+											<button type="button">
+												<img
+													src="/download-icon-black.svg"
+													alt="Download Icon"
+													className="h-4 w-4"
+												/>
+											</button>
+										</a>
+									)}
 								</div>
 							</div>
 						)}
@@ -258,19 +261,22 @@ export default function Activities() {
 											);
 										}}
 									/>
-									<a
-										href="/download-activity-payment"
-										className="my-auto"
-										download
-									>
-										<button type="button">
-											<img
-												src="/download-icon-black.svg"
-												alt="Download Icon"
-												className="h-4 w-4"
-											/>
-										</button>
-									</a>
+
+									{user_roles === "approver" && (
+										<a
+											href="/download-activity-payment"
+											className="my-auto"
+											download
+										>
+											<button type="button">
+												<img
+													src="/download-icon-black.svg"
+													alt="Download Icon"
+													className="h-4 w-4"
+												/>
+											</button>
+										</a>
+									)}
 								</div>
 							</div>
 						)}
@@ -526,19 +532,21 @@ export default function Activities() {
 									/>
 								)}
 
-								<a href={getDownloadURL()} className="my-auto">
-									<button
-										type="button"
-										className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
-									>
-										<img
-											src="/download-icon-black.svg"
-											alt="Download Icon"
-											className="h-4 w-4"
-										/>
-										<span className="text-slate-divide-900">Download</span>
-									</button>
-								</a>
+								{user_roles === "approver" && (
+									<a href={getDownloadURL()} className="my-auto">
+										<button
+											type="button"
+											className="text-sm flex gap-2 cursor-pointer bg-blue-ui-lite py-2 px-5 rounded-[136px]"
+										>
+											<img
+												src="/download-icon-black.svg"
+												alt="Download Icon"
+												className="h-4 w-4"
+											/>
+											<span className="text-slate-divide-900">Download</span>
+										</button>
+									</a>
+								)}
 							</div>
 						</div>
 					</div>

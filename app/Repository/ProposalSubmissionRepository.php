@@ -700,7 +700,7 @@ class ProposalSubmissionRepository
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'pengajuan') {
                     if ($request->search) {
-                        $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                        $query->where('cooperation_name', 'ILIKE', '%' . $request->search . '%');
                     }
                     if ($request->filter && $request->filter !== 'Semua Status') {
                         $query->where('latest_status', $request->filter);
@@ -738,7 +738,7 @@ class ProposalSubmissionRepository
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'pengajuan') {
                     if ($request->search) {
-                        $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                        $query->where('cooperation_name', 'ILIKE', '%' . $request->search . '%');
                     }
                     if ($request->filter && $request->filter !== 'Semua Status') {
                         $query->where('latest_status', $request->filter);
@@ -967,7 +967,7 @@ class ProposalSubmissionRepository
                 $query->where('users.id', auth()->guard('web')->user()->id);
             })
             ->when($request->search, function ($query) use ($request) {
-                $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                $query->where('cooperation_name', 'ILIKE', '%' . $request->search . '%');
             })
             ->withTrashed()
             ->select(
@@ -999,7 +999,7 @@ class ProposalSubmissionRepository
             'approvals:id,app_id,status,notes,created_at,proposal_submission_id'
         ])
             ->when($request, function ($query) use ($request) {
-                $query->where('cooperation_name', 'like', '%' . $request->search . '%');
+                $query->where('cooperation_name', 'ILIKE', '%' . $request->search . '%');
             })
             ->withTrashed()
             ->select(

@@ -52,7 +52,7 @@ class ActivityEvaluationRepository
 
                 if ($request->filter) {
                     $query->whereHas('cooperativeContract', function ($query) use ($request) {
-                        $query->where('cooperation_area', 'like', '%' . $request->filter . '%');
+                        $query->where('cooperation_area', 'ILIKE', '%' . $request->filter . '%');
                     });
                 }
             })

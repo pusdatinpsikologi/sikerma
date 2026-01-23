@@ -38,7 +38,7 @@ class ActivityRepository
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'kegiatan') {
                     if ($request->search) {
-                        $query->where('name', 'like', '%' . $request->search . '%');
+                        $query->where('name', 'ILIKE', '%' . $request->search . '%');
                     }
                     if ($request->filter && $request->filter !== 'Semua Status') {
                         $query->where('status', $request->filter);
@@ -47,7 +47,7 @@ class ActivityRepository
 
                 if ($request->tab === 'pembayaran') {
                     if ($request->search) {
-                        $query->where('name', 'like', '%' . $request->search . '%');
+                        $query->where('name', 'ILIKE', '%' . $request->search . '%');
                     }
                     if ($request->filter && $request->filter !== 'Semua Status') {
                         $query->whereHas('cooperativeContract.paymentTerms', function ($q) use ($request) {
