@@ -1142,133 +1142,143 @@ export default function ActivityDetail() {
 														</p>
 													</div>
 												</div>
-												{paymentTerm.status === "Belum Lunas" && (
-													<div>
-														<div className="w-fit">
-															<CustomButton
-																text="Konfirmasi Pembayaran"
-																variant={"outline_ui"}
-																onClick={() => {
-																	setPaymentDetail(paymentTerm);
-																	setPaymentData(
-																		"app_id",
-																		paymentTerm?.app_id as string,
-																	);
-																	setOpenConfirmation(true);
-																}}
-																className="text-blue-process"
-															/>
-														</div>
-														<Dialog
-															open={openConfirmation}
-															onOpenChange={setOpenConfirmation}
-														>
-															<DialogContent className="w-[400px] rounded-2xl border-none p-8 sm:max-w-[400px] [&>button]:hidden">
-																<DialogHeader>
-																	<DialogTitle className="font-inter font-medium">
-																		Konfirmasi Pembayaran
-																	</DialogTitle>
-																	<DialogDescription hidden />
-																</DialogHeader>
-																<div className="space-y-8">
-																	<div className="space-y-4">
-																		<p className="font-quicksand font-bold">
-																			{paymentDetail?.name}
-																		</p>
+												{paymentTerm.status === "Belum Lunas" &&
+													userRole === "approver" && (
+														<div>
+															<div className="w-fit">
+																<CustomButton
+																	text="Konfirmasi Pembayaran"
+																	variant={"outline_ui"}
+																	onClick={() => {
+																		setPaymentDetail(paymentTerm);
+																		setPaymentData(
+																			"app_id",
+																			paymentTerm?.app_id as string,
+																		);
+																		setOpenConfirmation(true);
+																	}}
+																	className="text-blue-process"
+																/>
+															</div>
+															<Dialog
+																open={openConfirmation}
+																onOpenChange={setOpenConfirmation}
+															>
+																<DialogContent className="w-[400px] rounded-2xl border-none p-8 sm:max-w-[400px] [&>button]:hidden">
+																	<DialogHeader>
+																		<DialogTitle className="font-inter font-medium">
+																			Konfirmasi Pembayaran
+																		</DialogTitle>
+																		<DialogDescription hidden />
+																	</DialogHeader>
+																	<div className="space-y-8">
+																		<div className="space-y-4">
+																			<p className="font-quicksand font-bold">
+																				{paymentDetail?.name}
+																			</p>
 
-																		<div className="space-y-8">
-																			<div>
-																				<p className="text-soft-gray">
-																					Jumlah yang harus dibayarkan
-																				</p>
-																				<p className="font-medium text-meteorite">
-																					{formatCurrency(
-																						paymentDetail?.amount as number,
-																					)}
-																				</p>
-																			</div>
-																			<div className="grid grid-cols-2">
+																			<div className="space-y-8">
 																				<div>
 																					<p className="text-soft-gray">
-																						Sisa Pembayaran
+																						Jumlah yang harus dibayarkan
 																					</p>
 																					<p className="font-medium text-meteorite">
 																						{formatCurrency(
-																							activity.remaining_payment,
+																							paymentDetail?.amount as number,
 																						)}
 																					</p>
 																				</div>
-																				<div>
-																					<p className="text-soft-gray">
-																						Jatuh Tempo
-																					</p>
-																					<p className="font-medium text-meteorite">
-																						{formatDate(paymentTerm.due_date, {
-																							dateStyle: "medium",
-																						})}
-																					</p>
+																				<div className="grid grid-cols-2">
+																					<div>
+																						<p className="text-soft-gray">
+																							Sisa Pembayaran
+																						</p>
+																						<p className="font-medium text-meteorite">
+																							{formatCurrency(
+																								activity.remaining_payment,
+																							)}
+																						</p>
+																					</div>
+																					<div>
+																						<p className="text-soft-gray">
+																							Jatuh Tempo
+																						</p>
+																						<p className="font-medium text-meteorite">
+																							{formatDate(
+																								paymentTerm.due_date,
+																								{
+																									dateStyle: "medium",
+																								},
+																							)}
+																						</p>
+																					</div>
 																				</div>
 																			</div>
-																		</div>
 
-																		<form
-																			className="space-y-8"
-																			id="payment-form"
-																			onSubmit={updatePaymentTerm}
-																		>
-																			<CustomCurrencyInput
-																				labelID="paid-amount"
-																				inputID="paid-amount"
-																				labelName="Nominal"
-																				onValueChange={(e) =>
-																					setPaymentData("nominal", e as string)
-																				}
-																			/>
-																			<CustomUploader
-																				text="Unggah Bukti Pembayaran"
-																				info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-																				onChange={(e) => {
-																					const file = e.target?.files?.[0];
-																					const maximumSize = 5242880; // 5MB
-																					if (file && file.size > maximumSize) {
-																						e.target.value = "";
-																						return;
+																			<form
+																				className="space-y-8"
+																				id="payment-form"
+																				onSubmit={updatePaymentTerm}
+																			>
+																				<CustomCurrencyInput
+																					labelID="paid-amount"
+																					inputID="paid-amount"
+																					labelName="Nominal"
+																					onValueChange={(e) =>
+																						setPaymentData(
+																							"nominal",
+																							e as string,
+																						)
 																					}
-																					setPaymentData(
-																						"proof_of_payment",
-																						file,
-																					);
-																				}}
-																				data={paymentData.proof_of_payment}
-																				accept="image/jpeg,image/png"
-																			/>
-
-																			<div className="flex w-full gap-2">
-																				<CustomButton
-																					text="Batal"
-																					variant="primary_ui"
-																					type="button"
-																					onClick={() => {
-																						setOpenConfirmation(false);
-																						resetPaymentData();
+																				/>
+																				<CustomUploader
+																					text="Unggah Bukti Pembayaran"
+																					info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+																					onChange={(e) => {
+																						const file = e.target?.files?.[0];
+																						const maximumSize = 5242880; // 5MB
+																						if (
+																							file &&
+																							file.size > maximumSize
+																						) {
+																							e.target.value = "";
+																							return;
+																						}
+																						setPaymentData(
+																							"proof_of_payment",
+																							file,
+																						);
 																					}}
-																					className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+																					data={paymentData.proof_of_payment}
+																					accept="image/jpeg,image/png"
 																				/>
-																				<CustomButton
-																					text="Ya, Simpan"
-																					variant="primary_ui"
-																					type="submit"
-																					form="payment-form"
-																					className="bg-dallas-green-hover hover:bg-dallas-green-hover"
-																				/>
-																			</div>
-																		</form>
+
+																				<div className="flex w-full gap-2">
+																					<CustomButton
+																						text="Batal"
+																						variant="primary_ui"
+																						type="button"
+																						onClick={() => {
+																							setOpenConfirmation(false);
+																							resetPaymentData();
+																						}}
+																						className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+																					/>
+																					<CustomButton
+																						text="Ya, Simpan"
+																						variant="primary_ui"
+																						type="submit"
+																						form="payment-form"
+																						className="bg-dallas-green-hover hover:bg-dallas-green-hover"
+																					/>
+																				</div>
+																			</form>
+																		</div>
 																	</div>
-																</div>
-															</DialogContent>
-														</Dialog>
-													</div>
-												)}
+																</DialogContent>
+															</Dialog>
+														</div>
+													)}
 
 												{paymentTerm.status === "Lunas" && (
 													<a
@@ -2128,133 +2138,134 @@ export default function ActivityDetail() {
 													</p>
 												</div>
 											</div>
-											{paymentTerm.status === "Belum Lunas" && (
-												<div>
-													<div className="w-fit">
-														<CustomButton
-															text="Konfirmasi Pembayaran"
-															variant={"outline_ui"}
-															onClick={() => {
-																setPaymentDetail(paymentTerm);
-																setPaymentData(
-																	"app_id",
-																	paymentTerm?.app_id as string,
-																);
-																setOpenConfirmation(true);
-															}}
-															className="text-blue-process"
-														/>
-													</div>
-													<Dialog
-														open={openConfirmation}
-														onOpenChange={setOpenConfirmation}
-													>
-														<DialogContent className="w-[400px] rounded-2xl border-none p-8 sm:max-w-[400px] [&>button]:hidden">
-															<DialogHeader>
-																<DialogTitle className="font-inter font-medium">
-																	Konfirmasi Pembayaran
-																</DialogTitle>
-																<DialogDescription hidden />
-															</DialogHeader>
-															<div className="space-y-8">
-																<div className="space-y-4">
-																	<p className="font-quicksand font-bold">
-																		{paymentDetail?.name}
-																	</p>
+											{paymentTerm.status === "Belum Lunas" &&
+												userRole === "approver" && (
+													<div>
+														<div className="w-fit">
+															<CustomButton
+																text="Konfirmasi Pembayaran"
+																variant={"outline_ui"}
+																onClick={() => {
+																	setPaymentDetail(paymentTerm);
+																	setPaymentData(
+																		"app_id",
+																		paymentTerm?.app_id as string,
+																	);
+																	setOpenConfirmation(true);
+																}}
+																className="text-blue-process"
+															/>
+														</div>
+														<Dialog
+															open={openConfirmation}
+															onOpenChange={setOpenConfirmation}
+														>
+															<DialogContent className="w-[400px] rounded-2xl border-none p-8 sm:max-w-[400px] [&>button]:hidden">
+																<DialogHeader>
+																	<DialogTitle className="font-inter font-medium">
+																		Konfirmasi Pembayaran
+																	</DialogTitle>
+																	<DialogDescription hidden />
+																</DialogHeader>
+																<div className="space-y-8">
+																	<div className="space-y-4">
+																		<p className="font-quicksand font-bold">
+																			{paymentDetail?.name}
+																		</p>
 
-																	<div className="space-y-8">
-																		<div>
-																			<p className="text-soft-gray">
-																				Jumlah yang harus dibayarkan
-																			</p>
-																			<p className="font-medium text-meteorite">
-																				{formatCurrency(
-																					paymentDetail?.amount as number,
-																				)}
-																			</p>
-																		</div>
-																		<div className="grid grid-cols-2">
+																		<div className="space-y-8">
 																			<div>
 																				<p className="text-soft-gray">
-																					Sisa Pembayaran
+																					Jumlah yang harus dibayarkan
 																				</p>
 																				<p className="font-medium text-meteorite">
 																					{formatCurrency(
-																						activity.remaining_payment,
+																						paymentDetail?.amount as number,
 																					)}
 																				</p>
 																			</div>
-																			<div>
-																				<p className="text-soft-gray">
-																					Jatuh Tempo
-																				</p>
-																				<p className="font-medium text-meteorite">
-																					{formatDate(paymentTerm.due_date, {
-																						dateStyle: "medium",
-																					})}
-																				</p>
+																			<div className="grid grid-cols-2">
+																				<div>
+																					<p className="text-soft-gray">
+																						Sisa Pembayaran
+																					</p>
+																					<p className="font-medium text-meteorite">
+																						{formatCurrency(
+																							activity.remaining_payment,
+																						)}
+																					</p>
+																				</div>
+																				<div>
+																					<p className="text-soft-gray">
+																						Jatuh Tempo
+																					</p>
+																					<p className="font-medium text-meteorite">
+																						{formatDate(paymentTerm.due_date, {
+																							dateStyle: "medium",
+																						})}
+																					</p>
+																				</div>
 																			</div>
 																		</div>
-																	</div>
 
-																	<form
-																		className="space-y-8"
-																		id="payment-form"
-																		onSubmit={updatePaymentTerm}
-																	>
-																		<CustomCurrencyInput
-																			labelID="paid-amount"
-																			inputID="paid-amount"
-																			labelName="Nominal"
-																			onValueChange={(e) =>
-																				setPaymentData("nominal", e as string)
-																			}
-																		/>
-																		<CustomUploader
-																			text="Unggah Bukti Pembayaran"
-																			info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-																			onChange={(e) => {
-																				const file = e.target?.files?.[0];
-																				const maximumSize = 5242880; // 5MB
-																				if (file && file.size > maximumSize) {
-																					e.target.value = "";
-																					return;
+																		<form
+																			className="space-y-8"
+																			id="payment-form"
+																			onSubmit={updatePaymentTerm}
+																		>
+																			<CustomCurrencyInput
+																				labelID="paid-amount"
+																				inputID="paid-amount"
+																				labelName="Nominal"
+																				onValueChange={(e) =>
+																					setPaymentData("nominal", e as string)
 																				}
-																				setPaymentData(
-																					"proof_of_payment",
-																					file,
-																				);
-																			}}
-																			data={paymentData.proof_of_payment}
-																			accept="image/jpeg,image/png"
-																		/>
-
-																		<div className="flex w-full gap-2">
-																			<CustomButton
-																				text="Batal"
-																				variant="primary_ui"
-																				type="button"
-																				onClick={() => {
-																					setOpenConfirmation(false);
-																					resetPaymentData();
+																			/>
+																			<CustomUploader
+																				text="Unggah Bukti Pembayaran"
+																				info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+																				onChange={(e) => {
+																					const file = e.target?.files?.[0];
+																					const maximumSize = 5242880; // 5MB
+																					if (file && file.size > maximumSize) {
+																						e.target.value = "";
+																						return;
+																					}
+																					setPaymentData(
+																						"proof_of_payment",
+																						file,
+																					);
 																				}}
-																				className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+																				data={paymentData.proof_of_payment}
+																				accept="image/jpeg,image/png"
 																			/>
-																			<CustomButton
-																				text="Ya, Simpan"
-																				variant="primary_ui"
-																				type="submit"
-																				form="payment-form"
-																				className="bg-dallas-green-hover hover:bg-dallas-green-hover"
-																			/>
-																		</div>
-																	</form>
+
+																			<div className="flex w-full gap-2">
+																				<CustomButton
+																					text="Batal"
+																					variant="primary_ui"
+																					type="button"
+																					onClick={() => {
+																						setOpenConfirmation(false);
+																						resetPaymentData();
+																					}}
+																					className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+																				/>
+																				<CustomButton
+																					text="Ya, Simpan"
+																					variant="primary_ui"
+																					type="submit"
+																					form="payment-form"
+																					className="bg-dallas-green-hover hover:bg-dallas-green-hover"
+																				/>
+																			</div>
+																		</form>
+																	</div>
 																</div>
-															</div>
-														</DialogContent>
-													</Dialog>
-												</div>
-											)}
+															</DialogContent>
+														</Dialog>
+													</div>
+												)}
 											{paymentTerm.status === "Lunas" && (
 												<a
 													target="_blank"

@@ -374,9 +374,7 @@ export default function CooperativeContract() {
 													Semua Status
 												</SelectItem>
 												<SelectItem value="Review">Review</SelectItem>
-												<SelectItem value="Proses Finalisasi">
-													Proses Finalisasi
-												</SelectItem>
+												<SelectItem value="Final">Proses Finalisasi</SelectItem>
 												<SelectItem value="Aktif">Aktif</SelectItem>
 												<SelectItem value="Dibatalkan">Dibatalkan</SelectItem>
 											</SelectGroup>
@@ -631,7 +629,7 @@ export default function CooperativeContract() {
 											},
 											{
 												id: "Proses Finalisasi",
-												value: "Proses Finalisasi",
+												value: "Final",
 												name: "Proses Finalisasi",
 											},
 											{

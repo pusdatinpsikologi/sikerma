@@ -36,7 +36,7 @@ class PartnerProfileDTO
         }
 
         if ($partner->category === 'PT (Perseroan Terbatas)') {
-            if (!$partner->metadata) {
+            if ($partner->metadata) {
                 $partner->metadata = (object)[
                     'nama_direktur_atau_pejabat' => $partner->metadata['nama_direktur_atau_pejabat'],
                     'dasar_kewenangan_bertindak' => $partner->metadata['dasar_kewenangan_bertindak'],
@@ -95,7 +95,7 @@ class PartnerProfileDTO
         }
 
         if ($partner->category === 'NGO/BUMN/Asing') {
-            if (!$partner->metadata) {
+            if ($partner->metadata) {
                 $partner->metadata = (object)[
                     'nama_pejabat_penandatangan' => $partner->metadata['nama_pejabat_penandatangan'],
                 ];
