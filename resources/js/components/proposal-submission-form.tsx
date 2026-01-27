@@ -145,27 +145,32 @@ export default function ProposalSubmissionForm() {
 	const partner_type = [
 		{
 			app_id: "1",
-			name: "Institusi Pendidikan",
+			name: "Individu",
 			type: "partner-type",
 		},
 		{
 			app_id: "2",
-			name: "Pemerintah",
+			name: "PT (Perseroan Terbatas)",
 			type: "partner-type",
 		},
 		{
 			app_id: "3",
-			name: "BUMN",
+			name: "Universitas/Perguruan Tinggi",
 			type: "partner-type",
 		},
 		{
 			app_id: "4",
-			name: "Swasta",
+			name: "Kementerian/Lembaga Pemerintah",
 			type: "partner-type",
 		},
 		{
 			app_id: "5",
-			name: "Individu",
+			name: "Yayasan",
+			type: "partner-type",
+		},
+		{
+			app_id: "6",
+			name: "NGO/BUMN/Asing",
 			type: "partner-type",
 		},
 	];
@@ -1008,7 +1013,7 @@ export default function ProposalSubmissionForm() {
 												</div>
 											</div>
 											<CustomUploader
-												text="Logo Mitra"
+												text="Logo Mitra (opsional)"
 												info="Ukuran file maksimal 1MB, file yang dapat diupload PNG/JPG"
 												accept="image/jpg, image/jpeg, image/png"
 												name="partner_logo"

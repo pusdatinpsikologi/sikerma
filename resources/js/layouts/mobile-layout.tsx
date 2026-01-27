@@ -34,9 +34,9 @@ export default function MobileLayout({
 			</div>
 			{children}
 			{/* only show mobile navigation on index page */}
-			{(component.includes("index") || component.includes("dashboard")) && (
-				<MobileNavigation />
-			)}
+			{(component.includes("index") ||
+				component.includes("dashboard") ||
+				component.includes("actor")) && <MobileNavigation />}
 		</div>
 	);
 }

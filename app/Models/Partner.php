@@ -17,6 +17,10 @@ class Partner extends Model
         return 'app_id';
     }
 
+    protected $casts = [
+        'metadata' => 'array',
+    ];
+
     protected $fillable = [
         'code',
         'category',
@@ -25,6 +29,8 @@ class Partner extends Model
         'rating',
         'rating_description',
         'logo',
+        'metadata',
+        'is_verified',
         'created_by',
         'updated_by',
     ];
@@ -37,5 +43,10 @@ class Partner extends Model
     public function activities(): HasMany
     {
         return $this->hasMany(Activity::class);
+    }
+
+    public function listOfDocuments(): HasMany
+    {
+        return $this->hasMany(PartnerDocument::class);
     }
 }

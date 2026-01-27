@@ -78,17 +78,17 @@ export default function Actor() {
 					<p className="font-quicksand text-2xl font-bold text-blue-ui-dark">
 						Pengguna
 					</p>
-					<div className="flex justify-between w-full">
-						<div className="flex w-full gap-16">
-							<Search
-								defaultValue={searchQuery}
-								placeholder={getPlaceholder(userTab)}
-								className="my-auto w-[280px]"
-								onChange={(e) => {
-									setSearchQuery(e.target.value);
-									debounceSeach(e.target.value);
-								}}
-							/>
+					<div className="grid grid-cols-3 gap-x-16">
+						<Search
+							defaultValue={searchQuery}
+							placeholder={getPlaceholder(userTab)}
+							className="my-auto w-[280px]"
+							onChange={(e) => {
+								setSearchQuery(e.target.value);
+								debounceSeach(e.target.value);
+							}}
+						/>
+						<div className="w-full">
 							<CustomTab
 								tabs={[
 									{
@@ -121,160 +121,159 @@ export default function Actor() {
 										},
 									);
 								}}
-								className="w-1/2 max-w-[1/2]"
 								classNameTrigger="cursor-pointer"
 							/>
-							{userTab !== "mitra" && (
-								<CustomFilter
-									placeholder="Semua Peran"
-									items={[
-										{
-											id: "inisiator_eksekutor",
-											value: "inisiator_eksekutor",
-											name: "Inisiator",
-										},
-										{
-											id: "eksekutor",
-											value: "eksekutor",
-											name: "Eksekutor",
-										},
-										{
-											id: "approver",
-											value: "approver",
-											name: "Approver",
-										},
-										{
-											id: "supervisor",
-											value: "supervisor",
-											name: "Supervisor",
-										},
-										{
-											id: "admin",
-											value: "admin",
-											name: "Admin",
-										},
-									]}
-									className="my-auto w-1/3 flex justify-end gap-4"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/user",
-											{
-												tab: userTab,
-												filter: e,
-												search: searchQuery || undefined,
-											},
-											{
-												preserveScroll: true,
-												preserveState: true,
-											},
-										);
-									}}
-								/>
-							)}
-							{userTab === "mitra" && (
-								<div className="flex items-center gap-4 w-1/3 justify-end">
-									<div className="flex gap-2">
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("");
-													filterPartner("");
-													setFilterName("");
-												}}
-												className="w-[23px] h-6 rounded-full bg-mist-grey flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("Sangat Baik");
-													filterPartner("Sangat Baik");
-													setFilterName("Sangat Baik");
-												}}
-												className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "Sangat Baik" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("Baik");
-													filterPartner("Baik");
-													setFilterName("Baik");
-												}}
-												className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "Baik" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("Cukup");
-													filterPartner("Cukup");
-													setFilterName("Cukup");
-												}}
-												className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "Cukup" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("Kurang Baik");
-													filterPartner("Kurang Baik");
-													setFilterName("Kurang Baik");
-												}}
-												className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "Kurang Baik" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-										<div className="flex items-center gap-3">
-											<button
-												type="button"
-												onClick={() => {
-													setSelected("Sangat Kurang");
-													filterPartner("Sangat Kurang");
-													setFilterName("Sangat Kurang");
-												}}
-												className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
-											>
-												{selected === "Sangat Kurang" && (
-													<Check className="w-3 h-3 text-white stroke-[3]" />
-												)}
-											</button>
-										</div>
-									</div>
-									<CustomButton
-										type="button"
-										variant={"outline_ui"}
-										text="Tambah Mitra"
-										className="w-fit border-blue-ui bg-blue-light text-blue-process"
-									/>
-								</div>
-							)}
 						</div>
+						{userTab !== "mitra" && (
+							<CustomFilter
+								placeholder="Semua Peran"
+								items={[
+									{
+										id: "inisiator_eksekutor",
+										value: "inisiator_eksekutor",
+										name: "Inisiator",
+									},
+									{
+										id: "eksekutor",
+										value: "eksekutor",
+										name: "Eksekutor",
+									},
+									{
+										id: "approver",
+										value: "approver",
+										name: "Approver",
+									},
+									{
+										id: "supervisor",
+										value: "supervisor",
+										name: "Supervisor",
+									},
+									{
+										id: "admin",
+										value: "admin",
+										name: "Admin",
+									},
+								]}
+								className="my-auto w-full flex justify-end gap-4"
+								onValueChange={(e) => {
+									setFilterName(e);
+									router.get(
+										"/user",
+										{
+											tab: userTab,
+											filter: e,
+											search: searchQuery || undefined,
+										},
+										{
+											preserveScroll: true,
+											preserveState: true,
+										},
+									);
+								}}
+							/>
+						)}
+						{userTab === "mitra" && (
+							<div className="flex items-center gap-4 w-full justify-end">
+								<div className="flex gap-2">
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("");
+												filterPartner("");
+												setFilterName("");
+											}}
+											className="w-[23px] h-6 rounded-full bg-mist-grey flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Sangat Baik");
+												filterPartner("Sangat Baik");
+												setFilterName("Sangat Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-lime-green flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Sangat Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Baik");
+												filterPartner("Baik");
+												setFilterName("Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-blue-ui flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Cukup");
+												filterPartner("Cukup");
+												setFilterName("Cukup");
+											}}
+											className="w-[23px] h-6 rounded-full bg-golden-yellow flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Cukup" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Kurang Baik");
+												filterPartner("Kurang Baik");
+												setFilterName("Kurang Baik");
+											}}
+											className="w-[23px] h-6 rounded-full bg-yellow-ui flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Kurang Baik" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+									<div className="flex items-center gap-3">
+										<button
+											type="button"
+											onClick={() => {
+												setSelected("Sangat Kurang");
+												filterPartner("Sangat Kurang");
+												setFilterName("Sangat Kurang");
+											}}
+											className="w-[23px] h-6 rounded-full bg-warm-red-hover flex items-center justify-center relative cursor-pointer"
+										>
+											{selected === "Sangat Kurang" && (
+												<Check className="w-3 h-3 text-white stroke-[3]" />
+											)}
+										</button>
+									</div>
+								</div>
+								<CustomButton
+									type="button"
+									variant={"outline_ui"}
+									text="Tambah Mitra"
+									className="w-fit border-blue-ui bg-blue-light text-blue-process"
+								/>
+							</div>
+						)}
 					</div>
 
 					{/* ======================================= STAFF TABLE ======================================= */}
@@ -341,12 +340,14 @@ export default function Actor() {
 							</table>
 						</div>
 						<div className="flex justify-between">
-							<CustomButton
-								type="button"
-								variant={"outline_ui"}
-								text="Tambah Staff"
-								className="w-fit border-blue-ui bg-blue-light text-blue-process"
-							/>
+							{userTab === "staff" && (
+								<CustomButton
+									type="button"
+									variant={"outline_ui"}
+									text="Tambah Staff"
+									className="w-fit border-blue-ui bg-blue-light text-blue-process"
+								/>
+							)}
 							<CustomPagination
 								pageSize={users.item_per_page}
 								currentPage={users.current_page}
@@ -360,14 +361,14 @@ export default function Actor() {
 					<div
 						className={`${userTab === "mitra" ? "block space-y-4" : "hidden"}`}
 					>
-						<div className="grid grid-cols-4 gap-4">
+						<div className="grid grid-cols-4 gap-x-12 gap-y-4">
 							{users.data.map((partner) => (
 								<Link
 									href={`/user/partner/${partner.app_id}`}
 									key={partner.app_id}
 									prefetch="click"
 								>
-									<CustomCard className="w-[259px] space-y-5 font-inter">
+									<CustomCard className="w-[259px] space-y-5 font-inter h-full">
 										<div className="float-right">
 											<CustomTag classNames="bg-gray-dark w-fit py-[4px] px-[10px]">
 												<p className="text-center text-xs font-semibold text-black">
@@ -390,8 +391,16 @@ export default function Actor() {
 												/>
 											)}
 										</div>
-										<div>
-											<p className="font-medium">{partner.name}</p>
+										<div className="flex gap-2">
+											<p className="font-medium">{partner.name} </p>
+											{partner.is_verified && (
+												<img
+													src="/verified.svg"
+													alt="Verified icon"
+													width="17px"
+													height="17px"
+												/>
+											)}
 										</div>
 
 										<div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">
@@ -493,13 +502,16 @@ export default function Actor() {
 								</tbody>
 							</table>
 						</div>
+
 						<div className="flex justify-between">
-							<CustomButton
-								type="button"
-								variant={"outline_ui"}
-								text="Tambah Staff"
-								className="w-fit border-blue-ui bg-blue-light text-blue-process"
-							/>
+							{userTab === "staff" && (
+								<CustomButton
+									type="button"
+									variant={"outline_ui"}
+									text="Tambah Staff"
+									className="w-fit border-blue-ui bg-blue-light text-blue-process"
+								/>
+							)}
 							<CustomPagination
 								currentPage={users.current_page}
 								pageSize={users.item_per_page}

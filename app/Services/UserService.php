@@ -5,6 +5,7 @@ namespace App\Services;
 use App\DTO\Request\UpdateUserDTO;
 use App\DTO\Response\AllPatnerDTO;
 use App\DTO\Response\ListUserDTO;
+use App\DTO\Response\PartnerProfileDTO;
 use App\DTO\Response\SingleUserDTO;
 use App\Repository\PartnerRepository;
 use App\Repository\UserRepository;
@@ -41,5 +42,17 @@ class UserService
     {
         $user = $this->userRepository->updateUserByID($dto);
         return SingleUserDTO::fromModel($user);
+    }
+
+    public function getProfilPartnerByID(): PartnerProfileDTO
+    {
+        $loggedinUser = auth()->guard('web')->user();
+        return PartnerProfileDTO::fromModel($loggedinUser);
+    }
+
+    public function updatePartner(array $request): PartnerProfileDTO
+    {
+        $loggedinUser = $this->partnerRepository->updatePartnerByID($request);
+        return PartnerProfileDTO::fromModel($loggedinUser);
     }
 }

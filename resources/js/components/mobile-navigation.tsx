@@ -2,9 +2,6 @@ import { Link, usePage } from "@inertiajs/react";
 
 export default function MobileNavigation() {
 	const { url } = usePage();
-	const handleLogout = () => {
-		window.location.href = "/sso-logout";
-	};
 
 	return (
 		<div className="pointer-events-auto fixed bottom-0 z-20 w-full lg:hidden">
@@ -20,7 +17,7 @@ export default function MobileNavigation() {
 					className="w-[37px]"
 				/>
 			</div>
-			<div className="m-auto flex w-full justify-around gap-4 bg-blue-ui px-2 py-3 font-be-vietnam-pro text-white">
+			<div className="m-auto flex w-full justify-around gap-4 bg-blue-ui px-2 py-3 font-be-vietnam-pro text-white overflow-auto">
 				<Link
 					href="/"
 					prefetch="click"
@@ -59,16 +56,16 @@ export default function MobileNavigation() {
 					</div>
 					<p className="text-center text-xs font-semibold">Kerjasama</p>
 				</Link>
-				<button
-					type="button"
-					onClick={() => handleLogout()}
-					className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${url === "/user/detail" && "bg-white-hover"}`}
+				<Link
+					href="/profile"
+					prefetch="click"
+					className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 ${(url.includes("user") || url.includes("/profile")) && "bg-white-hover"}`}
 				>
 					<div>
 						<img src="/profile.svg" alt="Profile Icon" className="m-auto w-5" />
 					</div>
 					<p className="text-center text-xs font-semibold">Profile</p>
-				</button>
+				</Link>
 			</div>
 		</div>
 	);

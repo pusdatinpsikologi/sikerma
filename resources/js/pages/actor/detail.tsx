@@ -6,6 +6,7 @@ import CustomSelectbox from "@/components/custom-selectbox";
 import FormSection from "@/components/form-section";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
+import { formatDate } from "@/lib/utils";
 import type { SharedInterface, UserForm } from "@/types";
 import { useForm, usePage } from "@inertiajs/react";
 import { format } from "date-fns";
@@ -78,14 +79,22 @@ export default function ActorDetail() {
 									labelName="Nama Lengkap"
 									defaultValue={user_detail.name}
 									onChangeInput={(e) => setData("name", e.target.value)}
-								/>
+								>
+									{errors.name && (
+										<p className="text-xs text-red-500">silahkan isi</p>
+									)}
+								</CustomLabelInput>
 								<CustomLabelInput
 									labelID="occupation"
 									inputID="occupation"
 									labelName="Jabatan"
 									defaultValue={user_detail.occupation}
 									onChangeInput={(e) => setData("occupation", e.target.value)}
-								/>
+								>
+									{errors.occupation && (
+										<p className="text-xs text-red-500">silahkan isi</p>
+									)}
+								</CustomLabelInput>
 							</div>
 							<div className="grid grid-cols-2 gap-20">
 								<CustomLabelInput
@@ -95,7 +104,11 @@ export default function ActorDetail() {
 									labelName="Email"
 									className="pt-2"
 									defaultValue={user_detail.email}
-								/>
+								>
+									{errors.email && (
+										<p className="text-xs text-red-500">silahkan isi</p>
+									)}
+								</CustomLabelInput>
 								<CustomSelectbox
 									items={[
 										{
@@ -125,7 +138,11 @@ export default function ActorDetail() {
 									className="pt-2"
 									defaultValue={user_detail.phone_number}
 									onChangeInput={(e) => setData("phone_number", e.target.value)}
-								/>
+								>
+									{errors.phone_number && (
+										<p className="text-xs text-red-500">silahkan isi</p>
+									)}
+								</CustomLabelInput>
 								<div className="flex gap-2">
 									<CustomSelectbox
 										items={[
@@ -145,7 +162,11 @@ export default function ActorDetail() {
 										labelName="Jenis Kelamin"
 										defaultValue={user_detail.gender}
 										onValueChange={(e) => setData("gender", e)}
-									/>
+									>
+										{errors.gender && (
+											<p className="text-xs text-red-500">silahkan isi</p>
+										)}
+									</CustomSelectbox>
 									<CustomDatepicker
 										labelID="birthdate"
 										labelName="Tanggal Lahir"
@@ -156,12 +177,14 @@ export default function ActorDetail() {
 										dateName={
 											data.birthdate === undefined
 												? "Pilih Tanggal"
-												: format(data.birthdate, "dd/MM/yyyy")
+												: formatDate(data.birthdate, {
+														dateStyle: "short",
+													})
 										}
 										selected={
 											data.birthdate === undefined
 												? new Date()
-												: new Date(data.birthdate)
+												: new Date(`${data.birthdate}Z`)
 										}
 										onSelect={(date) => {
 											setOpen(false);
@@ -170,10 +193,14 @@ export default function ActorDetail() {
 										month={
 											data.birthdate === undefined
 												? new Date()
-												: new Date(data.birthdate)
+												: new Date(`${data.birthdate}Z`)
 										}
 										onMonthChange={(date) => setData("birthdate", date)}
-									/>
+									>
+										{errors.birthdate && (
+											<p className="text-xs text-red-500">silahkan isi</p>
+										)}
+									</CustomDatepicker>
 								</div>
 							</div>
 
@@ -181,7 +208,7 @@ export default function ActorDetail() {
 								<CustomButton
 									variant={"primary_ui"}
 									text="Update"
-									className="w-fit"
+									className="w-fit cursor-pointer"
 									type="submit"
 								/>
 							</div>

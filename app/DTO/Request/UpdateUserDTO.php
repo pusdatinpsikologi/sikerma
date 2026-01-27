@@ -11,7 +11,7 @@ class UpdateUserDTO
         public readonly string $occupation,
         public readonly string $gender,
         public readonly string $birthdate,
-        public readonly string $role,
+        public readonly ?string $role,
     ) {}
 
     /**

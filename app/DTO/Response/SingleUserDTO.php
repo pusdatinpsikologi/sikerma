@@ -16,6 +16,7 @@ class SingleUserDTO
         public readonly ?string $role,
         public readonly ?string $gender,
         public readonly ?string $birthdate,
+        public readonly ?string $partner,
     ) {}
 
     /**
@@ -24,7 +25,9 @@ class SingleUserDTO
 
     public static function fromModel(object $user): ?self
     {
-        $user->role = $user->roles->first()?->name;
+        $role = $user->roles ? $user->roles->first()?->name : '';
+
+        $user->partner = $user->partner?->name;
         return new self(
             $user->app_id,
             $user->code,
@@ -34,9 +37,10 @@ class SingleUserDTO
             $user->email ?? '',
             $user->phone_number ?? '',
             $user->occupation ?? '',
-            $user->role ?? '',
+            $role,
             $user->gender ?? '',
-            $user->birthdate ?? '',
+            $user->birthdate,
+            $user->partner
         );
     }
 }

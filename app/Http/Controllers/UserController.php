@@ -6,6 +6,7 @@ use App\DTO\Request\UpdateUserDTO;
 use App\Exports\PartnerRatingExport;
 use App\Services\PartnerService;
 use App\Services\UserService;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
@@ -15,7 +16,8 @@ class UserController extends Controller
 
     public function __construct(
         private readonly UserService $userService,
-        private readonly PartnerService $partnerService
+        private readonly PartnerService $partnerService,
+        private readonly UtilService $utilService
     ) {}
 
     public function getUsers(Request $request)
@@ -52,11 +54,186 @@ class UserController extends Controller
         ]);
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);
         $this->userService->updateUser($requestPayloadDTO);
-        return to_route('users');
     }
 
     public function downloadPartnerRating()
     {
         return Excel::download(new PartnerRatingExport, 'nilai-mitra.xlsx');
+    }
+
+    public function getProfileByID()
+    {
+        $loggedinUser = auth()->guard('web')->user();
+        if ($loggedinUser->partner === null) {
+            $profile = $this->userService->getUserByID($loggedinUser->app_id);
+        }
+        if ($loggedinUser->partner !== null) {
+            $profile = $this->userService->getProfilPartnerByID();
+        }
+        return Inertia::render('actor/profile', [
+            'profile' => fn() => $profile,
+        ]);
+    }
+
+    public function updatePartner(Request $request)
+    {
+        // base data
+        $validRequest = $request->validate([
+            'category' => 'required',
+            'name' => 'required',
+            'address' => 'required',
+            'pic_name' => 'required',
+            'pic_occupation' => 'required',
+            'pic_phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+            'partner_logo' => 'nullable',
+            'attachments' => 'nullable|array',
+        ]);
+
+
+        if ($request->get('category') === 'Individu') {
+            $is_valid = $request->validate(['nik' => 'required']);
+            if ($is_valid) {
+                $validRequest['nik'] = $request->nik;
+                $validRequest['dasar_bertindak'] = $request->dasar_bertindak;
+            }
+        }
+
+        if ($request->get('category') === 'PT (Perseroan Terbatas)') {
+            $is_valid = $request->validate(
+                [
+                    'nama_direktur_atau_pejabat' => 'required',
+                    'nama_notaris_akta_pendirian' => 'required',
+                    'kedudukan_pendirian' => 'required',
+                    'nomor_akta_pendirian'    => 'required',
+                    'tanggal_akta_pendirian' => 'required',
+                    'nomor_sk_ahu' => 'required',
+                    'tanggal_sk_ahu' => 'required',
+                    'pejabat_bertindak' => 'required',
+                ]
+            );
+            if ($is_valid) {
+                $validRequest['nama_direktur_atau_pejabat'] = $request->nama_direktur_atau_pejabat;
+                $validRequest['dasar_kewenangan_bertindak'] = $request->dasar_kewenangan_bertindak;
+                $validRequest['nama_notaris_akta_pendirian'] = $request->nama_notaris_akta_pendirian;
+                $validRequest['kedudukan_pendirian'] = $request->kedudukan_pendirian;
+                $validRequest['nomor_akta_pendirian'] = $request->nomor_akta_pendirian;
+                $validRequest['tanggal_akta_pendirian'] = $request->tanggal_akta_pendirian;
+                $validRequest['nomor_sk_ahu'] = $request->nomor_sk_ahu;
+                $validRequest['tanggal_sk_ahu'] = $request->tanggal_sk_ahu;
+                $validRequest['nama_notaris_akta_perubahan'] = $request->nama_notaris_akta_perubahan;
+                $validRequest['kedudukan_perubahan'] = $request->kedudukan_perubahan;
+                $validRequest['nomor_akta_perubahan'] = $request->nomor_akta_perubahan;
+                $validRequest['tanggal_akta_perubahan'] = $request->tanggal_akta_perubahan;
+                $validRequest['nomor_sk_ahu_pengesahan'] = $request->nomor_sk_ahu_pengesahan;
+                $validRequest['tanggal_sk_ahu_pengesahan'] = $request->tanggal_sk_ahu_pengesahan;
+                $validRequest['pejabat_bertindak'] = $request->pejabat_bertindak;
+            }
+        }
+
+        if ($request->get('category') === 'Universitas/Perguruan Tinggi') {
+            $is_valid = $request->validate(
+                [
+                    'nama_institusi' => 'required',
+                    'nama_pejabat' => 'required',
+                    'dasar_kewenangan_bertindak' => 'required',
+                    'dasar_hukum_pendirian' => 'required',
+                ]
+            );
+            if ($is_valid) {
+                $validRequest['nama_institusi'] = $request->nama_institusi;
+                $validRequest['nama_pejabat'] = $request->nama_pejabat;
+                $validRequest['dasar_kewenangan_bertindak'] = $request->dasar_kewenangan_bertindak;
+                $validRequest['dasar_hukum_pendirian'] = $request->dasar_hukum_pendirian;
+            }
+        }
+
+        if ($request->get('category') === 'Kementerian/Lembaga Pemerintah') {
+            $is_valid = $request->validate(
+                [
+                    'nama_institusi' => 'required',
+                    'nama_pejabat_penandatangan' => 'required',
+                    'dasar_kewenangan_bertindak' => 'required',
+                ]
+            );
+            if ($is_valid) {
+                $validRequest['nama_institusi'] = $request->nama_institusi;
+                $validRequest['nama_pejabat_penandatangan'] = $request->nama_pejabat_penandatangan;
+                $validRequest['dasar_kewenangan_bertindak'] = $request->dasar_kewenangan_bertindak;
+                $validRequest['dasar_pembentukan_kl'] = $request->dasar_pembentukan_kl;
+            }
+        }
+
+        if ($request->get('category') === 'Yayasan') {
+            $is_valid = $request->validate(
+                [
+                    'nama_yayasan' => 'required',
+                    'nama_pengurus_yayasan' => 'required',
+                    'nomor_akta_pendirian' => 'required',
+                    'tanggal_akta_pendirian' => 'required',
+                    'nomor_sk_ahu_pengesahan' => 'required',
+                    'tanggal_sk_ahu_pengesahan' => 'required',
+                ]
+            );
+            if ($is_valid) {
+                $validRequest['nama_yayasan'] = $request->nama_yayasan;
+                $validRequest['nama_pengurus_yayasan'] = $request->nama_pengurus_yayasan;
+                $validRequest['nomor_akta_pendirian'] = $request->nomor_akta_pendirian;
+                $validRequest['tanggal_akta_pendirian'] = $request->tanggal_akta_pendirian;
+                $validRequest['nomor_sk_ahu_pengesahan'] = $request->nomor_sk_ahu_pengesahan;
+                $validRequest['tanggal_sk_ahu_pengesahan'] = $request->tanggal_sk_ahu_pengesahan;
+                $validRequest['nomor_akta_perubahan'] = $request->nomor_akta_perubahan;
+                $validRequest['tanggal_akta_perubahan'] = $request->tanggal_akta_perubahan;
+            }
+        }
+
+        if ($request->get('category') === 'NGO/BUMN/Asing') {
+            $is_valid = $request->validate(
+                [
+                    'nama_pejabat_penandatangan' => 'required',
+                ]
+            );
+            if ($is_valid) {
+                $validRequest['nama_pejabat_penandatangan'] = $request->nama_pejabat_penandatangan;
+            }
+        }
+
+        if (array_key_exists('partner_logo', $validRequest) && gettype($validRequest['partner_logo']) !== 'string') {
+            $validRequest['partner_logo'] = [
+                'name' => $validRequest['partner_logo']->getClientOriginalName(),
+                'mime_type' => $validRequest['partner_logo']->getClientMimeType(),
+                'size' => $validRequest['partner_logo']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['partner_logo'], 'partner-logo')
+            ];
+        }
+
+        if (array_key_exists('attachments', $validRequest)) {
+            if ($validRequest['attachments']) {
+                $attachments = [];
+                foreach ($validRequest['attachments'] as $attachment) {
+                    $existing_attachment = gettype($attachment['file']) === 'array';
+                    if (!$existing_attachment) {
+                        $attachments[] = [
+                            'name' => $attachment["file"]->getClientOriginalName(),
+                            'mime_type' => $attachment["file"]->getClientMimeType(),
+                            'size' => $attachment["file"]->getSize(),
+                            'url' => $this->utilService->saveDocument($attachment["file"], 'partner-document')
+                        ];
+                    } else {
+                        $attachments[] = [
+                            'name' => $attachment['name'],
+                            'mime_type' => $attachment['mime_type'],
+                            'size' => $attachment['size'],
+                            'url' => $attachment['url'],
+                        ];
+                    }
+                }
+                $validRequest['attachments'] = $attachments;
+            }
+        }
+
+        $updated_partner = $this->userService->updatePartner($validRequest);
+        return Inertia::render('actor/profile', [
+            'profile' => fn() => $updated_partner,
+        ]);
     }
 }

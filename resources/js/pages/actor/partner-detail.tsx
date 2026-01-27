@@ -12,7 +12,6 @@ import { usePage } from "@inertiajs/react";
 
 export default function ActorPartnerDetail() {
 	const { partner } = usePage<SharedInterface>().props;
-	console.log(partner);
 	return (
 		<div>
 			<MobileLayout>
@@ -37,9 +36,27 @@ export default function ActorPartnerDetail() {
 							className="text-blue-process"
 							href="/user?tab=mitra"
 						/>
-						<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
-							{partner.name}
-						</p>
+						<div className="flex gap-2">
+							<p className="font-quicksand text-2xl font-bold text-blue-ui-dark text-justify hyphens-auto break-words">
+								{partner.name}
+							</p>
+							{partner.is_verified && (
+								<img
+									src="/verified.svg"
+									alt="Verified icon"
+									width="24px"
+									height="24px"
+								/>
+							)}
+							{!partner.is_verified && (
+								<img
+									src="/not_verified.svg"
+									alt="Verified icon"
+									width="24px"
+									height="24px"
+								/>
+							)}
+						</div>
 					</div>
 
 					<div className="space-y-8">

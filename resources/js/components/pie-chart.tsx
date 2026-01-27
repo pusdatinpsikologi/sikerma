@@ -11,12 +11,13 @@ export default function PieChart({
 	isAnimationActive = true,
 }: { totalData: number; data: PieChartData[]; isAnimationActive?: boolean }) {
 	const setFillByCategory = (category: string) => {
-		if (category === "Akademik" || category === "Institusi Pendidikan")
-			return "#007DC3";
-		if (category === "Non Akademik" || category === "BUMN") return "#FFD503";
-		if (category === "Swasta") return "#CC4746";
-		if (category === "Pemerintah") return "#00BAA0";
-		return "#CCCCCC";
+		if (category === "Akademik" || category === "Individu") return "#007DC3";
+		if (category === "Non Akademik" || category === "PT (Perseroan Terbatas)")
+			return "#FFD503";
+		if (category === "Universitas/Perguruan Tinggi") return "#CC4746";
+		if (category === "Kementerian/Lembaga Pemerintah") return "#00BAA0";
+		if (category === "Yayasan") return "#a7c3e0";
+		return "#0ea2cf";
 	};
 
 	data = data.map((item) => ({
@@ -53,7 +54,7 @@ export default function PieChart({
 	let currentAngle = -90;
 
 	return (
-		<div className="flex gap-14">
+		<div className="flex gap-10">
 			<div style={{ position: "relative", width: SIZE, height: SIZE }}>
 				<svg width={SIZE} height={SIZE}>
 					<title>doughnut chart</title>

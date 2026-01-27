@@ -14,7 +14,8 @@ class AllPatnerDTO
         public readonly ?string $address,
         public readonly string $activity_amount,
         public readonly ?string $rating,
-        public readonly ?string $logo
+        public readonly ?string $logo,
+        public readonly ?bool $is_verified
     ) {}
 
     /**
@@ -31,7 +32,8 @@ class AllPatnerDTO
             $partner->address,
             $partner->activity_amount,
             $partner->rating,
-            $partner->logo
+            $partner->logo,
+            $partner->is_verified
         );
     }
 

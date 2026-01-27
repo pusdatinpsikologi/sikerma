@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\DTO\Request\AddPartnerDTO;
 use App\DTO\Request\AddPICDTO;
 use App\Models\Partner;
+use App\Models\PartnerDocument;
 use App\Models\User;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
@@ -18,6 +19,74 @@ class PartnerRepository
     public function insertPartner(AddPartnerDTO $dto): Partner
     {
         $creator = auth()->guard('web')->user();
+
+        $metadata = null;
+
+        if ($dto->category === 'Individu') {
+            $metadata = (object)[
+                'nik' => '',
+                'dasar_bertindak' => '',
+
+            ];
+        }
+
+        if ($dto->category === 'PT (Perseroan Terbatas)') {
+            $metadata = (object)[
+                'nama_direktur_atau_pejabat' => '',
+                'dasar_kewenangan_bertindak' => '',
+                'nama_notaris_akta_pendirian' => '',
+                'kedudukan_pendirian' => '',
+                'nomor_akta_pendirian'    => '',
+                'tanggal_akta_pendirian' => '',
+                'nomor_sk_ahu' => '',
+                'tanggal_sk_ahu' => '',
+                'nama_notaris_akta_perubahan' => '',
+                'kedudukan_perubahan' => '',
+                'nomor_akta_perubahan'    => '',
+                'tanggal_akta_perubahan' => '',
+                'nomor_sk_ahu_pengesahan' => '',
+                'tanggal_sk_ahu_pengesahan' => '',
+                'pejabat_bertindak' => '',
+            ];
+        }
+
+        if ($dto->category === 'Universitas/Perguruan Tinggi') {
+            $metadata = (object)[
+                'nama_institusi' => '',
+                'nama_pejabat' => '',
+                'dasar_kewenangan_bertindak' => '',
+                'dasar_hukum_pendirian' => '',
+            ];
+        }
+
+        if ($dto->category === 'Kementerian/Lembaga Pemerintah') {
+            $metadata = (object)[
+                'nama_institusi' => '',
+                'nama_pejabat_penandatangan' => '',
+                'dasar_kewenangan_bertindak' => '',
+                'dasar_pembentukan_kl' => '',
+            ];
+        }
+
+        if ($dto->category === 'Yayasan') {
+            $metadata = (object)[
+                'nama_yayasan' => '',
+                'nama_pengurus_yayasan' => '',
+                'nomor_akta_pendirian' => '',
+                'tanggal_akta_pendirian' => '',
+                'nomor_sk_ahu_pengesahan' => '',
+                'tanggal_sk_ahu_pengesahan' => '',
+                'nomor_akta_perubahan' => '',
+                'tanggal_akta_perubahan' => '',
+            ];
+        }
+
+        if ($dto->category === 'NGO/BUMN/Asing') {
+            $metadata = (object)[
+                'nama_pejabat_penandatangan' => '',
+            ];
+        }
+
         $newPartner = Partner::create([
             'code' => $this->util->generateUniqueCode(),
             'category' => $dto->category,
@@ -25,6 +94,7 @@ class PartnerRepository
             'address' => $dto->address,
             'created_by' => $creator->email,
             'logo' => $dto->partner_logo !== null ? $dto->partner_logo['url'] : null,
+            'metadata' => $metadata
         ]);
 
         $partnerAccount = User::create([
@@ -85,7 +155,8 @@ class PartnerRepository
                 'category',
                 'address',
                 'rating',
-                'logo'
+                'logo',
+                'is_verified'
             )
             ->orderBy('id', 'desc')
             ->paginate(10, ['*'], 'page', $request->page);
@@ -103,7 +174,8 @@ class PartnerRepository
                 'category',
                 'address',
                 'rating',
-                'logo'
+                'logo',
+                'is_verified'
             )
             ->first();
     }
@@ -160,5 +232,238 @@ class PartnerRepository
         $newPIC->assignRole($role);
         $newPIC->save();
         return $newPIC;
+    }
+
+
+    public function updatePartnerByID(array $request)
+    {
+        $loggedinUser = auth()->guard('web')->user();
+        $partner = $loggedinUser->partner;
+        $category = $partner->category;
+
+        if (count($request['attachments']) >= 0) {
+            // delete existing attachment
+            $existingAttachment = $partner->listOfDocuments->where('type', 'attachment')->all();
+            if ($existingAttachment) {
+                foreach ($existingAttachment as $attachment) {
+                    $attachment->delete();
+                }
+            }
+
+            if (count($request['attachments']) > 0) {
+                // then re-create
+                foreach ($request['attachments'] as $attachment) {
+                    $newAttachment = PartnerDocument::create([
+                        'version_name' => 'versi 1',
+                        'name' => $attachment['name'],
+                        'mime_type' => $attachment['mime_type'],
+                        'size' => $attachment['size'],
+                        'url' => $attachment['url'],
+                        'type' => 'attachment',
+                        'created_by' => $loggedinUser->email,
+
+                    ]);
+                    $newAttachment->partner()->associate($partner->id);
+                    $newAttachment->save();
+                }
+            }
+        }
+
+        if ($category === 'Individu') {
+            $metadata = $partner->metadata;
+            $metadata["nik"] = $request['nik'];
+            $metadata["dasar_bertindak"] = $request['dasar_bertindak'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
+
+        if ($category === 'PT (Perseroan Terbatas)') {
+            $metadata = $partner->metadata;
+            $metadata["nama_direktur_atau_pejabat"] = $request['nama_direktur_atau_pejabat'];
+            $metadata["dasar_kewenangan_bertindak"] = $request['dasar_kewenangan_bertindak'];
+            $metadata["nama_notaris_akta_pendirian"] = $request['nama_notaris_akta_pendirian'];
+            $metadata["kedudukan_pendirian"] = $request['kedudukan_pendirian'];
+            $metadata["nomor_akta_pendirian"] = $request['nomor_akta_pendirian'];
+            $metadata["tanggal_akta_pendirian"] = $request['tanggal_akta_pendirian'];
+            $metadata["nomor_sk_ahu"] = $request['nomor_sk_ahu'];
+            $metadata["tanggal_sk_ahu"] = $request['tanggal_sk_ahu'];
+            $metadata["nama_notaris_akta_perubahan"] = $request['nama_notaris_akta_perubahan'];
+            $metadata["kedudukan_perubahan"] = $request['kedudukan_perubahan'];
+            $metadata["nomor_akta_perubahan"] = $request['nomor_akta_perubahan'];
+            $metadata["tanggal_akta_perubahan"] = $request['tanggal_akta_perubahan'];
+            $metadata["nomor_sk_ahu_pengesahan"] = $request['nomor_sk_ahu_pengesahan'];
+            $metadata["tanggal_sk_ahu_pengesahan"] = $request['tanggal_sk_ahu_pengesahan'];
+            $metadata["pejabat_bertindak"] = $request['pejabat_bertindak'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata,
+                'updated_by' => $loggedinUser->email,
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
+
+        if ($category === 'Universitas/Perguruan Tinggi') {
+            $metadata = $partner->metadata;
+            $metadata["nama_institusi"] = $request['nama_institusi'];
+            $metadata["nama_pejabat"] = $request['nama_pejabat'];
+            $metadata["dasar_kewenangan_bertindak"] = $request['dasar_kewenangan_bertindak'];
+            $metadata["dasar_hukum_pendirian"] = $request['dasar_hukum_pendirian'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
+
+        if ($category === 'Kementerian/Lembaga Pemerintah') {
+            $metadata = $partner->metadata;
+            $metadata["nama_institusi"] = $request['nama_institusi'];
+            $metadata["nama_pejabat_penandatangan"] = $request['nama_pejabat_penandatangan'];
+            $metadata["dasar_kewenangan_bertindak"] = $request['dasar_kewenangan_bertindak'];
+            $metadata["dasar_pembentukan_kl"] = $request['dasar_pembentukan_kl'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
+
+        if ($category === 'Yayasan') {
+            $metadata = $partner->metadata;
+            $metadata["nama_yayasan"] = $request['nama_yayasan'];
+            $metadata["nama_pengurus_yayasan"] = $request['nama_pengurus_yayasan'];
+            $metadata["nomor_akta_pendirian"] = $request['nomor_akta_pendirian'];
+            $metadata["tanggal_akta_pendirian"] = $request['tanggal_akta_pendirian'];
+            $metadata["nomor_sk_ahu_pengesahan"] = $request['nomor_sk_ahu_pengesahan'];
+            $metadata["tanggal_sk_ahu_pengesahan"] = $request['tanggal_sk_ahu_pengesahan'];
+            $metadata["nomor_akta_perubahan"] = $request['nomor_akta_perubahan'];
+            $metadata["tanggal_akta_perubahan"] = $request['tanggal_akta_perubahan'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
+
+        if ($category === 'NGO/BUMN/Asing') {
+            $metadata = $partner->metadata;
+            $metadata["nama_pejabat_penandatangan"] = $request['nama_pejabat_penandatangan'];
+
+            $partner->update([
+                'name' => $request['name'],
+                'address' => $request['address'],
+                'metadata' => $metadata
+            ]);
+
+            if ($partner->is_verified === false) {
+                $partner->update(['is_verified' => true]);
+            }
+
+            if (isset($request['partner_logo'])  && gettype($request['partner_logo']) !== 'string') {
+                $partner->update([
+                    'logo' => $request['partner_logo']['url'],
+                ]);
+            }
+
+            $loggedinUser->update([
+                'name' => $request['pic_name'],
+                'occupation' => $request['pic_occupation'],
+                'phone_number' => $request['pic_phone_number'],
+            ]);
+            return $loggedinUser;
+        }
     }
 }

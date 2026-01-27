@@ -16,7 +16,8 @@ class SinglePartnerDTO
         public readonly int $ongoing_activity,
         public readonly int $completed_activity,
         public readonly ?string $rating,
-        public readonly ?string $logo
+        public readonly ?string $logo,
+        public readonly ?bool $is_verified
     ) {}
 
     /**
@@ -65,7 +66,8 @@ class SinglePartnerDTO
             $partner->activities->where('status', 'Berlangsung')->count(),
             $partner->activities->where('status', 'Selesai')->count(),
             $partner->rating,
-            $partner->logo
+            $partner->logo,
+            $partner->is_verified
         );
     }
 }

@@ -5,9 +5,6 @@ export default function DesktopNavigation() {
 	const { url } = usePage<SharedInterface>();
 	const { auth } = usePage<SharedInterface>().props;
 	const userRole = auth.user.roles[0].name;
-	const handleLogout = () => {
-		window.location.href = "/sso-logout";
-	};
 
 	return (
 		<div className="fixed bottom-5 z-20 w-full bg-linear-[360deg,#ffffff_-8.18%,rgba(255,255,255,0.97482)_72.95%,rgba(255,255,255,0)_100%]">
@@ -92,7 +89,11 @@ export default function DesktopNavigation() {
 						<p className="text-center font-semibold">Bantuan</p>
 					</Link>
 				</div>
-				<div className="space-y-1 rounded-[60px] bg-[#1982D221] px-10 py-5">
+				<Link
+					className="space-y-1 rounded-[60px] bg-[#1982D221] px-10 py-5"
+					href="/profile"
+					prefetch="click"
+				>
 					<div>
 						<img
 							src="/profile-blue.svg"
@@ -100,14 +101,8 @@ export default function DesktopNavigation() {
 							className="m-auto w-6"
 						/>
 					</div>
-					<button
-						type="button"
-						className="font-semibold text-blue-ui"
-						onClick={() => handleLogout()}
-					>
-						Profile
-					</button>
-				</div>
+					<span className="font-semibold text-blue-ui">Profile</span>
+				</Link>
 			</div>
 		</div>
 	);

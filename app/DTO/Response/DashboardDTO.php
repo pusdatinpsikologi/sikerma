@@ -57,24 +57,28 @@ class DashboardDTO
                 'total' => $partners->count(),
                 'chart' => [
                     (object)[
-                        'name' => 'Institusi Pendidikan',
-                        'value' => $partners->where('category', 'Institusi Pendidikan')->count(),
-                    ],
-                    (object)[
-                        'name' => 'Pemerintah',
-                        'value' => $partners->where('category', 'Pemerintah')->count(),
-                    ],
-                    (object)[
-                        'name' => 'BUMN',
-                        'value' => $partners->where('category', 'BUMN')->count(),
-                    ],
-                    (object)[
-                        'name' => 'Swasta',
-                        'value' => $partners->where('category', 'Swasta')->count(),
-                    ],
-                    (object)[
                         'name' => 'Individu',
                         'value' => $partners->where('category', 'Individu')->count(),
+                    ],
+                    (object)[
+                        'name' => 'PT (Perseroan Terbatas)',
+                        'value' => $partners->where('category', 'PT (Perseroan Terbatas)')->count(),
+                    ],
+                    (object)[
+                        'name' => 'Universitas/Perguruan Tinggi',
+                        'value' => $partners->where('category', 'Universitas/Perguruan Tinggi')->count(),
+                    ],
+                    (object)[
+                        'name' => 'Kementerian/Lembaga Pemerintah',
+                        'value' => $partners->where('category', 'Kementerian/Lembaga Pemerintah')->count(),
+                    ],
+                    (object)[
+                        'name' => 'Yayasan',
+                        'value' => $partners->where('category', 'Yayasan')->count(),
+                    ],
+                    (object)[
+                        'name' => 'NGO/BUMN/Asing',
+                        'value' => $partners->where('category', 'NGO/BUMN/Asing')->count(),
                     ],
                 ]
             ],

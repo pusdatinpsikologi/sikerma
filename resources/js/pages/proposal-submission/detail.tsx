@@ -556,6 +556,25 @@ export default function ProposalSubmissionDetail() {
 								</div>
 							</div>
 						</CustomCard>
+
+						{user_role !== "approver" &&
+							(proposal_submission.latest_status === "Menunggu Persetujuan" ||
+								proposal_submission.latest_status === "Revisi") && (
+								<div className="space-y-3 flex justify-center items-center">
+									<Link
+										href={`/proposal-submission/${proposal_submission.app_id}/edit`}
+										prefetch="click"
+									>
+										<CustomButton
+											text="Edit Usulan"
+											type="button"
+											variant={"primary_ui"}
+											className="border border-blue-lite bg-blue-pale font-semibold text-blue-ui hover:bg-blue-pale w-[230px]"
+										/>
+									</Link>
+								</div>
+							)}
+
 						{proposal_submission.latest_status === "Disetujui" &&
 							!proposal_submission.is_have_contract && (
 								<div className="z-50 flex items-center justify-center">

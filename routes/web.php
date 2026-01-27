@@ -10,7 +10,6 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
-
 Route::view('mail-template', 'mail-template.revised-proposal-initiator');
 
 Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(function () {
@@ -91,6 +90,9 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/partner/{id}', 'getPartnerByID');
         Route::put('/{id}', 'updateUser');
     });
+
+    Route::get('/profile', [UserController::class, 'getProfileByID'])->name('profile');
+    Route::put('/profile', [UserController::class, 'updatePartner']);
 });
 
 require __DIR__ . '/settings.php';

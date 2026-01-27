@@ -37,6 +37,8 @@ export interface User {
 	name: string;
 	email: string;
 	avatar?: string;
+	occupation?: string;
+	phone_number?: string;
 	email_verified_at: string | null;
 	two_factor_enabled?: boolean;
 	created_at: string;
@@ -108,6 +110,7 @@ export interface PartnerDetail {
 	phone_number: string;
 	partner_type: string;
 	partner_name: string;
+	is_verified: boolean;
 }
 export interface InitiatorDetail {
 	app_id: string;
@@ -574,6 +577,7 @@ export interface StaffAndCivitas {
 	activity_amount: string;
 	rating: array | null;
 	logo: string | null;
+	is_verified: boolean;
 }
 
 export interface UserDetail {
@@ -611,6 +615,65 @@ export interface PartnerActivity {
 	work_list_done: number;
 	work_list_pending: number;
 	work_list_total: number;
+}
+
+interface Attachment {
+	app_id: string;
+	file: File | undefined;
+	name?: string | null;
+	mime_type?: string | null;
+	size?: number | null;
+	url?: string | null;
+}
+
+export interface Partner {
+	app_id: string;
+	code: string | null;
+	name: string;
+	email: string;
+	category: string;
+	address: string;
+	logo: string | null;
+	metadata: PartnerMetadata;
+	is_verified: boolean;
+	phone_number: string;
+	occupation: string;
+	partner: string | null;
+	gender: string;
+	birthdate: Date | undefined;
+	role: string;
+	attachments?: Attachment[] | undefined;
+}
+
+export interface PartnerMetadata {
+	nik: string;
+	dasar_bertindak: string;
+	nama_direktur_atau_pejabat: string;
+	nama_notaris_akta_pendirian: string;
+	kedudukan_pendirian: string;
+	nomor_akta_pendirian: string;
+	tanggal_akta_pendirian: string;
+	nomor_sk_ahu: string;
+	tanggal_sk_ahu: string;
+	nama_notaris_akta_perubahan: string;
+	kedudukan_perubahan: string;
+	nomor_akta_perubahan: string;
+	tanggal_akta_perubahan: string;
+	nomor_sk_ahu_perubahan: string;
+	tanggal_sk_ahu_perubahan: string;
+	pejabat_bertindak: string;
+	nama_institusi: string;
+	nama_pejabat: string;
+	dasar_kewenangan_bertindak: string;
+	dasar_pembentukan_kl: string;
+	dasar_hukum_pendirian: string;
+	nama_pejabat_penandatangan: string;
+	nama_yayasan: string;
+	nama_pengurus_yayasan: string;
+	nomor_akta_pendirian: string;
+	tanggal_akta_pendirian: string;
+	nomor_sk_ahu_pengesahan: string;
+	tanggal_sk_ahu_pengesahan: string;
 }
 
 export interface PartnerDetail {
@@ -760,5 +823,10 @@ export interface SharedInterface {
 	notifications: NotificationInterface;
 	activity_for_dashboard: ListActivityForDashboard[];
 	sso_error: string;
+	profile: Partner;
+	total_proposal: number;
+	ongoing_proposal: number;
+	completed_proposal: number;
+	rejected_proposal: number;
 	[key: string]: unknown;
 }
