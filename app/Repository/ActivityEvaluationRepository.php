@@ -2,11 +2,9 @@
 
 namespace App\Repository;
 
-use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\SubmitActivityEvaluationDTO;
 use App\Models\Activity;
 use App\Models\ActivityEvaluation;
-use App\Models\ActivityWorkList;
 use App\Models\Partner;
 use App\Services\UtilService;
 use Illuminate\Http\Request;
@@ -23,44 +21,18 @@ class ActivityEvaluationRepository
     public function getAllActivityEvaluation(Request $request): array
     {
         return Activity::with(['users', 'cooperativeContract', 'evaluation', 'lists'])
-            ->when($request, function ($query) use ($request) {
-                if ($request->tab === 'evaluasi') {
-                    if ($request->search) {
-                        $query->whereHas('evaluation', function ($query) {
-                            $query->whereNull('final_result');
-                        })->where(function ($query) use ($request) {
-                            $query->whereLike('name', '%' . $request->search . '%');
-                        });
-                    }
-                    $query->whereHas('evaluation', function ($query) {
-                        $query->whereNull('final_result');
-                    });
-                }
-
-                if ($request->tab === 'hasil') {
-                    if ($request->search) {
-                        $query->whereHas('evaluation', function ($query) {
-                            $query->whereNotNull('final_result');
-                        })->where(function ($query) use ($request) {
-                            $query->whereLike('name', '%' . $request->search . '%');
-                        });
-                    }
-                    $query->whereHas('evaluation', function ($query) {
-                        $query->whereNotNull('final_result');
-                    });
-                }
-
-                if ($request->filter) {
-                    $query->whereHas('cooperativeContract', function ($query) use ($request) {
-                        $query->where('cooperation_area', 'ILIKE', '%' . $request->filter . '%');
-                    });
-                }
-            })
             ->whereHas('evaluation', function ($query) use ($request) {
-                if ($request->tab === 'hasil') {
-                    return $query->whereNotNull('final_result');
-                }
-                $query->whereNull('final_result');
+                $request->tab === 'hasil'
+                    ? $query->whereNotNull('final_result')
+                    : $query->whereNull('final_result');
+            })
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('name', 'ILIKE', '%' . $request->search . '%');
+            })
+            ->when($request->filter !== null && $request->filter !== 'Semua kerjasama', function ($query) use ($request) {
+                $query->whereHas('cooperativeContract', function ($q) use ($request) {
+                    $q->where('cooperation_area', $request->filter);
+                });
             })
             ->select([
                 'id',

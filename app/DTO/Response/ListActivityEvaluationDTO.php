@@ -48,7 +48,7 @@ class ListActivityEvaluationDTO
     public static function fromCollection(array $activityEvaluations): ?array
     {
         return array_map(function ($activityEvaluation) {
-            $finalResult = $activityEvaluation->evaluation->final_result;
+            $finalResult = $activityEvaluation?->evaluation?->final_result;
             $executor = $activityEvaluation->users()->wherePivot('status', 'executor from original initiator')->first();
             $activityEvaluation->partner_name = $executor->partner->name;
             $activityEvaluation->pic_name = $executor->name;

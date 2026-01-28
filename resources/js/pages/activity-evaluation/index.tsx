@@ -98,37 +98,86 @@ export default function ActivityEvaluation() {
 							/>
 
 							<div className="flex gap-4 w-full justify-end">
-								<CustomFilter
-									placeholder="Semua Kerjasama"
-									items={[
-										{
-											id: "Akademik",
-											value: "Akademik",
-											name: "Akademik",
-										},
-										{
-											id: "Non Akademik",
-											value: "Non Akademik",
-											name: "Non Akademik",
-										},
-									]}
-									className="my-auto w-1/2"
-									onValueChange={(e) => {
-										setFilterName(e);
-										router.get(
-											"/activity-evaluation",
+								{activityTab === "evaluasi" && (
+									<CustomFilter
+										placeholder="Semua Kerjasama"
+										items={[
 											{
-												tab: activityTab,
-												filter: e,
-												search: searchQuery || undefined,
+												id: "Akademik",
+												value: "Akademik",
+												name: "Akademik",
 											},
 											{
-												preserveScroll: true,
-												preserveState: true,
+												id: "Non Akademik",
+												value: "Non Akademik",
+												name: "Non Akademik",
 											},
-										);
-									}}
-								/>
+											{
+												id: "Semua kerjasama",
+												value: "Semua kerjasama",
+												name: "Semua kerjasama",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity-evaluation",
+												{
+													tab: activityTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								)}
+
+								{activityTab === "hasil" && (
+									<CustomFilter
+										placeholder="Semua Kerjasama"
+										items={[
+											{
+												id: "Akademik",
+												value: "Akademik",
+												name: "Akademik",
+											},
+											{
+												id: "Non Akademik",
+												value: "Non Akademik",
+												name: "Non Akademik",
+											},
+											{
+												id: "Semua kerjasama",
+												value: "Semua kerjasama",
+												name: "Semua kerjasama",
+											},
+										]}
+										className="my-auto w-1/2"
+										onValueChange={(e) => {
+											setFilterName(e);
+											router.get(
+												"/activity-evaluation",
+												{
+													tab: activityTab,
+													filter: e,
+													search: searchQuery || undefined,
+												},
+												{
+													preserveScroll: true,
+													preserveState: true,
+													replace: true,
+												},
+											);
+										}}
+									/>
+								)}
+
 								{user_roles === "approver" && activityTab === "hasil" && (
 									<a href={getDownloadURL()} className="my-auto">
 										<button
