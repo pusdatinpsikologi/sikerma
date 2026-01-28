@@ -175,7 +175,8 @@ class PartnerRepository
                 'address',
                 'rating',
                 'logo',
-                'is_verified'
+                'is_verified',
+                'metadata'
             )
             ->first();
     }

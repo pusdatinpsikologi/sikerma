@@ -1,6 +1,7 @@
 import CustomBreadcrumbDesktop from "@/components/custom-breadcrumb-desktop";
 import CustomButton from "@/components/custom-button";
 import CustomCard from "@/components/custom-card";
+import CustomFilePreview from "@/components/custom-file-preview";
 import CustomTag from "@/components/custom-tag";
 import FormSection from "@/components/form-section";
 import { Progress } from "@/components/ui/progress";
@@ -142,7 +143,7 @@ export default function ActorPartnerDetail() {
 								</div>
 							</CustomCard>
 						</div>
-						<CustomCard className="space-y-10">
+						<CustomCard className="space-y-5">
 							<FormSection name="PIC Mitra" useAnotherElement className="px-0">
 								<div>
 									<CustomButton
@@ -181,6 +182,552 @@ export default function ActorPartnerDetail() {
 										</div>
 									</CustomCard>
 								))}
+							</div>
+						</CustomCard>
+						<CustomCard className="space-y-5">
+							<FormSection name="Data & Kelengkapan Dokumen" className="px-0" />
+							<div className="grid grid-cols-2 gap-2.5">
+								{partner.metadata === null && (
+									<p className=" text-soft-gray">
+										Data & Kelengkapan Dokumen belum lengkap
+									</p>
+								)}
+
+								{partner.category === "Individu" && partner.metadata && (
+									<>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-4">
+												<div>
+													<p className="text-sm text-soft-gray">Nomor NIK</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nik}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">
+														Dasar Bertindak
+													</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.dasar_bertindak}
+													</p>
+												</div>
+											</div>
+										</CustomCard>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-2">
+												<p className="text-sm text-soft-gray">Lampiran</p>
+												{partner.attachments?.length === 0 && (
+													<p className="text-sm">Tidak ada lampiran</p>
+												)}
+												{partner.attachments &&
+													partner.attachments?.length > 0 &&
+													partner.attachments.map((attachment) => {
+														return (
+															<a
+																target="_blank"
+																href={`/private/partner-document/${attachment.name}`}
+																rel="noreferrer"
+																key={attachment.app_id}
+															>
+																<CustomFilePreview>
+																	<div>
+																		<p className="text-sm text-soft-gray">
+																			Lampiran
+																		</p>
+																		<p className="text-meteorite text-sm">
+																			{attachment.name}
+																		</p>
+																	</div>
+																</CustomFilePreview>
+															</a>
+														);
+													})}
+											</div>
+										</CustomCard>
+									</>
+								)}
+
+								{partner.category === "PT (Perseroan Terbatas)" &&
+									partner.metadata && (
+										<>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-4">
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nama Direktur/Pejabat yang sah mewakili
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nama_direktur_atau_pejabat}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dasar kewenangan bertindak
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.dasar_kewenangan_bertindak}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nama Notaris - Akta
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nama_notaris_akta_pendirian}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Kedudukan</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.kedudukan_pendirian}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Nomor Akta</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nomor_akta_pendirian}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Tanggal Akta
+														</p>
+														<p className="text-sm font-medium">
+															{formatDate(
+																new Date(
+																	partner.metadata
+																		?.tanggal_akta_pendirian as string,
+																),
+																{
+																	dateStyle: "medium",
+																},
+															)}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nomor SK AHU
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nomor_sk_ahu}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Tanggal SK AHU
+														</p>
+														<p className="text-sm font-medium">
+															{formatDate(
+																new Date(
+																	partner.metadata?.tanggal_sk_ahu as string,
+																),
+																{
+																	dateStyle: "medium",
+																},
+															)}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nama Notaris - Akta
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nama_notaris_akta_pendirian}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Kedudukan</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.kedudukan_perubahan}
+														</p>
+													</div>
+												</div>
+											</CustomCard>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-4">
+													<div>
+														<p className="text-sm text-soft-gray">Kedudukan</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.kedudukan_pendirian}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Nomor Akta</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nomor_akta_perubahan}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Tanggal Akta
+														</p>
+														<p className="text-sm font-medium">
+															{formatDate(
+																new Date(
+																	partner.metadata
+																		?.tanggal_akta_perubahan as string,
+																),
+																{
+																	dateStyle: "medium",
+																},
+															)}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nomor SK AHU
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nomor_sk_ahu_pengesahan}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Tanggal SK AHU
+														</p>
+														<p className="text-sm font-medium">
+															{formatDate(
+																new Date(
+																	partner.metadata
+																		?.tanggal_sk_ahu_pengesahan as string,
+																),
+																{
+																	dateStyle: "medium",
+																},
+															)}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Pejabat bertindak untuk & atas nama PT
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.pejabat_bertindak}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Lampiran</p>
+														{partner.attachments?.length === 0 && (
+															<p className="text-sm">Tidak ada lampiran</p>
+														)}
+														{partner.attachments &&
+															partner.attachments?.length > 0 &&
+															partner.attachments.map((attachment) => {
+																return (
+																	<a
+																		target="_blank"
+																		href={`/private/partner-document/${attachment.name}`}
+																		rel="noreferrer"
+																		key={attachment.app_id}
+																	>
+																		<CustomFilePreview>
+																			<div>
+																				<p className="text-sm text-soft-gray">
+																					Lampiran
+																				</p>
+																				<p className="text-meteorite text-sm">
+																					{attachment.name}
+																				</p>
+																			</div>
+																		</CustomFilePreview>
+																	</a>
+																);
+															})}
+													</div>
+												</div>
+											</CustomCard>
+										</>
+									)}
+
+								{partner.category === "Universitas/Perguruan Tinggi" &&
+									partner.metadata && (
+										<>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-4">
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nama Pejabat (Rektor/Dekan/Direktur Unit)
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nama_pejabat}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dasar Kewenangan Bertindak
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.dasar_kewenangan_bertindak}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dasar Hukum Pendirian PTN/PTS
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.dasar_hukum_pendirian}
+														</p>
+													</div>
+												</div>
+											</CustomCard>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-2">
+													<p className="text-sm text-soft-gray">Lampiran</p>
+													{partner.attachments?.length === 0 && (
+														<p className="text-sm">Tidak ada lampiran</p>
+													)}
+													{partner.attachments &&
+														partner.attachments?.length > 0 &&
+														partner.attachments.map((attachment) => {
+															return (
+																<a
+																	target="_blank"
+																	href={`/private/partner-document/${attachment.name}`}
+																	rel="noreferrer"
+																	key={attachment.app_id}
+																>
+																	<CustomFilePreview>
+																		<div>
+																			<p className="text-sm text-soft-gray">
+																				Lampiran
+																			</p>
+																			<p className="text-meteorite text-sm">
+																				{attachment.name}
+																			</p>
+																		</div>
+																	</CustomFilePreview>
+																</a>
+															);
+														})}
+												</div>
+											</CustomCard>
+										</>
+									)}
+
+								{partner.category === "Kementerian/Lembaga Pemerintah" &&
+									partner.metadata && (
+										<>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-4">
+													<div>
+														<p className="text-sm text-soft-gray">
+															Nama Pejabat Penandatangan
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.nama_pejabat_penandatangan}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dasar Kewenangan Bertindak
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.dasar_kewenangan_bertindak}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dasar Pembentukan K/L
+														</p>
+														<p className="text-sm font-medium">
+															{partner.metadata?.dasar_pembentukan_kl}
+														</p>
+													</div>
+												</div>
+											</CustomCard>
+											<CustomCard className="w-full h-full">
+												<div className="space-y-2">
+													<p className="text-sm text-soft-gray">Lampiran</p>
+													{partner.attachments?.length === 0 && (
+														<p className="text-sm">Tidak ada lampiran</p>
+													)}
+													{partner.attachments &&
+														partner.attachments?.length > 0 &&
+														partner.attachments.map((attachment) => {
+															return (
+																<a
+																	target="_blank"
+																	href={`/private/partner-document/${attachment.name}`}
+																	rel="noreferrer"
+																	key={attachment.app_id}
+																>
+																	<CustomFilePreview>
+																		<div>
+																			<p className="text-sm text-soft-gray">
+																				Lampiran
+																			</p>
+																			<p className="text-meteorite text-sm">
+																				{attachment.name}
+																			</p>
+																		</div>
+																	</CustomFilePreview>
+																</a>
+															);
+														})}
+												</div>
+											</CustomCard>
+										</>
+									)}
+
+								{partner.category === "Yayasan" && partner.metadata && (
+									<>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-4">
+												<div>
+													<p className="text-sm text-soft-gray">
+														Nama Pembina/Pengurus/Pengawas yang berwenang
+													</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nama_pengurus_yayasan}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Nomor Akta</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nomor_akta_pendirian}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Tanggal Akta</p>
+													<p className="text-sm font-medium">
+														{formatDate(
+															new Date(
+																partner.metadata
+																	?.tanggal_akta_pendirian as string,
+															),
+															{
+																dateStyle: "medium",
+															},
+														)}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Nomor SK AHU</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nomor_sk_ahu_pengesahan}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">
+														Tanggal SK AHU
+													</p>
+													<p className="text-sm font-medium">
+														{formatDate(
+															new Date(
+																partner.metadata
+																	?.tanggal_sk_ahu_pengesahan as string,
+															),
+															{
+																dateStyle: "medium",
+															},
+														)}
+													</p>
+												</div>
+											</div>
+										</CustomCard>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-4">
+												<div>
+													<p className="text-sm text-soft-gray">Nomor Akta</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nomor_akta_perubahan}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Tanggal Akta</p>
+													<p className="text-sm font-medium">
+														{formatDate(
+															new Date(
+																partner.metadata
+																	?.tanggal_akta_perubahan as string,
+															),
+															{
+																dateStyle: "medium",
+															},
+														)}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Lampiran</p>
+													{partner.attachments?.length === 0 && (
+														<p className="text-sm">Tidak ada lampiran</p>
+													)}
+													{partner.attachments &&
+														partner.attachments?.length > 0 &&
+														partner.attachments.map((attachment) => {
+															return (
+																<a
+																	target="_blank"
+																	href={`/private/partner-document/${attachment.name}`}
+																	rel="noreferrer"
+																	key={attachment.app_id}
+																>
+																	<CustomFilePreview>
+																		<div>
+																			<p className="text-sm text-soft-gray">
+																				Lampiran
+																			</p>
+																			<p className="text-meteorite text-sm">
+																				{attachment.name}
+																			</p>
+																		</div>
+																	</CustomFilePreview>
+																</a>
+															);
+														})}
+												</div>
+											</div>
+										</CustomCard>
+									</>
+								)}
+
+								{partner.category === "NGO/BUMN/Asing" && partner.metadata && (
+									<>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-4">
+												<div>
+													<p className="text-sm text-soft-gray">
+														Nama Pejabat Penandatangan
+													</p>
+													<p className="text-sm font-medium">
+														{partner.metadata?.nama_pejabat_penandatangan}
+													</p>
+												</div>
+											</div>
+										</CustomCard>
+										<CustomCard className="w-full h-full">
+											<div className="space-y-1">
+												<p className="text-sm text-soft-gray">Lampiran</p>
+												{partner.attachments?.length === 0 && (
+													<p className="text-sm">Tidak ada lampiran</p>
+												)}
+												{partner.attachments &&
+													partner.attachments?.length > 0 &&
+													partner.attachments.map((attachment) => {
+														return (
+															<a
+																target="_blank"
+																href={`/private/partner-document/${attachment.name}`}
+																rel="noreferrer"
+																key={attachment.app_id}
+															>
+																<CustomFilePreview>
+																	<div>
+																		<p className="text-sm text-soft-gray">
+																			Lampiran
+																		</p>
+																		<p className="text-meteorite text-sm">
+																			{attachment.name}
+																		</p>
+																	</div>
+																</CustomFilePreview>
+															</a>
+														);
+													})}
+											</div>
+										</CustomCard>
+									</>
+								)}
 							</div>
 						</CustomCard>
 

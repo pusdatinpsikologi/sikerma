@@ -401,6 +401,14 @@ export default function Actor() {
 													height="17px"
 												/>
 											)}
+											{!partner.is_verified && (
+												<img
+													src="/not_verified.svg"
+													alt="Verified icon"
+													width="17px"
+													height="17px"
+												/>
+											)}
 										</div>
 
 										<div className="space-y-2.5 rounded-[15px] bg-blue-light px-[15px] py-2.5">

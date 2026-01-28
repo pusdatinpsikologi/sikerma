@@ -689,6 +689,8 @@ export interface PartnerDetail {
 	completed_activity: number;
 	rating: number;
 	logo: string | null;
+	metadata: PartnerMetadata | null;
+	attachments?: FileInterface[];
 }
 
 export interface PartnerPic {
