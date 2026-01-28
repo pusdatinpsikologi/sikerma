@@ -983,7 +983,7 @@ class ProposalSubmissionRepository
                 'created_by'
             )
             ->orderBy('created_at', 'desc')
-            ->limit(2)
+            ->limit(3)
             ->get()
             ->all();
     }
@@ -1015,7 +1015,7 @@ class ProposalSubmissionRepository
                 'created_by'
             )
             ->orderBy('created_at', 'desc')
-            ->limit(2)
+            ->limit(3)
             ->get()
             ->all();
     }

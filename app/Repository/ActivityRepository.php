@@ -82,7 +82,7 @@ class ActivityRepository
                     });
                 }
             })
-            ->orderBy('id', 'desc')
+            ->orderBy('created_at', 'desc')
             ->select([
                 'id',
                 'app_id',
@@ -92,7 +92,7 @@ class ActivityRepository
                 'start_date',
                 'end_date',
             ])
-            ->limit(5)
+            ->limit(3)
             ->get()
             ->all();
     }

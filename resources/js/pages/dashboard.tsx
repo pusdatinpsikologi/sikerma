@@ -599,7 +599,7 @@ export default function Dashboard() {
 														{proposal.latest_status ===
 															"Menunggu Persetujuan" && (
 															<CustomTag
-																classNames={`pr-8  ${getTagColorForProposal(
+																classNames={`pl-2 ${getTagColorForProposal(
 																	"Menunggu Persetujuan",
 																)}`}
 															>
@@ -613,7 +613,7 @@ export default function Dashboard() {
 
 														{proposal.latest_status === "Dibatalkan" && (
 															<CustomTag
-																classNames={`pr-8  ${getTagColorForProposal(
+																classNames={`pl-2 ${getTagColorForProposal(
 																	"Dibatalkan",
 																)}`}
 															>
@@ -689,7 +689,7 @@ export default function Dashboard() {
 														</span>
 													</p>
 
-													<p className="text-2xl font-extrabold truncate">
+													<p className="text-2xl font-extrabold line-clamp-2">
 														{activity.name}
 													</p>
 

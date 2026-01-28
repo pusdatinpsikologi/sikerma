@@ -32,19 +32,27 @@ class DashboardRepository
 
     public function getUpcomingPayment()
     {
+        $today = Carbon::today('Asia/Jakarta')->toDateString();
         $upcomingPayment = ContractPaymentTerm::with('cooperativeContract:id,cooperation_name')
-            ->where('due_date', '>', now())
+            ->whereRaw(
+                "(due_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date >= ?",
+                [$today]
+            )
             ->where('status', '=', 'Belum Lunas')
             ->select('id', 'cooperative_contract_id', 'app_id', 'due_date', 'amount', 'name')
             ->orderBy('due_date', 'asc')
             ->limit(5)
             ->get();
+
+
         return $upcomingPayment;
     }
 
     public function getCooperations()
     {
-        return ProposalSubmission::select('cooperation_area', 'latest_status')->get();
+        return ProposalSubmission::select('cooperation_area', 'latest_status')
+            ->withTrashed()
+            ->get();
     }
 
     public function getTotalPartners()

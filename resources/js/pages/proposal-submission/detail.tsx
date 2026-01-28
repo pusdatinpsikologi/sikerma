@@ -575,6 +575,18 @@ export default function ProposalSubmissionDetail() {
 								</div>
 							)}
 
+						{user_role === "inisiator_eksekutor" &&
+							proposal_submission.latest_status === "Menunggu Persetujuan" && (
+								<div className="flex items-center justify-center">
+									<CustomButton
+										text="Batalkan Pengajuan"
+										variant="primary_ui"
+										className="w-[230px] bg-warm-red hover:bg-warm-red"
+										onClick={() => setOpenConfirmation(true)}
+									/>
+								</div>
+							)}
+
 						{proposal_submission.latest_status === "Disetujui" &&
 							!proposal_submission.is_have_contract && (
 								<div className="z-50 flex items-center justify-center">
