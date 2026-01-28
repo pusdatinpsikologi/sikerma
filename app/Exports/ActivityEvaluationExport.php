@@ -46,14 +46,14 @@ class ActivityEvaluationExport implements FromQuery, WithMapping, WithHeadings, 
     public function map($activity): array
     {
         $implementer = $activity->cooperativeContract()->first()->implementer;
-        $partner = $activity->partner->name;
+        $partner = $activity->partner?->name;
         $result = $this->util->getRatingText($activity->evaluation->final_result);
 
 
         return [
             $activity->code,
             $activity->name,
-            $partner,
+            $partner === null ? 'Civitas' : $partner,
             $implementer === null ? 'Civitas' : $partner,
             $result
         ];
