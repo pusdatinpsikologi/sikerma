@@ -54,7 +54,7 @@ class ActivityEvaluationExport implements FromQuery, WithMapping, WithHeadings, 
             $activity->code,
             $activity->name,
             $partner,
-            $implementer,
+            $implementer === null ? 'Civitas' : $partner,
             $result
         ];
     }

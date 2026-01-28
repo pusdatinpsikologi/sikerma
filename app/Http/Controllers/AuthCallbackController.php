@@ -30,6 +30,7 @@ class AuthCallbackController extends Controller
         $tokenUrl = "{$base}/realms/{$realm}/protocol/openid-connect/token";
 
         // Exchange authorization code for tokens, include code_verifier
+        /** @var Response $response */
         $response = Http::asForm()->post($tokenUrl, [
             'grant_type'    => 'authorization_code',
             'client_id'     => config('services.keycloak.client_id'),
@@ -49,7 +50,11 @@ class AuthCallbackController extends Controller
         }
 
         $userinfoUrl = "{$base}/realms/{$realm}/protocol/openid-connect/userinfo";
-        $userInfoResp = Http::withToken($accessToken)->get($userinfoUrl);
+        $client = Http::withToken($accessToken);
+
+        /** @var Response $userInfoResp */
+        $userInfoResp = $client->get($userinfoUrl);
+
         if (! $userInfoResp->successful()) {
             abort(500, 'Failed to fetch user profile: ' . $userInfoResp->body());
         }
