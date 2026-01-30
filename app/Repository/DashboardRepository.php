@@ -34,14 +34,10 @@ class DashboardRepository
     {
         $today = Carbon::today('Asia/Jakarta')->toDateString();
         $upcomingPayment = ContractPaymentTerm::with('cooperativeContract:id,cooperation_name')
-            ->whereRaw(
-                "(due_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date >= ?",
-                [$today]
-            )
             ->where('status', '=', 'Belum Lunas')
             ->select('id', 'cooperative_contract_id', 'app_id', 'due_date', 'amount', 'name')
-            ->orderBy('due_date', 'asc')
-            ->limit(5)
+            ->orderBy('due_date', 'desc')
+            ->limit(10)
             ->get();
 
 
