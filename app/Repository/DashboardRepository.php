@@ -32,12 +32,11 @@ class DashboardRepository
 
     public function getUpcomingPayment()
     {
-        $today = Carbon::today('Asia/Jakarta')->toDateString();
         $upcomingPayment = ContractPaymentTerm::with('cooperativeContract:id,cooperation_name')
             ->where('status', '=', 'Belum Lunas')
             ->select('id', 'cooperative_contract_id', 'app_id', 'due_date', 'amount', 'name')
             ->orderBy('due_date', 'desc')
-            ->limit(10)
+            ->limit(5)
             ->get();
 
 

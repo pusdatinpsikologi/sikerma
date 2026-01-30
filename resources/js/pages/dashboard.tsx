@@ -307,7 +307,7 @@ export default function Dashboard() {
 									</p>
 								</div>
 								<div className="space-y-2.5 font-inter">
-									<p className="font-bold m-0">Pembayaran Terdekat</p>
+									<p className="font-bold m-0">Pembayaran Belum Lunas</p>
 									<div className="max-h-[350px] overflow-auto p-2 space-y-2.5">
 										{dashboard.upcoming_payment.map((payment) => (
 											<CustomCard key={payment.app_id}>
