@@ -292,8 +292,11 @@ export default function Dashboard() {
 								<div>
 									<div>
 										<p className="font-semibold font-dm-sans text-secondary-grey-600">
-											Total Revenue
+											Total Revenue{" "}
 										</p>
+										<span className="text-xs font-dm-sans ">
+											(Terakumulasi dari dana pembayaran yang telah Lunas)
+										</span>
 										<p className="font-semibold font-dm-sans text-dark-grey-900 text-[34px]">
 											{formatCurrency(dashboard.total_revenue_for_the_year)}
 										</p>

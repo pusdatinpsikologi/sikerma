@@ -21,9 +21,9 @@ class UserService
         private readonly PartnerRepository $partnerRepository
     ) {}
 
-    public function getUsers(Request $request): array
+    public function getUsers(Request $request, $role): array
     {
-        if ($request->tab == 'mitra') {
+        if ($request->tab == 'mitra' || $role === 'approver') {
             $partners = $this->partnerRepository->getAllPartner($request);
             return AllPatnerDTO::fromCollection($partners);
         }

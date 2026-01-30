@@ -22,9 +22,16 @@ class UserController extends Controller
 
     public function getUsers(Request $request)
     {
-        $users = $this->userService->getUsers($request);
+        $loggedInUser = auth()->guard('web')->user();
+        $userTab = 'staff';
+
+        if ($loggedInUser->roles[0]->name === 'approver') {
+            $userTab = 'mitra';
+        }
+
+        $users = $this->userService->getUsers($request, $loggedInUser->roles[0]->name);
         return Inertia::render('actor/index', [
-            'userTab' => $request->tab ?? 'staff',
+            'userTab' => $request->tab ?? $userTab,
             'users' => fn() => $users
         ]);
     }
@@ -91,7 +98,16 @@ class UserController extends Controller
 
 
         if ($request->get('category') === 'Individu') {
-            $is_valid = $request->validate(['nik' => 'required']);
+            $is_valid = $request->validate(
+                [
+                    'nik' => 'required|min:16|max:20',
+                ],
+                [
+                    'nik.required' => 'Silahkan isi',
+                    'nik.min' => 'Nomor NIK minimal 16 karakter',
+                    'nik.max' => 'Nomor NIK maksimal 20 karakter',
+                ]
+            );
             if ($is_valid) {
                 $validRequest['nik'] = $request->nik;
                 $validRequest['dasar_bertindak'] = $request->dasar_bertindak;

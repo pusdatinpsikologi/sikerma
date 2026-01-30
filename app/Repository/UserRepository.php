@@ -31,7 +31,7 @@ class UserRepository
                     $query->whereLike('name', '%' . $request->search . '%');
                 }
 
-                if ($request->filter) {
+                if ($request->filter && $request->filter !== 'semua peran') {
                     $query->whereHas('roles', function ($query) use ($request) {
                         $query->whereLike('name', '%' . $request->filter . '%');
                     });

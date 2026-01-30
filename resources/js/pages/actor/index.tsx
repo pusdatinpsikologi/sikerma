@@ -15,7 +15,8 @@ import { useState } from "react";
 import { getRatingText, getTagColorByRating } from "@/lib/utils";
 
 export default function Actor() {
-	const { users, userTab } = usePage<SharedInterface>().props;
+	const { users, userTab, auth } = usePage<SharedInterface>().props;
+	const user_role = auth.user.roles[0].name;
 	const [selected, setSelected] = useState("");
 	const [filterName, setFilterName] = useState("");
 	const [searchQuery, setSearchQuery] = useState("");
@@ -57,6 +58,35 @@ export default function Actor() {
 		}
 	};
 
+	const getTabBasedOnRole = () => {
+		if (user_role === "approver") {
+			return [
+				{
+					id: "mitra",
+					value: "mitra",
+					name: "Mitra",
+				},
+			];
+		}
+		return [
+			{
+				id: "staff",
+				value: "staff",
+				name: "Staff",
+			},
+			{
+				id: "mitra",
+				value: "mitra",
+				name: "Mitra",
+			},
+			{
+				id: "civitas",
+				value: "civitas",
+				name: "Civitas",
+			},
+		];
+	};
+
 	return (
 		<div>
 			<MobileLayout>
@@ -90,23 +120,7 @@ export default function Actor() {
 						/>
 						<div className="w-full">
 							<CustomTab
-								tabs={[
-									{
-										id: "staff",
-										value: "staff",
-										name: "Staff",
-									},
-									{
-										id: "mitra",
-										value: "mitra",
-										name: "Mitra",
-									},
-									{
-										id: "civitas",
-										value: "civitas",
-										name: "Civitas",
-									},
-								]}
+								tabs={getTabBasedOnRole()}
 								defaultValue={userTab}
 								onValueChange={(e) => {
 									setFilterName("");
@@ -152,6 +166,11 @@ export default function Actor() {
 										id: "admin",
 										value: "admin",
 										name: "Admin",
+									},
+									{
+										id: "semua peran",
+										value: "semua peran",
+										name: "Semua Peran",
 									},
 								]}
 								className="my-auto w-full flex justify-end gap-4"

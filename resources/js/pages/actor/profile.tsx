@@ -383,7 +383,7 @@ export default function Profile() {
 														/>
 														{errors.nik && (
 															<p className="text-xs text-red-500">
-																silahkan isi
+																{errors.nik}
 															</p>
 														)}
 													</div>
@@ -1537,7 +1537,7 @@ export default function Profile() {
 														maxLength={20}
 													/>
 													{errors.nik && (
-														<p className="text-xs text-red-500">silahkan isi</p>
+														<p className="text-xs text-red-500">{errors.nik}</p>
 													)}
 												</div>
 
