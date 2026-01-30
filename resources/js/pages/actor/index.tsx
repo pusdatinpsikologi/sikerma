@@ -285,12 +285,14 @@ export default function Actor() {
 										</button>
 									</div>
 								</div>
-								<CustomButton
-									type="button"
-									variant={"outline_ui"}
-									text="Tambah Mitra"
-									className="w-fit border-blue-ui bg-blue-light text-blue-process"
-								/>
+								<Link href="/partner/create" prefetch="click">
+									<CustomButton
+										type="button"
+										variant={"outline_ui"}
+										text="Tambah Mitra"
+										className="w-fit border-blue-ui bg-blue-light text-blue-process cursor-pointer"
+									/>
+								</Link>
 							</div>
 						)}
 					</div>

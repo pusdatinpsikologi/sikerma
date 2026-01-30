@@ -9,6 +9,7 @@ use App\DTO\Response\ListPartnerDTO;
 use App\DTO\Response\SinglePartnerDTO;
 use App\DTO\Response\SinglePICDTO;
 use App\Events\addPICEvent;
+use App\Models\User;
 use App\Repository\PartnerRepository;
 
 class PartnerService
@@ -21,6 +22,8 @@ class PartnerService
     public function addPartner(AddPartnerDTO $dto): ListPartnerDTO
     {
         $newPartner = $this->partnerRepository->insertPartner($dto);
+        $pic = User::where('partner_id', $newPartner->id)->first();
+        event(new addPICEvent($pic));
         return ListPartnerDTO::fromModel($newPartner);
     }
 

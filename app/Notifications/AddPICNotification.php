@@ -36,6 +36,7 @@ class AddPICNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $initiator = User::where('email', $notifiable->created_by)->first()->name;
+        $notifiable->loadMissing('partner');
         $partner_name = $notifiable->partner->name;
         return (new MailMessage)
             ->subject('Undangan bergabung ke Aplikasi SIKERMA')

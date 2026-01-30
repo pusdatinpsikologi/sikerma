@@ -16,7 +16,7 @@ export default function ActorDetail() {
 	const { user_detail } = usePage<SharedInterface>().props;
 	const [open, setOpen] = useState(false);
 
-	const { data, setData, errors, put, reset } = useForm<UserForm>({
+	const { data, setData, errors, put } = useForm<UserForm>({
 		app_id: user_detail.app_id,
 		name: user_detail.name,
 		email: user_detail.email,

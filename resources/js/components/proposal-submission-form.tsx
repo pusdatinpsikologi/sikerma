@@ -223,6 +223,7 @@ export default function ProposalSubmissionForm() {
 		return `/proposal-submission/${proposal_submission?.app_id}`;
 	};
 
+	console.log(data);
 	return (
 		<div>
 			<MobileLayout>
@@ -922,6 +923,7 @@ export default function ProposalSubmissionForm() {
 												labelName="Jenis Mitra"
 												selectID="partner-type"
 												name="category"
+												defaultValue={data.partner_type}
 												items={partner_type}
 											>
 												{errors.category && (

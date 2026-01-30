@@ -93,6 +93,8 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
 
     Route::get('/profile', [UserController::class, 'getProfileByID'])->name('profile');
     Route::put('/profile', [UserController::class, 'updatePartner']);
+    Route::get('/partner/create', [UserController::class, 'getPartnerPageCreation'])->name('new_partner');
+    Route::post('/partner/create', [UserController::class, 'createPartner']);
 });
 
 require __DIR__ . '/settings.php';

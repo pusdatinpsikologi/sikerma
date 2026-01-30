@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\DTO\Request\AddPartnerDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\Exports\PartnerRatingExport;
 use App\Services\PartnerService;
@@ -40,6 +41,37 @@ class UserController extends Controller
     {
         $user_detail = $this->userService->getUserByID($request->id);
         return Inertia::render('actor/detail', ['user_detail' => fn() => $user_detail]);
+    }
+
+    public function getPartnerPageCreation(Request $request)
+    {
+        return Inertia::render('actor/partner-creation');
+    }
+
+    public function createPartner(Request $request)
+    {
+        $validRequest = $request->validate([
+            'category' => 'required',
+            'name' => 'required',
+            'address' => 'required',
+            'pic_name' => 'required',
+            'pic_occupation' => 'required',
+            'email' => 'required|email|unique:users',
+            'pic_phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+            'partner_logo' => 'nullable|image|max:10240',
+        ]);
+
+        if (array_key_exists('partner_logo', $validRequest)) {
+            $validRequest['partner_logo'] = [
+                'name' => $validRequest['partner_logo']->getClientOriginalName(),
+                'mime_type' => $validRequest['partner_logo']->getClientMimeType(),
+                'size' => $validRequest['partner_logo']->getSize(),
+                'url' => $this->utilService->saveDocument($validRequest['partner_logo'], 'partner-logo')
+            ];
+        }
+        $requestPayloadDTO = AddPartnerDTO::fromRequest($validRequest);
+        $this->partnerService->addPartner($requestPayloadDTO);
+        return to_route('users', ['tab' => 'mitra']);
     }
 
     public function getPartnerByID(Request $request)
