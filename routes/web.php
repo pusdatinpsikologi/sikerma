@@ -86,6 +86,8 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
 
     Route::controller(UserController::class)->prefix('user')->group(function () {
         Route::get('/', 'getUsers')->name('users');
+        Route::get('/create', 'getCreateStaffPage')->name('create_staff');
+        Route::post('/create', 'createStaff');
         Route::get('/{id}', 'getUserByID')->name('detail');
         Route::get('/partner/{id}', 'getPartnerByID');
         Route::put('/{id}', 'updateUser');

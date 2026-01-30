@@ -366,7 +366,8 @@ export default function Actor() {
 									type="button"
 									variant={"outline_ui"}
 									text="Tambah Staff"
-									className="w-fit border-blue-ui bg-blue-light text-blue-process"
+									className="w-fit border-blue-ui bg-blue-light text-blue-process cursor-pointer"
+									onClick={() => router.visit("/user/create")}
 								/>
 							)}
 							<CustomPagination
@@ -532,15 +533,7 @@ export default function Actor() {
 							</table>
 						</div>
 
-						<div className="flex justify-between">
-							{userTab === "staff" && (
-								<CustomButton
-									type="button"
-									variant={"outline_ui"}
-									text="Tambah Staff"
-									className="w-fit border-blue-ui bg-blue-light text-blue-process"
-								/>
-							)}
+						<div className="justify-end flex">
 							<CustomPagination
 								currentPage={users.current_page}
 								pageSize={users.item_per_page}

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\AddStaffDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\Exports\PartnerRatingExport;
 use App\Services\PartnerService;
@@ -48,6 +49,28 @@ class UserController extends Controller
         return Inertia::render('actor/partner-creation');
     }
 
+    public function getCreateStaffPage()
+    {
+        return Inertia::render('actor/create-staff');
+    }
+
+    public function createStaff(Request $request)
+    {
+        $validRequest = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|unique:users',
+            'phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+            'occupation' => 'required|string',
+            'gender' => 'required|string',
+            'birthdate' => 'required|string',
+            'role' => 'required|string',
+        ]);
+
+        $requestPayloadDTO = AddStaffDTO::fromRequest($validRequest);
+        $this->userService->createStaff($requestPayloadDTO);
+        return to_route('users', ['tab' => 'staff']);
+    }
+
     public function createPartner(Request $request)
     {
         $validRequest = $request->validate([
@@ -89,7 +112,7 @@ class UserController extends Controller
             'occupation' => 'required|string',
             'gender' => 'required|string',
             'birthdate' => 'required|string',
-            'role' => 'nullable|string',
+            'role' => 'required|string',
         ]);
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);
         $this->userService->updateUser($requestPayloadDTO);

@@ -61,6 +61,7 @@ class User extends Authenticatable
         'major',
         'faculty',
         'university',
+        'auth_type',
         'occupation',
         'created_by',
         'updated_by'

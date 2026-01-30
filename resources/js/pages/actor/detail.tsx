@@ -9,8 +9,8 @@ import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
 import type { SharedInterface, UserForm } from "@/types";
 import { useForm, usePage } from "@inertiajs/react";
-import { format } from "date-fns";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ActorDetail() {
 	const { user_detail } = usePage<SharedInterface>().props;
@@ -31,6 +31,11 @@ export default function ActorDetail() {
 		e.preventDefault();
 		put("/user/{id}", {
 			preserveScroll: false,
+			onSuccess: () => {
+				toast.success("Profil berhasil diupdate", {
+					position: "top-center",
+				});
+			},
 		});
 	};
 

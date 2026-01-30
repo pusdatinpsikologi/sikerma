@@ -26,6 +26,7 @@ class SingleUserDTO
     public static function fromModel(object $user): ?self
     {
         $role = $user->roles ? $user->roles->first()?->name : '';
+        $roleMapped = $role === 'inisiator_eksekutor' ? 'Eksekutor + Inisiator' : ucfirst($role);
 
         $user->partner = $user->partner?->name;
         return new self(
@@ -37,7 +38,7 @@ class SingleUserDTO
             $user->email ?? '',
             $user->phone_number ?? '',
             $user->occupation ?? '',
-            $role,
+            $roleMapped,
             $user->gender ?? '',
             $user->birthdate,
             $user->partner

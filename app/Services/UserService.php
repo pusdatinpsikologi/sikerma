@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\DTO\Request\AddStaffDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\DTO\Response\AllPatnerDTO;
 use App\DTO\Response\ListUserDTO;
@@ -41,6 +42,12 @@ class UserService
     public function updateUser(UpdateUserDTO $dto): SingleUserDTO
     {
         $user = $this->userRepository->updateUserByID($dto);
+        return SingleUserDTO::fromModel($user);
+    }
+
+    public function createStaff(AddStaffDTO $dto): SingleUserDTO
+    {
+        $user = $this->userRepository->createStaff($dto);
         return SingleUserDTO::fromModel($user);
     }
 

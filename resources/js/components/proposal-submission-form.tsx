@@ -223,7 +223,6 @@ export default function ProposalSubmissionForm() {
 		return `/proposal-submission/${proposal_submission?.app_id}`;
 	};
 
-	console.log(data);
 	return (
 		<div>
 			<MobileLayout>

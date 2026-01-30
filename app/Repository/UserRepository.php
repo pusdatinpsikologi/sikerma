@@ -2,8 +2,10 @@
 
 namespace App\Repository;
 
+use App\DTO\Request\AddStaffDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\Models\User;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
@@ -12,19 +14,19 @@ class UserRepository
     /**
      * Create a new class instance.
      */
-    public function __construct() {}
+    public function __construct(private readonly UtilService $utilService) {}
 
     public function getStaffAndCivitas(Request $request)
     {
         return User::with(['partner', 'roles'])
             ->when($request, function ($query) use ($request) {
-                if ($request->tab === 'staff') {
+                if ($request->tab === 'staff' || $request->tab === null) {
                     $query->whereHas('roles', function ($query) {
-                        return $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
+                        $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
                     });
                 }
                 if ($request->tab === 'civitas') {
-                    return $query->whereNotNull('NIP');
+                    $query->where('auth_type', 'SSO');
                 }
 
                 if ($request->search) {
@@ -36,9 +38,6 @@ class UserRepository
                         $query->whereLike('name', '%' . $request->filter . '%');
                     });
                 }
-            })
-            ->whereHas('roles', function ($query) {
-                $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
             })
             ->select(
                 'id',
@@ -73,6 +72,37 @@ class UserRepository
                 'birthdate',
             )
             ->first();
+    }
+
+    public function createStaff(AddStaffDTO $dto): User
+    {
+        $role = null;
+        if ($dto->role === 'Eksekutor + Inisiator') {
+            $role = 'inisiator_eksekutor';
+        } else {
+            $role = $dto->role;
+        }
+
+        $selected_role = Role::where('name', strtolower($role))->first();
+        $auth_type = str_contains($dto->email, '@ui.ac.id') ? 'SSO' : 'Gmail';
+
+        $creator = auth()->guard('web')->user();
+        $user = User::create([
+            'name' => $dto->name,
+            'code' => $this->utilService->generateUniqueCode(),
+            'email' => $dto->email,
+            'occupation' => $dto->occupation,
+            'password' => bcrypt('12345678'),
+            'gender' => $dto->gender,
+            'birthdate' => $dto->birthdate,
+            'phone_number' => $dto->phone_number,
+            'auth_type' => $auth_type,
+            'created_by' => $creator->email,
+        ]);
+
+        $user->roles()->attach([$selected_role->id]);
+        $user->save();
+        return $user;
     }
 
     public function updateUserByID(UpdateUserDTO $dto)

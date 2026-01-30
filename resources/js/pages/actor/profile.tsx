@@ -20,8 +20,6 @@ export default function Profile() {
 	const { profile } = usePage<SharedInterface>().props;
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
-	console.log(profile);
-
 	const [logo, setLogo] = useState<File | string | undefined>(
 		profile.logo ?? undefined,
 	);
