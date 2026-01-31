@@ -127,6 +127,26 @@
 	--shadow-green-card: 0px 4px 10px 0px #207e0f33;
 	--shadow-red-card: 0px 4px 10px 0px #de000033;
 	--shadow-pdf: 0px 0px 14px 0px #00000033 inset;
+
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
+
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
 :root {

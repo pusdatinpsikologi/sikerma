@@ -1729,7 +1729,13 @@ export default function ActivityDetail() {
 									</div>
 								)}
 								{activity.status !== "Selesai" && (
-									<div className="flex justify-end">
+									<div className="flex justify-end gap-2">
+										<CustomButton
+											text="Simpan Draft"
+											variant={"primary_ui"}
+											onClick={() => setOpenFinishConfirmation(true)}
+											className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
+										/>
 										<CustomButton
 											text="+Tambah Dokumen"
 											variant={"outline_ui"}

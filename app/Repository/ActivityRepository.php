@@ -174,6 +174,64 @@ class ActivityRepository
         return $activity;
     }
 
+    public function saveActivityAsDraft(SaveActivityDTO $dto): Activity
+    {
+        $loggedInUser = auth()->guard('web')->user();
+        $activity = Activity::where('app_id', $dto->app_id)->first();
+
+        // store the documents
+        foreach ($dto->documents as $document) {
+            $newDocument = ActivityDocumentation::create([
+                'name' => $document['name'],
+                'mime_type' => $document['mime_type'],
+                'size' => $document['size'],
+                'url' => $document['url'],
+                'created_by' => $loggedInUser->email,
+            ]);
+            $newDocument->activity()->associate($activity->id);
+            $newDocument->save();
+        }
+        // update work list to be done, if there is any unresolved work item.
+        $unresolvedWorkItems = array_filter($dto->work_lists, function ($workList) {
+            return $workList['status'] === 'Belum Selesai';
+        });
+
+        if (!empty($unresolvedWorkItems)) {
+            foreach ($dto->work_lists as $workList) {
+                $workItem = ActivityWorkList::where('app_id', $workList['app_id'])->first();
+                if ($workItem->status === 'Belum Selesai') {
+                    $workItem->update(['status' => 'Selesai']);
+                }
+            }
+        }
+        // update activity status first,
+        $activity->update([
+            'status' => 'Selesai',
+            'updated_by' => $loggedInUser->email,
+        ]);
+
+        // create notification
+        $notification = Notification::create([
+            'type' => 'Kegiatan Selesai',
+            'title' => '<b>Kegiatan Selesai</b>',
+            'body' => "<b>$loggedInUser->name</b> telah menyelesaikan Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b>",
+            'created_by' => $loggedInUser->email,
+        ]);
+        $approver = User::where('email', $activity->cooperativeContract->approvals->last()->approver_email)->first();
+        $notification->users()->attach([$loggedInUser->id, $approver->id], ['created_by' => $loggedInUser->email]); // send notif to executor and staff
+        $notification->save();
+
+        // then, create activity evaluation
+        $evaluation = ActivityEvaluation::create([
+            'implementation_results' => $dto->implementation_results,
+            'created_by' => $loggedInUser->email,
+        ]);
+        $evaluation->activity()->associate($activity->id);
+        $evaluation->save();
+
+        return $activity;
+    }
+
     public function updatePaymentTerm(UpdatePaymentTermDTO $dto): ContractPaymentTerm
     {
         $paymentTerm = ContractPaymentTerm::whereCuid($dto->app_id)->first();

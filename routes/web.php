@@ -5,6 +5,7 @@ use App\Http\Controllers\ActivityEvaluationController;
 use App\Http\Controllers\AppNotificationController;
 use App\Http\Controllers\CooperativeContractController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FAQController;
 use App\Http\Controllers\ProposalSubmissionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -97,6 +98,8 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
     Route::put('/profile', [UserController::class, 'updatePartner']);
     Route::get('/partner/create', [UserController::class, 'getPartnerPageCreation'])->name('new_partner');
     Route::post('/partner/create', [UserController::class, 'createPartner']);
+
+    Route::get('/faq', [FAQController::class, 'getFaq']);
 });
 
 require __DIR__ . '/settings.php';

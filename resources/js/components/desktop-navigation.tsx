@@ -81,7 +81,9 @@ export default function DesktopNavigation() {
 						</Link>
 					)}
 					<Link
-						className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === "/help" && "bg-white-hover"}`}
+						href="/faq"
+						prefetch="click"
+						className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url === "/faq" && "bg-white-hover"}`}
 					>
 						<div>
 							<img src="/help.svg" alt="Users Icon" className="m-auto w-6" />
