@@ -172,7 +172,7 @@ class CooperativeContractRepository
                 'updated_at'
             ])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role !== 'approver' && $role !== 'admin') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });
@@ -279,9 +279,10 @@ class CooperativeContractRepository
     public function getCooperativeContractForFinalization(string $app_id): CooperativeContract
     {
         $loggedInUser = auth()->guard('web')->user();
+        $userRole = $loggedInUser->roles->first()?->name;
         return CooperativeContract::with(['users', 'documents'])
             ->whereCuid($app_id)
-            ->when($loggedInUser->roles->first()?->name != 'approver', function ($query) use ($loggedInUser) {
+            ->when($userRole != 'approver' && $userRole != 'admin', function ($query) use ($loggedInUser) {
                 $query->whereHas('users', function ($query) use ($loggedInUser) {
                     $query->where('cooperative_contract_accounts.user_id', $loggedInUser->id);
                 });

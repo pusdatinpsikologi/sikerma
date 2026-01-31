@@ -185,7 +185,7 @@ class ProposalSubmissionController extends Controller
         $userRole = auth()->guard('web')->user()->roles->first()?->name;
         $proposalSubmission = [];
 
-        if ($userRole == 'approver') {
+        if ($userRole == 'approver' || $userRole == 'admin') {
             $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByIdForApprover($app_id);
         } else {
             $proposalSubmission = $this->proposalSubmissionService->getProposalSubmissionByID($app_id);

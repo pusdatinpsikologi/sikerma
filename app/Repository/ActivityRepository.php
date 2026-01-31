@@ -29,7 +29,7 @@ class ActivityRepository
 
         return Activity::with(['users', 'cooperativeContract', 'cooperativeContract.paymentTerms'])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver') {
+                if ($role !== 'approver' && $role !== 'admin') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });

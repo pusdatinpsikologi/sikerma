@@ -1168,7 +1168,8 @@ export default function Profile() {
 										inputID="email"
 										type="email"
 										labelName="Email"
-										className="pt-2"
+										className="pt-2 text-soft-gray"
+										disabled
 										defaultValue={profile.email}
 									>
 										{errors.email && (
@@ -2272,7 +2273,8 @@ export default function Profile() {
 										inputID="email"
 										type="email"
 										labelName="Email"
-										className="pt-2"
+										className="pt-2 text-soft-gray"
+										disabled
 										defaultValue={profile.email}
 									>
 										{errors.email && (
