@@ -72,7 +72,7 @@ export default function Faq() {
 									</a>
 								</CustomCard>
 							)}
-							{(civitas !== null || user_role === "admin") && (
+							{(civitas === "SSO" || user_role === "admin") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Civitas" className="px-0" />
 									<a
