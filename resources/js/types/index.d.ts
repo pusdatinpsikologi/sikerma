@@ -777,7 +777,7 @@ export interface DashboardInterface {
 		Review: number;
 		Final: number;
 		Aktif: number;
-		Hampir_Berakhir: number;
+		Berakhir: number;
 		Dibatalkan: number;
 	};
 	activity_status: {

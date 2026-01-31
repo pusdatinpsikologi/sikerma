@@ -638,9 +638,9 @@ export default function CooperativeContract() {
 												name: "Aktif",
 											},
 											{
-												id: "Hampir Berakhir",
-												value: "Hampir Berakhir",
-												name: "Hampir Berakhir",
+												id: "Berakhir",
+												value: "Berakhir",
+												name: "Berakhir",
 											},
 											{
 												id: "Dibatalkan",

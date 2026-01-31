@@ -448,9 +448,9 @@ export default function Dashboard() {
 										</CustomCard>
 										<CustomCard>
 											<div className="flex justify-between text-sm">
-												<p>Hampir Berakhir</p>
+												<p>Berakhir</p>
 												<p className="font-bold text-soft-gray">
-													{dashboard.contract_status.Hampir_Berakhir}
+													{dashboard.contract_status.Berakhir}
 												</p>
 											</div>
 										</CustomCard>

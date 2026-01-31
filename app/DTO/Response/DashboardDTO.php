@@ -95,7 +95,7 @@ class DashboardDTO
                 'Review' => $contracts->where('latest_status', 'Review')->count(),
                 'Final' => $contracts->where('latest_status', 'Final')->count(),
                 'Aktif' => $contracts->where('latest_status', 'Aktif')->count(),
-                'Hampir_Berakhir' => $contracts->where('latest_status', 'Hampir Berakhir')->count(),
+                'Berakhir' => $contracts->where('latest_status', 'Berakhir')->count(),
                 'Dibatalkan' => $contracts->where('latest_status', 'Dibatalkan')->count(),
             ],
             'activity_status' => (object)[

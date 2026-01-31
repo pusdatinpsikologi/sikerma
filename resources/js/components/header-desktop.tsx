@@ -159,8 +159,8 @@ export default function HeaderDesktop({
 											Notifikasi
 										</SheetTitle>
 
-										<CustomTag classNames="bg-[#EB0000] w-fit p-2">
-											<p className="text-[13px]">
+										<CustomTag classNames="bg-[#EB0000] w-[130px] p-2">
+											<p className="text-[13px] text-center">
 												{notifications?.unread_notification} belum dibaca
 											</p>
 										</CustomTag>
