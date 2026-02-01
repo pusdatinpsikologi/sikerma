@@ -51,7 +51,9 @@ export default function Faq() {
 						</p>
 
 						<div className="grid grid-cols-3 gap-[15px]">
-							{(partner !== null || user_role === "admin") && (
+							{(partner !== null ||
+								user_role === "admin" ||
+								user_role === "approver") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Mitra" className="px-0" />
 									<a
@@ -72,7 +74,9 @@ export default function Faq() {
 									</a>
 								</CustomCard>
 							)}
-							{(civitas === "SSO" || user_role === "admin") && (
+							{(civitas === "SSO" ||
+								user_role === "admin" ||
+								user_role === "approver") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Civitas" className="px-0" />
 									<a

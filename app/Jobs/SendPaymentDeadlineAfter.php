@@ -53,13 +53,13 @@ class SendPaymentDeadlineAfter implements ShouldQueue
      */
     public function handle(): void
     {
-        $today = now('Asia/Jakarta')
-            ->startOfDay()
-            ->timezone('UTC');
+        $jakartaToday = now('Asia/Jakarta')->startOfDay();
+        $todayUtc = $jakartaToday->clone()->timezone('UTC');
+
         $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
             ->whereNull('deleted_at')
             ->where('status', 'Belum Lunas')
-            ->where('due_date', '<', $today)
+            ->where('due_date', '<', $todayUtc)
             ->get()
             ->all();
 
@@ -68,7 +68,7 @@ class SendPaymentDeadlineAfter implements ShouldQueue
         $paymentWithThreeDayAfterDeadline = [];
         foreach ($all_payment as $payment) {
             $deadline = Carbon::parse($payment->due_date)
-                ->setTimezone('Asia/Jakarta')
+                ->timezone('Asia/Jakarta')
                 ->startOfDay();
 
             $executor = $payment->cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
@@ -80,7 +80,7 @@ class SendPaymentDeadlineAfter implements ShouldQueue
             }
             array_push($actor_ids, $approver->id);
 
-            $daysUntilDeadline = (int) $deadline->diffInDays($today, false);
+            $daysUntilDeadline = (int) $deadline->diffInDays($jakartaToday, false);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {

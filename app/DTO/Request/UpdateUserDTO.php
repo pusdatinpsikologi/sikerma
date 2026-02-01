@@ -9,8 +9,8 @@ class UpdateUserDTO
         public readonly string $name,
         public readonly string $phone_number,
         public readonly string $occupation,
-        public readonly string $gender,
-        public readonly string $birthdate,
+        public readonly ?string $gender,
+        public readonly ?string $birthdate,
         public readonly ?string $role,
     ) {}
 
@@ -26,7 +26,7 @@ class UpdateUserDTO
             $request['phone_number'],
             $request['occupation'],
             $request['gender'],
-            $request['birthdate'],
+            $request['birthdate'] ?? null,
             $request['role'],
         );
     }

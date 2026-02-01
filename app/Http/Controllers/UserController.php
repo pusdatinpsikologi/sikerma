@@ -61,8 +61,8 @@ class UserController extends Controller
             'email' => 'required|string|email|unique:users',
             'phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
             'occupation' => 'required|string',
-            'gender' => 'required|string',
-            'birthdate' => 'required|string',
+            'gender' => 'nullable|string',
+            'birthdate' => 'nullable|string',
             'role' => 'required|string',
         ]);
 
@@ -110,8 +110,8 @@ class UserController extends Controller
             'name' => 'required|string',
             'phone_number' => 'required|string',
             'occupation' => 'required|string',
-            'gender' => 'required|string',
-            'birthdate' => 'required|string',
+            'gender' => 'nullable|string',
+            'birthdate' => 'nullable|string',
             'role' => 'required|string',
         ]);
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);

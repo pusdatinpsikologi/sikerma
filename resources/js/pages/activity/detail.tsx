@@ -1211,9 +1211,11 @@ export default function ActivityDetail() {
 													<div>
 														<p className="text-sm text-soft-gray">Pelunasan</p>
 														<p className="font-medium text-meteorite">
-															{formatDate(paymentTerm.payment_date, {
-																dateStyle: "medium",
-															})}
+															{paymentTerm.payment_date === null
+																? "-"
+																: formatDate(paymentTerm.payment_date, {
+																		dateStyle: "medium",
+																	})}
 														</p>
 													</div>
 												</div>
@@ -2236,9 +2238,11 @@ export default function ActivityDetail() {
 												<div>
 													<p className="text-sm text-soft-gray">Pelunasan</p>
 													<p className="font-medium text-meteorite">
-														{formatDate(paymentTerm.payment_date, {
-															dateStyle: "medium",
-														})}
+														{paymentTerm.payment_date === null
+															? "-"
+															: formatDate(paymentTerm.payment_date, {
+																	dateStyle: "medium",
+																})}
 													</p>
 												</div>
 											</div>

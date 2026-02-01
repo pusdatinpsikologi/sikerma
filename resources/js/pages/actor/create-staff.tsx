@@ -180,14 +180,14 @@ export default function CreateStaff() {
 										dateID="birthdate"
 										useDefaultIcon={false}
 										dateName={
-											data.birthdate === undefined
+											data.birthdate === undefined || null
 												? "Pilih Tanggal"
 												: formatDate(data.birthdate, {
 														dateStyle: "short",
 													})
 										}
 										selected={
-											data.birthdate === undefined
+											data.birthdate === undefined || null
 												? new Date()
 												: new Date(`${data.birthdate}Z`)
 										}
@@ -196,7 +196,7 @@ export default function CreateStaff() {
 											setData("birthdate", date);
 										}}
 										month={
-											data.birthdate === undefined
+											data.birthdate === undefined || null
 												? new Date()
 												: new Date(`${data.birthdate}Z`)
 										}
