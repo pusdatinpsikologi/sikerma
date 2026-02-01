@@ -115,7 +115,7 @@ class SingleActivityDTO
                 'attachments' => $attachments,
             ];
         })->all();
-        $activity->implementation_results = $activity->evaluation?->implementation_results;
+        $activity->implementation_results = $activity->implementation_results;
         $activity->reference_number = $activity->cooperativeContract?->reference_number;
         $activity->period_in_numeric = $activity->cooperativeContract?->cooperation_period_in_numeric;
         $activity->period_in_text = $activity->cooperativeContract?->cooperation_period_in_text;

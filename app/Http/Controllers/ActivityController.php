@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\DTO\Request\SaveActivityDraftDTO;
 use App\DTO\Request\SaveActivityDTO;
 use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
@@ -32,26 +33,50 @@ class ActivityController extends Controller
         return Inertia::render('activity/detail', ['activity' => $activity]);
     }
 
+    public function saveActivityAsDraft(Request $request, string $id)
+    {
+        $validatedRequest = $request->validate([
+            'implementation_results' => 'nullable|string',
+            'documents' => 'nullable|array',
+            'documents.*.app_id' => 'nullable|string',
+            'documents.*.file' => 'nullable|file',
+        ]);
+
+        $mappedDocuments = [];
+        if (count($validatedRequest['documents']) > 0) {
+            $mappedDocuments = array_map(function ($document) {
+                $file = $document['file'];
+                $url = $this->utilService->saveDocument($document['file'], 'activity-document');
+                return [
+                    'name' => $file->getClientOriginalName(),
+                    'mime_type' => $file->getClientMimeType(),
+                    'size' => $file->getSize(),
+                    'url' => $url,
+                ];
+            }, $validatedRequest['documents']);
+        }
+
+        $mappedValidRequest = [
+            'app_id' => $id,
+            'implementation_results' => $validatedRequest['implementation_results'],
+            'documents' => $mappedDocuments,
+        ];
+
+        $requestPayloadDTO = SaveActivityDraftDTO::fromRequest($mappedValidRequest);
+        $this->activityService->saveActivityAsDraft($requestPayloadDTO);
+    }
+
+    public function removeActivityDocument(string $_, string $document_id)
+    {
+        $this->activityService->removeActivityDocument($document_id);
+    }
+
     public function finishActivity(Request $request, string $id)
     {
         $validatedRequest = $request->validate([
-            'implementation_results' => 'required|string',
-            'documents' => 'required|array',
-            'documents.*.app_id' => 'required|string',
-            'documents.*.file' => 'required|file',
             'work_lists' => 'required|array',
+            'implementation_results' => 'required|string',
         ]);
-
-        $mappedDocuments = array_map(function ($document) {
-            $file = $document['file'];
-            $url = $this->utilService->saveDocument($document['file'], 'activity-document');
-            return [
-                'name' => $file->getClientOriginalName(),
-                'mime_type' => $file->getClientMimeType(),
-                'size' => $file->getSize(),
-                'url' => $url,
-            ];
-        }, $validatedRequest['documents']);
 
         $mappedWorkLists = array_map(function ($workList) {
             return [
@@ -65,9 +90,8 @@ class ActivityController extends Controller
 
         $mappedValidRequest = [
             'app_id' => $id,
-            'implementation_results' => $validatedRequest['implementation_results'],
-            'documents' => $mappedDocuments,
             'work_lists' => $mappedWorkLists,
+            'implementation_results' => $validatedRequest['implementation_results'],
         ];
 
         $requestPayloadDTO = SaveActivityDTO::fromRequest($mappedValidRequest);

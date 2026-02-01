@@ -70,6 +70,8 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/', 'getAllActivities')->name('activities');
         Route::get('/{id}', 'getActivityByID');
         Route::post('/pay', 'updatePaymentTerm');
+        Route::post('/{id}/draft', 'saveActivityAsDraft');
+        Route::post('/{id}/document/{document_id}', 'removeActivityDocument');
         Route::post('/{id}/finish', 'finishActivity');
         Route::post('/{id}/workItem', 'saveWorkItem');
         Route::delete('{id}/work-item/{work_item_id}', 'deleteWorkItem');

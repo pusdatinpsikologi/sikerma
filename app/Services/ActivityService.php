@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\DTO\Request\SaveActivityDraftDTO;
 use App\DTO\Request\SaveActivityDTO;
 use App\DTO\Request\SaveWorkItemDTO;
 use App\DTO\Request\UpdatePaymentTermDTO;
@@ -34,6 +35,16 @@ class ActivityService
     {
         $activity = $this->activityRepository->getActivityByID($app_id);
         return SingleActivityDTO::fromModel($activity);
+    }
+
+    public function saveActivityAsDraft(SaveActivityDraftDTO $dto)
+    {
+        return $this->activityRepository->saveActivityAsDraft($dto);
+    }
+
+    public function removeActivityDocument(string $document_id)
+    {
+        return $this->activityRepository->removeActivityDocument($document_id);
     }
 
     public function finishActivity(SaveActivityDTO $dto)

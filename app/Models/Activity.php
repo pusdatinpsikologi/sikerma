@@ -26,6 +26,7 @@ class Activity extends Model
         'start_date',
         'end_date',
         'status',
+        'implementation_results',
         'created_by',
         'updated_by',
     ];

@@ -35,10 +35,10 @@ import type {
 	PaymentTerm,
 	SharedInterface,
 	WorkItem,
-	WorkList,
 } from "@/types";
 import { Link, router, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ActivityDetail() {
@@ -196,10 +196,48 @@ export default function ActivityDetail() {
 		);
 	};
 
+	const saveAsDraft = () => {
+		post(`/activity/${activity.app_id}/draft`, {
+			preserveScroll: true,
+			onSuccess: () => {
+				setData("documents", []);
+				toast.success("Laporan Kegiatan berhasil disimpan", {
+					position: "top-center",
+				});
+				router.reload({ only: ["activity"] });
+			},
+		});
+	};
+
+	const removeSavedDocument = (id: string) => {
+		router.post(
+			`/activity/${activity.app_id}/document/${id}`,
+			{
+				preserveScroll: true,
+			},
+			{
+				onSuccess: () => {
+					toast.success("Dokumen berhasil dihapus", {
+						position: "top-center",
+					});
+					router.reload({
+						only: ["activity"],
+					});
+				},
+			},
+		);
+	};
+
 	function finishActivity(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 
-		if (data.implementation_results === "" || data.documents.length === 0) {
+		if (
+			activity.implementation_results === "" ||
+			(activity.implementation_results !== "" &&
+				data.implementation_results === "") ||
+			activity.documents.length === 0 ||
+			(activity.documents.length > 0 && data.documents.length > 0)
+		) {
 			setOpenFinishConfirmation(false);
 			setOpenActivityReportConfirmation(true);
 			return;
@@ -222,6 +260,9 @@ export default function ActivityDetail() {
 		post(`/activity/${activity.app_id}/finish`, {
 			preserveScroll: true,
 			onSuccess: () => {
+				toast.success("Kegiatan berhasil diselesaikan", {
+					position: "top-center",
+				});
 				setOpenFinishConfirmation(false);
 				router.reload({ only: ["activity"] });
 			},
@@ -628,32 +669,53 @@ export default function ActivityDetail() {
 												</div>
 											))}
 
-										{activity.status === "Selesai" && (
-											<div className="space-y-3">
-												{activity.documents.map((document) => (
-													<div key={document.app_id}>
-														<a
-															target="_blank"
-															href={`/private/activity-document/${document.name}`}
-															rel="noreferrer"
-														>
-															<CustomFilePreview>
-																<div>
-																	<p className="text-sm text-soft-gray">
-																		Dokumen Kegiatan
-																	</p>
-																	<p className="text-sm text-meteorite">
-																		{document.name}
-																	</p>
-																</div>
-															</CustomFilePreview>
-														</a>
-													</div>
-												))}
-											</div>
-										)}
+										<div className="space-y-3">
+											{activity.documents.map((document) => (
+												<div key={document.app_id} className="flex gap-4">
+													<a
+														target="_blank"
+														href={`/private/activity-document/${document.name}`}
+														rel="noreferrer"
+														className="w-full"
+													>
+														<CustomFilePreview>
+															<div>
+																<p className="text-sm text-soft-gray">
+																	Dokumen Kegiatan
+																</p>
+																<p className="text-sm text-meteorite">
+																	{document.name}
+																</p>
+															</div>
+														</CustomFilePreview>
+													</a>
+													{activity.status !== "Selesai" &&
+														(userRole === "inisiator_eksekutor" ||
+															userRole === "eksekutor") && (
+															<button
+																type="button"
+																onClick={() =>
+																	removeSavedDocument(document.app_id)
+																}
+															>
+																<img src="/trash.svg" alt="Trash Icon" />
+															</button>
+														)}
+												</div>
+											))}
+										</div>
+
 										{activity.status !== "Selesai" && (
-											<div className="flex justify-end">
+											<div className="flex justify-end gap-2">
+												{(userRole === "inisiator_eksekutor" ||
+													userRole === "eksekutor") && (
+													<CustomButton
+														text="Simpan"
+														variant={"primary_ui"}
+														onClick={() => saveAsDraft()}
+														className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
+													/>
+												)}
 												<CustomButton
 													text="+Tambah Dokumen"
 													variant={"outline_ui"}
@@ -1034,7 +1096,12 @@ export default function ActivityDetail() {
 															Laporan Kegiatan
 														</p>
 														<p className="text-center text-sm text-meteorite">
-															Laporan Kegiatan belum lengkap, harap lengkapi
+															Laporan Kegiatan belum lengkap, harap lengkapi dan{" "}
+															{""}
+															<b>simpan</b>{" "}
+															{data.implementation_results === ""
+																? "Hasil Pelaksanaan"
+																: "Dokumen Laporan Kegiatan"}
 														</p>
 													</div>
 												</div>
@@ -1685,65 +1752,76 @@ export default function ActivityDetail() {
 									</>
 								)}
 
-								{activity.status !== "Selesai" &&
-									data.documents.map((document, index) => (
+								{data.documents.map((document) => (
+									<div key={document.app_id} className="flex gap-4">
+										<CustomUploader
+											text="Dokumen Kegiatan"
+											info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
+											accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+											onChange={(e) => {
+												handleDocumentChange(
+													document.app_id,
+													"file",
+													e.target?.files?.[0],
+												);
+											}}
+											data={document.file}
+										/>
+										{document.file && (
+											<button
+												type="button"
+												onClick={() => removeDocument(document.app_id)}
+											>
+												<img src="/trash.svg" alt="Trash Icon" />
+											</button>
+										)}
+									</div>
+								))}
+
+								<div className="space-y-3">
+									{activity.documents.map((document) => (
 										<div key={document.app_id} className="flex gap-4">
-											<CustomUploader
-												text="Dokumen Kegiatan"
-												info="Ukuran file maksimal 10MB, file yang dapat diupload, PDF/DOC"
-												accept=".pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-												onChange={(e) => {
-													handleDocumentChange(
-														document.app_id,
-														"file",
-														e.target?.files?.[0],
-													);
-												}}
-												data={document.file}
-											/>
-											{document.file && (
-												<button
-													type="button"
-													onClick={() => removeDocument(document.app_id)}
-												>
-													<img src="/trash.svg" alt="Trash Icon" />
-												</button>
-											)}
+											<a
+												target="_blank"
+												href={`/private/activity-document/${document.name}`}
+												rel="noreferrer"
+												className="w-full"
+											>
+												<CustomFilePreview>
+													<div>
+														<p className="text-sm text-soft-gray">
+															Dokumen Kegiatan
+														</p>
+														<p className="text-sm text-meteorite">
+															{document.name}
+														</p>
+													</div>
+												</CustomFilePreview>
+											</a>
+											{activity.status !== "Selesai" &&
+												(userRole === "inisiator_eksekutor" ||
+													userRole === "eksekutor") && (
+													<button
+														type="button"
+														onClick={() => removeSavedDocument(document.app_id)}
+													>
+														<img src="/trash.svg" alt="Trash Icon" />
+													</button>
+												)}
 										</div>
 									))}
-
-								{activity.status === "Selesai" && (
-									<div className="space-y-3">
-										{activity.documents.map((document) => (
-											<div key={document.app_id}>
-												<a
-													target="_blank"
-													href={`/private/activity-document/${document.name}`}
-													rel="noreferrer"
-												>
-													<CustomFilePreview>
-														<div>
-															<p className="text-sm text-soft-gray">
-																Dokumen Kegiatan
-															</p>
-															<p className="text-sm text-meteorite">
-																{document.name}
-															</p>
-														</div>
-													</CustomFilePreview>
-												</a>
-											</div>
-										))}
-									</div>
-								)}
+								</div>
 								{activity.status !== "Selesai" && (
 									<div className="flex justify-end gap-2">
-										<CustomButton
-											text="Simpan Draft"
-											variant={"primary_ui"}
-											onClick={() => setOpenFinishConfirmation(true)}
-											className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
-										/>
+										{userRole === "inisiator_eksekutor" ||
+											(userRole === "eksekutor" && (
+												<CustomButton
+													text="Simpan"
+													variant={"primary_ui"}
+													onClick={() => saveAsDraft()}
+													className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
+												/>
+											))}
 										<CustomButton
 											text="+Tambah Dokumen"
 											variant={"outline_ui"}
@@ -1883,22 +1961,24 @@ export default function ActivityDetail() {
 																})}
 															</p>
 														</div>
-														{activity.status !== "Selesai" && (
-															<div className="space-y-1">
-																<CustomButton
-																	variant={"outline_ui"}
-																	type="button"
-																	text="+ Lampiran"
-																	onClick={() => {
-																		setWorkItemID(workItem.app_id);
-																		setWorkItemName(workItem.name);
-																		setWorkItemAttachment(undefined);
-																		setOpenWorkAttachment(true);
-																	}}
-																	className="bg-blue-light w-fit border border-blue-process"
-																/>
-															</div>
-														)}
+														{activity.status !== "Selesai" &&
+															(userRole === "inisiator_eksekutor" ||
+																userRole === "eksekutor") && (
+																<div className="space-y-1">
+																	<CustomButton
+																		variant={"outline_ui"}
+																		type="button"
+																		text="+ Lampiran"
+																		onClick={() => {
+																			setWorkItemID(workItem.app_id);
+																			setWorkItemName(workItem.name);
+																			setWorkItemAttachment(undefined);
+																			setOpenWorkAttachment(true);
+																		}}
+																		className="bg-blue-light w-fit border border-blue-process"
+																	/>
+																</div>
+															)}
 													</div>
 													{workItem.attachments &&
 														workItem?.attachments?.length > 0 && (
@@ -1922,19 +2002,21 @@ export default function ActivityDetail() {
 																))}
 															</div>
 														)}
-													{activity.status !== "Selesai" && (
-														<CustomButton
-															variant={"primary_ui"}
-															type="button"
-															text="Hapus Pekerjaan"
-															onClick={() => {
-																setWorkItemName(workItem.name);
-																setWorkItemID(workItem.app_id);
-																setOpenWorkItemRemoveConfirmation(true);
-															}}
-															className="bg-warm-red-hover w-fit hover:bg-warm-red-hover"
-														/>
-													)}
+													{activity.status !== "Selesai" &&
+														(userRole === "inisiator_eksekutor" ||
+															userRole === "eksekutor") && (
+															<CustomButton
+																variant={"primary_ui"}
+																type="button"
+																text="Hapus Pekerjaan"
+																onClick={() => {
+																	setWorkItemName(workItem.name);
+																	setWorkItemID(workItem.app_id);
+																	setOpenWorkItemRemoveConfirmation(true);
+																}}
+																className="bg-warm-red-hover w-fit hover:bg-warm-red-hover"
+															/>
+														)}
 												</AccordionContent>
 											</AccordionItem>
 										</Accordion>
