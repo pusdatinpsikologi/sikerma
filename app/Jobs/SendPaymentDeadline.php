@@ -53,11 +53,12 @@ class SendPaymentDeadline implements ShouldQueue
      */
     public function handle(): void
     {
+        $jakartaToday = now('Asia/Jakarta')->startOfDay();
+
         $all_payment = ContractPaymentTerm::with(['cooperativeContract.activities', 'cooperativeContract.approvals'])
             ->whereNull('paid_amount')
             ->whereNull('deleted_at')
             ->get();
-        $today = Carbon::today('Asia/Jakarta');
 
         $paymentWithThreeDayBeforeDeadline = [];
         $paymentWithTwoDayBeforeDeadline = [];
@@ -77,7 +78,7 @@ class SendPaymentDeadline implements ShouldQueue
             }
             array_push($actor_ids, $approver->id);
 
-            $daysUntilDeadline = $today->diffInDays($deadline, false);
+            $daysUntilDeadline = $jakartaToday->diffInDays($deadline, false);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {
@@ -116,23 +117,23 @@ class SendPaymentDeadline implements ShouldQueue
         if (!empty($paymentWithThreeDayBeforeDeadline)) {
             event(new ContractPaymentDeadlineEvent(
                 $paymentWithThreeDayBeforeDeadline,
-                $today->copy()->locale('id')->translatedFormat('d F Y')
+                $jakartaToday->copy()->locale('id')->translatedFormat('d F Y')
             ));
         }
         if (!empty($paymentWithTwoDayBeforeDeadline)) {
             event(new ContractPaymentDeadlineEvent(
                 $paymentWithTwoDayBeforeDeadline,
-                $today->copy()->locale('id')->translatedFormat('d F Y')
+                $jakartaToday->copy()->locale('id')->translatedFormat('d F Y')
             ));
         }
         if (!empty($paymentWithOneDayBeforeDeadline)) {
             event(new ContractPaymentDeadlineEvent(
                 $paymentWithOneDayBeforeDeadline,
-                $today->copy()->locale('id')->translatedFormat('d F Y')
+                $jakartaToday->copy()->locale('id')->translatedFormat('d F Y')
             ));
         }
         if (!empty($paymentWithDeadlineToday)) {
-            event(new ContractPaymentDeadlineEvent($paymentWithDeadlineToday, $today->copy()->locale('id')->translatedFormat('d F Y')));
+            event(new ContractPaymentDeadlineEvent($paymentWithDeadlineToday, $jakartaToday->copy()->locale('id')->translatedFormat('d F Y')));
         }
     }
 }
