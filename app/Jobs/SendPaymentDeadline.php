@@ -62,6 +62,10 @@ class SendPaymentDeadline implements ShouldQueue
             ->whereNull('deleted_at')
             ->get();
 
+        Log::info("FROM DEADLINE======", [
+            'all_payment' => $all_payment,
+        ]);
+
         $paymentWithThreeDayBeforeDeadline = [];
         $paymentWithTwoDayBeforeDeadline = [];
         $paymentWithOneDayBeforeDeadline = [];
@@ -81,7 +85,9 @@ class SendPaymentDeadline implements ShouldQueue
             array_push($actor_ids, $approver->id);
 
             $daysUntilDeadline = $jakartaToday->diffInDays($deadline, false);
-            Log::info("FROM DEADLINE======", $deadline);
+            Log::info("FROM DEADLINE======", [
+                'deadline' => $deadline,
+            ]);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {
@@ -116,10 +122,18 @@ class SendPaymentDeadline implements ShouldQueue
             }
         }
 
-        Log::info("THIRD DAY BEFORE DEADLINE======", $paymentWithThreeDayBeforeDeadline);
-        Log::info("SECOND DAY BEFORE DEADLINE======", $paymentWithTwoDayBeforeDeadline);
-        Log::info("FIRST DAY BEFORE DEADLINE======", $paymentWithOneDayBeforeDeadline);
-        Log::info("DEADLINE TODAY======", $paymentWithDeadlineToday);
+        Log::info("THIRD DAY BEFORE DEADLINE======", [
+            'paymentWithThreeDayBeforeDeadline' => $paymentWithThreeDayBeforeDeadline,
+        ]);
+        Log::info("SECOND DAY BEFORE DEADLINE======", [
+            'paymentWithTwoDayBeforeDeadline' => $paymentWithTwoDayBeforeDeadline,
+        ]);
+        Log::info("FIRST DAY BEFORE DEADLINE======", [
+            'paymentWithOneDayBeforeDeadline' => $paymentWithOneDayBeforeDeadline,
+        ]);
+        Log::info("DEADLINE TODAY======", [
+            'paymentWithDeadlineToday' => $paymentWithDeadlineToday,
+        ]);
 
         // Send events with the actual deadline dates
         if (!empty($paymentWithThreeDayBeforeDeadline)) {

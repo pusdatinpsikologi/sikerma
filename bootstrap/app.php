@@ -78,10 +78,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // $schedule->job(new ChangeActivityStatusToLate())->daily();
 
         // // send email notification for payment deadline H-3, H-2, H-1, H
-        $schedule->job(new SendPaymentDeadline())->everyMinute();
+        $schedule->job(new SendPaymentDeadline())->everyThirtySeconds();
 
         // send email notification for payment deadline H++
-        $schedule->job(new SendPaymentDeadlineAfter())->everyMinute();
+        // $schedule->job(new SendPaymentDeadlineAfter())->everyMinute();
 
         // send email notification for payment deadline H++ weekly
         // $schedule->job(new SendPaymentDeadlineAfter())->weekly();
