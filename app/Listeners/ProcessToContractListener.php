@@ -5,8 +5,10 @@ namespace App\Listeners;
 use App\Events\ProcessToContractEvent;
 use App\Models\User;
 use App\Notifications\ProcessToContractNotification;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class ProcessToContractListener
+class ProcessToContractListener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -22,7 +24,13 @@ class ProcessToContractListener
         // send notification to initiator
         $initiator = User::whereEmail($contract->created_by)->first();
         $approver = User::whereEmail($contract->approvals->first()->approver_email)->first();
-        $initiator->notify(new ProcessToContractNotification($contract));
-        $approver->notify(new ProcessToContractNotification($contract));
+
+        RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $contract) {
+            $initiator->notify(new ProcessToContractNotification($contract));
+        }, 1);
+
+        RateLimiter::attempt('resend-mail' . $approver->id, 2, function () use ($approver, $contract) {
+            $approver->notify(new ProcessToContractNotification($contract));
+        }, 1);
     }
 }

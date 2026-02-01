@@ -5,8 +5,10 @@ namespace App\Listeners;
 use App\Events\ProposalDeadlineH1Event;
 use App\Models\User;
 use App\Notifications\ProposalDeadlineH1Notification;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class ProposalDeadlineH1Listener
+class ProposalDeadlineH1Listener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -22,7 +24,9 @@ class ProposalDeadlineH1Listener
         $approver = $list_of_proposal[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
         $approver_name = User::where('email', $approver)->first();
         if ($approver_name) {
-            $approver_name->notify(new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline));
+            RateLimiter::attempt('resend-mail' . $approver_name->id, 2, function () use ($approver_name, $list_of_proposal, $event) {
+                $approver_name->notify(new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline));
+            }, 1);
         }
     }
 }

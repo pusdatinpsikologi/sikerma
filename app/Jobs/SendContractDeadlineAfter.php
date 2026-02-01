@@ -9,7 +9,6 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\Middleware\RateLimited;
 
 class SendContractDeadlineAfter implements ShouldQueue
 {
@@ -21,16 +20,6 @@ class SendContractDeadlineAfter implements ShouldQueue
     public function __construct()
     {
         //
-    }
-
-    /**
-     * Get the middleware the job should pass through.
-     *
-     * @return array<int, object>
-     */
-    public function middleware(): array
-    {
-        return [new RateLimited('resend-mail')];
     }
 
     public function createNotificationForExecutorAndApprover($contract, $actor_ids)

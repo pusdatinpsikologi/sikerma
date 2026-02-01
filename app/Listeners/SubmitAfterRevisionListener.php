@@ -6,8 +6,10 @@ use App\Events\SubmitAfterRevisionEvent;
 use App\Models\User;
 use App\Notifications\SubmitAfterRevisionNotification;
 use App\Services\UtilService;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class SubmitAfterRevisionListener
+class SubmitAfterRevisionListener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -24,7 +26,9 @@ class SubmitAfterRevisionListener
         $approver_name = User::where('email', $approver)->first();
 
         if ($approver) {
-            $approver_name->notify(new SubmitAfterRevisionNotification($proposal, $this->utilService));
+            RateLimiter::attempt('resend-mail' . $approver_name->id, 2, function () use ($approver_name, $proposal) {
+                $approver_name->notify(new SubmitAfterRevisionNotification($proposal, $this->utilService));
+            }, 1);
         }
     }
 }

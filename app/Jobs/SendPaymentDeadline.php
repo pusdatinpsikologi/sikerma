@@ -9,8 +9,6 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\Middleware\RateLimited;
-use Illuminate\Support\Facades\Log;
 
 class SendPaymentDeadline implements ShouldQueue
 {
@@ -22,16 +20,6 @@ class SendPaymentDeadline implements ShouldQueue
     public function __construct()
     {
         //
-    }
-
-    /**
-     * Get the middleware the job should pass through.
-     *
-     * @return array<int, object>
-     */
-    public function middleware(): array
-    {
-        return [new RateLimited('resend-mail')];
     }
 
     public function createNotificationForExecutorAndApprover($activity, $actor_ids, $payment_due_date)
@@ -46,7 +34,6 @@ class SendPaymentDeadline implements ShouldQueue
             'body' => "Pembayaran untuk Kegiatan <b>$activity->name<b/> dengan ID Kegiatan <b>$activity->code</b> akan Jatuh Tempo pada $due_date. Segera selesaikan pembayaran",
             'created_by' => "system",
         ]);
-        Log::info("FROM DEADLIN notificationE======", $notification);
         $notification->users()->attach($actor_ids, ['created_by' => "system"]);
     }
 
@@ -61,10 +48,6 @@ class SendPaymentDeadline implements ShouldQueue
             ->whereNull('paid_amount')
             ->whereNull('deleted_at')
             ->get();
-
-        Log::info("FROM DEADLINE======", [
-            'all_payment' => $all_payment,
-        ]);
 
         $paymentWithThreeDayBeforeDeadline = [];
         $paymentWithTwoDayBeforeDeadline = [];
@@ -85,9 +68,6 @@ class SendPaymentDeadline implements ShouldQueue
             array_push($actor_ids, $approver->id);
 
             $daysUntilDeadline = $jakartaToday->diffInDays($deadline, false);
-            Log::info("FROM DEADLINE======", [
-                'deadline' => $deadline,
-            ]);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {
@@ -121,19 +101,6 @@ class SendPaymentDeadline implements ShouldQueue
                 }
             }
         }
-
-        Log::info("THIRD DAY BEFORE DEADLINE======", [
-            'paymentWithThreeDayBeforeDeadline' => $paymentWithThreeDayBeforeDeadline,
-        ]);
-        Log::info("SECOND DAY BEFORE DEADLINE======", [
-            'paymentWithTwoDayBeforeDeadline' => $paymentWithTwoDayBeforeDeadline,
-        ]);
-        Log::info("FIRST DAY BEFORE DEADLINE======", [
-            'paymentWithOneDayBeforeDeadline' => $paymentWithOneDayBeforeDeadline,
-        ]);
-        Log::info("DEADLINE TODAY======", [
-            'paymentWithDeadlineToday' => $paymentWithDeadlineToday,
-        ]);
 
         // Send events with the actual deadline dates
         if (!empty($paymentWithThreeDayBeforeDeadline)) {

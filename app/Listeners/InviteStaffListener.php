@@ -4,8 +4,10 @@ namespace App\Listeners;
 
 use App\Events\InviteStaffEvent;
 use App\Notifications\InviteStaffNotification;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class InviteStaffListener
+class InviteStaffListener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -20,6 +22,8 @@ class InviteStaffListener
      */
     public function handle(InviteStaffEvent $event): void
     {
-        $event->user->notify(new InviteStaffNotification());
+        RateLimiter::attempt('resend-mail' . $event->user->id, 2, function () use ($event) {
+            $event->user->notify(new InviteStaffNotification());
+        }, 1);
     }
 }

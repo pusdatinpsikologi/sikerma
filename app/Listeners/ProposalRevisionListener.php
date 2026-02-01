@@ -4,8 +4,10 @@ namespace App\Listeners;
 
 use App\Events\ProposalRevisionEvent;
 use App\Notifications\ProposalRevisionNotification;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class ProposalRevisionListener
+class ProposalRevisionListener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -24,7 +26,9 @@ class ProposalRevisionListener
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            $initiator->notify(new ProposalRevisionNotification($proposal));
+            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+                $initiator->notify(new ProposalRevisionNotification($proposal));
+            }, 1);
         }
     }
 }

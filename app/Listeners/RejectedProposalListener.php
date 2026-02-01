@@ -5,9 +5,9 @@ namespace App\Listeners;
 use App\Events\RejectedProposalEvent;
 use App\Notifications\RejectedProposalNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\RateLimiter;
 
-class RejectedProposalListener
+class RejectedProposalListener implements ShouldQueue
 {
     /**
      * Create the event listener.
@@ -23,7 +23,9 @@ class RejectedProposalListener
         $initiator = $proposal->users->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            $initiator->notify(new RejectedProposalNotification($proposal));
+            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+                $initiator->notify(new RejectedProposalNotification($proposal));
+            }, 1);
         }
     }
 }
