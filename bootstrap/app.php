@@ -60,7 +60,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->job(new SendContractEnded())->daily();
 
         // change contract status to be ended
-        $schedule->job(new ChangeContractStatusToEnded())->everyThirtySeconds();
+        $schedule->job(new ChangeContractStatusToEnded())->daily();
 
         // send email notification for activity deadline H-3, H-2, H-1, H
         $schedule->job(new SendActivityDeadline())->daily();
