@@ -6,6 +6,7 @@ use App\Models\Activity;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -27,12 +28,12 @@ class ChangeActivityStatusToLate implements ShouldQueue
     public function handle(): void
     {
         DB::transaction(function () {
-            $today = Carbon::today('Asia/Jakarta')->toDateString();
+            $today = now('Asia/Jakarta')
+                ->startOfDay()
+                ->timezone('UTC');
+
             $outdatedActivity = Activity::whereIn('status', ['Berlangsung', 'Belum Dimulai'])
-                ->whereRaw(
-                    "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
-                    [$today]
-                )
+                ->where('end_date', '<', $today)
                 ->get()
                 ->all();
 
