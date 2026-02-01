@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\RateLimited;
+use Illuminate\Support\Facades\Log;
 
 class SendPaymentDeadline implements ShouldQueue
 {
@@ -45,6 +46,7 @@ class SendPaymentDeadline implements ShouldQueue
             'body' => "Pembayaran untuk Kegiatan <b>$activity->name<b/> dengan ID Kegiatan <b>$activity->code</b> akan Jatuh Tempo pada $due_date. Segera selesaikan pembayaran",
             'created_by' => "system",
         ]);
+        Log::info("FROM DEADLIN notificationE======", $notification);
         $notification->users()->attach($actor_ids, ['created_by' => "system"]);
     }
 
@@ -66,7 +68,7 @@ class SendPaymentDeadline implements ShouldQueue
         $paymentWithDeadlineToday = [];
         foreach ($all_payment as $payment) {
             $deadline = Carbon::parse($payment->due_date)
-                ->setTimezone('Asia/Jakarta')
+                ->timezone('Asia/Jakarta')
                 ->startOfDay();
 
             $executor = $payment->cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
@@ -79,6 +81,7 @@ class SendPaymentDeadline implements ShouldQueue
             array_push($actor_ids, $approver->id);
 
             $daysUntilDeadline = $jakartaToday->diffInDays($deadline, false);
+            Log::info("FROM DEADLINE======", $deadline);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {
@@ -97,7 +100,7 @@ class SendPaymentDeadline implements ShouldQueue
                         break;
                     case 0:
                         $due_date = Carbon::parse($payment->due_date)
-                            ->setTimezone('Asia/Jakarta')
+                            ->timezone('Asia/Jakarta')
                             ->format('d/m/Y');
 
                         $notification = Notification::create([
@@ -112,6 +115,11 @@ class SendPaymentDeadline implements ShouldQueue
                 }
             }
         }
+
+        Log::info("THIRD DAY BEFORE DEADLINE======", $paymentWithThreeDayBeforeDeadline);
+        Log::info("SECOND DAY BEFORE DEADLINE======", $paymentWithTwoDayBeforeDeadline);
+        Log::info("FIRST DAY BEFORE DEADLINE======", $paymentWithOneDayBeforeDeadline);
+        Log::info("DEADLINE TODAY======", $paymentWithDeadlineToday);
 
         // Send events with the actual deadline dates
         if (!empty($paymentWithThreeDayBeforeDeadline)) {
