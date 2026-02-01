@@ -79,6 +79,7 @@ class SingleActivityDTO
                 'status' => $payment->status,
                 'proof_of_payment' => basename($payment->proof_of_payment),
                 'paid_amount' => $payment->paid_amount,
+                'payment_date' => $payment->payment_date,
             ];
         });
         $activity->paymentTerms = $payment_items->sortBy('due_date')->values()->all();

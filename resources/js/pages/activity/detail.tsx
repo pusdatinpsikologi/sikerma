@@ -1124,7 +1124,7 @@ export default function ActivityDetail() {
 														<p className="text-sm">{paymentTerm.status}</p>
 													</CustomTag>
 												</div>
-												<div className="grid grid-cols-2">
+												<div className="grid grid-cols-3">
 													<div>
 														<p className="text-sm text-soft-gray">Jumlah</p>
 														<p className="font-medium text-meteorite">
@@ -1137,6 +1137,14 @@ export default function ActivityDetail() {
 														</p>
 														<p className="font-medium text-meteorite">
 															{formatDate(paymentTerm.due_date, {
+																dateStyle: "medium",
+															})}
+														</p>
+													</div>
+													<div>
+														<p className="text-sm text-soft-gray">Pelunasan</p>
+														<p className="font-medium text-meteorite">
+															{formatDate(paymentTerm.payment_date, {
 																dateStyle: "medium",
 															})}
 														</p>
@@ -2128,7 +2136,7 @@ export default function ActivityDetail() {
 													<p className="text-sm">{paymentTerm.status}</p>
 												</CustomTag>
 											</div>
-											<div className="grid grid-cols-2">
+											<div className="grid grid-cols-3">
 												<div>
 													<p className="text-sm text-soft-gray">Jumlah</p>
 													<p className="font-medium text-meteorite">
@@ -2139,6 +2147,14 @@ export default function ActivityDetail() {
 													<p className="text-sm text-soft-gray">Jatuh Tempo</p>
 													<p className="font-medium text-meteorite">
 														{formatDate(paymentTerm.due_date, {
+															dateStyle: "medium",
+														})}
+													</p>
+												</div>
+												<div>
+													<p className="text-sm text-soft-gray">Pelunasan</p>
+													<p className="font-medium text-meteorite">
+														{formatDate(paymentTerm.payment_date, {
 															dateStyle: "medium",
 														})}
 													</p>

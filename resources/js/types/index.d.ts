@@ -396,6 +396,7 @@ export interface PaymentTerm {
 	due_date: Date | undefined;
 	status: string;
 	proof_of_payment: string;
+	payment_date: Date | undefined;
 }
 
 export interface ListActivityForDashboard {

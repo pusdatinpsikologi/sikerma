@@ -13,6 +13,7 @@ use App\Models\ActivityWorkList;
 use App\Models\ContractPaymentTerm;
 use App\Models\Notification;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ActivityRepository
@@ -240,6 +241,7 @@ class ActivityRepository
             'proof_of_payment' => $dto->proof_of_payment,
             'status' => 'Lunas',
             'updated_by' => auth()->guard('web')->user()->email,
+            'payment_date' => Carbon::now(),
         ]);
         return $paymentTerm;
     }

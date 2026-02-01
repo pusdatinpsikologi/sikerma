@@ -18,7 +18,10 @@ export const formatDate = (
 	format: object,
 	locale = "id-ID",
 ) => {
-	return new Date(`${date}Z`).toLocaleDateString(locale, format);
+	if (date) {
+		return new Date(`${date}Z`).toLocaleDateString(locale, format);
+	}
+	return "-";
 };
 
 export const formatDateWithTimezone = (
