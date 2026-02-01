@@ -6,7 +6,6 @@ use App\Models\CooperativeContract;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -21,17 +20,6 @@ class ChangeContractStatusToEnded implements ShouldQueue
     {
         //
     }
-
-    /**
-     * Get the middleware the job should pass through.
-     *
-     * @return array<int, object>
-     */
-    public function middleware(): array
-    {
-        return [new RateLimited('resend-mail')];
-    }
-
 
     /**
      * Execute the job.
