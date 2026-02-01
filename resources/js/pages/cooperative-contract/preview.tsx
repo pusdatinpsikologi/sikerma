@@ -1,4 +1,3 @@
-import CustomBreadcrumbDesktop from "@/components/custom-breadcrumb-desktop";
 import CustomButton from "@/components/custom-button";
 import CustomCard from "@/components/custom-card";
 import CustomHeader from "@/components/custom-header";
@@ -23,7 +22,10 @@ export default function ContractPreview() {
 		) {
 			return "bg-green-pale shadow-green-card";
 		}
-		if (cooperative_contract_preview.latest_status === "Ditolak") {
+		if (
+			cooperative_contract_preview.latest_status === "Ditolak" ||
+			cooperative_contract_preview.latest_status === "Berakhir"
+		) {
 			return "bg-red-pale shadow-red-card";
 		}
 	};
@@ -33,7 +35,11 @@ export default function ContractPreview() {
 			return "bg-lime-green";
 		}
 
-		if (status === "Ditolak") {
+		if (
+			status === "Ditolak" ||
+			status === "Dibatalkan" ||
+			status === "Berakhir"
+		) {
 			return "bg-warm-red";
 		}
 	};

@@ -68,6 +68,9 @@ export default function CooperativeContract() {
 		if (status === "Aktif") {
 			return "bg-lime-green";
 		}
+		if (status === "Berakhir") {
+			return "bg-warm-red";
+		}
 		return "bg-smoke-gray";
 	};
 

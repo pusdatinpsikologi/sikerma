@@ -6,6 +6,7 @@ use App\Http\Middleware\HandleKeycloakRefreshToken;
 use App\Jobs\CanceledProposalAutomatically;
 use App\Jobs\ChangeActivityStatusToLate;
 use App\Jobs\ChangeActivityStatusToOngoing;
+use App\Jobs\ChangeContractStatusToEnded;
 use App\Jobs\SendActivityDeadline;
 use App\Jobs\SendActivityDeadlineAfter;
 use App\Jobs\SendContractDeadline;
@@ -57,6 +58,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // send email notification for contract ended H-3, H-2, H-1
         $schedule->job(new SendContractEnded())->daily();
+
+        // change contract status to be ended
+        $schedule->job(new ChangeContractStatusToEnded())->everyThirtySeconds();
 
         // send email notification for activity deadline H-3, H-2, H-1, H
         $schedule->job(new SendActivityDeadline())->daily();
