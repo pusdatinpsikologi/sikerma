@@ -25,6 +25,7 @@ class ContractPaymentDeadlineListener implements ShouldQueue
         $payments = $event->payments;
         foreach ($payments as $payment) {
             $activity = $payment->cooperativeContract->activities->first();
+            $activity->loadMissing('cooperativeContract');
             $contract = $activity->cooperativeContract;
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
