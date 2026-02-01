@@ -26,7 +26,7 @@ class CanceledProposalByIniatiatorListener implements ShouldQueue
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+            RateLimiter::attempt('resend-mail:canceled-proposal-by-initiator' . $initiator->id, 2, function () use ($initiator, $proposal) {
                 $initiator->notify(new CanceledProposalByInitiatorNotification($proposal));
             }, 1);
         }

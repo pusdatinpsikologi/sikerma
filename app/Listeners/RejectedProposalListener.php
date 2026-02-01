@@ -23,7 +23,7 @@ class RejectedProposalListener implements ShouldQueue
         $initiator = $proposal->users->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+            RateLimiter::attempt('resend-mail:rejected-proposal' . $initiator->id, 2, function () use ($initiator, $proposal) {
                 $initiator->notify(new RejectedProposalNotification($proposal));
             }, 1);
         }

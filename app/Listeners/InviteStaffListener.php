@@ -22,7 +22,7 @@ class InviteStaffListener implements ShouldQueue
      */
     public function handle(InviteStaffEvent $event): void
     {
-        RateLimiter::attempt('resend-mail' . $event->user->id, 2, function () use ($event) {
+        RateLimiter::attempt('resend-mail:invite-staff' . $event->user->id, 2, function () use ($event) {
             $event->user->notify(new InviteStaffNotification());
         }, 1);
     }

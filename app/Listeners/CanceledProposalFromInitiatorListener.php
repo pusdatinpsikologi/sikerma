@@ -29,7 +29,7 @@ class CanceledProposalFromInitiatorListener implements ShouldQueue
         $approver_profile = User::where('email', $approver)->first();
 
         if ($approver) {
-            RateLimiter::attempt('resend-mail' . $approver_profile->id, 2, function () use ($approver_profile, $proposal) {
+            RateLimiter::attempt('resend-mail:canceled-proposal-from-initiator' . $approver_profile->id, 2, function () use ($approver_profile, $proposal) {
                 $approver_profile->notify(new CanceledProposalFromInitiatorNotification($proposal, $this->utilService));
             }, 1);
         }

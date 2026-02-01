@@ -29,15 +29,9 @@ class ContractPaymentDeadlineListener implements ShouldQueue
             $activity->loadMissing('cooperativeContract');
             $contract = $activity->cooperativeContract;
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            Log::info("EXECUTOR PAYMENT", [
-                'excexutor' => $executor
-            ]);
             if ($executor) {
                 foreach ($executor as $user) {
-                    Log::info("EXECUTOR PAYMENT", [
-                        'user' => $user
-                    ]);
-                    RateLimiter::attempt('resend-mail' . $user->id, 2, function () use ($user, $payment, $activity) {
+                    RateLimiter::attempt('resend-mail:contract-payment-deadline' . $user->id, 2, function () use ($user, $payment, $activity) {
                         $user->notify(new ContractPaymentDeadlineNotification($payment, $activity));
                     }, 1);
                 }

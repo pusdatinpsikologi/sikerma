@@ -23,7 +23,7 @@ class SubmittedProposalForIniatiatorListener implements ShouldQueue
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+            RateLimiter::attempt('resend-mail:submitted-proposal-for-initiator' . $initiator->id, 2, function () use ($initiator, $proposal) {
                 $initiator->notify(new SubmittedProposalForInitiatorNotification($proposal));
             }, 1);
         }

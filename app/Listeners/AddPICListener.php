@@ -5,7 +5,6 @@ namespace App\Listeners;
 use App\Events\addPICEvent;
 use App\Notifications\AddPICNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\RateLimiter;
 
 class AddPICListener implements ShouldQueue
@@ -22,7 +21,7 @@ class AddPICListener implements ShouldQueue
     {
         $user = $event->user;
         if ($user) {
-            RateLimiter::attempt('resend-mail' . $user->id, 2, function () use ($user) {
+            RateLimiter::attempt('resend-mail:add-pic' . $user->id, 2, function () use ($user) {
                 $user->notify(new AddPICNotification());
             }, 1);
         }

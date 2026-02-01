@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\ActivityDeadlineH1Event;
 use App\Notifications\ActivityDeadlineH1Notification;
+use Illuminate\Support\Facades\RateLimiter;
 
 class ActivityDeadlineH1Listener
 {
@@ -25,7 +26,9 @@ class ActivityDeadlineH1Listener
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ActivityDeadlineH1Notification($activity));
+                    RateLimiter::attempt('resend-mail:activity-deadline-h1', 2, function () use ($user, $activity) {
+                        $user->notify(new ActivityDeadlineH1Notification($activity));
+                    }, 1);
                 }
             }
         }

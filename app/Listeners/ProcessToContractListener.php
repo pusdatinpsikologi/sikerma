@@ -25,11 +25,11 @@ class ProcessToContractListener implements ShouldQueue
         $initiator = User::whereEmail($contract->created_by)->first();
         $approver = User::whereEmail($contract->approvals->first()->approver_email)->first();
 
-        RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $contract) {
+        RateLimiter::attempt('resend-mail:process-to-contract-initiator' . $initiator->id, 2, function () use ($initiator, $contract) {
             $initiator->notify(new ProcessToContractNotification($contract));
         }, 1);
 
-        RateLimiter::attempt('resend-mail' . $approver->id, 2, function () use ($approver, $contract) {
+        RateLimiter::attempt('resend-mail:process-to-contract-approver' . $approver->id, 2, function () use ($approver, $contract) {
             $approver->notify(new ProcessToContractNotification($contract));
         }, 1);
     }

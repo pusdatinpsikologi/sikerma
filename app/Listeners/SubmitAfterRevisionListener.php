@@ -26,7 +26,7 @@ class SubmitAfterRevisionListener implements ShouldQueue
         $approver_name = User::where('email', $approver)->first();
 
         if ($approver) {
-            RateLimiter::attempt('resend-mail' . $approver_name->id, 2, function () use ($approver_name, $proposal) {
+            RateLimiter::attempt('resend-mail:submit-after-revision' . $approver_name->id, 2, function () use ($approver_name, $proposal) {
                 $approver_name->notify(new SubmitAfterRevisionNotification($proposal, $this->utilService));
             }, 1);
         }

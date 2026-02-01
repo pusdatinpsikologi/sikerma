@@ -25,7 +25,7 @@ class ProposalDeadlineListener implements ShouldQueue
             $approver = $list_of_proposal[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
             $approver_name = User::where('email', $approver)->first();
             if ($approver_name) {
-                RateLimiter::attempt('resend-mail' . $approver_name->id, 2, function () use ($approver_name, $list_of_proposal) {
+                RateLimiter::attempt('resend-mail:proposal-deadline' . $approver_name->id, 2, function () use ($approver_name, $list_of_proposal) {
                     $approver_name->notify(new ProposalDeadlineNotification($list_of_proposal));
                 }, 1);
             }

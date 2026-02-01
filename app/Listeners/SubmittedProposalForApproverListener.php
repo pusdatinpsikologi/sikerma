@@ -27,7 +27,7 @@ class SubmittedProposalForApproverListener implements ShouldQueue
         $approver = $proposals[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
         $approver_user = User::where('email', $approver)->first();
 
-        RateLimiter::attempt('resend-mail' . $approver_user->id, 2, function () use ($approver_user, $proposals) {
+        RateLimiter::attempt('resend-mail:submitted-proposal-for-approver' . $approver_user->id, 2, function () use ($approver_user, $proposals) {
             $approver_user->notify(new SubmittedProposalForApproverNotification($proposals));
         }, 1);
     }

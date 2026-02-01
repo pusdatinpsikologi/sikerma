@@ -26,7 +26,7 @@ class ProposalRevisionListener implements ShouldQueue
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail' . $initiator->id, 2, function () use ($initiator, $proposal) {
+            RateLimiter::attempt('resend-mail:proposal-revision' . $initiator->id, 2, function () use ($initiator, $proposal) {
                 $initiator->notify(new ProposalRevisionNotification($proposal));
             }, 1);
         }

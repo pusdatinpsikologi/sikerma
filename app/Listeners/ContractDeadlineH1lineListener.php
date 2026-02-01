@@ -26,7 +26,7 @@ class ContractDeadlineH1lineListener implements ShouldQueue
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    RateLimiter::attempt('resend-mail' . $user->id, 2, function () use ($user, $contract, $event) {
+                    RateLimiter::attempt('resend-mail:contract-deadline-h1' . $user->id, 2, function () use ($user, $contract, $event) {
                         $user->notify(new ContractDeadlineH1Notification($contract, $event->deadline));
                     }, 1);
                 }
