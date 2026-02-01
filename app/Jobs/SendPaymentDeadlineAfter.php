@@ -56,7 +56,7 @@ class SendPaymentDeadlineAfter implements ShouldQueue
         $jakartaToday = now('Asia/Jakarta')->startOfDay();
         $todayUtc = $jakartaToday->clone()->timezone('UTC');
 
-        $all_payment = ContractPaymentTerm::with('cooperativeContract.activities')
+        $all_payment = ContractPaymentTerm::with(['cooperativeContract.activities', 'cooperativeContract.approvals'])
             ->whereNull('deleted_at')
             ->where('status', 'Belum Lunas')
             ->where('due_date', '<', $todayUtc)
