@@ -631,6 +631,7 @@ export interface Partner {
 	app_id: string;
 	code: string | null;
 	name: string;
+	pic_name: string;
 	email: string;
 	category: string;
 	address: string;

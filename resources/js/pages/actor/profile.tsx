@@ -227,7 +227,7 @@ export default function Profile() {
 													labelName="Nama Mitra PIC"
 													inputID="partner-pic-name"
 													name="pic_name"
-													defaultValue={profile.name}
+													defaultValue={profile.pic_name}
 												>
 													{errors.pic_name && (
 														<p className="text-xs text-red-500">silahkan isi</p>
@@ -1387,7 +1387,7 @@ export default function Profile() {
 												labelName="Nama Mitra PIC"
 												inputID="partner-pic-name"
 												name="pic_name"
-												defaultValue={profile.name}
+												defaultValue={profile.pic_name}
 											>
 												{errors.pic_name && (
 													<p className="text-xs text-red-500">silahkan isi</p>

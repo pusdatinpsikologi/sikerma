@@ -159,7 +159,7 @@ class PartnerRepository
                 'is_verified'
             )
             ->orderBy('id', 'desc')
-            ->paginate(10, ['*'], 'page', $request->page);
+            ->paginate(12, ['*'], 'page', $request->page);
     }
 
     public function getPartnerByID(string $app_id): Partner

@@ -482,6 +482,14 @@ export default function Actor() {
 								</Link>
 							))}
 						</div>
+						<div className="flex justify-end">
+							<CustomPagination
+								pageSize={users.item_per_page}
+								currentPage={users.current_page}
+								onPageChange={(e) => getCurrentPage(e)}
+								totalItems={users.total}
+							/>
+						</div>
 					</div>
 
 					{/* ======================================= CIVITAS TABLE ======================================= */}
