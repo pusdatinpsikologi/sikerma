@@ -109,6 +109,11 @@ export default function Profile() {
 		put("/user/{id}", {
 			preserveScroll: true,
 			preserveState: true,
+			onSuccess: () => {
+				toast.success("Profile berhasil diupdate", {
+					position: "top-center",
+				});
+			},
 		});
 	};
 
@@ -1302,6 +1307,7 @@ export default function Profile() {
 								}),
 							})}
 							onSuccess={() => {
+								console.log("kesini");
 								router.reload({
 									only: ["profile"],
 								});

@@ -1815,17 +1815,17 @@ export default function ActivityDetail() {
 								</div>
 								{activity.status !== "Selesai" && (
 									<div className="flex justify-end gap-2">
-										{userRole === "inisiator_eksekutor" ||
-											(userRole === "eksekutor" && (
-												<CustomButton
-													text="Simpan"
-													variant={"primary_ui"}
-													onClick={() => saveAsDraft()}
-													className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
-												/>
-											))}
+										{(userRole === "inisiator_eksekutor" ||
+											userRole === "eksekutor") && (
+											<CustomButton
+												text="Simpan"
+												variant={"primary_ui"}
+												onClick={() => saveAsDraft()}
+												className="bg-dallas-green text-white hover:bg-dallas-green cursor-pointer w-fit"
+											/>
+										)}
 										<CustomButton
-											text="+Tambah Dokumen"
+											text="+Tambah Dokumens"
 											variant={"outline_ui"}
 											className="w-fit"
 											onClick={addDocument}
