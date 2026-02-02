@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DTO\Request\AddPartnerDTO;
+use App\DTO\Request\AddPICDTO;
 use App\DTO\Request\AddStaffDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\Exports\PartnerRatingExport;
@@ -306,5 +307,19 @@ class UserController extends Controller
         return Inertia::render('actor/profile', [
             'profile' => fn() => $updated_partner,
         ]);
+    }
+
+    public function addPartnerPIC(Request $request)
+    {
+        $validRequest = $request->validate([
+            'partner_id' => 'required',
+            'name' => 'required',
+            'email' => 'required|email|unique:users',
+            'occupation' => 'required',
+            'phone_number' => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+        ]);
+
+        $requestPayloadDTO = AddPICDTO::fromRequest($validRequest);
+        $this->partnerService->addPIC($requestPayloadDTO);
     }
 }

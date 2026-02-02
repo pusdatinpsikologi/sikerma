@@ -2,17 +2,31 @@ import CustomBreadcrumbDesktop from "@/components/custom-breadcrumb-desktop";
 import CustomButton from "@/components/custom-button";
 import CustomCard from "@/components/custom-card";
 import CustomFilePreview from "@/components/custom-file-preview";
+import CustomLabelInput from "@/components/custom-label-input";
 import CustomTag from "@/components/custom-tag";
 import FormSection from "@/components/form-section";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate, getRatingText, getTagColorByRating } from "@/lib/utils";
 import type { SharedInterface } from "@/types";
-import { usePage } from "@inertiajs/react";
+import { Form, router, usePage } from "@inertiajs/react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ActorPartnerDetail() {
 	const { partner } = usePage<SharedInterface>().props;
+
+	const [openPICForm, setOpenPICForm] = useState(false);
+	const [picContact, setPicContact] = useState("");
 	return (
 		<div>
 			<MobileLayout>
@@ -149,7 +163,8 @@ export default function ActorPartnerDetail() {
 									<CustomButton
 										text="Tambah PIC"
 										variant={"outline_ui"}
-										className="border border-blue-ui bg-blue-light"
+										className="border border-blue-ui bg-blue-light cursor-pointer"
+										onClick={() => setOpenPICForm(true)}
 									/>
 								</div>
 							</FormSection>
@@ -843,6 +858,126 @@ export default function ActorPartnerDetail() {
 								))}
 							</div>
 						</CustomCard>
+
+						{/* ============================= CREATE PIC DIALOG ============================= */}
+						<Dialog open={openPICForm} onOpenChange={setOpenPICForm}>
+							<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+								<DialogHeader>
+									<DialogTitle className="font-inter font-medium">
+										Tambah PIC Baru
+									</DialogTitle>
+									<DialogDescription hidden />
+								</DialogHeader>
+								<Form
+									className="space-y-4 px-6"
+									action={`/partner/${partner.app_id}/create-pic`}
+									method="post"
+									transform={(data) => ({
+										...data,
+										partner_id: partner.app_id,
+										is_pic: true,
+										phone_number: picContact,
+									})}
+									onSuccess={() => {
+										router.reload({
+											only: ["partner"],
+										});
+										toast.success("Mitra PIC berhasil ditambahkan", {
+											position: "top-center",
+										});
+										setOpenPICForm(false);
+										setPicContact("");
+									}}
+									options={{
+										preserveScroll: true,
+										preserveState: true,
+									}}
+									resetOnSuccess
+								>
+									{({ errors }) => (
+										<>
+											<CustomLabelInput
+												labelID="pic-name"
+												labelName="Nama Mitra PIC"
+												inputID="pic-name"
+												name="name"
+											>
+												{errors.name && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<CustomLabelInput
+												labelID="pic-email"
+												labelName="Email"
+												inputID="pic-email"
+												name="email"
+												type="email"
+											>
+												{errors.email && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<CustomLabelInput
+												labelID="pic-occupation"
+												labelName="Jabatan"
+												inputID="pic-occupation"
+												name="occupation"
+											>
+												{errors.occupation && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</CustomLabelInput>
+
+											<div className="flex w-full flex-col gap-2">
+												<Label
+													htmlFor="pic_phone_number"
+													className="text-xs text-soft-gray"
+												>
+													No Kontak
+												</Label>
+												<input
+													name="phone_number"
+													id="pic_phone_number"
+													className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
+													value={picContact}
+													onChange={(e) => {
+														const phoneNumber = e.target.value.replace(
+															/[^0-9]/g,
+															"",
+														);
+														setPicContact(phoneNumber);
+													}}
+													maxLength={20}
+												/>
+												{errors.phone_number && (
+													<p className="text-xs text-red-500">silahkan isi</p>
+												)}
+											</div>
+
+											<div className="flex gap-4 pt-4">
+												<CustomButton
+													text="Batal"
+													variant="secondary_ui"
+													onClick={() => {
+														setOpenPICForm(false);
+														setPicContact("");
+													}}
+													className="cursor-pointer"
+												/>
+												<CustomButton
+													text="Simpan"
+													variant="primary_ui"
+													type="submit"
+													className="cursor-pointer"
+												/>
+											</div>
+										</>
+									)}
+								</Form>
+							</DialogContent>
+						</Dialog>
 					</div>
 				</div>
 			</DesktopLayout>
