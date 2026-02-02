@@ -4,10 +4,8 @@ namespace App\Listeners;
 
 use App\Events\ContractEndedEvent;
 use App\Notifications\ContractEndedNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\RateLimiter;
 
-class ContractEndedListener implements ShouldQueue
+class ContractEndedListener
 {
     /**
      * Create the event listener.
@@ -25,9 +23,7 @@ class ContractEndedListener implements ShouldQueue
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    RateLimiter::attempt('resend-mail:contract-ended' . $user->id, 2, function () use ($user, $contract) {
-                        $user->notify(new ContractEndedNotification($contract));
-                    }, 1);
+                    $user->notify(new ContractEndedNotification($contract));
                 }
             }
         }

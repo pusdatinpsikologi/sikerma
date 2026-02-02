@@ -4,11 +4,8 @@ namespace App\Listeners;
 
 use App\Events\ContractPaymentDeadlineEvent;
 use App\Notifications\ContractPaymentDeadlineNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\RateLimiter;
 
-class ContractPaymentDeadlineListener implements ShouldQueue
+class ContractPaymentDeadlineListener
 {
     /**
      * Create the event listener.
@@ -31,9 +28,7 @@ class ContractPaymentDeadlineListener implements ShouldQueue
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    RateLimiter::attempt('resend-mail:contract-payment-deadline' . $user->id, 2, function () use ($user, $payment, $activity) {
-                        $user->notify(new ContractPaymentDeadlineNotification($payment, $activity));
-                    }, 1);
+                    $user->notify(new ContractPaymentDeadlineNotification($payment, $activity));
                 }
             }
         }

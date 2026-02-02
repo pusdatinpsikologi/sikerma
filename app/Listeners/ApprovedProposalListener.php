@@ -4,10 +4,8 @@ namespace App\Listeners;
 
 use App\Events\ApprovedProposalEvent;
 use App\Notifications\ApprovedProposalNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\RateLimiter;
 
-class ApprovedProposalListener implements ShouldQueue
+class ApprovedProposalListener
 {
     /**
      * Create the event listener.
@@ -23,9 +21,7 @@ class ApprovedProposalListener implements ShouldQueue
         $initiator = $proposal->users->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail:approved-proposal' . $initiator->id, 2, function () use ($initiator, $proposal) {
-                $initiator->notify(new ApprovedProposalNotification($proposal));
-            }, 1);
+            $initiator->notify(new ApprovedProposalNotification($proposal));
         }
     }
 }

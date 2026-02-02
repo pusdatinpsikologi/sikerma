@@ -4,10 +4,8 @@ namespace App\Listeners;
 
 use App\Events\CanceledProposalByInitiatorEvent;
 use App\Notifications\CanceledProposalByInitiatorNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\RateLimiter;
 
-class CanceledProposalByIniatiatorListener implements ShouldQueue
+class CanceledProposalByIniatiatorListener
 {
     /**
      * Create the event listener.
@@ -26,9 +24,7 @@ class CanceledProposalByIniatiatorListener implements ShouldQueue
         $initiator = $proposal->users()->where('email', $proposal->created_by)->first();
 
         if ($initiator) {
-            RateLimiter::attempt('resend-mail:canceled-proposal-by-initiator' . $initiator->id, 2, function () use ($initiator, $proposal) {
-                $initiator->notify(new CanceledProposalByInitiatorNotification($proposal));
-            }, 1);
+            $initiator->notify(new CanceledProposalByInitiatorNotification($proposal));
         }
     }
 }

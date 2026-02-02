@@ -5,10 +5,8 @@ namespace App\Listeners;
 use App\Events\SubmittedProposalForApproverEvent;
 use App\Models\User;
 use App\Notifications\SubmittedProposalForApproverNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\RateLimiter;
 
-class SubmittedProposalForApproverListener implements ShouldQueue
+class SubmittedProposalForApproverListener
 {
     /**
      * Create the event listener.
@@ -26,9 +24,6 @@ class SubmittedProposalForApproverListener implements ShouldQueue
         $proposals = $event->proposals;
         $approver = $proposals[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
         $approver_user = User::where('email', $approver)->first();
-
-        RateLimiter::attempt('resend-mail:submitted-proposal-for-approver' . $approver_user->id, 2, function () use ($approver_user, $proposals) {
-            $approver_user->notify(new SubmittedProposalForApproverNotification($proposals));
-        }, 1);
+        $approver_user->notify(new SubmittedProposalForApproverNotification($proposals));
     }
 }

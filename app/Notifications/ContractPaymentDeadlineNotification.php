@@ -14,6 +14,10 @@ class ContractPaymentDeadlineNotification extends Notification implements Should
     use Queueable;
     private $utils;
 
+    public $tries = 5;
+    public $timeout = 120;
+    public $backoff = [5, 30, 60];
+
     /**
      * Create a new notification instance.
      */

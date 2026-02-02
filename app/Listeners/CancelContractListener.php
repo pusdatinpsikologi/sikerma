@@ -4,10 +4,8 @@ namespace App\Listeners;
 
 use App\Events\CancelContractEvent;
 use App\Notifications\CancelContractNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\RateLimiter;
 
-class CancelContractListener implements ShouldQueue
+class CancelContractListener
 {
     /**
      * Create the event listener.
@@ -26,9 +24,7 @@ class CancelContractListener implements ShouldQueue
         $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
         if ($executor) {
             foreach ($executor as $user) {
-                RateLimiter::attempt('resend-mail:cancel-contract' . $user->id, 2, function () use ($user, $contract) {
-                    $user->notify(new CancelContractNotification($contract));
-                }, 1);
+                $user->notify(new CancelContractNotification($contract));
             }
         }
     }

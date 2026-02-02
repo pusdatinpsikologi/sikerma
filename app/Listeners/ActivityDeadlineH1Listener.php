@@ -26,9 +26,7 @@ class ActivityDeadlineH1Listener
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    RateLimiter::attempt('resend-mail:activity-deadline-h1', 2, function () use ($user, $activity) {
-                        $user->notify(new ActivityDeadlineH1Notification($activity));
-                    }, 1);
+                    $user->notify(new ActivityDeadlineH1Notification($activity));
                 }
             }
         }

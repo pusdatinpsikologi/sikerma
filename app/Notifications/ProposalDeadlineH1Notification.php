@@ -2,7 +2,6 @@
 
 namespace App\Notifications;
 
-use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,6 +10,9 @@ use Illuminate\Notifications\Notification;
 class ProposalDeadlineH1Notification extends Notification implements ShouldQueue
 {
     use Queueable;
+    public $tries = 5;
+    public $timeout = 120;
+    public $backoff = [5, 30, 60];
 
     /**
      * Create a new notification instance.

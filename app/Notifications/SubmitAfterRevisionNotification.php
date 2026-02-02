@@ -13,6 +13,9 @@ use Illuminate\Notifications\Notification;
 class SubmitAfterRevisionNotification extends Notification implements ShouldQueue
 {
     use Queueable;
+    public $tries = 5;
+    public $timeout = 120;
+    public $backoff = [5, 30, 60];
 
     /**
      * Create a new notification instance.

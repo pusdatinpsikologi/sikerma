@@ -116,7 +116,7 @@ services:
           sleep 2;
         done;
         echo 'Database ready! Starting queue worker...';
-        php artisan queue:work --tries=3 --timeout=90
+        php artisan queue:work --tries=5 --timeout=120 --sleep=2 --max-jobs=1000 --backoff=5,30,60
       "
     volumes:
       - sikerma_storage:/var/www/sikerma/storage
