@@ -8,6 +8,7 @@ use App\DTO\Response\AllPatnerDTO;
 use App\DTO\Response\ListUserDTO;
 use App\DTO\Response\PartnerProfileDTO;
 use App\DTO\Response\SingleUserDTO;
+use App\Events\InviteStaffEvent;
 use App\Repository\PartnerRepository;
 use App\Repository\UserRepository;
 use Illuminate\Http\Request;
@@ -48,6 +49,7 @@ class UserService
     public function createStaff(AddStaffDTO $dto): SingleUserDTO
     {
         $user = $this->userRepository->createStaff($dto);
+        event(new InviteStaffEvent($user));
         return SingleUserDTO::fromModel($user);
     }
 
