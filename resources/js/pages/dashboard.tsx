@@ -145,7 +145,7 @@ export default function Dashboard() {
 										</p>
 
 										{/* Add mt-auto here to push tags to bottom */}
-										<div className="grid grid-cols-3 gap-2 mt-auto">
+										<div className="flex flex-wrap gap-2 mt-auto">
 											{/* Status: Menunggu Persetujuan */}
 											{proposal.latest_status === "Menunggu Persetujuan" && (
 												<CustomTag
@@ -181,7 +181,7 @@ export default function Dashboard() {
 													"Revisi",
 												)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
 											>
-												<div className="flex justify-between">
+												<div className="flex justify-between gap-2">
 													<div className="my-auto">
 														<p className="text-xs font-bold uppercase">
 															revisi
@@ -596,13 +596,12 @@ export default function Dashboard() {
 														{proposal.cooperation_name}
 													</p>
 
-													{/* Add mt-auto here to push tags to bottom */}
-													<div className="grid grid-cols-3 gap-2 mt-auto">
+													<div className="flex gap-2 mt-auto">
 														{/* Status: Menunggu Persetujuan */}
 														{proposal.latest_status ===
 															"Menunggu Persetujuan" && (
 															<CustomTag
-																classNames={`pl-2 ${getTagColorForProposal(
+																classNames={`pr-8 ${getTagColorForProposal(
 																	"Menunggu Persetujuan",
 																)}`}
 															>
@@ -630,11 +629,11 @@ export default function Dashboard() {
 
 														{/* Status: Revisi */}
 														<CustomTag
-															classNames={`pr-3 ${getTagColorForProposal(
+															classNames={`pr-4 ${getTagColorForProposal(
 																"Revisi",
 															)} ${proposal.latest_status === "Revisi" ? "block" : "hidden"} `}
 														>
-															<div className="flex justify-between">
+															<div className="flex justify-between gap-2">
 																<div className="my-auto">
 																	<p className="text-xs font-bold uppercase">
 																		revisi

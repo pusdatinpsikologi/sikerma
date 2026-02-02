@@ -261,7 +261,7 @@ export default function ProposalSubmissionDetail() {
 													<div className="relative">
 														<div className="absolute top-2 left-1 h-2 w-2 rounded-full bg-dot" />
 														<div
-															className={`absolute top-5 left-[7px] border-l-1 border-divider ${index === proposal_submission?.approval_logs?.length - 1 ? "h-0" : "h-28"}`}
+															className={`absolute top-5 left-[7px] border-l-1 border-divider ${index === proposal_submission?.approval_logs?.length - 1 ? "h-0" : "h-20"}`}
 														/>
 													</div>
 													<div className="space-y-4">
