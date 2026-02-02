@@ -697,6 +697,17 @@ export default function CooperativeContractDetailInReview() {
 								</div>
 							</div>
 						</div>
+
+						{user_role === "approver" && (
+							<div className="flex items-center justify-center bg-white px-2 pb-4">
+								<CustomButton
+									text="Batalkan Kontrak"
+									className="w-[200px] bg-warm-red-hover text-white hover:bg-warm-red-hover cursor-pointer"
+									variant={"primary_ui"}
+									onClick={() => setOpenCancelContract(true)}
+								/>
+							</div>
+						)}
 					</div>
 				</div>
 			</DesktopLayout>
