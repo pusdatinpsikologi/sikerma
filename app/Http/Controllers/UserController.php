@@ -115,6 +115,26 @@ class UserController extends Controller
             'birthdate' => 'nullable|string',
             'role' => 'required|string',
         ]);
+
+        $validRole = null;
+        if ($validatedRequest['role'] === 'Eksekutor + Inisiator') {
+            $validRole = 'inisiator_eksekutor';
+        }
+        if ($validatedRequest['role'] === 'Eksekutor') {
+            $validRole = 'eksekutor';
+        }
+        if ($validatedRequest['role'] === 'Supervisor') {
+            $validRole = 'supervisor';
+        }
+        if ($validatedRequest['role'] === 'Admin') {
+            $validRole = 'admin';
+        }
+        if ($validatedRequest['role'] === 'Approver') {
+            $validRole = 'approver';
+        }
+
+        $validatedRequest['role'] = $validRole;
+
         $requestPayloadDTO = UpdateUserDTO::fromRequest($validatedRequest);
         $this->userService->updateUser($requestPayloadDTO);
     }
