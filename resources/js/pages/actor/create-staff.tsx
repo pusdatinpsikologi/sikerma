@@ -125,6 +125,11 @@ export default function CreateStaff() {
 											name: "Eksekutor",
 											type: "role-type",
 										},
+										{
+											app_id: "supervisor",
+											name: "Supervisor",
+											type: "role-type",
+										},
 									]}
 									labelID="role"
 									selectID="role"

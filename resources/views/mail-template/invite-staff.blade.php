@@ -27,7 +27,15 @@
             >
                 <p >Halo {{$name}},</p>
                 <div>
-                    <p>Anda telah diundang untuk bergabung ke aplikasi <b>SIKERMA – Fakultas Psikologi Universitas Indonesia</b> sebagai <b>Staf {{$role_name}}</b>. Kini Anda dapat mengelola pengajuan kerja sama dan pelaksanaan kegiatan serta melakukan evaluasi. Akses aplikasi melalui  <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Link Ini</a></p>
+                    <p>Anda telah diundang untuk bergabung ke aplikasi <b>SIKERMA – Fakultas Psikologi Universitas Indonesia</b> sebagai <b>Staf {{$role_name}}</b>.
+
+                        @if ($role_name === "Supervisor")
+                            Kini Anda dapat memantau pengajuan kerja sama dan pelaksanaan kegiatan serta melihat hasil evaluasi. Akses aplikasi melalui <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Link Ini</a></p>
+                        @endif
+
+                        @if ($role_name === "Approver")
+                            Kini Anda dapat mengelola pengajuan kerja sama dan pelaksanaan kegiatan serta melakukan evaluasi. Akses aplikasi melalui <a href="{{ config('app.url') }}/cooperative-contract?tab=proposal" class="text-blue-500 hover:underline">Link Ini</a></p>
+                        @endif
                 </div>
                 <p>
                     Salam,<br>
