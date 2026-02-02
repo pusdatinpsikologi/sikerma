@@ -35,25 +35,11 @@ class InviteStaffNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $role_name = $notifiable->roles->first()->name;
-        $mapped_role_name = null;
-        if ($role_name === 'approver') {
-            $mapped_role_name = 'Approver';
-        }
-        if ($role_name === 'supervisor') {
-            $mapped_role_name = 'Supervisor';
-        }
-        if ($role_name === 'inisiator_eksekutor') {
-            $mapped_role_name = 'Inisiator Eksekutor';
-        }
-        if ($role_name === 'eksekutor') {
-            $mapped_role_name = 'Eksekutor';
-        }
-
         return (new MailMessage)
             ->subject('Undangan bergabung ke Aplikasi SIKERMA')
             ->view('mail-template.invite-staff', [
                 'name' => $notifiable->name,
-                'role_name' => $mapped_role_name,
+                'role_name' => $role_name,
             ]);
     }
 
