@@ -18,13 +18,15 @@ class ContractDeadlineH1lineListener
     public function handle(ContractDeadlineH1Event $event): void
     {
         $contracts = $event->contract;
+        $delaySeconds = 0;
 
         // send to executor
         foreach ($contracts as $contract) {
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ContractDeadlineH1Notification($contract, $event->deadline));
+                    $user->notify(new ContractDeadlineH1Notification($contract, $event->deadline)->delay($delaySeconds));
+                    $delaySeconds++;
                 }
             }
         }

@@ -25,6 +25,7 @@ class ActivityDeadlineListener
         $activities = $event->activity;
         $approver = $activities[0]->cooperativeContract->approvals->whereIn('status', ['Active', 'Berakhir'])->last()->approver_email;
         $approver_name = User::where('email', $approver)->first();
+        $delaySeconds = 0;
 
         if ($approver_name) {
             $approver_name->notify(new ActivityDeadlineApproverNotification($activities));
@@ -34,7 +35,8 @@ class ActivityDeadlineListener
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ActivityDeadlineNotification($activity));
+                    $user->notify(new ActivityDeadlineNotification($activity)->delay($delaySeconds));
+                    $delaySeconds++;
                 }
             }
         }

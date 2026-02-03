@@ -21,6 +21,7 @@ class ContractPaymentDeadlineListener
     public function handle(ContractPaymentDeadlineEvent $event): void
     {
         $payments = $event->payments;
+        $delaySeconds = 0;
         foreach ($payments as $payment) {
             $activity = $payment->cooperativeContract->activities->first();
             $activity->loadMissing('cooperativeContract');
@@ -28,7 +29,8 @@ class ContractPaymentDeadlineListener
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ContractPaymentDeadlineNotification($payment, $activity));
+                    $user->notify(new ContractPaymentDeadlineNotification($payment, $activity)->delay($delaySeconds));
+                    $delaySeconds++;
                 }
             }
         }

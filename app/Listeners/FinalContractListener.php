@@ -19,9 +19,12 @@ class FinalContractListener
     {
         $contract = $event->contract;
         $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+        $delaySeconds = 0;
+
         if ($executor) {
             foreach ($executor as $user) {
-                $user->notify(new FinalContractNotification($contract));
+                $user->notify(new FinalContractNotification($contract)->delay($delaySeconds));
+                $delaySeconds++;
             }
         }
     }
