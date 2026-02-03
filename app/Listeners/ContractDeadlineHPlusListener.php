@@ -19,13 +19,15 @@ class ContractDeadlineHPlusListener
     {
         $contracts = $event->contract;
         $delaySeconds = 0;
-        foreach ($contracts as $contract) {
-            $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            if ($executor) {
-                foreach ($executor as $user) {
-                    $user->notify((new ContractDeadlineHPlusNotification($contract))
-                        ->delay($delaySeconds));
-                    $delaySeconds++;
+        if ($contracts) {
+            foreach ($contracts as $contract) {
+                $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+                if ($executor) {
+                    foreach ($executor as $user) {
+                        $user->notify((new ContractDeadlineHPlusNotification($contract))
+                            ->delay(now()->addSeconds($delaySeconds)));
+                        $delaySeconds += 1;
+                    }
                 }
             }
         }
