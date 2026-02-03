@@ -3,17 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\UtilService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Socialite;
+use Spatie\Permission\Models\Role;
 
 class AuthCallbackController extends Controller
 {
 
-    public function __construct() {}
+    protected  $utilService;
+    public function __construct(UtilService $utilService)
+    {
+        $this->utilService = $utilService;
+    }
 
     public function callback(Request $request)
     {
@@ -59,6 +65,8 @@ class AuthCallbackController extends Controller
             abort(500, 'Failed to fetch user profile: ' . $userInfoResp->body());
         }
         $userInfo = $userInfoResp->json();
+        $existing_user = User::where('email', $userInfo['email'])
+            ->first();
 
         session([
             'keycloak_access_token'  => $tokens['access_token'],
@@ -67,10 +75,8 @@ class AuthCallbackController extends Controller
             'keycloak_id_token'      => $tokens['id_token'],
         ]);
 
-        $existing_user = User::where('email', $userInfo['email'])
-            ->first();
-
-        if ($existing_user === null) {
+        // gmail, or another mail
+        if ($existing_user === null && !str_contains($userInfo['email'], '@ui.ac.id')) {
             /** @var \SocialiteProviders\Keycloak\Provider $provider */
             $provider  = Socialite::driver('keycloak');
             $idToken = session('keycloak_id_token');
@@ -80,6 +86,24 @@ class AuthCallbackController extends Controller
             return redirect()->away(
                 $provider->getLogoutUrl($redirectUri, env('KEYCLOAK_CLIENT_ID'), $idToken)
             );
+        }
+
+        // UI punya
+        if ($existing_user === null && str_contains($userInfo['email'], '@ui.ac.id')) {
+            $user = User::create([
+                'code' => $this->utilService->generateUniqueCode(),
+                'name' => $userInfo['name'],
+                'email' => $userInfo['email'],
+                'password' => bcrypt('12345678'),
+                'email_verified_at' => now(),
+                'occupation' => "Civitas",
+                'created_by' => 'System',
+            ]);
+
+            $role = Role::findByName('inisiator_eksekutor');
+            $user->assignRole($role);
+            $user->save();
+            $existing_user = $user;
         }
 
         Auth::guard('web')->login($existing_user);

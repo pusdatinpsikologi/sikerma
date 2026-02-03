@@ -62,6 +62,7 @@ class User extends Authenticatable
         'faculty',
         'university',
         'auth_type',
+        'email_verified_at',
         'occupation',
         'created_by',
         'updated_by'
