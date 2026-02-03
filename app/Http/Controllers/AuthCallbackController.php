@@ -97,6 +97,7 @@ class AuthCallbackController extends Controller
                 'password' => bcrypt('12345678'),
                 'email_verified_at' => now(),
                 'occupation' => "Civitas",
+                'auth_type' => 'SSO',
                 'created_by' => 'System',
             ]);
 
