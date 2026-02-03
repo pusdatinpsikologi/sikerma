@@ -49,7 +49,7 @@ class ContractDeadlineHPlusNotification extends Notification implements ShouldQu
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $formattedDate = Carbon::parse($this->contract->finalization_deadline)
+        $formattedDate = Carbon::parse($this->contract?->finalization_deadline)
             ->setTimezone('Asia/Jakarta')
             ->format('d/m/Y');
 
@@ -57,10 +57,10 @@ class ContractDeadlineHPlusNotification extends Notification implements ShouldQu
             ->subject('Reminder! Kontrak Kerja Sama Belum di Finalisasi')
             ->view('mail-template.contract-deadline-hplus', [
                 'executor_name' => $notifiable->name,
-                'contract_code' => $this->contract->code,
-                'cooperation_name' => $this->contract->cooperation_name,
-                'cooperation_area' => $this->contract->cooperation_area,
-                'cooperation_activity' => $this->contract->cooperation_activity,
+                'contract_code' => $this->contract?->code,
+                'cooperation_name' => $this->contract?->cooperation_name,
+                'cooperation_area' => $this->contract?->cooperation_area,
+                'cooperation_activity' => $this->contract?->cooperation_activity,
                 'finalization_deadline' => $formattedDate,
             ]);
     }
