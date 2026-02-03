@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Http\Middleware\ResendMiddleware;
 use App\Services\UtilService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
@@ -14,7 +15,7 @@ class ContractPaymentDeadlineNotification extends Notification implements Should
     use Queueable;
     private $utils;
 
-    public $tries = 5;
+    public $tries = 10;
     public $timeout = 120;
     public $backoff = [5, 30, 60];
 
@@ -24,6 +25,18 @@ class ContractPaymentDeadlineNotification extends Notification implements Should
     public function __construct(protected $payment, protected $contract, protected ?UtilService $util = null)
     {
         $this->util = $util ?? new UtilService();
+    }
+
+    public function middleware()
+    {
+        return [
+            new ResendMiddleware
+        ];
+    }
+
+    public function retryUntil()
+    {
+        return now()->addHours(24);
     }
 
     /**

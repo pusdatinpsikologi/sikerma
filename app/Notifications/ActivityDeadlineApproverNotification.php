@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Http\Middleware\ResendMiddleware;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,7 +13,7 @@ class ActivityDeadlineApproverNotification extends Notification implements Shoul
 {
     use Queueable;
 
-    public $tries = 5;
+    public $tries = 10;
     public $timeout = 120;
     public $backoff = [5, 30, 60];
 
@@ -23,6 +24,18 @@ class ActivityDeadlineApproverNotification extends Notification implements Shoul
     public function __construct(protected $activities)
     {
         //
+    }
+
+    public function middleware()
+    {
+        return [
+            new ResendMiddleware
+        ];
+    }
+
+    public function retryUntil()
+    {
+        return now()->addHours(24);
     }
 
     /**

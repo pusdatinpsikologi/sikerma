@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Http\Middleware\ResendMiddleware;
 use App\Services\UtilService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
@@ -13,7 +14,7 @@ class CanceledProposalFromInitiatorNotification extends Notification implements 
 {
     use Queueable;
 
-    public $tries = 5;
+    public $tries = 10;
     public $timeout = 120;
     public $backoff = [5, 30, 60];
 
@@ -21,6 +22,18 @@ class CanceledProposalFromInitiatorNotification extends Notification implements 
      * Create a new notification instance.
      */
     public function __construct(protected $proposal, private UtilService $utilService) {}
+
+    public function middleware()
+    {
+        return [
+            new ResendMiddleware
+        ];
+    }
+
+    public function retryUntil()
+    {
+        return now()->addHours(24);
+    }
 
     /**
      * Get the notification's delivery channels.

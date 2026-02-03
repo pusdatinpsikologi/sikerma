@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Http\Middleware\ResendMiddleware;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -10,7 +11,7 @@ use Illuminate\Notifications\Notification;
 class RejectedProposalNotification extends Notification implements ShouldQueue
 {
     use Queueable;
-    public $tries = 5;
+    public $tries = 10;
     public $timeout = 120;
     public $backoff = [5, 30, 60];
 
@@ -18,6 +19,18 @@ class RejectedProposalNotification extends Notification implements ShouldQueue
      * Create a new notification instance.
      */
     public function __construct(protected $proposal) {}
+
+    public function middleware()
+    {
+        return [
+            new ResendMiddleware
+        ];
+    }
+
+    public function retryUntil()
+    {
+        return now()->addHours(24);
+    }
 
     /**
      * Get the notification's delivery channels.

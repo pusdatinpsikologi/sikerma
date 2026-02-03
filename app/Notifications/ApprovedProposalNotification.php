@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Http\Middleware\ResendMiddleware;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -12,7 +13,7 @@ class ApprovedProposalNotification extends Notification implements ShouldQueue
     use Queueable;
 
 
-    public $tries = 5;
+    public $tries = 10;
     public $timeout = 120;
     public $backoff = [5, 30, 60];
 
@@ -29,6 +30,18 @@ class ApprovedProposalNotification extends Notification implements ShouldQueue
     public function via(object $notifiable): array
     {
         return ['mail'];
+    }
+
+    public function middleware()
+    {
+        return [
+            new ResendMiddleware
+        ];
+    }
+
+    public function retryUntil()
+    {
+        return now()->addHours(24);
     }
 
     /**
