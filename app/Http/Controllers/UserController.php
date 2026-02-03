@@ -117,12 +117,6 @@ class UserController extends Controller
         ]);
 
         $validRole = null;
-        if ($validatedRequest['role'] === 'Eksekutor + Inisiator') {
-            $validRole = 'inisiator_eksekutor';
-        }
-        if ($validatedRequest['role'] === 'Eksekutor') {
-            $validRole = 'eksekutor';
-        }
         if ($validatedRequest['role'] === 'Supervisor') {
             $validRole = 'supervisor';
         }

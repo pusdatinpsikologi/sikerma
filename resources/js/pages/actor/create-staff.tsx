@@ -116,13 +116,8 @@ export default function CreateStaff() {
 											type: "role-type",
 										},
 										{
-											app_id: "inisiator_eksekutor",
-											name: "Eksekutor + Inisiator",
-											type: "role-type",
-										},
-										{
-											app_id: "eksekutor",
-											name: "Eksekutor",
+											app_id: "admin",
+											name: "Admin",
 											type: "role-type",
 										},
 										{

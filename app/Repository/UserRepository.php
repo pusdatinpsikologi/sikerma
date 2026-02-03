@@ -76,14 +76,7 @@ class UserRepository
 
     public function createStaff(AddStaffDTO $dto): User
     {
-        $role = null;
-        if ($dto->role === 'Eksekutor + Inisiator') {
-            $role = 'inisiator_eksekutor';
-        } else {
-            $role = $dto->role;
-        }
-
-        $selected_role = Role::where('name', strtolower($role))->first();
+        $selected_role = Role::where('name', strtolower($dto->role))->first();
         $auth_type = str_contains($dto->email, '@ui.ac.id') ? 'SSO' : 'Gmail';
 
         $creator = auth()->guard('web')->user();
