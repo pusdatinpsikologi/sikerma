@@ -25,7 +25,7 @@ class FinalizeContractListener
         $delaySeconds = 0;
         if ($executor) {
             foreach ($executor as $user) {
-                $user->notify(new FinalizeContractNotification($contract)->delay($delaySeconds));
+                $user->notify((new FinalizeContractNotification($contract))->delay($delaySeconds));
                 $delaySeconds++;
             }
         }

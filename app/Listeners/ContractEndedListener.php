@@ -24,7 +24,7 @@ class ContractEndedListener
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ContractEndedNotification($contract)->delay($delaySeconds));
+                    $user->notify((new ContractEndedNotification($contract))->delay($delaySeconds));
                     $delaySeconds++;
                 }
             }

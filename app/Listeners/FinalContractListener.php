@@ -23,7 +23,7 @@ class FinalContractListener
 
         if ($executor) {
             foreach ($executor as $user) {
-                $user->notify(new FinalContractNotification($contract)->delay($delaySeconds));
+                $user->notify((new FinalContractNotification($contract))->delay($delaySeconds));
                 $delaySeconds++;
             }
         }

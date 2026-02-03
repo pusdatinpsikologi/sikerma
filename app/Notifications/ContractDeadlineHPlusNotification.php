@@ -49,7 +49,7 @@ class ContractDeadlineHPlusNotification extends Notification implements ShouldQu
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $formattedDate = Carbon::parse($this->contract->finalization_deadline)
+        $formattedDate = Carbon::parse($this->contract?->finalization_deadline)
             ->setTimezone('Asia/Jakarta')
             ->format('d/m/Y');
 

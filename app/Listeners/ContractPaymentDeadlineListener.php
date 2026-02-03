@@ -29,7 +29,7 @@ class ContractPaymentDeadlineListener
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ContractPaymentDeadlineNotification($payment, $activity)->delay($delaySeconds));
+                    $user->notify((new ContractPaymentDeadlineNotification($payment, $activity))->delay($delaySeconds));
                     $delaySeconds++;
                 }
             }

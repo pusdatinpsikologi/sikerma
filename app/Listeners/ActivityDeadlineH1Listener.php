@@ -28,7 +28,7 @@ class ActivityDeadlineH1Listener
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ActivityDeadlineH1Notification($activity)->delay($delaySeconds));
+                    $user->notify((new ActivityDeadlineH1Notification($activity))->delay($delaySeconds));
                     $delaySeconds++;
                 }
             }

@@ -25,7 +25,7 @@ class ContractDeadlineH1lineListener
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {
                 foreach ($executor as $user) {
-                    $user->notify(new ContractDeadlineH1Notification($contract, $event->deadline)->delay($delaySeconds));
+                    $user->notify((new ContractDeadlineH1Notification($contract, $event->deadline))->delay($delaySeconds));
                     $delaySeconds++;
                 }
             }
