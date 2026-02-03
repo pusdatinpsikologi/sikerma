@@ -48,6 +48,7 @@ class SendContractDeadlineAfter implements ShouldQueue
 
         $all_contract = CooperativeContract::with('approvals')
             ->where('finalization_deadline', '<', $today)
+            ->whereIn('status', ['Review', 'Proses Finalisasi'])
             ->get()
             ->all();
 
