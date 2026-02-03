@@ -4,7 +4,6 @@ namespace App\Listeners;
 
 use App\Events\ActivityDeadlineH1Event;
 use App\Notifications\ActivityDeadlineH1Notification;
-use Illuminate\Support\Facades\RateLimiter;
 
 class ActivityDeadlineH1Listener
 {

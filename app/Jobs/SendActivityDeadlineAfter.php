@@ -2,7 +2,7 @@
 
 namespace App\Jobs;
 
-use App\Events\ActivityDeadlineH1Event;
+use App\Events\ActivityDeadlineEvent;
 use App\Models\Activity;
 use App\Models\Notification;
 use App\Models\User;
@@ -38,12 +38,12 @@ class SendActivityDeadlineAfter implements ShouldQueue
      */
     public function handle(): void
     {
-        $today = Carbon::today('Asia/Jakarta');
+        $today = now('Asia/Jakarta')
+            ->startOfDay()
+            ->timezone('UTC');
+
         $all_activity = Activity::with('cooperativeContract.approvals')->whereNot('status', 'Selesai')
-            ->whereRaw(
-                "(end_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
-                [$today->toDateString()]
-            )
+            ->where('end_date', '<', $today)
             ->get()
             ->all();
 
@@ -84,17 +84,17 @@ class SendActivityDeadlineAfter implements ShouldQueue
 
         // Send events with the actual deadline dates
         if (!empty($activityWithOneDayAfterDeadline)) {
-            event(new ActivityDeadlineH1Event(
+            event(new ActivityDeadlineEvent(
                 $activityWithOneDayAfterDeadline
             ));
         }
         if (!empty($activityWithTwoDayAfterDeadline)) {
-            event(new ActivityDeadlineH1Event(
+            event(new ActivityDeadlineEvent(
                 $activityWithTwoDayAfterDeadline
             ));
         }
         if (!empty($activityWithThreeDayAfterDeadline)) {
-            event(new ActivityDeadlineH1Event(
+            event(new ActivityDeadlineEvent(
                 $activityWithThreeDayAfterDeadline
             ));
         }

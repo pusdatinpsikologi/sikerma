@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\ActivityDeadlineEvent;
 use App\Events\ActivityDeadlineH1Event;
 use App\Models\Activity;
 use App\Models\Notification;
@@ -104,7 +105,7 @@ class SendActivityDeadline implements ShouldQueue
             ));
         }
         if (!empty($activityWithDeadlineToday)) {
-            event(new ActivityDeadlineH1Event($activityWithDeadlineToday, $today->copy()->locale('id')->translatedFormat('d F Y')));
+            event(new ActivityDeadlineEvent($activityWithDeadlineToday, $today->copy()->locale('id')->translatedFormat('d F Y')));
         }
     }
 }

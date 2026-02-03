@@ -42,12 +42,12 @@ class SendContractDeadlineAfter implements ShouldQueue
      */
     public function handle(): void
     {
-        $today = Carbon::today('Asia/Jakarta');
+        $today = now('Asia/Jakarta')
+            ->startOfDay()
+            ->timezone('UTC');
+
         $all_contract = CooperativeContract::with('approvals')
-            ->whereRaw(
-                "(finalization_deadline AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date < ?",
-                [$today->toDateString()]
-            )
+            ->where('finalization_deadline', '<', $today)
             ->get()
             ->all();
 
