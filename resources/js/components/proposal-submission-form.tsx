@@ -1,12 +1,8 @@
 import { useDebounce } from "@/hooks/use-debounce";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
-import type {
-	DocumentInterface,
-	ProposalSubmission,
-	SharedInterface,
-} from "@/types";
-import { Form, Link, router, useForm, usePage } from "@inertiajs/react";
+import type { ProposalSubmission, SharedInterface } from "@/types";
+import { Form, router, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
 import CustomButton from "./custom-button";
 import CustomCard from "./custom-card";
@@ -53,6 +49,8 @@ export default function ProposalSubmissionForm() {
 	const [periodeInNumber, setPeriodeInNumber] = useState(
 		proposal_submission?.cooperation_period_in_numeric ?? "",
 	);
+	const userRole = auth.user?.roles[0]?.name;
+	const [openNotVefified, setOpenNotVefified] = useState(false);
 
 	const { data, setData, errors, post, transform, processing } =
 		useForm<ProposalSubmission>({
@@ -193,6 +191,15 @@ export default function ProposalSubmissionForm() {
 
 	function submit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
+
+		if (
+			userRole === "inisiator_eksekutor" &&
+			auth?.user?.partner?.is_verified === false
+		) {
+			setOpenNotVefified(true);
+			return;
+		}
+
 		if (data?.app_id === undefined || data.app_id === "") {
 			transform((data) => {
 				return {
@@ -510,7 +517,7 @@ export default function ProposalSubmissionForm() {
 											name="phone_numbe"
 											id="cooperation-period-numeric"
 											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-											value={periodeInNumber}
+											value={periodeInNumber ?? ""}
 											onChange={(e) => {
 												const periodeInNumber = e.target.value.replace(
 													/[^0-9]/g,
@@ -998,7 +1005,7 @@ export default function ProposalSubmissionForm() {
 														name="pic_phone_number"
 														id="pic_phone_number"
 														className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-														value={picPartnerContact}
+														value={picPartnerContact ?? ""}
 														onChange={(e) => {
 															const phoneNumber = e.target.value.replace(
 																/[^0-9]/g,
@@ -1222,7 +1229,7 @@ export default function ProposalSubmissionForm() {
 													name="phone_number"
 													id="pic_phone_number"
 													className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-													value={picContact}
+													value={picContact ?? ""}
 													onChange={(e) => {
 														const phoneNumber = e.target.value.replace(
 															/[^0-9]/g,
@@ -1549,10 +1556,10 @@ export default function ProposalSubmissionForm() {
 											Periode
 										</Label>
 										<input
-											name="phone_numbe"
+											name="phone_number"
 											id="cooperation-period-numeric"
 											className="border-t-0 border-r-0 border-b-2 border-l-0 p-0 shadow-none outline-0 focus:border-blue-sky focus:ring-0"
-											value={periodeInNumber}
+											value={periodeInNumber ?? ""}
 											onChange={(e) => {
 												const periodeInNumber = e.target.value.replace(
 													/[^0-9]/g,
@@ -1841,6 +1848,39 @@ export default function ProposalSubmissionForm() {
 					</form>
 				</div>
 			</DesktopLayout>
+
+			{/*  ==================== NOT COMPLETE REPORT ACTIVITY CONFIRMATION DIALOG ====================  */}
+			<Dialog open={openNotVefified} onOpenChange={setOpenNotVefified}>
+				<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+					<DialogHeader hidden>
+						<DialogTitle hidden />
+						<DialogDescription hidden />
+					</DialogHeader>
+					<div className="space-y-8">
+						<div className="flex flex-col items-center justify-center">
+							<img src="/warning-dialog.svg" alt="Warning Confirmation Icon" />
+							<div className="space-y-3">
+								<p className="text-center font-medium text-meteorite">
+									Anda mitra belum terverifikasi, pengajuan Anda mungkin akan
+									ditolak/revisi. harap lengkapi data mitra pada profil untuk
+									verifikasi
+								</p>
+							</div>
+						</div>
+
+						<CustomButton
+							text="Lihat Profil"
+							variant="primary_ui"
+							type="button"
+							className="bg-mist-grey text-soft-gray hover:bg-mist-grey"
+							onClick={() => {
+								setOpenNotVefified(false);
+								router.visit("/profile");
+							}}
+						/>
+					</div>
+				</DialogContent>
+			</Dialog>
 		</div>
 	);
 }

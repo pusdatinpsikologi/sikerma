@@ -44,6 +44,9 @@ export interface User {
 	created_at: string;
 	updated_at: string;
 	roles: array;
+	partner: {
+		is_verified: boolean;
+	};
 	[key: string]: unknown; // This allows for additional properties...
 }
 

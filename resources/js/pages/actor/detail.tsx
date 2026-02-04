@@ -4,17 +4,25 @@ import CustomDatepicker from "@/components/custom-datepicker";
 import CustomLabelInput from "@/components/custom-label-input";
 import CustomSelectbox from "@/components/custom-selectbox";
 import FormSection from "@/components/form-section";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import DesktopLayout from "@/layouts/desktop-layout";
 import MobileLayout from "@/layouts/mobile-layout";
 import { formatDate } from "@/lib/utils";
 import type { SharedInterface, UserForm } from "@/types";
-import { useForm, usePage } from "@inertiajs/react";
+import { router, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 export default function ActorDetail() {
 	const { user_detail } = usePage<SharedInterface>().props;
 	const [open, setOpen] = useState(false);
+	const [openDeleteConfirmation, setOpenDeleteConfirmation] = useState(false);
 
 	const { data, setData, errors, put } = useForm<UserForm>({
 		app_id: user_detail.app_id,
@@ -37,6 +45,21 @@ export default function ActorDetail() {
 				});
 			},
 		});
+	};
+
+	const deleteUser = (id: string) => {
+		router.put(
+			`/user/${id}/delete`,
+			{},
+			{
+				preserveScroll: false,
+				onSuccess: () => {
+					toast.success("User berhasil dihapus", {
+						position: "top-center",
+					});
+				},
+			},
+		);
 	};
 
 	return (
@@ -119,6 +142,11 @@ export default function ActorDetail() {
 										{
 											app_id: "approver",
 											name: "Approver",
+											type: "role-type",
+										},
+										{
+											app_id: "admin",
+											name: "Admin",
 											type: "role-type",
 										},
 										{
@@ -209,14 +237,65 @@ export default function ActorDetail() {
 								</div>
 							</div>
 
-							<div className="float-right">
+							<div className="float-right space-x-4">
+								{/* <CustomButton
+									type="button"
+									variant={"outline_ui"}
+									text="Hapus"
+									onClick={() => setOpenDeleteConfirmation(true)}
+									className="w-fit border-warm-red bg-red-pale  text-warm-red cursor-pointer hover:bg-red-100 hover:text-warm-red"
+								/> */}
 								<CustomButton
 									variant={"primary_ui"}
-									text="Update"
+									text="Ubah"
 									className="w-fit cursor-pointer"
 									type="submit"
 								/>
 							</div>
+
+							<Dialog
+								open={openDeleteConfirmation}
+								onOpenChange={setOpenDeleteConfirmation}
+							>
+								<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+									<DialogHeader hidden>
+										<DialogTitle hidden />
+										<DialogDescription hidden />
+									</DialogHeader>
+									<div className="space-y-8">
+										<div className="flex flex-col items-center justify-center">
+											<img
+												src="/warning-dialog.svg"
+												alt="Warning Confirmation Icon"
+											/>
+											<div className="space-y-3">
+												<p className="text-center font-medium text-meteorite">
+													Hapus Staff
+												</p>
+												<p className="text-center text-sm text-meteorite">
+													Apakah Anda yakin untuk menghapus staff yang bernama{" "}
+													{user_detail.name}?
+												</p>
+											</div>
+										</div>
+
+										<div className="flex w-full gap-2">
+											<CustomButton
+												text="Ya, Hapus"
+												variant="primary_ui"
+												className="bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
+												onClick={() => deleteUser(user_detail.app_id)}
+											/>
+											<CustomButton
+												text="Tidak"
+												variant="primary_ui"
+												onClick={() => setOpenDeleteConfirmation(false)}
+												className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover cursor-pointer"
+											/>
+										</div>
+									</div>
+								</DialogContent>
+							</Dialog>
 						</form>
 					</div>
 				</div>

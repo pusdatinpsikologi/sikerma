@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Parables\Cuid\GeneratesCuid;
@@ -16,7 +17,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, GeneratesCuid, HasRoles;
+    use HasFactory, Notifiable, GeneratesCuid, HasRoles, SoftDeletes;
 
     public static function cuidColumn(): string
     {
@@ -37,7 +38,7 @@ class User extends Authenticatable
                     case 'approver':
                         return 'Approver';
                     default:
-                        return '';
+                        return 'Admin';
                 }
             },
         );

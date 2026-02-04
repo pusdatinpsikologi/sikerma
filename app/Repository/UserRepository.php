@@ -22,7 +22,7 @@ class UserRepository
             ->when($request, function ($query) use ($request) {
                 if ($request->tab === 'staff' || $request->tab === null) {
                     $query->whereHas('roles', function ($query) {
-                        $query->whereIn('name', ['admin', 'approver', 'supervisor', 'eksekutor']);
+                        $query->whereIn('name', ['admin', 'approver', 'supervisor']);
                     });
                 }
                 if ($request->tab === 'civitas') {
