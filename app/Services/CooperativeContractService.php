@@ -39,8 +39,9 @@ class CooperativeContractService
 
     public function createCooperativeContract(CreateCooperativeContractDTO $dto): SingleCooperativeContractDTO
     {
+        $userRole = auth()->guard('web')->user()->roles[0]->name;
         $cooperativeContract = $this->cooperativeContractRepository->insertCooperativeContract($dto);
-        event(new ProcessToContractEvent($cooperativeContract));
+        event(new ProcessToContractEvent($cooperativeContract, $userRole, auth()->guard('web')->user()->id));
         return SingleCooperativeContractDTO::fromModel($cooperativeContract);
     }
 

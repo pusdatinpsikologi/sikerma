@@ -85,11 +85,7 @@ class CooperativeContractRepository
         }
 
         // then create approval log
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $firstApproval = CooperativeContractApproval::create([
-            'approver_email' => $approver_email,
             'created_by' => $loggedInUser->email,
         ]);
         $firstApproval->cooperativeContract()->associate($newCooperativeContract->id);
@@ -131,7 +127,16 @@ class CooperativeContractRepository
                 'body' => "Kontrak kerja sama baru saja dibuat. Tim SIKERMA telah memproses kontrak untuk Usulan <b>$approvedProposal->cooperation_name</b> dengan ID Pengajuan <b>$approvedProposal->code</b>.",
                 'created_by' => $loggedInUser->email,
             ]);
-            $notification->users()->attach([$initiator_from_proposal->id], ['created_by' => $loggedInUser->email]); // send notif to initiator
+
+            if ($loggedInUser->id === $initiator_from_proposal->id) {
+                $executor = $newCooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+                $executorIds = array_map(function ($executor) {
+                    return $executor->id;
+                }, $executor);
+                $notification->users()->attach($executorIds, ['created_by' => $loggedInUser->email]); // send notif to executor
+            } else {
+                $notification->users()->attach([$initiator_from_proposal->id], ['created_by' => $loggedInUser->email]); // send notif to initiator
+            }
             $notification->save();
         }
 
@@ -143,9 +148,13 @@ class CooperativeContractRepository
                 'body' => "Kontrak kerja sama baru saja dibuat. <b>$loggedInUser->name</b> telah memproses kontrak untuk Usulan <b>$approvedProposal->cooperation_name</b> dengan ID Pengajuan <b>$approvedProposal->code</b>.",
                 'created_by' => $loggedInUser->email,
             ]);
-            $approver = User::where('email', $firstApproval->approver_email)->first();
-            $notification->users()->attach([$approver->id], ['created_by' => $loggedInUser->email]); // send notif to approver
-            $notification->save();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+            foreach ($approvers as $approver) {
+                $notification->users()->attach([$approver->id], ['created_by' => $loggedInUser->email]); // send notif to approver
+                $notification->save();
+            }
         }
 
         // finally, return the new cooperative contract
@@ -201,6 +210,7 @@ class CooperativeContractRepository
 
     public function reviewCooperativeContract(ReviewContractDocumentDTO $request): CooperativeContract
     {
+        // approver only
         $loggedInUser = auth()->guard('web')->user();
 
         // set final document
@@ -218,14 +228,11 @@ class CooperativeContractRepository
         $updatedCooperativeContract->updated_by = $loggedInUser->email;
         $updatedCooperativeContract->save();
 
-
         // then create approval log
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $approval = CooperativeContractApproval::create([
-            'approver_email' => $approver_email,
+            'approver_email' => $loggedInUser->email,
             'status' => 'Proses Finalisasi',
+            'approver_id' => $loggedInUser->id,
             'created_by' => $loggedInUser->email,
         ]);
         $approval->cooperativeContract()->associate($updatedCooperativeContract->id);
@@ -358,12 +365,10 @@ class CooperativeContractRepository
         }
 
         // then create approval log
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $firstApproval = CooperativeContractApproval::create([
-            'approver_email' => $approver_email,
+            'approver_email' => $loggedInUser->email,
             'status' => 'Active',
+            'approver_id' => $loggedInUser->id,
             'created_by' => $loggedInUser->email,
         ]);
         $firstApproval->cooperativeContract()->associate($cooperativeContract->id);
@@ -475,11 +480,8 @@ class CooperativeContractRepository
         $cooperativeContract = CooperativeContract::whereCuid($contract_id)->first();
 
         // create approval log
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $approval = CooperativeContractApproval::create([
-            'approver_email' => $approver_email,
+            'approver_email' => $approver->email,
             'status' => 'Dibatalkan',
             'notes' => $notes,
             'created_by' => $approver->email,

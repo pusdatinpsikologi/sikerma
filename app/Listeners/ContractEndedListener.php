@@ -3,6 +3,8 @@
 namespace App\Listeners;
 
 use App\Events\ContractEndedEvent;
+use App\Models\User;
+use App\Notifications\ContractEndedApproverNotification;
 use App\Notifications\ContractEndedNotification;
 
 class ContractEndedListener
@@ -19,6 +21,18 @@ class ContractEndedListener
     {
         $contracts = $event->contract;
         $delaySeconds = 0;
+
+        // send to approver
+        $approvers = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->get()->all();
+
+        foreach ($approvers as $approver) {
+            // send to approver
+            $approver->notify((new ContractEndedApproverNotification($contracts))->delay(now()->addSeconds($delaySeconds)));
+            $delaySeconds += 1;
+        }
+
         // send to executor
         foreach ($contracts as $contract) {
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();

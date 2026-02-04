@@ -59,29 +59,34 @@ class SendPaymentDeadline implements ShouldQueue
                 ->startOfDay();
 
             $executor = $payment->cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            $approver = User::where('email', $payment->cooperativeContract->approvals->last()->approver_email)->first();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+
+            $approverIds  = array_map(function ($approver) {
+                return $approver->id;
+            }, $approvers);
 
             $actor_ids = [];
             foreach ($executor as $user) {
                 $actor_ids[] = $user->id;
             }
-            array_push($actor_ids, $approver->id);
-
+            $all_usersIds = array_merge($actor_ids, $approverIds);
             $daysUntilDeadline = $jakartaToday->diffInDays($deadline, false);
             $activity = $payment->cooperativeContract->activities->first();
 
             if ($activity !== null) {
                 switch ($daysUntilDeadline) {
                     case 3:
-                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $this->createNotificationForExecutorAndApprover($activity, $all_usersIds, $payment->due_date);
                         $paymentWithThreeDayBeforeDeadline[] = $payment;
                         break;
                     case 2:
-                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $this->createNotificationForExecutorAndApprover($activity, $all_usersIds, $payment->due_date);
                         $paymentWithTwoDayBeforeDeadline[] = $payment;
                         break;
                     case 1:
-                        $this->createNotificationForExecutorAndApprover($activity, $actor_ids, $payment->due_date);
+                        $this->createNotificationForExecutorAndApprover($activity, $all_usersIds, $payment->due_date);
                         $paymentWithOneDayBeforeDeadline[] = $payment;
                         break;
                     case 0:
@@ -95,7 +100,7 @@ class SendPaymentDeadline implements ShouldQueue
                             'body' => "Jatuh Tempo Pembayaran untuk Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b> pada $due_date. Segera selesaikan pembayaran",
                             'created_by' => "system",
                         ]);
-                        $notification->users()->attach($actor_ids, ['created_by' => "system"]);
+                        $notification->users()->attach($all_usersIds, ['created_by' => "system"]);
                         $paymentWithDeadlineToday[] = $payment;
                         break;
                 }

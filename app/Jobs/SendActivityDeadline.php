@@ -56,30 +56,37 @@ class SendActivityDeadline implements ShouldQueue
                 ->startOfDay();
 
             $executor = $activity->cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            $approver = User::where('email', $activity->cooperativeContract->approvals->last()->approver_email)->first();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+
+            $approverIds  = array_map(function ($approver) {
+                return $approver->id;
+            }, $approvers);
 
             $actor_ids = [];
             foreach ($executor as $user) {
                 $actor_ids[] = $user->id;
             }
-            array_push($actor_ids, $approver->id);
+
+            $all_usersIds = array_merge($actor_ids, $approverIds);
             $daysUntilDeadline = $today->diffInDays($deadline, false);
 
             switch ($daysUntilDeadline) {
                 case 3:
-                    $this->createNotificationForExecutorAndApprover($activity, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($activity, $all_usersIds);
                     $activityWithThreeDayBeforeDeadline[] = $activity;
                     break;
                 case 2:
-                    $this->createNotificationForExecutorAndApprover($activity, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($activity, $all_usersIds);
                     $activityWithTwoDayBeforeDeadline[] = $activity;
                     break;
                 case 1:
-                    $this->createNotificationForExecutorAndApprover($activity, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($activity, $all_usersIds);
                     $activityWithOneDayBeforeDeadline[] = $activity;
                     break;
                 case 0:
-                    $this->createNotificationForExecutorAndApprover($activity, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($activity, $all_usersIds);
                     $activityWithDeadlineToday[] = $activity;
                     break;
             }

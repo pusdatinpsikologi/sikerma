@@ -18,6 +18,7 @@ class CooperativeContractApproval extends Model
 
     protected $fillable = [
         'approver_division',
+        'approver_id',
         'approver_email',
         'status',
         'notes',

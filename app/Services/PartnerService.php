@@ -51,4 +51,9 @@ class PartnerService
         event(new addPICEvent($newPIC));
         return SinglePICDTO::fromModel($newPIC);
     }
+
+    public function deleteUser(string $id)
+    {
+        $this->partnerRepository->deleteUser($id);
+    }
 }

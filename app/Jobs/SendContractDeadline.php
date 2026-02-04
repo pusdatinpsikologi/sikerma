@@ -58,30 +58,37 @@ class SendContractDeadline implements ShouldQueue
                 ->startOfDay();
 
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            $approver = User::where('email', $contract->approvals->first()->approver_email)->first();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+
+            $approverIds  = array_map(function ($approver) {
+                return $approver->id;
+            }, $approvers);
 
             $actor_ids = [];
             foreach ($executor as $user) {
                 $actor_ids[] = $user->id;
             }
-            array_push($actor_ids, $approver->id);
+
+            $all_usersIds = array_merge($actor_ids, $approverIds);
             $daysUntilDeadline = $today->diffInDays($deadline, false);
 
             switch ($daysUntilDeadline) {
                 case 3:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithThreeDayBeforeDeadline[] = $contract;
                     break;
                 case 2:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithTwoDayBeforeDeadline[] = $contract;
                     break;
                 case 1:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithOneDayBeforeDeadline[] = $contract;
                     break;
                 case 0:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithDeadlineToday[] = $contract;
                     break;
             }

@@ -23,7 +23,6 @@ class ActivityDeadlineH1Listener
         $activity = $event->activity;
         $delaySeconds = 0;
 
-
         foreach ($activity as $activity) {
             $executor = $activity->users()->wherePivot('status', 'executor from original initiator')->get()->all();
             if ($executor) {

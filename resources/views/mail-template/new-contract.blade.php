@@ -25,9 +25,10 @@
             <div
                 class="flex w-[660px] max-w-full flex-col gap-4 rounded-md bg-white p-8 text-left text-black-ui shadow-md"
             >
-                <p >Halo {{$initiator_name}},</p>
+                <p >Halo {{$receiver_name}},</p>
                 <div>
-                    <p>Pengguna {{$initiator_name}} telah melanjutkan usulan kerja sama dengan kode <b>{{$proposal_code}}</b> ke dokumen kontrak. Lihat dokumen kontrak melalui aplikasi SIKERMA. <a href="{{ config('app.url') }}/cooperative-contract" class="text-blue-500 hover:underline">Klik Disini</a></p>
+                    <p>
+                        Pengguna {{$initiator_name}} telah melanjutkan usulan kerja sama dengan kode <b>{{$proposal_code}}</b> ke dokumen kontrak. Lihat dokumen kontrak melalui aplikasi SIKERMA. <a href="{{ config('app.url') }}/cooperative-contract" class="text-blue-500 hover:underline">Klik Disini</a></p>
                 </div>
 
                 <div class="border-t border-b py-4 border-black">

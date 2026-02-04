@@ -467,4 +467,15 @@ class PartnerRepository
             return $loggedinUser;
         }
     }
+
+    public function deleteUser(string $id)
+    {
+        $user = User::where('app_id', $id)->first();
+        $user->update([
+            'email' => $user->email . '_deleted',
+            'email_verified_at' => null,
+            'phone_number' => $user->phone_number . '_deleted',
+        ]);
+        $user->delete();
+    }
 }

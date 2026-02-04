@@ -275,21 +275,19 @@ export default function ProposalSubmissionDetail() {
 																<p className="text-sm font-medium text-grey-secondary">
 																	Tgl: {formatDateWithTimezone(log.created_at)}
 																</p>
-																{log.status === "Revisi" ||
-																	(log.status === "Ditolak" && (
-																		<p className="text-sm font-medium text-grey-secondary">
-																			Catatan: {log.notes}
-																		</p>
-																	))}
+																{(log.status === "Revisi" ||
+																	log.status === "Ditolak") && (
+																	<p className="text-sm font-medium text-grey-secondary">
+																		Catatan: {log.notes}
+																	</p>
+																)}
 															</div>
 															{auth.user.roles[0].name === "approver" &&
 																index ===
 																	proposal_submission?.approval_logs?.length -
 																		1 &&
-																(proposal_submission.latest_status ===
-																	"Menunggu Persetujuan" ||
-																	proposal_submission.latest_status ===
-																		"Revisi") && (
+																proposal_submission.latest_status ===
+																	"Menunggu Persetujuan" && (
 																	<CustomButton
 																		text="Ubah Status"
 																		variant={"primary_ui"}

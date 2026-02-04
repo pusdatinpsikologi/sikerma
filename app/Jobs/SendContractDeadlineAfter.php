@@ -61,27 +61,33 @@ class SendContractDeadlineAfter implements ShouldQueue
                 ->startOfDay();
 
             $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
-            $approver = User::where('email', $contract->approvals->first()->approver_email)->first();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+
+            $approverIds  = array_map(function ($approver) {
+                return $approver->id;
+            }, $approvers);
 
             $actor_ids = [];
             foreach ($executor as $user) {
                 $actor_ids[] = $user->id;
             }
-            array_push($actor_ids, $approver->id);
 
+            $all_usersIds = array_merge($actor_ids, $approverIds);
             $daysUntilDeadline = (int) $deadline->diffInDays($today, false);
 
             switch ($daysUntilDeadline) {
                 case 1:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithOneDayAfterDeadline[] = $contract;
                     break;
                 case 2:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithTwoDayAfterDeadline[] = $contract;
                     break;
                 case 3:
-                    $this->createNotificationForExecutorAndApprover($contract, $actor_ids);
+                    $this->createNotificationForExecutorAndApprover($contract, $all_usersIds);
                     $contractWithThreeDayAfterDeadline[] = $contract;
                     break;
             }

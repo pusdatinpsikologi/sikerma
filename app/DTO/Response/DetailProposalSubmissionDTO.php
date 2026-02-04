@@ -55,15 +55,16 @@ class DetailProposalSubmissionDTO
             ];
         })->all();
 
-
-        $proposal->approval_logs = $proposal->approvals->transform(function ($approval) {
+        $sortedApprovalLogs = $proposal->approvals->sortBy('created_at')->transform(function ($approval) {
             return (object)[
                 'app_id' => $approval->app_id,
                 'status' => $approval->status,
                 'notes' => $approval->notes,
                 'created_at' => $approval->created_at,
             ];
-        })->all();
+        })->values()->all();
+
+        $proposal->approval_logs = $sortedApprovalLogs;
 
         $proposal_initiator = $proposal->loadMissing('users');
         $initiator = $proposal_initiator->users[0];

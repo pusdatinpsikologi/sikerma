@@ -94,6 +94,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
         Route::get('/{id}', 'getUserByID')->name('detail');
         Route::get('/partner/{id}', 'getPartnerByID');
         Route::put('/{id}', 'updateUser');
+        Route::put('/{id}/delete', 'deleteUser');
     });
 
     Route::get('/profile', [UserController::class, 'getProfileByID'])->name('profile');
@@ -101,6 +102,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
     Route::get('/partner/create', [UserController::class, 'getPartnerPageCreation'])->name('new_partner');
     Route::post('/partner/create', [UserController::class, 'createPartner']);
     Route::post('/partner/{id}/create-pic', [UserController::class, 'addPartnerPIC']);
+    Route::put('/pic/{id}', [UserController::class, 'deletePartnerPIC']);
 
     Route::get('/faq', [FAQController::class, 'getFaq']);
 });

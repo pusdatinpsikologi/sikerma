@@ -22,8 +22,14 @@ class SubmittedProposalForApproverListener
     public function handle(SubmittedProposalForApproverEvent $event): void
     {
         $proposals = $event->proposals;
-        $approver = $proposals[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
-        $approver_user = User::where('email', $approver)->first();
-        $approver_user->notify(new SubmittedProposalForApproverNotification($proposals));
+        $approvers = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->get()->all();
+
+        $delaySeconds = 0;
+        foreach ($approvers as $approver) {
+            $approver->notify((new SubmittedProposalForApproverNotification($proposals))->delay(now()->addSeconds($delaySeconds)));
+            $delaySeconds += 1;
+        }
     }
 }

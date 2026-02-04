@@ -336,4 +336,15 @@ class UserController extends Controller
         $requestPayloadDTO = AddPICDTO::fromRequest($validRequest);
         $this->partnerService->addPIC($requestPayloadDTO);
     }
+
+    public function deleteUser(string $id)
+    {
+        $this->partnerService->deleteUser($id);
+        return to_route('users');
+    }
+
+    public function deletePartnerPIC(string $id)
+    {
+        return $this->partnerService->deleteUser($id);
+    }
 }

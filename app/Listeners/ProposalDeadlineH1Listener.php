@@ -19,10 +19,14 @@ class ProposalDeadlineH1Listener
     public function handle(ProposalDeadlineH1Event $event): void
     {
         $list_of_proposal = $event->proposal;
-        $approver = $list_of_proposal[0]->approvals->whereIn('status', ['Menunggu Persetujuan', 'Revisi'])->last()->approver_email;
-        $approver_name = User::where('email', $approver)->first();
-        if ($approver_name) {
-            $approver_name->notify(new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline));
+        $approvers = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->get()->all();
+
+        $delaySeconds = 0;
+        foreach ($approvers as $approver) {
+            $approver->notify((new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline))->delay(now()->addSeconds($delaySeconds)));
+            $delaySeconds += 1;
         }
     }
 }

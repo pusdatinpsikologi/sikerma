@@ -3,11 +3,11 @@
 namespace App\Jobs;
 
 use App\Events\CanceledProposalAutomaticallyEvent;
+use App\Events\CanceledProposalAutomaticallyForApproverEvent;
 use App\Models\Notification;
 use App\Models\ProposalSubmission;
 use App\Models\ProposalSubmissionApproval;
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
@@ -36,21 +36,27 @@ class CanceledProposalAutomatically implements ShouldQueue
                 ->timezone('UTC');
 
             $outdatedProposal = ProposalSubmission::with(['approvals', 'users'])
-                ->where('latest_status', 'Menunggu Persetujuan')
+                ->whereIn('latest_status', ['Menunggu Persetujuan', 'Revisi'])
                 ->where('submission_response_deadline', '<', $today)
                 ->get()
                 ->all();
 
             if (!empty($outdatedProposal)) {
+                $approvers = User::whereHas('roles', function ($query) {
+                    $query->where('name', 'approver');
+                })->get()->all();
+
+                $userIds  = array_map(function ($approver) {
+                    return $approver->id;
+                }, $approvers);
+
+                event(new CanceledProposalAutomaticallyForApproverEvent($outdatedProposal)); // send email for all approver
+
                 foreach ($outdatedProposal as $proposal) {
                     // create approval log
-                    $approver_email = User::whereHas('roles', function ($query) {
-                        $query->where('name', 'approver');
-                    })->first()->email;
                     $approval = ProposalSubmissionApproval::create([
-                        'approver_email' => $approver_email,
                         'status' => 'Dibatalkan',
-                        'notes' => 'Pengajuan dibatalkan oleh otomatis oleh sistem',
+                        'notes' => 'Pengajuan dibatalkan otomatis oleh sistem',
                         'created_by' => 'system',
                     ]);
                     $approval->proposalSubmission()->associate($proposal->id);
@@ -65,10 +71,9 @@ class CanceledProposalAutomatically implements ShouldQueue
                         'created_by' => "system",
                     ]);
                     $initiator = User::where('email', $proposal->created_by)->first();
-                    $approver = User::where('email', $proposal->approvals->first()->approver_email)->first();
-                    $notification->users()->attach([$initiator->id, $approver->id,], ['created_by' => "system"]);
-
-                    event(new CanceledProposalAutomaticallyEvent($proposal));
+                    array_push($userIds, $initiator->id);
+                    $notification->users()->attach($userIds, ['created_by' => "system"]);
+                    event(new CanceledProposalAutomaticallyEvent($proposal)); // send email to initiator
                     $proposal->delete();
                     Log::info('Proposal is canceled automatically');
                 }

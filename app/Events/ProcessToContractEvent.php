@@ -13,5 +13,5 @@ class ProcessToContractEvent
     /**
      * Create a new event instance.
      */
-    public function __construct(public $contract) {}
+    public function __construct(public $contract, public $role, public $loggedInUserId) {}
 }

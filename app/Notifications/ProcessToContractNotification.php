@@ -54,6 +54,7 @@ class ProcessToContractNotification extends Notification implements ShouldQueue
         return (new MailMessage)
             ->subject('Kontrak Kerjasama Dibuat')
             ->view('mail-template.new-contract', [
+                'receiver_name' => $notifiable->name,
                 'initiator_name' => $initiator->name,
                 'proposal_code' => $proposal->code,
                 'contract_code' => $this->contract->code,

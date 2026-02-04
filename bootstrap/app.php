@@ -44,37 +44,37 @@ return Application::configure(basePath: dirname(__DIR__))
         // send email notification for proposal deadline H-3, H-2, H-1, H
         $schedule->job(new SendProposalDeadline())->daily();
 
-        // send email notification for proposal deadline H++
+        // // send email notification for proposal deadline H++
         $schedule->job(new CanceledProposalAutomatically())->daily();
 
-        // send email notification for contract deadline H-3, H-2, H-1, H
+        // // send email notification for contract deadline H-3, H-2, H-1, H
         $schedule->job(new SendContractDeadline())->daily();
 
-        // send email notification for contract deadline H++
+        // // send email notification for contract deadline H++
         $schedule->job(new SendContractDeadlineAfter())->daily();
 
-        // send email notification for contract deadline H++ weekly
-        // $schedule->job(new SendContractDeadlineAfter())->weekly();
+        // // send email notification for contract deadline H++ weekly
+        // // $schedule->job(new SendContractDeadlineAfter())->weekly();
 
-        // send email notification for contract ended H-3, H-2, H-1
+        // // send email notification for contract ended H-3, H-2, H-1
         $schedule->job(new SendContractEnded())->daily();
 
-        // change contract status to be ended
+        // // change contract status to be ended
         $schedule->job(new ChangeContractStatusToEnded())->daily();
 
-        // send email notification for activity deadline H-3, H-2, H-1, H
+        // // send email notification for activity deadline H-3, H-2, H-1, H
         $schedule->job(new SendActivityDeadline())->daily();
 
-        // send email nofication for activity deadline H++
+        // // send email nofication for activity deadline H++
         $schedule->job(new SendActivityDeadlineAfter())->daily();
 
-        // send email notification for activity deadline H++ weekly
-        // $schedule->job(new SendActivityDeadlineAfter())->weekly();
+        // // send email notification for activity deadline H++ weekly
+        // // $schedule->job(new SendActivityDeadlineAfter())->weekly();
 
-        //  change activity status to be ongoing
+        // //  change activity status to be ongoing
         $schedule->job(new ChangeActivityStatusToOngoing())->daily();
 
-        // change activity status to be late
+        // // change activity status to be late
         $schedule->job(new ChangeActivityStatusToLate())->daily();
 
         // send email notification for payment deadline H-3, H-2, H-1, H

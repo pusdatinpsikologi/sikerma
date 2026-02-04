@@ -23,30 +23,34 @@ class SendProposalDeadline implements ShouldQueue
         //
     }
 
-    public function createNotificationForApproverBeforeDeadline($proposal, $approver)
+    public function createNotificationForApproverBeforeDeadline($proposal, $approvers)
     {
         $formattedDate = Carbon::parse($proposal->submission_response_deadline)
             ->setTimezone('Asia/Jakarta')
             ->format('d/m/Y');
 
-        $notification = Notification::create([
-            'type' => 'Usulan akan Tenggat Waktu',
-            'title' => '<b>Usulan akan Tenggat Waktu</b>',
-            'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> akan mencapai tenggat waktu pada <b>$formattedDate</b>. Mohon segera ditindaklanjuti.",
-            'created_by' => "system",
-        ]);
-        $notification->users()->attach([$approver->id], ['created_by' => "system"]);
+        foreach ($approvers as $approver) {
+            $notification = Notification::create([
+                'type' => 'Usulan akan Tenggat Waktu',
+                'title' => '<b>Usulan akan Tenggat Waktu</b>',
+                'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> akan mencapai tenggat waktu pada <b>$formattedDate</b>. Mohon segera ditindaklanjuti.",
+                'created_by' => "system",
+            ]);
+            $notification->users()->attach([$approver->id], ['created_by' => "system"]);
+        }
     }
 
-    public function createNotificationForApproverAtDeadline($proposal, $approver)
+    public function createNotificationForApproverAtDeadline($proposal, $approvers)
     {
-        $notification = Notification::create([
-            'type' => 'Usulan Masuk Tenggat Waktu',
-            'title' => '<b>Usulan Masuk Tenggat Waktu</b>',
-            'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> akan berakhir <b>HARI INI</b>. Segera tindaklanjuti agar tidak dibatalkan otomatis oleh sistem.",
-            'created_by' => "system",
-        ]);
-        $notification->users()->attach([$approver->id], ['created_by' => "system"]);
+        foreach ($approvers as $approver) {
+            $notification = Notification::create([
+                'type' => 'Usulan Berakhir',
+                'title' => '<b>Usulan Berakhir</b>',
+                'body' => "Usulan <b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> telah berakhir. Mohon segera ditindaklanjuti.",
+                'created_by' => "system",
+            ]);
+            $notification->users()->attach([$approver->id], ['created_by' => "system"]);
+        }
     }
 
     /**
@@ -64,24 +68,26 @@ class SendProposalDeadline implements ShouldQueue
                 ->setTimezone('Asia/Jakarta')
                 ->startOfDay();
 
-            $approver = User::where('email', $proposal->approvals->first()->approver_email)->first();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
             $daysUntilDeadline = $today->diffInDays($deadline, false);
 
             switch ($daysUntilDeadline) {
                 case 3:
-                    $this->createNotificationForApproverBeforeDeadline($proposal, $approver);
+                    $this->createNotificationForApproverBeforeDeadline($proposal, $approvers);
                     $proposalWithThreeDayBeforeDeadline[] = $proposal;
                     break;
                 case 2:
-                    $this->createNotificationForApproverBeforeDeadline($proposal, $approver);
+                    $this->createNotificationForApproverBeforeDeadline($proposal, $approvers);
                     $proposalWithTwoDayBeforeDeadline[] = $proposal;
                     break;
                 case 1:
-                    $this->createNotificationForApproverBeforeDeadline($proposal, $approver);
+                    $this->createNotificationForApproverBeforeDeadline($proposal, $approvers);
                     $proposalWithOneDayBeforeDeadline[] = $proposal;
                     break;
                 case 0:
-                    $this->createNotificationForApproverAtDeadline($proposal, $approver);
+                    $this->createNotificationForApproverAtDeadline($proposal, $approvers);
                     $proposalWithDeadlineToday[] = $proposal;
                     break;
             }

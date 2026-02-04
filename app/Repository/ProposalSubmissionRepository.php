@@ -61,13 +61,17 @@ class ProposalSubmissionRepository
         // then store proposal submission approvals
         $approver_email = User::whereHas('roles', function ($query) {
             $query->where('name', 'approver');
-        })->first()->email;
+        })->get();
 
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => $approver_email,
             'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
+
+        $allUsersIDs = [];
+        $approver_email->each(function ($approver) use (&$allUsersIDs) {
+            $allUsersIDs[] = $approver->id;
+        });
 
         // also store the documents
         $newDocument = ProposalSubmissionDocument::create([
@@ -120,8 +124,8 @@ class ProposalSubmissionRepository
             'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
             'created_by' => $initiator->email,
         ]);
-        $approver = User::where('email', $firstApproval->approver_email)->first();
-        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        array_push($allUsersIDs, $initiator->id);
+        $notification->users()->attach($allUsersIDs, ['created_by' => $initiator->email]); // send notif to initiator and approver
         $notification->save();
 
         // finally, return the new proposal
@@ -143,6 +147,7 @@ class ProposalSubmissionRepository
             'funding_type' => $dto->funding_type,
             'cooperation_value' => $dto->cooperation_value,
             'contract_type' => $dto->contract_type,
+            'latest_status' => 'Menunggu Persetujuan',
             'updated_by' => $initiator->email,
         ]);
 
@@ -170,14 +175,11 @@ class ProposalSubmissionRepository
         }
 
         // get existing approvals
-        $existingApprovals = $proposal->approvals;
+        $existingApprovals = $proposal->approvals->sortBy('created_at')->values();
         // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan) again.
         if ($existingApprovals->last()->status === 'Revisi') {
-            $approver_email = User::whereHas('roles', function ($query) {
-                $query->where('name', 'approver');
-            })->first()->email;
+            // Latest Status: Menunggu Persetujuan
             $firstApproval = ProposalSubmissionApproval::create([
-                'approver_email' => $approver_email,
                 'created_by' => $initiator->email,
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
@@ -192,9 +194,13 @@ class ProposalSubmissionRepository
                 'body' => "Usulan <b></b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> telah direvisi. Segera periksa dan tindaklanjuti usulan.",
                 'created_by' => $initiator->email,
             ]);
-            $approver = User::where('email', $firstApproval->approver_email)->first();
-            $notification->users()->attach([$approver->id], ['created_by' => $initiator->email]); // send notif to approver
-            $notification->save();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+            foreach ($approvers as $approver) {
+                $notification->users()->attach([$approver->id], ['created_by' => $initiator->email]); // send notif to approver
+                $notification->save();
+            }
         }
 
         // get existing document, if data type is file then re-create the document
@@ -305,11 +311,8 @@ class ProposalSubmissionRepository
             }
         }
         // then store proposal submission approvals
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => $approver_email,
+            'approver_email' => $initiator->email,
             'status' => 'Disetujui',
             'notes' => 'Disetujui langsung oleh approver',
             'created_by' => $initiator->email,
@@ -367,8 +370,7 @@ class ProposalSubmissionRepository
             'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
             'created_by' => $initiator->email,
         ]);
-        $approver = User::where('email', $firstApproval->approver_email)->first();
-        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->users()->attach([$initiator->id], ['created_by' => $initiator->email]); // send notif to myself
         $notification->save();
 
         // sync status with proposal
@@ -486,7 +488,6 @@ class ProposalSubmissionRepository
         return $proposal;
     }
 
-
     public function insertProposalByPartner(SubmitProposalDTO $dto): ProposalSubmission
     {
         $initiator = auth()->guard('web')->user(); // the partner itself
@@ -509,7 +510,8 @@ class ProposalSubmissionRepository
         $newProposal->users()->attach(
             $initiator->id,
             [
-                'status' => 'original initiator'
+                'status' => 'original initiator',
+                'created_by' => $initiator->email,
             ]
         );
         // store proposal submission person in charge (the partner itself)
@@ -518,24 +520,18 @@ class ProposalSubmissionRepository
         // then store proposal submission approvals
         $approver_email = User::whereHas('roles', function ($query) {
             $query->where('name', 'approver');
-        })->first()->email;
+        })->get();
+
+        // store the first approval
         $firstApproval = ProposalSubmissionApproval::create([
-            'approver_email' => $approver_email,
             'created_by' => $initiator->email,
         ]);
         $firstApproval->proposalSubmission()->associate($newProposal->id);
-        $firstApproval->save();
 
-        // create notification
-        $notification = Notification::create([
-            'type' => 'Usulan Baru',
-            'title' => '<b>Usulan Baru</b>',
-            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
-            'created_by' => $initiator->email,
-        ]);
-        $approver = User::where('email', $firstApproval->approver_email)->first();
-        $notification->users()->attach([$initiator->id, $approver->id], ['created_by' => $initiator->email]); // send notif to initiator and approver
-        $notification->save();
+        $allUsersIDs = [];
+        $approver_email->each(function ($approver) use (&$allUsersIDs) {
+            $allUsersIDs[] = $approver->id;
+        });
 
         // also store the documents
         $newDocument = ProposalSubmissionDocument::create([
@@ -579,6 +575,20 @@ class ProposalSubmissionRepository
                 $newAttachment->save();
             }
         }
+
+        $firstApproval->save();
+
+        // create notification for initiator and all approver
+        $notification = Notification::create([
+            'type' => 'Usulan Baru',
+            'title' => '<b>Usulan Baru</b>',
+            'body' => "<b>Usulan baru diajukan</b> oleh $initiator->name dengan perihal kerja sama <b>$newProposal->cooperation_name</b> dengan ID Pengajuan <b>$newProposal->code</b>.",
+            'created_by' => $initiator->email,
+        ]);
+        array_push($allUsersIDs, $initiator->id);
+        $notification->users()->attach($allUsersIDs, ['created_by' => $initiator->email]); // send notif to initiator and approver
+        $notification->save();
+
         // finally, return the new proposal
         return $newProposal;
     }
@@ -599,22 +609,37 @@ class ProposalSubmissionRepository
             'funding_type' => $dto->funding_type,
             'cooperation_value' => $dto->cooperation_value,
             'contract_type' => $dto->contract_type,
+            'latest_status' => 'Menunggu Persetujuan',
             'updated_by' => $initiator->email,
         ]);
         // get existing approvals
-        $existingApprovals = $proposal->approvals;
+        $existingApprovals = $proposal->approvals->sortBy('created_at')->values();
+
         // if the latest status are revision, then store proposal submission approvals (menunggu persetujuan) again.
         if ($existingApprovals->last()->status === 'Revisi') {
-            $approver_email = User::whereHas('roles', function ($query) {
-                $query->where('name', 'approver');
-            })->first()->email;
+            // Latest Status: Menunggu Persetujuan
             $firstApproval = ProposalSubmissionApproval::create([
-                'approver_email' => $approver_email,
                 'created_by' => $initiator->email,
             ]);
             $firstApproval->proposalSubmission()->associate($proposal->id);
             $firstApproval->save();
             event(new SubmitAfterRevisionEvent($proposal));
+
+            // create notification after update proposal
+            $initiator = User::where('email', $proposal->created_by)->first();
+            $notification = Notification::create([
+                'type' => 'Usulan Telah Direvisi',
+                'title' => '<b>Usulan Telah Direvisi</b>',
+                'body' => "Usulan <b></b>$proposal->cooperation_name</b> dengan ID Pengajuan <b>$proposal->code</b> telah direvisi. Segera periksa dan tindaklanjuti usulan.",
+                'created_by' => $initiator->email,
+            ]);
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+            foreach ($approvers as $approver) {
+                $notification->users()->attach([$approver->id], ['created_by' => $initiator->email]); // send notif to approver
+                $notification->save();
+            }
         }
 
         // get existing document, if data type is file then re-create the document
@@ -835,13 +860,11 @@ class ProposalSubmissionRepository
         $initiator = auth()->guard('web')->user();
 
         // create approval log
-        $approver_email = User::whereHas('roles', function ($query) {
-            $query->where('name', 'approver');
-        })->first()->email;
         $approval = ProposalSubmissionApproval::create([
-            'approver_email' => $approver_email,
+            'approver_email' => $initiator->email,
             'status' => 'Dibatalkan',
             'notes' => 'Pengajuan dibatalkan oleh ' . $initiator->name,
+            'approver_id' => $initiator->id,
             'created_by' => $initiator->email,
         ]);
         $approval->proposalSubmission()->associate($proposal->id);
@@ -877,6 +900,7 @@ class ProposalSubmissionRepository
             'status' => $dto->status,
             'notes' => $dto->notes,
             'created_by' => $approver->email,
+            'approver_id' => $approver->id,
         ]);
         $approval->proposalSubmission()->associate($proposal->id);
         $approval->save();

@@ -23,12 +23,16 @@ class ActivityDeadlineListener
     public function handle(ActivityDeadlineEvent $event): void
     {
         $activities = $event->activity;
-        $approver = $activities[0]->cooperativeContract->approvals->whereIn('status', ['Active', 'Berakhir'])->last()->approver_email;
-        $approver_name = User::where('email', $approver)->first();
         $delaySeconds = 0;
 
-        if ($approver_name) {
-            $approver_name->notify(new ActivityDeadlineApproverNotification($activities));
+        $approvers = User::whereHas('roles', function ($query) {
+            $query->where('name', 'approver');
+        })->get()->all();
+
+        foreach ($approvers as $approver) {
+            // send to approver
+            $approver->notify((new ActivityDeadlineApproverNotification($activities))->delay(now()->addSeconds($delaySeconds)));
+            $delaySeconds += 1;
         }
 
         foreach ($activities as $activity) {

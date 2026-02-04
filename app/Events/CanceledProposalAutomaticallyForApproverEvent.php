@@ -6,12 +6,15 @@ use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class CanceledProposalFromInitiatorEvent
+class CanceledProposalAutomaticallyForApproverEvent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
      * Create a new event instance.
      */
-    public function __construct(public $proposal) {}
+    public function __construct(public $proposals)
+    {
+        //
+    }
 }
