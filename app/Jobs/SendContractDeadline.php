@@ -43,7 +43,7 @@ class SendContractDeadline implements ShouldQueue
     public function handle(): void
     {
         $all_contract = CooperativeContract::with('approvals')
-            ->whereIn('status', ['Review', 'Proses Finalisasi'])
+            ->whereIn('latest_status', ['Review', 'Proses Finalisasi'])
             ->get()
             ->all();
         $today = Carbon::today('Asia/Jakarta');
