@@ -378,7 +378,7 @@ class UserController extends Controller
         return to_route('users');
     }
 
-    public function deletePartnerPIC(string $id)
+    public function deletePartnerPIC(string $id, ?string $partner_id)
     {
         $pic = User::whereCuid($id)->first();
         $ongoingProposalSubmissionAccount = $pic->proposalSubmissions->whereIn('latest_status', ['Menunggu Persetujuan', 'Revisi'])->count();
@@ -409,6 +409,6 @@ class UserController extends Controller
             ]);
         }
 
-        return $this->partnerService->deleteUser($id);
+        return $this->partnerService->deleteUser($id, $partner_id);
     }
 }

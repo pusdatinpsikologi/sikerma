@@ -207,6 +207,8 @@ class PartnerRepository
     {
         $creator = auth()->guard('web')->user();
         $partner = Partner::whereCuid($dto->partner_id)->first();
+        $picAmount = $partner->users->count();
+
         $newPIC = User::create([
             'code' => $this->util->generateUniqueCode(),
             'name' => $dto->name,
@@ -220,19 +222,39 @@ class PartnerRepository
 
         $newPIC->partner()->associate($partner->id);
 
-        $role = Role::findByName('eksekutor');
-        $permissions = [
-            Permission::findByName('view-usulan'),
-            Permission::findByName('edit-kontrak-kerja-sama'),
-            Permission::findByName('view-detil-kontrak-kerja-sama'),
-            Permission::findByName('edit-pelaksanaan'),
-            Permission::findByName('view-pembayaran')
-        ];
-        foreach ($permissions as $permission) {
-            $role->givePermissionTo($permission);
+
+        if ($picAmount === 0) {
+            $role = Role::findByName('inisiator_eksekutor');
+            $permissions = [
+                Permission::findByName('edit-usulan'),
+                Permission::findByName('edit-kontrak-kerja-sama'),
+                Permission::findByName('view-detil-kontrak-kerja-sama'),
+                Permission::findByName('edit-pelaksanaan'),
+                Permission::findByName('view-pembayaran')
+            ];
+            foreach ($permissions as $permission) {
+                $role->givePermissionTo($permission);
+            }
+            $newPIC->assignRole($role);
+            $newPIC->save();
         }
-        $newPIC->assignRole($role);
-        $newPIC->save();
+
+        if ($picAmount > 0) {
+            $role = Role::findByName('eksekutor');
+            $permissions = [
+                Permission::findByName('view-usulan'),
+                Permission::findByName('edit-kontrak-kerja-sama'),
+                Permission::findByName('view-detil-kontrak-kerja-sama'),
+                Permission::findByName('edit-pelaksanaan'),
+                Permission::findByName('view-pembayaran')
+            ];
+            foreach ($permissions as $permission) {
+                $role->givePermissionTo($permission);
+            }
+            $newPIC->assignRole($role);
+            $newPIC->save();
+        }
+
         return $newPIC;
     }
 
@@ -469,7 +491,7 @@ class PartnerRepository
         }
     }
 
-    public function deleteUser(string $id)
+    public function deleteUser(string $id, ?string $partner_id)
     {
         $user = User::where('app_id', $id)->first();
         $user->update([
@@ -478,5 +500,15 @@ class PartnerRepository
             'phone_number' => $user->phone_number . '_deleted_' . now(),
         ]);
         $user->delete();
+
+
+        if ($partner_id) {
+            $partner = Partner::where('app_id', $partner_id)->first();
+            $picAmount = $partner->users->count();
+            if ($picAmount === 1) {
+                $selected_role = Role::where('name', 'inisiator_eksekutor')->first();
+                $partner->users->first()->roles()->sync([$selected_role->id]);
+            }
+        }
     }
 }

@@ -32,7 +32,7 @@ export default function ActorPartnerDetail() {
 
 	const deleteUser = (id: string) => {
 		router.put(
-			`/pic/${id}`,
+			`/pic/${id}/${partner.app_id}`,
 			{},
 			{
 				preserveScroll: false,

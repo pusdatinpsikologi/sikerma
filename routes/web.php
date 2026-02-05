@@ -102,7 +102,7 @@ Route::middleware(['auth', 'verified', 'keycloak-refresh-token'])->group(functio
     Route::get('/partner/create', [UserController::class, 'getPartnerPageCreation'])->name('new_partner');
     Route::post('/partner/create', [UserController::class, 'createPartner']);
     Route::post('/partner/{id}/create-pic', [UserController::class, 'addPartnerPIC']);
-    Route::put('/pic/{id}', [UserController::class, 'deletePartnerPIC']);
+    Route::put('/pic/{id}/{partner_id}', [UserController::class, 'deletePartnerPIC']);
 
     Route::get('/faq', [FAQController::class, 'getFaq']);
 });
