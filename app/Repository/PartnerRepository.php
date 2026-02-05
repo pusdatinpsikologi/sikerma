@@ -214,6 +214,7 @@ class PartnerRepository
             'password' => bcrypt('12345678'),
             'occupation' => $dto->occupation,
             'phone_number' => $dto->phone_number,
+            'auth_type' => 'Gmail',
             'created_by' => $creator->email,
         ]);
 
@@ -472,9 +473,9 @@ class PartnerRepository
     {
         $user = User::where('app_id', $id)->first();
         $user->update([
-            'email' => $user->email . '_deleted',
+            'email' => $user->email . '_deleted_' . now(),
             'email_verified_at' => null,
-            'phone_number' => $user->phone_number . '_deleted',
+            'phone_number' => $user->phone_number . '_deleted_' . now(),
         ]);
         $user->delete();
     }
