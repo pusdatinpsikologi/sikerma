@@ -52,7 +52,9 @@ export default function DesktopNavigation() {
 						</div>
 						<p className="text-center font-semibold">Kerjasama</p>
 					</Link>
-					{userRole !== "inisiator_eksekutor" && (
+					{(userRole === "admin" ||
+						userRole === "approver" ||
+						userRole === "supervisor") && (
 						<Link
 							className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes("evaluation") && "bg-white-hover"}`}
 							href="/activity-evaluation"
@@ -68,7 +70,9 @@ export default function DesktopNavigation() {
 							<p className="text-center font-semibold">Evaluasi</p>
 						</Link>
 					)}
-					{userRole !== "inisiator_eksekutor" && (
+					{(userRole === "admin" ||
+						userRole === "approver" ||
+						userRole === "supervisor") && (
 						<Link
 							className={`flex-1 space-y-1 rounded-[18px] px-3 py-2 hover:bg-white-hover ${url.includes("user") && "bg-white-hover"}`}
 							href="/user"
