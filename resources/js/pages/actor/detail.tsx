@@ -43,6 +43,7 @@ export default function ActorDetail() {
 				toast.success("Profil berhasil diupdate", {
 					position: "top-center",
 				});
+				setOpenDeleteConfirmation(false);
 			},
 		});
 	};
@@ -57,6 +58,12 @@ export default function ActorDetail() {
 					toast.success("User berhasil dihapus", {
 						position: "top-center",
 					});
+				},
+				onError: (e) => {
+					toast.error(e.message, {
+						position: "top-center",
+					});
+					setOpenDeleteConfirmation(false);
 				},
 			},
 		);
@@ -238,13 +245,13 @@ export default function ActorDetail() {
 							</div>
 
 							<div className="float-right space-x-4">
-								{/* <CustomButton
+								<CustomButton
 									type="button"
 									variant={"outline_ui"}
 									text="Hapus"
 									onClick={() => setOpenDeleteConfirmation(true)}
 									className="w-fit border-warm-red bg-red-pale  text-warm-red cursor-pointer hover:bg-red-100 hover:text-warm-red"
-								/> */}
+								/>
 								<CustomButton
 									variant={"primary_ui"}
 									text="Ubah"

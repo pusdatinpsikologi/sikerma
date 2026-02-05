@@ -7,6 +7,9 @@ use App\DTO\Request\AddPICDTO;
 use App\DTO\Request\AddStaffDTO;
 use App\DTO\Request\UpdateUserDTO;
 use App\Exports\PartnerRatingExport;
+use App\Models\CooperativeContract;
+use App\Models\ProposalSubmission;
+use App\Models\User;
 use App\Services\PartnerService;
 use App\Services\UserService;
 use App\Services\UtilService;
@@ -339,12 +342,73 @@ class UserController extends Controller
 
     public function deleteUser(string $id)
     {
+        $staff = User::whereCuid($id)->first();
+        $userRole = $staff->roles[0]->name;
+        $ongoingProposalSubmissionAccount = $staff->proposalSubmissions->whereIn('latest_status', ['Menunggu Persetujuan', 'Revisi'])->count();
+        $ongoinProposalSubmissionApproval = ProposalSubmission::with('approvals')->whereHas('approvals', function ($query) use ($staff) {
+            $query->where('approver_email', '=', $staff->email);
+        })->count();
+
+        $ongoingContractAccount = $staff->cooperativeContracts->whereIn('latest_status', ['Review', 'Proses Finalisasi', 'Aktif'])->count();
+        $ongoingContractApproval = CooperativeContract::with('approvals')->whereHas('approvals', function ($query) use ($staff) {
+            $query->where('approver_email', '=', $staff->email);
+        })->count();
+
+        $ongoingActivityAccount = $staff->activityAccounts->whereIn('status', ['Belum Dimulai', 'Berlangsung'])->count();
+
+        if ($userRole === 'approver' || $userRole === 'inisiator_eksekutor' || $userRole === 'eksekutor') {
+            if ($ongoingProposalSubmissionAccount > 0 && $ongoinProposalSubmissionApproval > 0) {
+                return back()->withErrors([
+                    'message' => 'Tidak dapat menghapus staff, staff masih berada di dalam proses usulan kontrak'
+                ]);
+            }
+            if ($ongoingContractAccount > 0 && $ongoingContractApproval > 0) {
+                return back()->withErrors([
+                    'message' => 'Tidak dapat menghapus staff, staff masih berada di dalam proses kontrak'
+                ]);
+            }
+            if ($ongoingActivityAccount > 0) {
+                return back()->withErrors([
+                    'message' => 'Tidak dapat menghapus staff, staff masih berada di dalam proses aktivitas'
+                ]);
+            }
+        }
+
         $this->partnerService->deleteUser($id);
         return to_route('users');
     }
 
     public function deletePartnerPIC(string $id)
     {
+        $pic = User::whereCuid($id)->first();
+        $ongoingProposalSubmissionAccount = $pic->proposalSubmissions->whereIn('latest_status', ['Menunggu Persetujuan', 'Revisi'])->count();
+        $ongoinProposalSubmissionApproval = ProposalSubmission::with('approvals')->whereHas('approvals', function ($query) use ($pic) {
+            $query->where('approver_email', '=', $pic->email);
+        })->count();
+
+        $ongoingContractAccount = $pic->cooperativeContracts->whereIn('latest_status', ['Review', 'Proses Finalisasi', 'Aktif'])->count();
+        $ongoingContractApproval = CooperativeContract::with('approvals')->whereHas('approvals', function ($query) use ($pic) {
+            $query->where('approver_email', '=', $pic->email);
+        })->count();
+
+        $ongoingActivityAccount = $pic->activityAccounts->whereIn('status', ['Belum Dimulai', 'Berlangsung'])->count();
+
+        if ($ongoingProposalSubmissionAccount > 0 && $ongoinProposalSubmissionApproval > 0) {
+            return back()->withErrors([
+                'message' => 'Tidak dapat menghapus PIC Mitra, staff masih berada di dalam proses usulan kontrak'
+            ]);
+        }
+        if ($ongoingContractAccount > 0 && $ongoingContractApproval > 0) {
+            return back()->withErrors([
+                'message' => 'Tidak dapat menghapus PIC Mitra, staff masih berada di dalam proses kontrak'
+            ]);
+        }
+        if ($ongoingActivityAccount > 0) {
+            return back()->withErrors([
+                'message' => 'Tidak dapat menghapus PIC Mitra, staff masih berada di dalam proses aktivitas'
+            ]);
+        }
+
         return $this->partnerService->deleteUser($id);
     }
 }

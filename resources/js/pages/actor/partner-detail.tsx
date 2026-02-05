@@ -27,6 +27,8 @@ export default function ActorPartnerDetail() {
 	const [openPICForm, setOpenPICForm] = useState(false);
 	const [picContact, setPicContact] = useState("");
 	const [openDeleteConfirmation, setOpenDeleteConfirmation] = useState(false);
+	const [picID, setPicID] = useState("");
+	const [picName, setPicName] = useState("");
 
 	const deleteUser = (id: string) => {
 		router.put(
@@ -38,6 +40,13 @@ export default function ActorPartnerDetail() {
 					toast.success("Mitra PIC berhasil dihapus", {
 						position: "top-center",
 					});
+					setOpenDeleteConfirmation(false);
+				},
+				onError: (e) => {
+					toast.error(e.message, {
+						position: "top-center",
+					});
+					setOpenDeleteConfirmation(false);
 				},
 			},
 		);
@@ -189,7 +198,11 @@ export default function ActorPartnerDetail() {
 										<div className="absolute right-6">
 											<button
 												type="button"
-												onClick={() => setOpenDeleteConfirmation(true)}
+												onClick={() => {
+													setPicID(pic.app_id);
+													setPicName(pic.name);
+													setOpenDeleteConfirmation(true);
+												}}
 											>
 												<img
 													src="/trash.svg"
@@ -224,51 +237,52 @@ export default function ActorPartnerDetail() {
 												</div>
 											</div>
 										</div>
-										<Dialog
-											open={openDeleteConfirmation}
-											onOpenChange={setOpenDeleteConfirmation}
-										>
-											<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
-												<DialogHeader hidden>
-													<DialogTitle hidden />
-													<DialogDescription hidden />
-												</DialogHeader>
-												<div className="space-y-8">
-													<div className="flex flex-col items-center justify-center">
-														<img
-															src="/warning-dialog.svg"
-															alt="Warning Confirmation Icon"
-														/>
-														<div className="space-y-3">
-															<p className="text-center font-medium text-meteorite">
-																Hapus Staff
-															</p>
-															<p className="text-center text-sm text-meteorite">
-																Apakah Anda yakin untuk menghapus staff yang
-																bernama {pic.name}?
-															</p>
-														</div>
-													</div>
-
-													<div className="flex w-full gap-2">
-														<CustomButton
-															text="Ya, Hapus"
-															variant="primary_ui"
-															className="bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
-															onClick={() => deleteUser(pic.app_id)}
-														/>
-														<CustomButton
-															text="Tidak"
-															variant="primary_ui"
-															onClick={() => setOpenDeleteConfirmation(false)}
-															className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover cursor-pointer"
-														/>
-													</div>
-												</div>
-											</DialogContent>
-										</Dialog>
 									</CustomCard>
 								))}
+
+								<Dialog
+									open={openDeleteConfirmation}
+									onOpenChange={setOpenDeleteConfirmation}
+								>
+									<DialogContent className="w-[400px] rounded-2xl border-none px-4 sm:max-w-[400px] [&>button]:hidden">
+										<DialogHeader hidden>
+											<DialogTitle hidden />
+											<DialogDescription hidden />
+										</DialogHeader>
+										<div className="space-y-8">
+											<div className="flex flex-col items-center justify-center">
+												<img
+													src="/warning-dialog.svg"
+													alt="Warning Confirmation Icon"
+												/>
+												<div className="space-y-3">
+													<p className="text-center font-medium text-meteorite">
+														Hapus PIC Mitra
+													</p>
+													<p className="text-center text-sm text-meteorite">
+														Apakah Anda yakin untuk menghapus PIC yang bernama{" "}
+														{picName}?
+													</p>
+												</div>
+											</div>
+
+											<div className="flex w-full gap-2">
+												<CustomButton
+													text="Ya, Hapus"
+													variant="primary_ui"
+													className="bg-mist-grey text-soft-gray hover:bg-mist-grey cursor-pointer"
+													onClick={() => deleteUser(picID)}
+												/>
+												<CustomButton
+													text="Tidak"
+													variant="primary_ui"
+													onClick={() => setOpenDeleteConfirmation(false)}
+													className="bg-dallas-green-hover text-white-mist hover:bg-dallas-green-hover cursor-pointer"
+												/>
+											</div>
+										</div>
+									</DialogContent>
+								</Dialog>
 							</div>
 						</CustomCard>
 						<CustomCard className="space-y-5">
