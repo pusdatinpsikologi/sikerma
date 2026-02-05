@@ -202,7 +202,8 @@ export default function CooperativeContract() {
 											Belum ada pengajuan <br /> Kerja Sama
 										</p>
 									</div>
-									{user_role !== "supervisor" && (
+									{(user_role === "approver" ||
+										user_role === "inisiator_eksekutor") && (
 										<CustomButton
 											text="Buat Pengajuan Baru"
 											variant={"primary_ui"}
@@ -324,7 +325,8 @@ export default function CooperativeContract() {
 
 								<div className="flex w-full items-center justify-center">
 									<Link href="/proposal-submission/add">
-										{user_role !== "supervisor" && (
+										{(user_role === "approver" ||
+											user_role === "inisiator_eksekutor") && (
 											<CustomButton
 												text="Buat Pengajuan Baru"
 												variant={"primary_ui"}
@@ -703,7 +705,8 @@ export default function CooperativeContract() {
 										Belum ada pengajuan <br /> Kerja Sama
 									</p>
 								</div>
-								{user_role !== "supervisor" && (
+								{(user_role === "approver" ||
+									user_role === "inisiator_eksekutor") && (
 									<CustomButton
 										text="Buat Pengajuan Baru"
 										variant={"primary_ui"}
@@ -751,7 +754,8 @@ export default function CooperativeContract() {
 								<span className="text-[13px] my-auto">Ditolak</span>
 							</div>
 
-							{user_role !== "supervisor" && (
+							{(user_role === "approver" ||
+								user_role === "inisiator_eksekutor") && (
 								<CustomButton
 									text="Buat Pengajuan Baru"
 									variant={"primary_ui"}

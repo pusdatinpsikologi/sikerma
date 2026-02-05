@@ -157,8 +157,8 @@ export default function ActorDetail() {
 											type: "role-type",
 										},
 										{
-											app_id: "eksekutor",
-											name: "Eksekutor",
+											app_id: "supervisor",
+											name: "Supervisor",
 											type: "role-type",
 										},
 									]}

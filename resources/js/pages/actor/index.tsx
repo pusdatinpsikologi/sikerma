@@ -59,7 +59,7 @@ export default function Actor() {
 	};
 
 	const getTabBasedOnRole = () => {
-		if (user_role === "approver") {
+		if (user_role === "approver" || user_role === "supervisor") {
 			return [
 				{
 					id: "mitra",

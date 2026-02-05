@@ -31,7 +31,7 @@ class UserController extends Controller
         $loggedInUser = auth()->guard('web')->user();
         $userTab = 'staff';
 
-        if ($loggedInUser->roles[0]->name === 'approver') {
+        if ($loggedInUser->roles[0]->name === 'approver' || $loggedInUser->roles[0]->name === 'supervisor') {
             $userTab = 'mitra';
         }
 

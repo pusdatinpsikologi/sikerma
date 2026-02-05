@@ -25,7 +25,7 @@ class UserService
 
     public function getUsers(Request $request, $role): array
     {
-        if ($request->tab == 'mitra' || $role === 'approver') {
+        if ($request->tab == 'mitra' || $role === 'approver' || $role === 'supervisor') {
             $partners = $this->partnerRepository->getAllPartner($request);
             return AllPatnerDTO::fromCollection($partners);
         }
