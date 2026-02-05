@@ -32,7 +32,8 @@ export default function Faq() {
 						<div className="flex flex-col gap-[15px]">
 							{(partner !== null ||
 								user_role === "admin" ||
-								user_role === "approver") && (
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Mitra" className="px-0" />
 									<a
@@ -55,7 +56,8 @@ export default function Faq() {
 							)}
 							{(civitas === "SSO" ||
 								user_role === "admin" ||
-								user_role === "approver") && (
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Civitas" className="px-0" />
 									<a
@@ -76,7 +78,9 @@ export default function Faq() {
 									</a>
 								</CustomCard>
 							)}
-							{(user_role === "admin" || user_role === "approver") && (
+							{(user_role === "admin" ||
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Staff/Admin" className="px-0" />
 									<a
@@ -148,7 +152,9 @@ export default function Faq() {
 												className="my-auto"
 											/>
 										</button>
-										{(user_role === "admin" || user_role === "approver") && (
+										{(user_role === "admin" ||
+											user_role === "approver" ||
+											user_role === "supervisor") && (
 											<button
 												className={`p-5 flex justify-between w-full rounded-[13px] cursor-pointer ${queryParams === "evaluasi-kegiatan" ? "bg-blue-light" : "bg-transparent"}`}
 												type="button"
@@ -609,7 +615,8 @@ export default function Faq() {
 						<div className="grid grid-cols-3 gap-[15px]">
 							{(partner !== null ||
 								user_role === "admin" ||
-								user_role === "approver") && (
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Mitra" className="px-0" />
 									<a
@@ -632,7 +639,8 @@ export default function Faq() {
 							)}
 							{(civitas === "SSO" ||
 								user_role === "admin" ||
-								user_role === "approver") && (
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Civitas" className="px-0" />
 									<a
@@ -653,7 +661,9 @@ export default function Faq() {
 									</a>
 								</CustomCard>
 							)}
-							{(user_role === "admin" || user_role === "approver") && (
+							{(user_role === "admin" ||
+								user_role === "approver" ||
+								user_role === "supervisor") && (
 								<CustomCard className="flex-1 w-full space-y-5 font-inter">
 									<FormSection name="Staff/Admin" className="px-0" />
 									<a

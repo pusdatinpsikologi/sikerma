@@ -276,17 +276,19 @@ export default function ActivityEvaluation() {
 												</div>
 											</div>
 
-											<Link
-												href={`/activity-evaluation/${activity.app_id}`}
-												prefetch="click"
-												className="mt-auto"
-											>
+											<div>
 												<CustomButton
-													className="float-right w-fit"
+													className="w-fit float-right"
 													text="Evaluasi"
 													variant={"outline_ui"}
+													disabled={user_roles.includes("supervisor")}
+													onClick={() =>
+														router.visit(
+															`/activity-evaluation/${activity.app_id}`,
+														)
+													}
 												/>
-											</Link>
+											</div>
 										</CustomCard>
 									</div>
 								))}

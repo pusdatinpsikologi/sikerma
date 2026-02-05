@@ -555,7 +555,7 @@ export default function ProposalSubmissionDetail() {
 							</div>
 						</CustomCard>
 
-						{user_role !== "approver" &&
+						{user_role === "inisiator_eksekutor" &&
 							(proposal_submission.latest_status === "Menunggu Persetujuan" ||
 								proposal_submission.latest_status === "Revisi") && (
 								<div className="space-y-3 flex justify-center items-center">

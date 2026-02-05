@@ -285,14 +285,14 @@ export default function Actor() {
 										</button>
 									</div>
 								</div>
-								<Link href="/partner/create" prefetch="click">
-									<CustomButton
-										type="button"
-										variant={"outline_ui"}
-										text="Tambah Mitra"
-										className="w-fit border-blue-ui bg-blue-light text-blue-process cursor-pointer"
-									/>
-								</Link>
+								<CustomButton
+									type="button"
+									variant={"outline_ui"}
+									text="Tambah Mitra"
+									disabled={user_role === "supervisor"}
+									onClick={() => router.visit("/partner/create")}
+									className="w-fit border-blue-ui bg-blue-light text-blue-process cursor-pointer"
+								/>
 							</div>
 						)}
 					</div>

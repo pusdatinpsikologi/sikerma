@@ -325,7 +325,7 @@ export default function ProposalDetail({
 					</div>
 				</div>
 
-				{user_role !== "approver" &&
+				{user_role === "inisiator_eksekutor" &&
 					(proposal.latest_status === "Menunggu Persetujuan" ||
 						proposal.latest_status === "Revisi") && (
 						<div className="space-y-3">

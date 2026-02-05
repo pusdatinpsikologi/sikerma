@@ -23,7 +23,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 export default function ActorPartnerDetail() {
-	const { partner } = usePage<SharedInterface>().props;
+	const { partner, auth } = usePage<SharedInterface>().props;
+	const user_role = auth.user.roles[0].name;
 	const [openPICForm, setOpenPICForm] = useState(false);
 	const [picContact, setPicContact] = useState("");
 	const [openDeleteConfirmation, setOpenDeleteConfirmation] = useState(false);
@@ -189,6 +190,7 @@ export default function ActorPartnerDetail() {
 										variant={"outline_ui"}
 										className="border border-blue-ui bg-blue-light cursor-pointer"
 										onClick={() => setOpenPICForm(true)}
+										disabled={user_role === "supervisor"}
 									/>
 								</div>
 							</FormSection>
@@ -198,6 +200,7 @@ export default function ActorPartnerDetail() {
 										<div className="absolute right-6">
 											<button
 												type="button"
+												disabled={user_role === "supervisor"}
 												onClick={() => {
 													setPicID(pic.app_id);
 													setPicName(pic.name);

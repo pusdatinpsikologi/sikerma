@@ -181,7 +181,7 @@ class CooperativeContractRepository
                 'updated_at'
             ])
             ->when($role, function ($query) use ($role) {
-                if ($role !== 'approver' && $role !== 'admin') {
+                if ($role === 'inisiator_eksekutor' || $role === 'eksekutorr') {
                     $query->whereHas('users', function ($query) {
                         $query->where('users.id', auth()->guard('web')->user()->id);
                     });
