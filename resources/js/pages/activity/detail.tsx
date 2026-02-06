@@ -624,7 +624,9 @@ export default function ActivityDetail() {
 												onChangeInput={(e) =>
 													setData("implementation_results", e.target.value)
 												}
-												disabled={userRole === "approver"}
+												disabled={
+													userRole === "approver" || userRole === "supervisor"
+												}
 												defaultValue={data.implementation_results}
 											/>
 										) : (
@@ -656,7 +658,10 @@ export default function ActivityDetail() {
 															);
 														}}
 														data={document.file}
-														disabled={userRole === "approver"}
+														disabled={
+															userRole === "approver" ||
+															userRole === "supervisor"
+														}
 													/>
 													{document.file && (
 														<button
@@ -721,7 +726,9 @@ export default function ActivityDetail() {
 													variant={"outline_ui"}
 													className="w-fit"
 													onClick={addDocument}
-													disabled={userRole === "approver"}
+													disabled={
+														userRole === "approver" || userRole === "supervisor"
+													}
 												/>
 											</div>
 										)}
@@ -736,7 +743,9 @@ export default function ActivityDetail() {
 											<div className="my-auto flex gap-4">
 												<button
 													type="button"
-													disabled={userRole === "approver"}
+													disabled={
+														userRole === "approver" || userRole === "supervisor"
+													}
 													onClick={() => setWorkInput(true)}
 												>
 													<p className="text-sm font-medium text-blue-process">
@@ -1737,7 +1746,9 @@ export default function ActivityDetail() {
 										onChangeInput={(e) =>
 											setData("implementation_results", e.target.value)
 										}
-										disabled={userRole === "approver"}
+										disabled={
+											userRole === "approver" || userRole === "supervisor"
+										}
 										defaultValue={data.implementation_results}
 									/>
 								) : (
@@ -1829,7 +1840,9 @@ export default function ActivityDetail() {
 											variant={"outline_ui"}
 											className="w-fit"
 											onClick={addDocument}
-											disabled={userRole === "approver"}
+											disabled={
+												userRole === "approver" || userRole === "supervisor"
+											}
 										/>
 									</div>
 								)}
@@ -1846,7 +1859,9 @@ export default function ActivityDetail() {
 											<button
 												type="button"
 												onClick={() => setWorkInput(true)}
-												disabled={userRole === "approver"}
+												disabled={
+													userRole === "approver" || userRole === "supervisor"
+												}
 											>
 												<p className="text-sm font-medium text-blue-process">
 													+ Tambah Pekerjaan
