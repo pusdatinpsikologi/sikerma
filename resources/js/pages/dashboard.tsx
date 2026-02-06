@@ -163,7 +163,7 @@ export default function Dashboard() {
 
 											{proposal.latest_status === "Dibatalkan" && (
 												<CustomTag
-													classNames={`pr-8  ${getTagColorForProposal(
+													classNames={`pr-6  ${getTagColorForProposal(
 														"Dibatalkan",
 													)}`}
 												>
@@ -615,7 +615,7 @@ export default function Dashboard() {
 
 														{proposal.latest_status === "Dibatalkan" && (
 															<CustomTag
-																classNames={`pl-2 ${getTagColorForProposal(
+																classNames={`pr-6 ${getTagColorForProposal(
 																	"Dibatalkan",
 																)}`}
 															>
