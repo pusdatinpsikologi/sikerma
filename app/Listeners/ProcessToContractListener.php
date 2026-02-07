@@ -35,7 +35,7 @@ class ProcessToContractListener
                 $executor = $contract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
                 foreach ($executor as $user) {
                     $user->notify((new ProcessToContractNotification($contract))->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             } else {
                 $initiator->notify(new ProcessToContractNotification($contract));
@@ -45,7 +45,7 @@ class ProcessToContractListener
         if ($roleName === 'inisiator_eksekutor' || $roleName === 'eksekutor') {
             foreach ($approvers as $approver) {
                 $approver->notify((new ProcessToContractNotification($contract))->delay(now()->addSeconds($delaySeconds)));
-                $delaySeconds += 1;
+                $delaySeconds += 2;
             }
         }
     }

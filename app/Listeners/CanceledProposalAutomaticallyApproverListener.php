@@ -29,7 +29,7 @@ class CanceledProposalAutomaticallyApproverListener
         $delaySeconds = 0;
         foreach ($approvers as $approver) {
             $approver->notify((new CancelProposalAutomaticallyApproverNotification($proposals))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
     }
 }

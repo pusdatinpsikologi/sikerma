@@ -28,7 +28,7 @@ class ActivityDeadlineH1Listener
             if ($executor) {
                 foreach ($executor as $user) {
                     $user->notify((new ActivityDeadlineH1Notification($activity))->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             }
         }

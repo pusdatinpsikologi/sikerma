@@ -36,7 +36,7 @@ class CanceledProposalByIniatiatorListener
         $delaySeconds = 0;
         foreach ($approvers as $approver) {
             $approver->notify((new CanceledProposalFromInitiatorNotification($proposal, $this->utilService))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
     }
 }

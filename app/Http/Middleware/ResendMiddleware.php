@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 
 class ResendMiddleware
 {
@@ -15,28 +16,26 @@ class ResendMiddleware
      */
     public function handle($job, $next)
     {
-        // Get current second timestamp
-        $currentSecond = now()->format('Y-m-d H:i:s');
-        $key = 'resend-throttle:' . $currentSecond;
+        $key = 'resend-emails:' . now()->format('Y-m-d-H-i-s');
 
-        // Get current count for this second
-        $count = Cache::get($key, 0);
+        $executed = RateLimiter::attempt(
+            $key,
+            $perSecond = 2,
+            function () use ($job, $next) {
+                return $next($job);
+            },
+            $decaySeconds = 1
+        );
 
-        if ($count >= 2) {
-            // Already sent 2 emails this second
-            // Release job to next second
-            Log::info('Resend throttle: releasing job to next second', [
-                'current_count' => $count,
+        if (!$executed) {
+            Log::info('Resend throttle: rate limit hit, releasing job', [
+                'available_in' => RateLimiter::availableIn($key),
                 'job_attempts' => $job->attempts()
             ]);
 
-            $job->release(1); // Release for 1 second
+            // Release job for 1 second
+            $job->release(1);
             return;
         }
-
-        Cache::put($key, $count + 1, 2); // Expire after 2 seconds
-
-        // Process the job
-        return $next($job);
     }
 }

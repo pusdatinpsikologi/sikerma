@@ -33,7 +33,7 @@ class ContractPaymentDeadlineListener
         foreach ($approvers as $approver) {
             // send to approver
             $approver->notify((new ContractPaymentDeadlineApproverNotification($payments)->delay(now()->addSeconds($delaySeconds))));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
 
         foreach ($payments as $payment) {
@@ -44,7 +44,7 @@ class ContractPaymentDeadlineListener
 
             foreach ($executor as $user) {
                 $user->notify((new ContractPaymentDeadlineNotification($payment, $activity))->delay(now()->addSeconds($delaySeconds)));
-                $delaySeconds += 1;
+                $delaySeconds += 2;
             }
         }
     }

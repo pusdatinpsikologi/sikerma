@@ -29,7 +29,7 @@ class ContractDeadlineH1lineListener
         foreach ($approvers as $approver) {
             // send to approver
             $approver->notify((new ContractDeadlineH1ApproverNotification($contracts))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
 
         // send to executor
@@ -38,7 +38,7 @@ class ContractDeadlineH1lineListener
             if ($executor) {
                 foreach ($executor as $user) {
                     $user->notify((new ContractDeadlineH1Notification($contract, $event->deadline))->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             }
         }

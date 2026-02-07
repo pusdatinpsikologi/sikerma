@@ -27,7 +27,7 @@ class CancelContractListener
         if ($executor) {
             foreach ($executor as $user) {
                 $user->notify((new CancelContractNotification($contract))->delay(now()->addSeconds($delaySeconds)));
-                $delaySeconds += 1;
+                $delaySeconds += 2;
             }
         }
     }

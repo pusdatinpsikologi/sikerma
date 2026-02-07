@@ -29,7 +29,7 @@ class ContractDeadlineHPlusListener
         foreach ($approvers as $approver) {
             // send to approver
             $approver->notify((new ContractDeadlineHPlusApproverNotification($contracts))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
 
         foreach ($contracts as $contract) {
@@ -38,7 +38,7 @@ class ContractDeadlineHPlusListener
                 foreach ($executor as $user) {
                     $user->notify((new ContractDeadlineHPlusNotification($contract))
                         ->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             }
         }

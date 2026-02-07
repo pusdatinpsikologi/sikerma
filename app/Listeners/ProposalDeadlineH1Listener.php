@@ -26,7 +26,7 @@ class ProposalDeadlineH1Listener
         $delaySeconds = 0;
         foreach ($approvers as $approver) {
             $approver->notify((new ProposalDeadlineH1Notification($list_of_proposal, $event->deadline))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
     }
 }

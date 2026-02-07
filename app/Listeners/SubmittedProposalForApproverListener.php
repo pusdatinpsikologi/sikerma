@@ -29,7 +29,7 @@ class SubmittedProposalForApproverListener
         $delaySeconds = 0;
         foreach ($approvers as $approver) {
             $approver->notify((new SubmittedProposalForApproverNotification($proposals))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
     }
 }

@@ -30,7 +30,7 @@ class ContractEndedListener
         foreach ($approvers as $approver) {
             // send to approver
             $approver->notify((new ContractEndedApproverNotification($contracts))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
 
         // send to executor
@@ -39,7 +39,7 @@ class ContractEndedListener
             if ($executor) {
                 foreach ($executor as $user) {
                     $user->notify((new ContractEndedNotification($contract))->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             }
         }

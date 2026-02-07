@@ -32,7 +32,7 @@ class ActivityDeadlineListener
         foreach ($approvers as $approver) {
             // send to approver
             $approver->notify((new ActivityDeadlineApproverNotification($activities))->delay(now()->addSeconds($delaySeconds)));
-            $delaySeconds += 1;
+            $delaySeconds += 2;
         }
 
         foreach ($activities as $activity) {
@@ -40,7 +40,7 @@ class ActivityDeadlineListener
             if ($executor) {
                 foreach ($executor as $user) {
                     $user->notify((new ActivityDeadlineNotification($activity))->delay(now()->addSeconds($delaySeconds)));
-                    $delaySeconds += 1;
+                    $delaySeconds += 2;
                 }
             }
         }
