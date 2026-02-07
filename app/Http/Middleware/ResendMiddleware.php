@@ -16,11 +16,11 @@ class ResendMiddleware
      */
     public function handle($job, $next)
     {
-        $key = 'resend-emails:' . now()->format('Y-m-d-H-i-s');
+        $key = 'resend-emails'; // Remove the timestamp!
 
         $executed = RateLimiter::attempt(
             $key,
-            $perSecond = 2,
+            $perSecond = 1, // Change to 1 for safety with database cache
             function () use ($job, $next) {
                 return $next($job);
             },
