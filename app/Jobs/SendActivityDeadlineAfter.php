@@ -89,20 +89,20 @@ class SendActivityDeadlineAfter implements ShouldQueue
         }
 
         // Send events with the actual deadline dates
-        // if (!empty($activityWithOneDayAfterDeadline)) {
-        //     event(new ActivityDeadlineEvent(
-        //         $activityWithOneDayAfterDeadline
-        //     ));
-        // }
-        // if (!empty($activityWithTwoDayAfterDeadline)) {
-        //     event(new ActivityDeadlineEvent(
-        //         $activityWithTwoDayAfterDeadline
-        //     ));
-        // }
-        // if (!empty($activityWithThreeDayAfterDeadline)) {
-        //     event(new ActivityDeadlineEvent(
-        //         $activityWithThreeDayAfterDeadline
-        //     ));
-        // }
+        if (!empty($activityWithOneDayAfterDeadline)) {
+            event(new ActivityDeadlineEvent(
+                $activityWithOneDayAfterDeadline
+            ));
+        }
+        if (!empty($activityWithTwoDayAfterDeadline)) {
+            event(new ActivityDeadlineEvent(
+                $activityWithTwoDayAfterDeadline
+            ));
+        }
+        if (!empty($activityWithThreeDayAfterDeadline)) {
+            event(new ActivityDeadlineEvent(
+                $activityWithThreeDayAfterDeadline
+            ));
+        }
     }
 }
