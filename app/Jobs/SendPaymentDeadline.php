@@ -45,6 +45,7 @@ class SendPaymentDeadline implements ShouldQueue
         $jakartaToday = now('Asia/Jakarta')->startOfDay();
 
         $all_payment = ContractPaymentTerm::with(['cooperativeContract.activities', 'cooperativeContract.approvals'])
+            ->whereHas('cooperativeContract.activities')
             ->whereNull('paid_amount')
             ->whereNull('deleted_at')
             ->get();

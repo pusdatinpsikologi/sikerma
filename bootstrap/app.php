@@ -9,11 +9,14 @@ use App\Jobs\ChangeActivityStatusToOngoing;
 use App\Jobs\ChangeContractStatusToEnded;
 use App\Jobs\SendActivityDeadline;
 use App\Jobs\SendActivityDeadlineAfter;
+use App\Jobs\SendActivityDeadlineAfterForAppNotif;
 use App\Jobs\SendContractDeadline;
 use App\Jobs\SendContractDeadlineAfter;
+use App\Jobs\SendContractDeadlineAfterForAppNotif;
 use App\Jobs\SendContractEnded;
 use App\Jobs\SendPaymentDeadline;
 use App\Jobs\SendPaymentDeadlineAfter;
+use App\Jobs\SendPaymentDeadlineAfterForAppNotif;
 use App\Jobs\SendProposalDeadline;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
@@ -41,6 +44,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withSchedule(function (Schedule $schedule) {
+
+        // DAILY
         // send email notification for proposal deadline H-3, H-2, H-1, H
         $schedule->job(new SendProposalDeadline())->daily();
 
@@ -52,9 +57,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // // send email notification for contract deadline H++
         $schedule->job(new SendContractDeadlineAfter())->daily();
-
-        // // send email notification for contract deadline H++ weekly
-        // // $schedule->job(new SendContractDeadlineAfter())->weekly();
 
         // // send email notification for contract ended H-3, H-2, H-1
         $schedule->job(new SendContractEnded())->daily();
@@ -68,9 +70,6 @@ return Application::configure(basePath: dirname(__DIR__))
         // // send email nofication for activity deadline H++
         $schedule->job(new SendActivityDeadlineAfter())->daily();
 
-        // // send email notification for activity deadline H++ weekly
-        // // $schedule->job(new SendActivityDeadlineAfter())->weekly();
-
         // //  change activity status to be ongoing
         $schedule->job(new ChangeActivityStatusToOngoing())->daily();
 
@@ -83,7 +82,15 @@ return Application::configure(basePath: dirname(__DIR__))
         // send email notification for payment deadline H++
         $schedule->job(new SendPaymentDeadlineAfter())->daily();
 
+
+        // WEEKLY
+        // send email notification for contract deadline H++ weekly
+        $schedule->job(new SendContractDeadlineAfterForAppNotif())->weekly();
+
+        // send email notification for activity deadline H++ weekly
+        $schedule->job(new SendActivityDeadlineAfterForAppNotif())->weekly();
+
         // send email notification for payment deadline H++ weekly
-        // $schedule->job(new SendPaymentDeadlineAfter())->weekly();
+        $schedule->job(new SendPaymentDeadlineAfterForAppNotif())->weekly();
     })
     ->withExceptions(function (Exceptions $exceptions) {})->create();

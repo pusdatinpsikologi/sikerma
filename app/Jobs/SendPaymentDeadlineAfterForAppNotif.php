@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\ContractPaymentTerm;
+use App\Models\Notification;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+
+class SendPaymentDeadlineAfterForAppNotif implements ShouldQueue
+{
+    use Queueable;
+
+    /**
+     * Create a new job instance.
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    public function createNotificationForExecutorAndApprover($activity, $actor_ids, $payment_due_date)
+    {
+        $due_date = Carbon::parse($payment_due_date)
+            ->setTimezone('Asia/Jakarta')
+            ->format('d/m/Y');
+
+        $notification = Notification::create([
+            'type' => 'Jatuh Tempo Pembayaran',
+            'title' => '<b>Jatuh Tempo Pembayaran</b>',
+            'body' => "Jatuh Tempo Pembayaran untuk Kegiatan <b>$activity->name</b> dengan ID Kegiatan <b>$activity->code</b> pada $due_date. Segera selesaikan pembayaran",
+            'created_by' => "system",
+        ]);
+        $notification->users()->attach($actor_ids, ['created_by' => "system"]);
+    }
+
+
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        $jakartaToday = now('Asia/Jakarta')->startOfDay();
+        $todayUtc = $jakartaToday->clone()->timezone('UTC');
+
+        $all_payment = ContractPaymentTerm::with(['cooperativeContract.activities', 'cooperativeContract.approvals'])
+            ->whereHas('cooperativeContract.activities')
+            ->whereNull('deleted_at')
+            ->where('status', 'Belum Lunas')
+            ->where('due_date', '<', $todayUtc)
+            ->get()
+            ->all();
+
+        foreach ($all_payment as $payment) {
+            $executor = $payment->cooperativeContract->users()->wherePivot('status', 'executor from original initiator')->get()->all();
+            $approvers = User::whereHas('roles', function ($query) {
+                $query->where('name', 'approver');
+            })->get()->all();
+
+            $approverIds  = array_map(function ($approver) {
+                return $approver->id;
+            }, $approvers);
+
+            $actor_ids = [];
+            foreach ($executor as $user) {
+                $actor_ids[] = $user->id;
+            }
+
+            $all_usersIds = array_merge($actor_ids, $approverIds);
+            $activity = $payment->cooperativeContract->activities->first();
+            $this->createNotificationForExecutorAndApprover($activity, $all_usersIds, $payment->due_date);
+        }
+    }
+}
