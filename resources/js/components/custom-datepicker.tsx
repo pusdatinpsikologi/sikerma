@@ -3,6 +3,8 @@ import { Button } from "./ui/button";
 import { Calendar } from "./ui/calendar";
 import { Label } from "./ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { MessageCircleQuestion } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 export default function CustomDatepicker({
 	labelID,
@@ -41,9 +43,43 @@ export default function CustomDatepicker({
 }) {
 	return (
 		<div className="flex w-full flex-col gap-2">
-			<Label htmlFor={labelID} className="text-xs text-soft-gray">
-				{labelName}
-			</Label>
+			<div className="flex gap-2">
+				<Label htmlFor={labelID} className="text-xs text-soft-gray">
+					{labelName}
+				</Label>
+
+				{labelName.toLowerCase() === "tenggat usulan" && (
+					<Tooltip>
+						<TooltipTrigger>
+							{/* biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								className="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"
+							>
+								<circle cx="12" cy="12" r="10" />
+								<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+								<path d="M12 17h.01" />
+							</svg>
+						</TooltipTrigger>
+						<TooltipContent>
+							{labelName.toLowerCase() === "tenggat usulan" && (
+								<p>
+									batas waktu hingga usulan ditindaklanjuti. batal otomatis jika
+									lewat batas waktu
+								</p>
+							)}
+						</TooltipContent>
+					</Tooltip>
+				)}
+			</div>
 			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger
 					asChild

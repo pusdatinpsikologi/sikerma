@@ -130,6 +130,7 @@ class PartnerRepository
             $query->select('id', 'app_id', 'name', 'email', 'phone_number', 'occupation', 'partner_id');
         }])
             ->where('category', $category)
+            ->whereHas('users')
             ->when($search, function ($query) use ($search) {
                 $query->whereLike('name', '%' . $search . '%');
             })

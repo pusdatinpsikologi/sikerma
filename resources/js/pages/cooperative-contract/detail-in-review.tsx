@@ -34,6 +34,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Document, Page } from "react-pdf";
 import "../../../js/pdfWorker";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export default function CooperativeContractDetailInReview() {
 	const { cooperative_contract_review, auth } =
@@ -117,16 +122,43 @@ export default function CooperativeContractDetailInReview() {
 
 						<div className="space-y-4 px-5">
 							<CustomTag classNames="bg-green-light text-dallas-green">
-								<p>
-									Tenggat Finalisasi:{" "}
-									<span className="font-bold">
-										{formatDate(
-											cooperative_contract_review.finalization_deadline,
-											{ dateStyle: "medium" },
-										)}
-									</span>
-								</p>
+								<div className="flex gap-2">
+									<p>
+										Tenggat Finalisasi:{" "}
+										<span className="font-bold">
+											{formatDate(
+												cooperative_contract_review.finalization_deadline,
+												{ dateStyle: "medium" },
+											)}
+										</span>
+									</p>
+									<Tooltip>
+										<TooltipTrigger>
+											{/* biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												width="16"
+												height="16"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												strokeWidth="2"
+												strokeLinecap="round"
+												strokeLinejoin="round"
+												className="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"
+											>
+												<circle cx="12" cy="12" r="10" />
+												<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+												<path d="M12 17h.01" />
+											</svg>
+										</TooltipTrigger>
+										<TooltipContent>
+											<p>batas waktu finalisasi kontrak</p>
+										</TooltipContent>
+									</Tooltip>
+								</div>
 							</CustomTag>
+
 							<CustomCard className="space-y-4 bg-green-pale shadow-green-card">
 								<div className="flex flex-wrap justify-between">
 									<div>
@@ -488,15 +520,41 @@ export default function CooperativeContractDetailInReview() {
 
 					<div className="space-y-4">
 						<CustomTag classNames="bg-green-light text-dallas-green">
-							<p>
-								Tenggat Finalisasi:{" "}
-								<span className="font-bold">
-									{formatDate(
-										cooperative_contract_review.finalization_deadline,
-										{ dateStyle: "medium" },
-									)}
-								</span>
-							</p>
+							<div className="flex gap-2">
+								<p>
+									Tenggat Finalisasi:{" "}
+									<span className="font-bold">
+										{formatDate(
+											cooperative_contract_review.finalization_deadline,
+											{ dateStyle: "medium" },
+										)}
+									</span>
+								</p>
+								<Tooltip>
+									<TooltipTrigger>
+										{/* biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="16"
+											height="16"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											className="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"
+										>
+											<circle cx="12" cy="12" r="10" />
+											<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+											<path d="M12 17h.01" />
+										</svg>
+									</TooltipTrigger>
+									<TooltipContent>
+										<p>batas waktu finalisasi kontrak</p>
+									</TooltipContent>
+								</Tooltip>
+							</div>
 						</CustomTag>
 						<CustomCard className="space-y-4 bg-green-pale shadow-green-card">
 							<div className="flex flex-wrap justify-between">

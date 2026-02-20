@@ -7,6 +7,7 @@ import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { initializeTheme } from "./hooks/use-appearance";
 import { Toaster } from "./components/ui/sonner";
+import { TooltipProvider } from "./components/ui/tooltip";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
@@ -23,7 +24,9 @@ createInertiaApp({
 		root.render(
 			<>
 				<Toaster richColors />
-				<App {...props} />
+				<TooltipProvider>
+					<App {...props} />
+				</TooltipProvider>
 			</>,
 		);
 	},
